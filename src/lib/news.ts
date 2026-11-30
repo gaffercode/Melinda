@@ -1,26 +1,25 @@
 // Server-side source of Berita Melinda: the MelindaOS public feed merged with the local list.
 import { MELINDA_NEWS, type MelindaNewsItem } from "@/data/news";
-import { mergeNews, parsePublicNewsFeed, toMelindaNewsItem } from "@/lib/news-feed";
+import { mergeNews, readNewsFeed } from "@/lib/news-feed";
 
 /**
  * Variable unset: the local list. Variable set: feed items first, then local items.
  * Throws Error("news_feed_unavailable") when the feed cannot be read, so a page under
- * revalidation keeps its last good render instead of dropping the feed items.
+ * revalidation keeps its last good render instead of dropping the feed items. The reason
+ * is logged here: it names the status, the timeout or the failing field, never feed content.
  */
 export async function getNews(): Promise<readonly MelindaNewsItem[]> {
   const url = process.env.MELINDAOS_NEWS_FEED_URL?.trim();
   if (!url) return MELINDA_NEWS;
   try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(4000),
-      next: { revalidate: 300 },
-    });
-    if (response.status !== 200) throw new Error(`status ${response.status}`);
-    const feed = parsePublicNewsFeed(await response.json()).map(toMelindaNewsItem);
+    const feed = await readNewsFeed((signal) =>
+      fetch(url, { headers: { Accept: "application/json" }, signal, next: { revalidate: 300 } }),
+    );
     return mergeNews(feed, MELINDA_NEWS);
-  } catch {
-    throw new Error("news_feed_unavailable");
+  } catch (error) {
+    const cause = error instanceof Error ? error.cause : undefined;
+    console.error(`[news] feed unavailable: ${cause instanceof Error ? cause.message : "unknown reason"}`);
+    throw error;
   }
 }
 

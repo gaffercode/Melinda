@@ -40,71 +40,119 @@ const DATE_WIB = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
-function invalid(): never {
-  throw new Error("news_feed_invalid");
+// `at` names the place in the document, never its content, so the message is safe to log.
+function invalid(at: string): never {
+  throw new Error(`news_feed_invalid: ${at}`);
 }
 
-function record(value: unknown, keys: readonly string[]): Record<string, unknown> {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) invalid();
+function record(value: unknown, keys: readonly string[], at: string): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) invalid(at);
   const found = Object.keys(value);
-  if (found.length !== keys.length || !keys.every((key) => found.includes(key))) invalid();
+  if (found.length !== keys.length || !keys.every((key) => found.includes(key))) invalid(at);
   return value as Record<string, unknown>;
 }
 
-function text(value: unknown, min: number, max: number): string {
-  if (typeof value !== "string" || value.length < min || value.length > max) invalid();
+function text(value: unknown, min: number, max: number, at: string): string {
+  if (typeof value !== "string" || value.length < min || value.length > max) invalid(at);
   for (const char of value) {
     const code = char.codePointAt(0) ?? 0;
-    if (code < 32 || code === 127) invalid();
+    if (code < 32 || code === 127) invalid(at);
   }
   return value;
 }
 
-function textList(value: unknown, minItems: number, maxItems: number, maxLength: number): string[] {
-  if (!Array.isArray(value) || value.length < minItems || value.length > maxItems) invalid();
-  return value.map((entry) => text(entry, 1, maxLength));
+function textList(value: unknown, minItems: number, maxItems: number, maxLength: number, at: string): string[] {
+  if (!Array.isArray(value) || value.length < minItems || value.length > maxItems) invalid(at);
+  return value.map((entry, index) => text(entry, 1, maxLength, `${at}[${index}]`));
 }
 
-function isoUtc(value: unknown): string {
-  if (typeof value !== "string" || !ISO_UTC.test(value) || Number.isNaN(Date.parse(value))) invalid();
+function isoUtc(value: unknown, at: string): string {
+  if (typeof value !== "string" || !ISO_UTC.test(value) || Number.isNaN(Date.parse(value))) invalid(at);
   return value;
 }
 
-function image(value: unknown): PublicNewsItem["image"] {
+function image(value: unknown, at: string): PublicNewsItem["image"] {
   if (value === null) return null;
-  const raw = record(value, ["url", "alt"]);
-  const url = text(raw.url, 1, 2048);
-  if (!URL.canParse(url) || new URL(url).protocol !== "https:") invalid();
-  return { url, alt: text(raw.alt, 1, 160) };
+  const raw = record(value, ["url", "alt"], at);
+  const url = text(raw.url, 1, 2048, `${at}.url`);
+  if (!URL.canParse(url) || new URL(url).protocol !== "https:") invalid(`${at}.url`);
+  return { url, alt: text(raw.alt, 1, 160, `${at}.alt`) };
 }
 
-function item(value: unknown): PublicNewsItem {
-  const raw = record(value, [
-    "slug", "category", "title", "summary", "highlights", "paragraphs", "image", "publishedAt",
-  ]);
-  const slug = text(raw.slug, 3, 96);
-  if (!SLUG.test(slug)) invalid();
+function item(value: unknown, at: string): PublicNewsItem {
+  const raw = record(
+    value,
+    ["slug", "category", "title", "summary", "highlights", "paragraphs", "image", "publishedAt"],
+    at,
+  );
+  const slug = text(raw.slug, 3, 96, `${at}.slug`);
+  if (!SLUG.test(slug)) invalid(`${at}.slug`);
   const category = raw.category;
-  if (typeof category !== "string" || !Object.hasOwn(CATEGORY_BADGE, category)) invalid();
+  if (typeof category !== "string" || !Object.hasOwn(CATEGORY_BADGE, category)) invalid(`${at}.category`);
   return {
     slug,
     category: category as NewsCategory,
-    title: text(raw.title, 8, 140),
-    summary: text(raw.summary, 40, 300),
-    highlights: textList(raw.highlights, 0, 5, 200),
-    paragraphs: textList(raw.paragraphs, 1, 20, 1500),
-    image: image(raw.image),
-    publishedAt: isoUtc(raw.publishedAt),
+    title: text(raw.title, 8, 140, `${at}.title`),
+    summary: text(raw.summary, 40, 300, `${at}.summary`),
+    highlights: textList(raw.highlights, 0, 5, 200, `${at}.highlights`),
+    paragraphs: textList(raw.paragraphs, 1, 20, 1500, `${at}.paragraphs`),
+    image: image(raw.image, `${at}.image`),
+    publishedAt: isoUtc(raw.publishedAt, `${at}.publishedAt`),
   };
 }
 
-/** Throws Error("news_feed_invalid") on any violation; never returns a partial list. */
+/**
+ * Throws Error("news_feed_invalid: <place>") on any violation, a repeated slug included;
+ * never returns a partial list.
+ */
 export function parsePublicNewsFeed(value: unknown): PublicNewsItem[] {
-  const raw = record(value, ["schemaVersion", "generatedAt", "items"]);
-  if (raw.schemaVersion !== 1) invalid();
-  isoUtc(raw.generatedAt);
-  if (!Array.isArray(raw.items) || raw.items.length > 50) invalid();
-  return raw.items.map(item);
+  const raw = record(value, ["schemaVersion", "generatedAt", "items"], "feed");
+  if (raw.schemaVersion !== 1) invalid("schemaVersion");
+  isoUtc(raw.generatedAt, "generatedAt");
+  if (!Array.isArray(raw.items) || raw.items.length > 50) invalid("items");
+  const seen = new Set<string>();
+  return raw.items.map((entry, index) => {
+    const parsed = item(entry, `items[${index}]`);
+    if (seen.has(parsed.slug)) invalid(`items[${index}].slug`);
+    seen.add(parsed.slug);
+    return parsed;
+  });
+}
+
+export interface NewsFeedResponse {
+  status: number;
+  json(): Promise<unknown>;
+}
+
+/**
+ * Runs `request`, checks the status, reads and validates the body, all inside `timeoutMs`.
+ * The limit is a timer of its own because Next.js drops a fetch `signal` while it revalidates.
+ * Every failure becomes Error("news_feed_unavailable") with the reason as `cause`.
+ */
+export async function readNewsFeed(
+  request: (signal: AbortSignal) => Promise<NewsFeedResponse>,
+  timeoutMs = 4000,
+): Promise<MelindaNewsItem[]> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error(`timeout after ${timeoutMs} ms`));
+    }, timeoutMs);
+  });
+  const body = async () => {
+    const response = await request(controller.signal);
+    if (response.status !== 200) throw new Error(`status ${response.status}`);
+    return response.json();
+  };
+  try {
+    return parsePublicNewsFeed(await Promise.race([body(), timeout])).map(toMelindaNewsItem);
+  } catch (cause) {
+    throw new Error("news_feed_unavailable", { cause });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function toMelindaNewsItem(news: PublicNewsItem): MelindaNewsItem {

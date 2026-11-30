@@ -87,3 +87,23 @@ test("Capsule documents name healthcare/melindasite and the current design token
   assert.equal(arch.includes("navigation.ts"), false);
   assert.ok(arch.includes("news.ts") && arch.includes("reviews.ts"));
 });
+
+test("Capsule documents describe the news feed and count the care packages correctly", async () => {
+  const doc = (rel) => readFileSync(join(ROOT, rel), "utf8");
+  const claude = doc("CLAUDE.md");
+  for (const stale of [
+    "The one server-side integration",
+    "every asset is a local file",
+    "they do not render anything",
+    "public hospital news from `src/data/news.ts`",
+  ]) {
+    assert.equal(claude.includes(stale), false, `CLAUDE.md still says: ${stale}`);
+  }
+  assert.ok(claude.includes("src/lib/news.ts") && claude.includes("MELINDAOS_NEWS_FEED_URL"));
+  const arch = doc("docs/architecture.md");
+  assert.equal(arch.includes("is the only one"), false);
+  assert.ok(arch.includes("src/lib/news.ts"));
+  assert.ok(doc("README.md").includes("MELINDAOS_NEWS_FEED_URL"));
+  const { MCU_PACKAGES } = await import("../src/data/mcu.ts");
+  assert.ok(doc("docs/data.md").includes(`${MCU_PACKAGES.length} clinical care packages`));
+});

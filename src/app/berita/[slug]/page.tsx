@@ -2,15 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/easyui";
-import { MELINDA_NEWS } from "@/data/news";
 import { getNews, getNewsBySlug } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const revalidate = 300;
 
-// Local slugs only, so the build needs no network. A feed slug is rendered on its first request.
-export function generateStaticParams() {
-  return MELINDA_NEWS.map((item) => ({ slug: item.slug }));
+// Every item known at build time, feed items included, so each has a stored render to fall
+// back on while the feed is down. An item published later is rendered on its first request.
+export async function generateStaticParams() {
+  return (await getNews()).map((item) => ({ slug: item.slug }));
 }
 
 export default async function BeritaDetailPage({

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeNews, parsePublicNewsFeed, toMelindaNewsItem } from "../src/lib/news-feed.ts";
+import * as newsFeed from "../src/lib/news-feed.ts";
+
+const { mergeNews, parsePublicNewsFeed, toMelindaNewsItem } = newsFeed;
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
@@ -46,13 +48,65 @@ test("mergeNews puts feed items first and lets the feed win on a shared slug", (
   assert.equal(mergeNews([{ slug: "a", title: "feed" }], local)[0].title, "feed");
 });
 
+test("parsePublicNewsFeed rejects a slug that appears twice and names the failing field", () => {
+  const failsAt = (where, patch) =>
+    assert.throws(() => parsePublicNewsFeed(patch(structuredClone(fixture))), { message: `news_feed_invalid: ${where}` });
+  failsAt("items[1].slug", (d) => { d.items[1].slug = d.items[0].slug; return d; });
+  failsAt("items[0].summary", (d) => { d.items[0].summary = "Terlalu pendek"; return d; });
+  failsAt("items[1].image", (d) => { d.items[1].image.width = 10; return d; });
+  failsAt("items[0].paragraphs[1]", (d) => { d.items[0].paragraphs = ["Isi contoh.", ""]; return d; });
+  failsAt("feed", () => []);
+});
+
+const answers = (status, body) => async () => ({ status, json: async () => body });
+const failure = (promise) => promise.then(() => assert.fail("expected a rejection"), (error) => error);
+
+test("readNewsFeed returns the mapped feed items for a valid 200", async () => {
+  const items = await newsFeed.readNewsFeed(answers(200, fixture));
+  assert.deepEqual(items.map((n) => n.slug), fixture.items.map((n) => n.slug));
+  assert.equal(items[0].badge, "SDM & Dokter");
+});
+
+test("readNewsFeed fails as news_feed_unavailable and keeps the reason as its cause", async () => {
+  const refused = await failure(newsFeed.readNewsFeed(answers(503, fixture)));
+  assert.equal(refused.message, "news_feed_unavailable");
+  assert.equal(refused.cause.message, "status 503");
+  const wrongShape = await failure(newsFeed.readNewsFeed(answers(200, { schemaVersion: 1 })));
+  assert.equal(wrongShape.message, "news_feed_unavailable");
+  assert.equal(wrongShape.cause.message, "news_feed_invalid: feed");
+  const notJson = await failure(
+    newsFeed.readNewsFeed(async () => ({ status: 200, json: async () => { throw new SyntaxError("Unexpected token <"); } })),
+  );
+  assert.equal(notJson.cause.name, "SyntaxError");
+  const down = await failure(newsFeed.readNewsFeed(async () => { throw new TypeError("fetch failed"); }));
+  assert.equal(down.message, "news_feed_unavailable");
+  assert.equal(down.cause.message, "fetch failed");
+});
+
+test("readNewsFeed gives up after the timeout when the request or its body never answers", async () => {
+  let signal;
+  const started = Date.now();
+  const hung = await failure(newsFeed.readNewsFeed((given) => { signal = given; return new Promise(() => {}); }, 40));
+  assert.equal(hung.message, "news_feed_unavailable");
+  assert.equal(hung.cause.message, "timeout after 40 ms");
+  assert.equal(signal.aborted, true);
+  const stalledBody = await failure(
+    newsFeed.readNewsFeed(async () => ({ status: 200, json: () => new Promise(() => {}) }), 40),
+  );
+  assert.equal(stalledBody.cause.message, "timeout after 40 ms");
+  assert.ok(Date.now() - started < 2000);
+});
+
 test("News wiring: strict feed on /berita, local fallback on the homepage", () => {
   const news = read("src/lib/news.ts");
-  assert.ok(news.includes("MELINDAOS_NEWS_FEED_URL") && news.includes("revalidate: 300") && news.includes("AbortSignal.timeout(4000)"));
-  assert.ok(news.includes('"news_feed_unavailable"') && news.includes("export async function getNewsOrLocal"));
+  assert.ok(news.includes("MELINDAOS_NEWS_FEED_URL") && news.includes("revalidate: 300") && news.includes("readNewsFeed("));
+  assert.ok(news.includes("console.error") && news.includes("export async function getNewsOrLocal"));
   assert.ok(read("src/app/page.tsx").includes("getNewsOrLocal") && !read("src/app/berita/page.tsx").includes("getNewsOrLocal"));
   const detail = read("src/app/berita/[slug]/page.tsx");
   assert.ok(detail.includes("export const revalidate = 300") && detail.includes("notFound()"));
+  assert.match(detail, /export async function generateStaticParams\(\)[^}]*await getNews\(\)/);
+  const boundary = read("src/app/berita/error.tsx");
+  assert.ok(boundary.startsWith('"use client";') && boundary.includes("retry()") && boundary.includes('href="/"'));
   assert.ok(read("src/app/berita/page.tsx").includes("export const revalidate = 300"));
   assert.equal(/import \{[^}]*MELINDA_NEWS[^}]*\} from "@\/data\/news"/.test(read("src/components/home/SiloamHomepageExact.tsx")), false);
 });
