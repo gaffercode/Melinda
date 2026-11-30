@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "healthcare/melindasite",
+  "repository": "git@github.com:gaffercode/Melinda.git",
   "owner": "Chief (dr. Ferdi Iskandar)",
   "risk": "R1",
   "runtime": {
