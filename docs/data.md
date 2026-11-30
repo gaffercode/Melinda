@@ -1,4 +1,4 @@
-# Data Model — `healthcare/melinda`
+# Data Model — `healthcare/melindasite`
 
 All datasets live in `src/data/` as strongly typed TypeScript modules sourced from `melindaos` and Gaffer's 2026-11-29 sign-off:
 - `hospitals.ts`: Official metadata of RSIA Melinda DHAI Kediri (`PT. Adianda Melinda Putri Iskandar`, WA `+62 811-3650-101`, IGD `0354-691016`, Jl. Balowerti II No. 59 Kota Kediri), 4 clinical campus units, 8 inpatient room classes (`VIP Tulip` to `Kelas 3 Aster KRIS` + `Neonatus & NICU`), 5 history milestones (`2001–Present`), and Gaffer-confirmed leadership.
@@ -6,3 +6,5 @@ All datasets live in `src/data/` as strongly typed TypeScript modules sourced fr
 - `coe.ts`: 8 clinical Centers of Excellence & units of RSIA Melinda DHAI.
 - `mcu.ts`: 11 clinical care packages & flagship programs (SC ERACS, M-NIPT, USG 4D, Saturday Clinic, Hay Melinda, Baby Newborn Photography, Rasayana, Vaccination, Lab/Radiology, Melinda Voyage, Pelatihan USG).
 - `articles.ts`: 6 doctor-reviewed maternal-child articles, leadership/family commitment stories, 12 AdMedika insurance partners, and institutional FAQs.
+- `news.ts`: 4 Berita Melinda items shown on `/berita`.
+- `reviews.ts`: Curated patient reviews, the fallback of `/api/google-reviews`.

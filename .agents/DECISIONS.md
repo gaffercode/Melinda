@@ -1,4 +1,4 @@
-# DECISIONS — `healthcare/melinda`
+# DECISIONS — `healthcare/melindasite`
 
 ## 2026-11-29 — Faithful `www.siloamhospitals.com` Reference Portal Baseline
 - **Context**: Two prior experimental builds failed visual quality expectations due to chaotic layouts. Gaffer directed building the `www.siloamhospitals.com` portal cleanly first as the main reference foundation.
@@ -15,3 +15,7 @@
 ## 2026-11-30 — Phase 3 EasyUI Standalone Suite, Uniform Inter Scale, Plain Indonesian Copy & Swiss Style Pusat Unggulan
 - **Context**: Gaffer directed removing all heartbeat/ECG wave animations, purging generic decorative icons (especially in Headbar `"Pusat Unggulan"`), adopting components from EasyUI (`https://easyui.site`) with an explicit mapping inventory, enforcing uniform typography sizing across all pages, rewriting bureaucratic/medical-jargon copy into short plain Indonesian, and styling Pusat Unggulan (`01 Persalinan & ERACS` through `06 Anestesi & KIC`) with Swiss Style architectural grid lines without altering the Inter font or Melinda color palette.
 - **Decision**: Build 12 zero-dependency React 19 + Tailwind v4 EasyUI adaptations in `src/components/easyui/` (transparently documenting that EasyUI has no standalone icon pack beyond `MorphingIcon`), place canonical `.melinda-*` typography classes inside `@layer components` so Tailwind utilities override color cleanly on dark/orange surfaces, eliminate `CoeIcon.tsx` and `HeroEditorialMotionLine`, rewrite verbose SSOT copy while preserving Gaffer's verbatim 5-paragraph *Sambutan Direktur Utama*, and implement orthogonal `1px` Swiss grid lines across all Pusat Unggulan views.
+
+## 2026-11-30 — Capsule renamed to `healthcare/melindasite`; MelindaOS joined by link and HTTP feed
+- **Context**: The website existed twice (`melinda` on a branch, `melindasite` untracked on `main`). Gaffer decided to rename on the branch and merge once, to link the site to MelindaOS from the top bar, and to show MelindaOS-published news on the site without Director approval per item.
+- **Decision**: One capsule, `healthcare/melindasite`. The website and MelindaOS stay separate repositories and deployments. The site pulls `GET /api/public/news` (contract public-news v1) on the server and falls back to `src/data/news.ts`. No code is shared.

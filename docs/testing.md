@@ -1,4 +1,4 @@
-# Testing — `healthcare/melinda`
+# Testing — `healthcare/melindasite`
 
 ## Automated Suites
 1. **Lint (`pnpm run lint`)**: Biome static analysis and accessibility checks (`useButtonType`, semantic markup).

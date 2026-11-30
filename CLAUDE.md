@@ -53,9 +53,3 @@ A change to the roster, the identity facts or the routes therefore needs a delib
 `../melindaos` is a sibling capsule: the hospital's internal dashboard, with its own repository, risk tier and deployment. The two must not import from each other. The facts in `src/data` were copied from MelindaOS records by hand.
 
 `/berita` here is public hospital news from `src/data/news.ts`. `/berita` in MelindaOS is the Director's internal daily edition, built from internal task and occupancy data. It is not a source for public news.
-
-## Known drift
-
-- `AGENTS.md`, `README.md`, `docs/` and `.agents/` still name the capsule `healthcare/melinda`; `project.contract.json` says `healthcare/melindasite`, which matches the folder.
-- The color and font line in `AGENTS.md` (navy, gold, Nunito Sans, Mulish) describes the first phase. `globals.css` is authoritative.
-- `docs/architecture.md` lists `src/data/navigation.ts`, which does not exist. Navigation is defined inside `TopBarAndHeader.tsx`.

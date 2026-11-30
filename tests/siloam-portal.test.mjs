@@ -71,3 +71,19 @@ test("Zero parent-escaping imports inside capsule src", () => {
   const layout = readFileSync(join(ROOT, "src/app/layout.tsx"), "utf8");
   assert.ok(!layout.includes("../../.."), "Forbidden parent relative import found");
 });
+
+test("Capsule documents name healthcare/melindasite and the current design tokens", () => {
+  const stale = /healthcare\/melinda(?!site|os)/;
+  for (const rel of [
+    "AGENTS.md", "README.md", "CLAUDE.md", "docs/architecture.md", "docs/data.md",
+    "docs/testing.md", ".agents/CONTEXT.md", ".agents/HANDOFF.md",
+  ]) {
+    assert.equal(stale.test(readFileSync(join(ROOT, rel), "utf8")), false, `Stale capsule name in ${rel}`);
+  }
+  const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
+  assert.ok(agents.includes("#0b646b") && agents.includes("#ee6225") && agents.includes("Inter"));
+  assert.equal(/Nunito|Mulish|#1c2674|#ffcf00/.test(agents), false);
+  const arch = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
+  assert.equal(arch.includes("navigation.ts"), false);
+  assert.ok(arch.includes("news.ts") && arch.includes("reviews.ts"));
+});
