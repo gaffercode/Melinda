@@ -367,6 +367,15 @@ export function TopBarAndHeader() {
 
               <span className="hidden h-3.5 w-px bg-white/25 sm:inline-block" />
 
+              <a
+                href={HOSPITAL_INFO.staffPortalUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="hidden items-center gap-1.5 text-[12px] font-[460] text-white/90 transition hover:text-white sm:inline-flex"
+              >
+                {HOSPITAL_INFO.staffPortalLabel}
+              </a>
+
               <button
                 type="button"
                 onClick={() => setLoginOpen(true)}
@@ -1004,6 +1013,16 @@ export function TopBarAndHeader() {
                 <ChevronRight className="h-4 w-4 text-[#808392]" strokeWidth={1.6} />
               </Link>
             ))}
+            <a
+              href={HOSPITAL_INFO.staffPortalUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-between py-2.5 text-[13.5px] font-[430] text-[#4f5970]"
+            >
+              <span>{HOSPITAL_INFO.staffPortalLabel}</span>
+              <ChevronRight className="h-4 w-4 text-[#808392]" strokeWidth={1.6} />
+            </a>
           </div>
           <a
             href={waAdmissionUrl}
