@@ -1,4 +1,5 @@
 import { SiloamHomepageExact } from "@/components/home/SiloamHomepageExact";
+import { getNewsOrLocal } from "@/lib/news";
 
 export default async function HomePage({
   searchParams,
@@ -13,5 +14,7 @@ export default async function HomePage({
         ? "service"
         : "all";
 
-  return <SiloamHomepageExact initialTab={initialTab} />;
+  const news = (await getNewsOrLocal()).slice(0, 4);
+
+  return <SiloamHomepageExact initialTab={initialTab} news={news} />;
 }

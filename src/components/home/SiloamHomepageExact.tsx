@@ -15,7 +15,7 @@ import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { HEALTH_ARTICLES } from "@/data/articles";
-import { MELINDA_NEWS } from "@/data/news";
+import type { MelindaNewsItem } from "@/data/news";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
 import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
 import { usePortal } from "@/components/layout/PortalProvider";
@@ -150,7 +150,13 @@ const HERO_SHORTCUT_TILES = [
   { num: "06", label: "Kamar VIP–KRIS", href: "/rumah-sakit" },
 ] as const;
 
-export function SiloamHomepageExact({ initialTab = "all" }: { initialTab?: HeroTab }) {
+export function SiloamHomepageExact({
+  initialTab = "all",
+  news: newsItems,
+}: {
+  initialTab?: HeroTab;
+  news: readonly MelindaNewsItem[];
+}) {
   const router = useRouter();
   const { setLoginOpen, openDoctorBooking } = usePortal();
 
@@ -918,7 +924,7 @@ export function SiloamHomepageExact({ initialTab = "all" }: { initialTab?: HeroT
           </div>
 
           <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {MELINDA_NEWS.map((news) => (
+            {newsItems.map((news) => (
               <SpotlightCard
                 key={news.slug}
                 className="rounded-xl border border-[#e5f1f2] bg-white transition hover:border-[#b9dfe2]"

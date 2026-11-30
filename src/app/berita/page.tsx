@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SpotlightCard } from "@/components/easyui";
-import { MELINDA_NEWS } from "@/data/news";
+import { getNews } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
   title: "Berita Melinda — Kabar Terbaru RSIA Melinda DHAI Kediri",
 };
 
-export default function BeritaIndexPage() {
+export const revalidate = 300;
+
+export default async function BeritaIndexPage() {
+  const items = await getNews();
+
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
       <EditorialPageHeader
@@ -19,7 +23,7 @@ export default function BeritaIndexPage() {
       />
 
       <div className="siloam-container mt-6 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
-        {MELINDA_NEWS.map((news) => (
+        {items.map((news) => (
           <SpotlightCard key={news.slug} className="border-t border-[#ddeceb] pt-5">
             <article className="group relative flex h-full flex-col justify-between">
               <div>

@@ -14,7 +14,12 @@ Last updated: 2026-11-30 (Claude Code, branch `feat/melindasite-launch-prep`, wo
 ## Verification observed (2026-11-30)
 - On `feat/siloam-website-rebuild`: `install --frozen-lockfile` exit 0; `check` exit 0 (lint `68 files`, tests `7/7`, build `65` pages); `deploy:dry-run` exit 0.
 - Merge rehearsals on a detached copy of `main` (`03e3406d`): no conflict; `check_sensitive_changes` prints `approved` for the two values above; `check_handoff` passes once the root handoff has an entry.
-- On this branch: `node --test tests/*.test.mjs` passes `8/8` after the document update.
+- On this branch: `node --test tests/*.test.mjs` passes `14/14`; `check` exit 0 with `MELINDAOS_NEWS_FEED_URL` unset (build `65` pages, no request to MelindaOS); `deploy:dry-run` exit 0.
+- News feed on a production build (`next build` and `next start`, stand-in feed serving the test fixture, 18:04 to 18:16 WIB):
+  - Feed up: `/berita` lists 6 items, the 2 feed items first; a feed-only item page answers 200.
+  - Feed down, 310 s later, two requests: `/berita` and the item page still show the feed items; `/` answers 200 and also still shows them, because Next serves the last good fetch result.
+  - First item withdrawn, 310 s later: the first request still shows it; from the second request `/berita` lists 5 items and the item page answers 404.
+  - Fresh build with the variable set and the feed down: exit 1 (`news_feed_unavailable`). Fresh build with the variable unset: exit 0.
 
 ## Blockers
 - `pnpm run governance` on `main` already stops at `check_topology` and also fails `check_project_independence`. Both are caused by other capsules (`corporate/tropisip`, `healthcare/balowerti`, `healthcare/balowerti-os`).

@@ -8,3 +8,6 @@ All datasets live in `src/data/` as strongly typed TypeScript modules sourced fr
 - `articles.ts`: 6 doctor-reviewed maternal-child articles, leadership/family commitment stories, 12 AdMedika insurance partners, and institutional FAQs.
 - `news.ts`: 4 Berita Melinda items shown on `/berita`.
 - `reviews.ts`: Curated patient reviews, the fallback of `/api/google-reviews`.
+
+## News feed
+`/berita` and `/berita/[slug]` read `getNews()` in `src/lib/news.ts`. When `MELINDAOS_NEWS_FEED_URL` is set, the server fetches the MelindaOS public feed (contract public-news v1, validated by `src/lib/news-feed.ts`) and shows its items before the local `news.ts` items; a feed item replaces a local item with the same slug. When the variable is unset, only the local list is shown. Pages revalidate every 300 seconds. If the feed cannot be read, the two news routes keep their last good render and the homepage shows the local list.

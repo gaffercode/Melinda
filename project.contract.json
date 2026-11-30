@@ -62,6 +62,12 @@
       "name": "npm registry",
       "locator": "https://registry.npmjs.org",
       "required": true
+    },
+    {
+      "kind": "service",
+      "name": "MelindaOS public news feed",
+      "locator": "MELINDAOS_NEWS_FEED_URL",
+      "required": false
     }
   ],
   "mutableStatePaths": [

@@ -2,9 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/easyui";
-import { MELINDA_NEWS, getMelindaNewsBySlug } from "@/data/news";
+import { MELINDA_NEWS } from "@/data/news";
+import { getNews, getNewsBySlug } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
+export const revalidate = 300;
+
+// Local slugs only, so the build needs no network. A feed slug is rendered on its first request.
 export function generateStaticParams() {
   return MELINDA_NEWS.map((item) => ({ slug: item.slug }));
 }
@@ -15,10 +19,10 @@ export default async function BeritaDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const news = getMelindaNewsBySlug(slug);
+  const news = await getNewsBySlug(slug);
   if (!news) notFound();
 
-  const otherNews = MELINDA_NEWS.filter((item) => item.slug !== news.slug);
+  const otherNews = (await getNews()).filter((item) => item.slug !== news.slug);
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
@@ -43,17 +47,19 @@ export default async function BeritaDetailPage({
             />
           </div>
 
-          <div className="mt-8 border-y border-[#e2efef] py-6">
-            <p className="melinda-eyebrow text-[#ee6225]">Sorotan Utama</p>
-            <ul className="melinda-body mt-3.5 space-y-2.5">
-              {news.highlights.map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5">
-                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/75" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {news.highlights.length > 0 ? (
+            <div className="mt-8 border-y border-[#e2efef] py-6">
+              <p className="melinda-eyebrow text-[#ee6225]">Sorotan Utama</p>
+              <ul className="melinda-body mt-3.5 space-y-2.5">
+                {news.highlights.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/75" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           <div className="melinda-lead mt-8 space-y-5">
             {news.paragraphs.map((p) => (
