@@ -75,6 +75,7 @@ export const HOSPITAL_INFO = {
   tiktokHandle: "@rsia.melinda.kediri",
   tiktokUrl: "https://www.tiktok.com/@rsia.melinda.kediri",
   mapsQueryUrl: "https://maps.google.com/?q=RSIA+Melinda+Kediri+Jl+Balowerti+II+No+59",
+  websiteUrl: "https://melinda.co.id",
   staffPortalUrl: "https://melindaos.app",
   staffPortalLabel: "Portal MelindaOS",
   tagline: "Advancing Maternal-Child Wellness: Joyful Service, Familial Commitment",

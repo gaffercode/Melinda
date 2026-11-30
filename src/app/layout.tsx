@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { HOSPITAL_INFO } from "@/data/hospitals";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -13,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(HOSPITAL_INFO.websiteUrl),
   title: "RSIA Melinda DHAI Kediri — Rumah Sakit Ibu & Anak Terakreditasi LARS",
   description:
     "RSIA Melinda DHAI Kediri (Jl. Balowerti II No. 59 Kota Kediri). Layanan OBGYN & USG 4D, Persalinan Nyaman SC ERACS, NICU & Anak, Laktasi, M-NIPT, Hay Melinda, dan IGD 24 Jam (0354-691016).",
