@@ -1,0 +1,127 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { MCU_PACKAGES, getMcuBySlug } from "@/data/mcu";
+import { buildWhatsAppUrl } from "@/data/hospitals";
+import { McuBookTrigger } from "@/components/hospital/McuBookTrigger";
+import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+
+export function generateStaticParams() {
+  return MCU_PACKAGES.map((p) => ({ slug: p.slug }));
+}
+
+export default async function McuDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const pkg = getMcuBySlug(slug);
+  if (!pkg) notFound();
+
+  const waUrl = buildWhatsAppUrl(
+    `Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan detail dan reservasi layanan "${pkg.title}".`,
+  );
+
+  return (
+    <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <EditorialPageHeader
+        crumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Program & Layanan", href: "/mcu" },
+          { label: pkg.title },
+        ]}
+        eyebrow={pkg.category}
+        title={pkg.title}
+        description={pkg.summary}
+      />
+
+      <div className="siloam-container mt-4 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-10 lg:col-span-8">
+          <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
+            <img
+              src={pkg.image}
+              alt={pkg.title}
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-2 border-y border-[#e5f1f2] py-4 text-[13px] font-[450] text-[#526075]">
+            <span>{pkg.hospitalAvailability}</span>
+            <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
+            <span>Estimasi {pkg.durationEstimate}</span>
+            <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
+            <span>{pkg.fastingRequired ? "Cek ketentuan puasa lab" : "Tidak perlu puasa"}</span>
+          </div>
+
+          <section>
+            <p className="melinda-eyebrow">Rincian Paket</p>
+            <h2 className="melinda-h2 mt-1">Cakupan Layanan ({pkg.testsCount} Poin)</h2>
+            <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+              {pkg.includedItems.map((item) => (
+                <li
+                  key={item}
+                  className="melinda-body flex items-start gap-2.5 border-t border-[#edf4f5] pt-3"
+                >
+                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/70" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="border-t border-[#e5f1f2] pt-8">
+            <p className="melinda-eyebrow">Sebelum Kunjungan</p>
+            <h2 className="melinda-h2 mt-1">Persiapan Pasien</h2>
+            <ul className="melinda-body mt-4 space-y-2.5">
+              {pkg.preparationNotes.map((note) => (
+                <li key={note} className="flex items-start gap-2.5">
+                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#ee6225]/70" />
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        <aside className="lg:col-span-4">
+          <div className="sticky top-40 border-t border-[#0b646b] bg-[#f9fdfd] p-6">
+            <p className="melinda-eyebrow">Informasi &amp; Reservasi</p>
+            {pkg.originalPriceDisplay ? (
+              <p className="mt-2 text-[12px] text-[#95a4b5] line-through">
+                {pkg.originalPriceDisplay}
+              </p>
+            ) : null}
+            <p className="melinda-h3 mt-1.5">{pkg.priceDisplay}</p>
+            <p className="melinda-caption mt-2">
+              Hubungi Admission RSIA Melinda DHAI untuk rincian tarif terbaru, jadwal dokter, dan cek jaminan asuransi atau BPJS.
+            </p>
+
+            <div className="mt-6 space-y-2.5">
+              <McuBookTrigger
+                mcuSlug={pkg.slug}
+                className="siloam-btn-gold inline-flex h-11 w-full items-center justify-center gap-2 px-5 text-[13px]"
+              />
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
+              >
+                <span>Tanya Tarif via WA Admission</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#7c94ad]" strokeWidth={1.6} />
+              </a>
+            </div>
+
+            <Link
+              href="/mcu"
+              className="mt-5 inline-block text-[12px] font-[460] text-[#64748b] hover:text-[#0b646b]"
+            >
+              ← Kembali ke daftar layanan
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

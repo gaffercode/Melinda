@@ -1,0 +1,160 @@
+import { AnimatedNumber, InteractiveTimeline } from "@/components/easyui";
+import {
+  HISTORY_MILESTONES,
+  HOSPITAL_INFO,
+  LEADERSHIP_TEAM,
+} from "@/data/hospitals";
+import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+
+export const metadata = {
+  title: "Tentang Kami, Sejarah & Manajemen — RSIA Melinda DHAI Kediri",
+};
+
+export default function TentangKamiPage() {
+  const historyTimeline = HISTORY_MILESTONES.map((ms) => ({
+    id: ms.period,
+    marker: ms.period,
+    title: ms.title,
+    description: ms.items.join(" "),
+  }));
+
+  return (
+    <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <EditorialPageHeader
+        crumbs={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]}
+        eyebrow={`${HOSPITAL_INFO.legalEntity} · ${HOSPITAL_INFO.accreditation}`}
+        title={`Tentang ${HOSPITAL_INFO.brandName}`}
+        description={`Melayani ibu, bayi baru lahir, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay} di ${HOSPITAL_INFO.address}.`}
+      />
+
+      <div className="siloam-container mt-4 space-y-16 sm:space-y-20">
+        {/* 4 Animated KPIs (EasyUI AnimatedNumber) */}
+        <section className="grid grid-cols-2 border-t border-l border-[#dbe9eb] lg:grid-cols-4">
+          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+              <AnimatedNumber value={25} suffix="+" />
+            </p>
+            <p className="melinda-caption mt-2">Tahun melayani sejak 6 Juni 2001</p>
+          </div>
+          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+              <AnimatedNumber value={42} />
+            </p>
+            <p className="melinda-caption mt-2">Tempat tidur, 20 box bayi &amp; 2 bed NICU</p>
+          </div>
+          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+              <AnimatedNumber value={24} suffix="/7" />
+            </p>
+            <p className="melinda-caption mt-2">IGD ibu-anak &amp; ambulance buka setiap hari</p>
+          </div>
+          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+              <AnimatedNumber value={11} />
+            </p>
+            <p className="melinda-caption mt-2">Dokter spesialis &amp; dokter umum aktif</p>
+          </div>
+        </section>
+
+        {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
+        <section id="sambutan" className="grid grid-cols-1 gap-8 border-t border-[#e5f1f2] pt-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
+              <img
+                src={HOSPITAL_INFO.director.photo}
+                alt={HOSPITAL_INFO.director.name}
+                className="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
+            <div className="mt-5">
+              <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
+              <p className="melinda-caption mt-0.5 text-[#0e7c86]">
+                {HOSPITAL_INFO.director.role}
+              </p>
+              <img
+                src={HOSPITAL_INFO.director.signature}
+                alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
+                className="mt-4 h-12 object-contain opacity-85"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <p className="melinda-eyebrow">
+              Sambutan Direktur Utama · {HOSPITAL_INFO.skMenkumham}
+            </p>
+
+            <div className="melinda-lead mt-5 space-y-4">
+              {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph, idx) => (
+                <p
+                  key={paragraph}
+                  className={idx === 0 ? "melinda-h3 text-[#11393e]" : undefined}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            <div className="mt-7 border-t border-[#edf4f5] pt-5">
+              <p className="melinda-body font-[480] text-[#11393e]">
+                {HOSPITAL_INFO.director.welcomeSignoff}
+              </p>
+              <p className="melinda-h3 mt-1 text-[#0b646b]">
+                {HOSPITAL_INFO.director.name}
+              </p>
+              <p className="melinda-caption">{HOSPITAL_INFO.director.role}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Vision & Mission */}
+        <section>
+          <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
+          <p className="melinda-eyebrow">Arah Pelayanan</p>
+          <h2 className="melinda-h2 mt-1.5">Visi &amp; Misi Pelayanan Ibu dan Anak</h2>
+          <p className="melinda-lead mt-4 max-w-3xl text-[#11393e]">{HOSPITAL_INFO.vision}</p>
+
+          <div className="mt-7 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
+            {HOSPITAL_INFO.missions.map((mis, idx) => (
+              <div
+                key={mis}
+                className="melinda-body flex items-start gap-3 border-t border-[#edf4f5] pt-4"
+              >
+                <span className="mt-0.5 text-[11px] font-[540] tabular-nums text-[#ee6225]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span>{mis}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* History Milestones — EasyUI InteractiveTimeline */}
+        <section id="sejarah">
+          <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
+          <p className="melinda-eyebrow">Kronologi Institusi</p>
+          <h2 className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
+
+          <InteractiveTimeline items={historyTimeline} variant="vertical" className="mt-7" />
+        </section>
+
+        {/* Leadership & Medical Committee */}
+        <section id="manajemen">
+          <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
+          <p className="melinda-eyebrow">Manajemen &amp; Komite Medik</p>
+          <h2 className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+
+          <div className="mt-7 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {LEADERSHIP_TEAM.map((member) => (
+              <div key={member.name} className="border-t border-[#ddeceb] pt-4">
+                <span className="melinda-eyebrow">{member.group}</span>
+                <h3 className="melinda-h3 mt-1.5">{member.name}</h3>
+                <p className="melinda-caption mt-0.5">{member.title}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

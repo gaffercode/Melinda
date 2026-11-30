@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light only;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --default-font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --primary: #0b646b;
+  --primary-light: #0e7c86;
+  --primary-dark: #063d42;
+  --primary-80: #11939e;
+  --bottom-bg: #085259;
+  --secondary: #ee6225;
+  --secondary-hover: #d95218;
+  --secondary-soft: #fff3ec;
+  --turquoise: #039187;
+  --toska-70: #85b9af;
+  --red-emergency: #ff5c5d;
+  --error: #e30000;
+  --success: #4bb43a;
+  --page-background-1: #f6fbfb;
+  --page-background-2: #eef7f7;
+  --light-blue-1: #eef7f7;
+  --light-blue-10: #e6f5f6;
+  --card-line: #d6e8e9;
+  --swiss-line: #dbe9eb;
+  --text-title: #11393e;
+  --text-body: #525c73;
+  --text-body-strong: #374151;
+  --text-label: #64748b;
+  --text-muted: #7c94ad;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: var(--text-body);
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-optical-sizing: auto;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: var(--text-body);
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    letter-spacing: -0.006em;
+  }
+
+  p,
+  li {
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.006em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--text-title);
+    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================================
+   UNIFORM MELINDA EDITORIAL TYPOGRAPHY SYSTEM (Single Source of Truth)
+   Placed in @layer components so Tailwind utilities (e.g. text-white on dark/orange
+   sections) override color cleanly while preserving identical sizing/weight/leading.
+   ============================================================================ */
+
+@layer components {
+  .melinda-eyebrow {
+    font-size: 11px;
+    font-weight: 520;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--primary-light);
+  }
+
+  .melinda-h1 {
+    font-size: clamp(1.875rem, 2.5vw, 2.5rem);
+    font-weight: 450;
+    line-height: 1.15;
+    letter-spacing: -0.026em;
+    color: var(--text-title);
+  }
+
+  .melinda-h2 {
+    font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+    font-weight: 460;
+    line-height: 1.24;
+    letter-spacing: -0.022em;
+    color: var(--text-title);
+  }
+
+  .melinda-h3 {
+    font-size: 1.0625rem;
+    font-weight: 480;
+    line-height: 1.34;
+    letter-spacing: -0.015em;
+    color: var(--text-title);
+  }
+
+  .melinda-lead {
+    font-size: 0.9375rem;
+    font-weight: 390;
+    line-height: 1.68;
+    letter-spacing: -0.006em;
+    color: var(--text-body);
+  }
+
+  .melinda-body {
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: -0.006em;
+    color: var(--text-body);
+  }
+
+  .melinda-caption {
+    font-size: 0.78125rem;
+    font-weight: 410;
+    line-height: 1.58;
+    color: var(--text-label);
+  }
+
+  .melinda-meta {
+    font-size: 0.71875rem;
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+}
+
+/* ============================================================================
+   LAYOUT & BRAND PRIMITIVES
+   ============================================================================ */
+
+.siloam-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .siloam-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .siloam-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+.siloam-card {
+  background-color: #ffffff;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(14, 124, 134, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.siloam-card:hover {
+  border-color: #9fd3d6;
+  box-shadow: 0 8px 24px rgba(11, 100, 107, 0.09);
+}
+
+.siloam-btn-gold {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 560;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(238, 98, 37, 0.22);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.siloam-btn-gold:hover {
+  background-color: var(--secondary-hover);
+  box-shadow: 0 4px 14px rgba(217, 82, 24, 0.28);
+}
+
+.siloam-btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 560;
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+
+.siloam-btn-primary:hover {
+  background-color: var(--primary-light);
+}
+
+.siloam-mysiloam-banner {
+  background: linear-gradient(135deg, #e7f5f6 0%, #f5fbfb 58%, #fff3ec 100%);
+}
+
+/* Crisp static Swiss architectural hairline (zero heartbeat / beam oscillation) */
+.melinda-editorial-rule {
+  height: 1px;
+  width: 100%;
+  background-color: var(--swiss-line);
+}
+
+/* ============================================================================
+   SUBTLE UI TRANSITIONS (Header mega-menu & section reveal only)
+   ============================================================================ */
+
+@keyframes melindaFadeUpSubtle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes melindaNavPanelFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes melindaNavPanelFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes melindaNavPanelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.melinda-nav-panel-enter-neutral {
+  animation: melindaNavPanelFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.melinda-nav-panel-enter-right {
+  animation: melindaNavPanelFromRight 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.melinda-nav-panel-enter-left {
+  animation: melindaNavPanelFromLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.melinda-partner-reveal {
+  opacity: 0;
+}
+
+.melinda-partner-reveal.is-visible {
+  animation: melindaFadeUpSubtle 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melinda-partner-reveal,
+  .melinda-partner-reveal.is-visible,
+  .melinda-nav-panel-enter-neutral,
+  .melinda-nav-panel-enter-right,
+  .melinda-nav-panel-enter-left {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

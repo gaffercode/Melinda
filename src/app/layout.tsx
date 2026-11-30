@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { PortalProvider } from "@/components/layout/PortalProvider";
+import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "RSIA Melinda DHAI Kediri — Rumah Sakit Ibu & Anak Terakreditasi LARS",
+  description:
+    "RSIA Melinda DHAI Kediri (Jl. Balowerti II No. 59 Kota Kediri). Layanan OBGYN & USG 4D, Persalinan Nyaman SC ERACS, NICU & Anak, Laktasi, M-NIPT, Hay Melinda, dan IGD 24 Jam (0354-691016).",
+  icons: {
+    icon: "/media/brand/favicon-192.png",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id" className={inter.variable}>
+      <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
+        <PortalProvider>
+          <TopBarAndHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <FloatingAndModals />
+        </PortalProvider>
+      </body>
+    </html>
+  );
+}

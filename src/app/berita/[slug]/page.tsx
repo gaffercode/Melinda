@@ -1,0 +1,110 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { MagneticButton } from "@/components/easyui";
+import { MELINDA_NEWS, getMelindaNewsBySlug } from "@/data/news";
+import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+
+export function generateStaticParams() {
+  return MELINDA_NEWS.map((item) => ({ slug: item.slug }));
+}
+
+export default async function BeritaDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const news = getMelindaNewsBySlug(slug);
+  if (!news) notFound();
+
+  const otherNews = MELINDA_NEWS.filter((item) => item.slug !== news.slug);
+
+  return (
+    <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <EditorialPageHeader
+        crumbs={[
+          { label: "Beranda", href: "/" },
+          { label: "Berita Melinda", href: "/berita" },
+          { label: news.title },
+        ]}
+        eyebrow={`Berita Melinda · ${news.badge} · ${news.publishedDate} · ${news.readMinutes} menit baca`}
+        title={news.title}
+      />
+
+      <div className="siloam-container mt-4 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <article className="lg:col-span-8">
+          <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
+            <img
+              src={news.image}
+              alt={news.title}
+              style={{ objectPosition: news.objectPosition ?? "50% 35%" }}
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+
+          <div className="mt-8 border-y border-[#e2efef] py-6">
+            <p className="melinda-eyebrow text-[#ee6225]">Sorotan Utama</p>
+            <ul className="melinda-body mt-3.5 space-y-2.5">
+              {news.highlights.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/75" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="melinda-lead mt-8 space-y-5">
+            {news.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+
+          {news.primaryCtaHref && news.primaryCtaLabel ? (
+            <div className="mt-10 border-t border-[#e5f1f2] pt-6">
+              <MagneticButton
+                href={news.primaryCtaHref}
+                className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+              >
+                <span>{news.primaryCtaLabel}</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
+              </MagneticButton>
+            </div>
+          ) : null}
+        </article>
+
+        <aside className="space-y-8 lg:col-span-4">
+          <div className="border-t border-[#ddeceb] pt-5">
+            <p className="melinda-eyebrow">Berita Melinda Lainnya</p>
+            <div className="mt-4 divide-y divide-[#edf4f5]">
+              {otherNews.map((item) => (
+                <Link key={item.slug} href={`/berita/${item.slug}`} className="group block py-4 first:pt-0">
+                  <span className="melinda-eyebrow text-[#ee6225]">{item.badge}</span>
+                  <h3 className="melinda-h3 mt-1 transition-colors group-hover:text-[#0e7c86]">
+                    {item.title}
+                  </h3>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-[#ee6225] bg-[#fffaf7] p-6">
+            <p className="melinda-eyebrow text-[#d95218]">Jejaring Bidan &amp; Faskes</p>
+            <h3 className="melinda-h3 mt-1.5">Rujukan Cepat 1 Halaman Tanpa Login</h3>
+            <p className="melinda-caption mt-2">
+              Kirim kabar awal langsung ke tim IGD, Kamar Bersalin, dan NICU 24 jam.
+            </p>
+            <Link
+              href="/rujukan-cepat"
+              className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#ee6225] hover:underline"
+            >
+              <span>Buka Rujukan Cepat</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

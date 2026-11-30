@@ -1,0 +1,171 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { Breadcrumb, MagneticButton } from "@/components/easyui";
+import { CENTERS_OF_EXCELLENCE, getCoeBySlug } from "@/data/coe";
+import { DOCTORS } from "@/data/doctors";
+import { DoctorCard } from "@/components/hospital/DoctorCard";
+
+export function generateStaticParams() {
+  return CENTERS_OF_EXCELLENCE.map((c) => ({ slug: c.slug }));
+}
+
+export default async function CoeDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const coe = getCoeBySlug(slug);
+  if (!coe) notFound();
+
+  const unitIndex = CENTERS_OF_EXCELLENCE.findIndex((c) => c.slug === coe.slug);
+  const unitNum = String(unitIndex + 1).padStart(2, "0");
+
+  const directSpecialists = DOCTORS.filter((d) => d.coeSlug === coe.slug);
+  const specialists = directSpecialists.length > 0 ? directSpecialists : DOCTORS.slice(0, 3);
+
+  return (
+    <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      {/* SWISS STYLE TOP BAR & UNIT RAIL (01 Persalinan & ERACS -> 06 Anestesi & KIC + 07–08) */}
+      <header className="bg-white pt-6 pb-8 sm:pt-8 sm:pb-10">
+        <div className="siloam-container">
+          <Breadcrumb
+            items={[
+              { label: "Beranda", href: "/" },
+              { label: "Pusat Layanan Unggulan", href: "/pusat-unggulan" },
+              { label: `${unitNum} · ${coe.shortName}` },
+            ]}
+          />
+
+          {/* Horizontal Swiss Unit Switcher (01–08) */}
+          <nav
+            aria-label="Navigasi unit Pusat Unggulan"
+            className="mt-5 grid grid-cols-2 border-t border-l border-[#dbe9eb] sm:grid-cols-4 lg:grid-cols-8"
+          >
+            {CENTERS_OF_EXCELLENCE.map((item, idx) => {
+              const isCurrent = item.slug === coe.slug;
+              const href = item.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${item.slug}`;
+              return (
+                <Link
+                  key={item.slug}
+                  href={href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`relative border-r border-b border-[#dbe9eb] px-3 py-2.5 transition-colors ${
+                    isCurrent
+                      ? "bg-[#0b646b] text-white"
+                      : "bg-white text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#0b646b]"
+                  }`}
+                >
+                  <span
+                    className={`block text-[10px] font-[540] tabular-nums tracking-[0.12em] ${
+                      isCurrent ? "text-[#ffb088]" : "text-[#0e7c86]"
+                    }`}
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11.5px] font-[480]">
+                    {item.shortName}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Swiss Style Asymmetric 12-Column Architectural Masthead */}
+          <div className="mt-6 grid grid-cols-1 border border-[#dbe9eb] lg:grid-cols-12">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-[#dbe9eb] lg:p-10">
+              <div>
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#dbe9eb] pb-4">
+                  <p className="melinda-eyebrow">{coe.nameEn}</p>
+                  <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[#ee6225] sm:text-[34px]">
+                    {unitNum}
+                  </span>
+                </div>
+
+                <h1 className="melinda-h1 mt-5">{coe.name}</h1>
+                <p className="melinda-lead mt-4">{coe.description}</p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#dbe9eb] pt-5">
+                <p className="melinda-caption font-[480] text-[#0b646b]">{coe.statsLabel}</p>
+                <MagneticButton
+                  href={`/cari-dokter?coe=${coe.slug}`}
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+                >
+                  <span>Lihat Jadwal Dokter</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
+                </MagneticButton>
+              </div>
+            </div>
+
+            <div className="border-t border-[#dbe9eb] bg-[#eef7f7] lg:col-span-5 lg:border-t-0">
+              <img
+                src={coe.heroImage}
+                alt={coe.name}
+                className="aspect-[16/10] w-full object-cover lg:h-[360px] lg:aspect-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div className="siloam-container space-y-16 pt-4">
+        {/* SWISS STYLE 3-COLUMN ORTHOGONAL SPECIFICATION GRID */}
+        <section aria-label="Rincian layanan unit">
+          <div className="grid grid-cols-1 border-t border-l border-[#dbe9eb] lg:grid-cols-3">
+            {[
+              { num: "01", title: "Cakupan Layanan", items: coe.subSpecialties },
+              { num: "02", title: "Kondisi yang Ditangani", items: coe.conditions },
+              { num: "03", title: "Tindakan & Penunjang", items: coe.procedures },
+            ].map((col) => (
+              <div
+                key={col.num}
+                className="border-r border-b border-[#dbe9eb] bg-white p-6 sm:p-7"
+              >
+                <div className="flex items-baseline justify-between border-b border-[#dbe9eb] pb-3.5">
+                  <h2 className="melinda-h3">{col.title}</h2>
+                  <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[#ee6225]">
+                    {unitNum}.{col.num}
+                  </span>
+                </div>
+                <ul className="mt-4 divide-y divide-[#edf5f6] text-[13.5px] leading-[1.65] text-[#525c73]">
+                  {col.items.map((item, idx) => (
+                    <li key={item} className="flex items-baseline gap-3 py-2.5 first:pt-0 last:pb-0">
+                      <span className="shrink-0 text-[10.5px] font-[500] tabular-nums text-[#94a3b8]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Clinicians Roster */}
+        <section>
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#dbe9eb] pt-6">
+            <div>
+              <p className="melinda-eyebrow">Tim Medis · Unit {unitNum}</p>
+              <h2 className="melinda-h2 mt-1">Dokter {coe.shortName}</h2>
+            </div>
+            <Link
+              href={`/cari-dokter?coe=${coe.slug}`}
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] hover:text-[#ee6225]"
+            >
+              <span>Semua Jadwal Dokter</span>
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
+            </Link>
+          </div>
+          <div className="mt-7 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            {specialists.map((doc) => (
+              <DoctorCard key={doc.slug} doctor={doc} />
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

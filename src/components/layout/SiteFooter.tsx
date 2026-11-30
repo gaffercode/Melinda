@@ -1,0 +1,256 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { MagneticButton, Stepper } from "@/components/easyui";
+import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+
+const REFERRAL_STEPS = [
+  {
+    step: "01",
+    title: "Isi Form 1 Halaman",
+    description: "Data pengirim dan kondisi singkat tanpa login.",
+  },
+  {
+    step: "02",
+    title: "Tim Medis Bersiap",
+    description: "IGD, Kamar Bersalin, OK ERACS, dan NICU bersiap lebih awal.",
+  },
+  {
+    step: "03",
+    title: "Serah Terima Cepat",
+    description: "Pasien tiba langsung ditangani sesuai prioritas medis.",
+  },
+] as const;
+
+export function SiteFooter() {
+  const [expandedSeo, setExpandedSeo] = useState(false);
+  const waAdmissionUrl = buildWhatsAppUrl(
+    "Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan jadwal poliklinik dan layanan RSIA Melinda.",
+  );
+  const waFastReferralUrl = buildWhatsAppUrl(
+    "Halo Tim Siaga IGD & Rujukan Cepat RSIA Melinda DHAI Kediri, kami ingin mengonfirmasi rujukan pasien.",
+  );
+
+  return (
+    <div id="footer" className="bg-white">
+      {/* 1. PROGRAM RUJUKAN CEPAT — ARCHITECTURAL DISPATCH CARD (#mySiloamFooter) */}
+      <section id="mySiloamFooter" className="border-t border-[#e7eff0] bg-[#f5fafb] py-12">
+        <div className="siloam-container">
+          <div className="relative overflow-hidden border border-[#d6e8e9] bg-white p-6 sm:p-8 lg:p-9">
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              style={{
+                background: "linear-gradient(90deg, #0b646b 0%, #0e7c86 60%, #ee6225 100%)",
+              }}
+            />
+
+            <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <img
+                    src="/media/brand/logo-rujukan-cepat.png"
+                    alt="Logo Rujukan Cepat RSIA Melinda DHAI"
+                    className="h-12 w-auto object-contain sm:h-14"
+                  />
+                  <span className="hidden h-9 w-px bg-[#dceaea] sm:inline-block" />
+                  <div>
+                    <p className="melinda-eyebrow text-[#d95218]">
+                      1 Halaman · Tanpa Login
+                    </p>
+                    <p className="melinda-caption mt-0.5">
+                      Untuk Bidan, Puskesmas, Klinik Mitra &amp; Keluarga
+                    </p>
+                  </div>
+                </div>
+
+                <h2 className="melinda-h2 mt-4">
+                  Koordinasi rujukan ibu, bayi &amp; pasien darurat lebih cepat
+                </h2>
+                <p className="melinda-body mt-2">
+                  Kirim info singkat sebelum berangkat agar tim IGD 24 Jam, Kamar Bersalin, Kamar Operasi ERACS, dan NICU menyiapkan ruang lebih awal.
+                </p>
+
+                {/* EasyUI Stepper */}
+                <Stepper steps={REFERRAL_STEPS} activeStep={0} className="mt-5" />
+              </div>
+
+              <div className="border border-[#dcebed] bg-[#f7fbfb] p-5 sm:p-6 lg:col-span-5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#dfeeee] pb-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#4bb43a]" />
+                    <span className="text-[12.5px] font-[500] text-[#0b646b]">
+                      Penerimaan Rujukan 24 Jam
+                    </span>
+                  </div>
+                  <span className="border border-[#dcebed] bg-white px-2 py-0.5 text-[11px] font-[500] text-[#0e7c86]">
+                    IGD {HOSPITAL_INFO.admissionPhone}
+                  </span>
+                </div>
+
+                <p className="melinda-caption mt-3.5">
+                  Melayani rujukan darurat ibu hamil, bayi/NICU, anak, penyakit dalam, dan poli spesialis (Umum, BPJS &amp; Asuransi).
+                </p>
+
+                <div className="mt-4">
+                  <MagneticButton
+                    href="/rujukan-cepat"
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[13px] font-[520] text-white transition hover:bg-[#d95218]"
+                  >
+                    <span>Buka Form Rujukan Cepat</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </MagneticButton>
+                </div>
+
+                <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <a
+                    href={waFastReferralUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#0b646b] transition hover:border-[#0e7c86] hover:bg-[#eef7f7]"
+                  >
+                    WA Siaga Rujukan
+                  </a>
+
+                  <a
+                    href={HOSPITAL_INFO.admissionTelHref}
+                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#0b646b] transition hover:border-[#0e7c86] hover:bg-[#eef7f7]"
+                  >
+                    Telp IGD 24 Jam
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. INSTITUTIONAL SEO PARAGRAPH */}
+      <div className="border-t border-[#eaebed] bg-white">
+        <div className="siloam-container py-6 text-[12.5px] leading-[1.65] text-[#7c889b]">
+          <p>
+            RSIA Melinda DHAI Kediri di bawah PT. Adianda Melinda Putri Iskandar melayani kesehatan ibu dan anak sejak 6 Juni 2001 di Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur. Terakreditasi LARS dan dipimpin oleh dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD, kami mendampingi setiap keluarga dengan layanan ramah dan standar keselamatan medis yang jelas.
+          </p>
+          {expandedSeo ? (
+            <p className="mt-3">
+              Didukung 42 tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, 20 Box Bayi, dan 2 Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu gizi Rasayana, foto bayi baru lahir, serta antar obat Hay Melinda.
+            </p>
+          ) : null}
+          <button
+            type="button"
+            onClick={() => setExpandedSeo(!expandedSeo)}
+            className="mt-2 text-[12px] font-[520] text-[#0b646b] hover:underline"
+          >
+            {expandedSeo ? "Tutup Ringkasan" : "Lihat Lebih Banyak"}
+          </button>
+        </div>
+      </div>
+
+      {/* 3. FOOTER COLUMNS (#0e7c86) */}
+      <footer className="bg-[#0e7c86] text-white">
+        <div className="siloam-container py-12">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+            <div>
+              <h4 className="text-[13.5px] font-[540] text-white">Tentang RSIA Melinda</h4>
+              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
+                <li><Link href="/tentang-kami" className="hover:underline">Profil &amp; Visi Misi</Link></li>
+                <li><Link href="/tentang-kami#sejarah" className="hover:underline">Sejarah Sejak 2001</Link></li>
+                <li><Link href="/tentang-kami#manajemen" className="hover:underline">Direksi &amp; Komite Medik</Link></li>
+                <li><Link href="/rumah-sakit" className="hover:underline">Fasilitas &amp; Kamar VIP–KRIS</Link></li>
+                <li><Link href="/mcu/paket/melinda-voyage-outreach" className="hover:underline">Melinda Voyage</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[13.5px] font-[540] text-white">Untuk Pasien &amp; Ibu</h4>
+              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
+                <li><Link href="/cari-dokter" className="hover:underline">Jadwal 11 Dokter</Link></li>
+                <li><Link href="/nest" className="hover:underline">Persalinan Nyaman &amp; ERACS</Link></li>
+                <li><Link href="/pusat-unggulan" className="hover:underline">Pusat Layanan Unggulan</Link></li>
+                <li><Link href="/mysiloam" className="hover:underline">Antar Obat Hay Melinda</Link></li>
+                <li><Link href="/faqs" className="hover:underline">Pertanyaan Umum (FAQ)</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[13.5px] font-[540] text-white">Penjaminan &amp; Program</h4>
+              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
+                <li><Link href="/bpjs" className="hover:underline">BPJS Kesehatan &amp; KRIS</Link></li>
+                <li><Link href="/bpjs" className="hover:underline">Mitra Asuransi AdMedika</Link></li>
+                <li><Link href="/mcu/paket/skrining-genetik-m-nipt-hpv" className="hover:underline">Skrining M-NIPT &amp; HPV DNA</Link></li>
+                <li><Link href="/mcu/paket/baby-newborn-photography" className="hover:underline">Baby Newborn Photography</Link></li>
+                <li><Link href="/mcu/paket/program-nutrisi-rasayana" className="hover:underline">Nutrisi Ibu Rasayana</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[13.5px] font-[540] text-white">Edukasi &amp; Jejaring</h4>
+              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
+                <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
+                <li><Link href="/informasi-siloam/artikel" className="hover:underline">Artikel Ibu &amp; Anak</Link></li>
+                <li><Link href="/cerita-pasien" className="hover:underline">Sambutan &amp; Kisah Keluarga</Link></li>
+                <li><Link href="/hubungi-kami" className="hover:underline">Kontak IGD &amp; Admission</Link></li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <h4 className="text-[13.5px] font-[540] text-white">Hubungi RSIA Melinda DHAI</h4>
+              <p className="mt-3 text-[12.5px] font-[390] leading-[1.6] text-white/90">
+                {HOSPITAL_INFO.address}
+              </p>
+              <p className="mt-2 text-[12.5px] font-[540] text-[#ffb088]">
+                IGD 24 Jam: {HOSPITAL_INFO.admissionPhone}
+              </p>
+              <p className="mt-0.5 text-[12.5px] font-[480] text-white">
+                WA: {HOSPITAL_INFO.whatsappDisplay}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-[460] text-white/90">
+                <a
+                  href={waAdmissionUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-white hover:underline"
+                >
+                  WhatsApp
+                </a>
+                <a
+                  href={HOSPITAL_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-white hover:underline"
+                >
+                  Instagram
+                </a>
+                <a
+                  href={HOSPITAL_INFO.mapsQueryUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hover:text-white hover:underline"
+                >
+                  Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4. BOTTOM COPYRIGHT BAR */}
+        <div className="bg-[#0b646b]">
+          <div className="siloam-container flex flex-col items-center justify-between gap-2 py-4 text-[12px] text-white/90 sm:flex-row">
+            <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
+            <div className="flex items-center gap-3 font-[500]">
+              <Link href="/faqs" className="hover:underline">
+                Syarat &amp; Ketentuan
+              </Link>
+              <span className="text-white/50">|</span>
+              <Link href="/faqs" className="hover:underline">
+                Kebijakan Privasi
+              </Link>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

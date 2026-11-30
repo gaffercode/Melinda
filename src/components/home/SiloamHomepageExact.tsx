@@ -1,0 +1,1486 @@
+"use client";
+
+import type React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  AnimatedTabs,
+  MagneticButton,
+  MorphingIcon,
+  SpotlightCard,
+} from "@/components/easyui";
+import { DOCTORS } from "@/data/doctors";
+import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+import { MCU_PACKAGES } from "@/data/mcu";
+import { HEALTH_ARTICLES } from "@/data/articles";
+import { MELINDA_NEWS } from "@/data/news";
+import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
+import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
+import { usePortal } from "@/components/layout/PortalProvider";
+
+type HeroTab = "all" | "doctor" | "service";
+
+const SMART_PLACEHOLDERS = [
+  "Kebidanan & Kandungan (OBGYN)",
+  "dr. Dibya Arfianda, Sp.OG",
+  "Persalinan Nyaman SC ERACS",
+  "Skrining Kromosom M-NIPT",
+  "Tumbuh Kembang & Imunisasi Anak",
+];
+
+// Swiss-numbered 01–06 Pusat Unggulan (Persalinan & ERACS sampai Anestesi & KIC)
+const COE_SHOWCASE_SLIDES = [
+  {
+    index: "01",
+    eyebrow: "Persalinan & ERACS",
+    title: "Persalinan Nyaman & SC ERACS 24 Jam",
+    desc: "Persalinan normal maupun operasi sesar ERACS bersama dokter kandungan dan dokter anestesi agar ibu pulih lebih cepat.",
+    image: "/media/facilities/coe-persalinan-konsultasi.webp",
+    objectPosition: "55% 46%",
+    href: "/nest",
+  },
+  {
+    index: "02",
+    eyebrow: "OBGYN & USG 4D",
+    title: "Kebidanan, Kandungan & USG 4D",
+    desc: "Kontrol kehamilan rutin, USG 2D/3D/4D, Saturday Clinic hari Sabtu, dan konsultasi kesehatan wanita.",
+    image: "/media/facilities/coe-obgyn-usg4d.webp",
+    objectPosition: "22% 45%",
+    href: "/pusat-unggulan/obgyn-fetomaternal",
+  },
+  {
+    index: "03",
+    eyebrow: "Anak & NICU",
+    title: "Kesehatan Anak, Tumbuh Kembang & NICU",
+    desc: "Perawatan bayi baru lahir, ruang NICU 24 jam, fototerapi bayi kuning, kontrol tumbuh kembang, dan imunisasi IDAI.",
+    image: "/media/facilities/coe-anak-perinatologi.webp",
+    objectPosition: "48% 45%",
+    href: "/pusat-unggulan/anak-perinatologi",
+  },
+  {
+    index: "04",
+    eyebrow: "Penyakit Dalam & MCU",
+    title: "Spesialis Penyakit Dalam & PrimeCare MCU",
+    desc: "Pemeriksaan kesehatan dewasa, rekam jantung EKG, perawatan diabetes dan hipertensi bersama dr. Al Imroatus, Sp.PD.",
+    image: "/media/facilities/coe-mcu-penyakit-dalam-v2.webp",
+    objectPosition: "50% 18%",
+    href: "/pusat-unggulan/penyakit-dalam",
+  },
+  {
+    index: "05",
+    eyebrow: "Laktasi & Rasayana",
+    title: "Konseling Menyusui & Nutrisi Rasayana",
+    desc: "Pendampingan pelekatan menyusui bersama konselor laktasi serta sajian menu hangat pemulihan pasca-melahirkan.",
+    image: "/media/facilities/coe-konseling-laktasi.webp",
+    objectPosition: "50% 24%",
+    href: "/pusat-unggulan/laktasi-nutrisi",
+  },
+  {
+    index: "06",
+    eyebrow: "Anestesi & KIC",
+    title: "Anestesi ERACS & Perawatan Intensif",
+    desc: "Pembiusan dosis terukur oleh dokter spesialis anestesi konsultan intensif agar nyeri lebih ringan dan minim mual.",
+    image: "/media/facilities/hospital-galeri-4.webp",
+    objectPosition: "50% 42%",
+    href: "/pusat-unggulan/anestesi-perioperatif",
+  },
+] as const;
+
+const MELINDA_EDITORIAL_STATEMENTS = [
+  {
+    num: "01",
+    title: "Kontrol Kehamilan & Persalinan SC ERACS",
+    statement:
+      "Pemeriksaan kehamilan dengan USG 4D, kamar bersalin buka 24 jam, serta operasi sesar ERACS agar ibu pulih lebih nyaman.",
+    linkLabel: "Layanan Persalinan & OBGYN",
+    href: "/nest",
+  },
+  {
+    num: "02",
+    title: "Ruang NICU 24 Jam, Poli Anak & Laktasi",
+    statement:
+      "Perawatan bayi baru lahir, 2 bed NICU, imunisasi anak lengkap sesuai jadwal IDAI, dan pendampingan menyusui dari hari pertama.",
+    linkLabel: "Kesehatan Anak & Laktasi",
+    href: "/pusat-unggulan/anak-perinatologi",
+  },
+  {
+    num: "03",
+    title: "PrimeCare MCU & Penyakit Dalam",
+    statement:
+      "Cek kesehatan dewasa, rekam jantung EKG, laboratorium dan radiologi 24 jam bersama dr. Al Imroatus Sholihah, Sp.PD.",
+    linkLabel: "PrimeCare MCU Sp.PD",
+    href: "/mcu/paket/mcu-primecare-penyakit-dalam",
+  },
+  {
+    num: "04",
+    title: "Antar Obat Hay Melinda & 160+ Mitra Asuransi",
+    statement:
+      "Pengantaran obat resep langsung ke rumah tanpa antre, pilihan kamar VIP hingga Kelas 3 KRIS, menerima BPJS Kesehatan dan AdMedika.",
+    linkLabel: "Partner Asuransi & BPJS",
+    href: "/bpjs",
+  },
+] as const;
+
+const ARTICLE_FILTER_PILLS = [
+  "Semua",
+  "Panduan Kehamilan",
+  "Keselamatan Maternal",
+  "Genetika & M-NIPT",
+  "Imunisasi & Anak",
+  "Persalinan & Laktasi",
+] as const;
+
+const POPULAR_TOPIC_TAGS = [
+  "Trimester Kehamilan",
+  "Red Flag IGD",
+  "Skrining M-NIPT",
+  "Vaksinasi Tdap",
+  "Persalinan ERACS",
+  "ASI Eksklusif",
+] as const;
+
+const HERO_SHORTCUT_TILES = [
+  { num: "01", label: "Jadwal Dokter", href: "/cari-dokter" },
+  { num: "02", label: "Pusat Unggulan", href: "/pusat-unggulan" },
+  { num: "03", label: "Persalinan ERACS", href: "/nest" },
+  { num: "04", label: "Hay Melinda", href: "/mcu/paket/hay-melinda-antar-obat" },
+  { num: "05", label: "Skrining M-NIPT", href: "/mcu/paket/skrining-genetik-m-nipt-hpv" },
+  { num: "06", label: "Kamar VIP–KRIS", href: "/rumah-sakit" },
+] as const;
+
+export function SiloamHomepageExact({ initialTab = "all" }: { initialTab?: HeroTab }) {
+  const router = useRouter();
+  const { setLoginOpen, openDoctorBooking } = usePortal();
+
+  const [selectedTab, setSelectedTab] = useState<HeroTab>(initialTab);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [placeholderIdx, setPlaceholderIdx] = useState(0);
+  const [geoEnabled, setGeoEnabled] = useState(false);
+  const [smartDropdownOpen, setSmartDropdownOpen] = useState(false);
+
+  const [coeStart, setCoeStart] = useState(0);
+  const [storyModalOpen, setStoryModalOpen] = useState(false);
+
+  // Educational Maternal-Child Calculator State (Non-Diagnostic per R3 boundary)
+  const [maternalStage, setMaternalStage] = useState<"Hamil" | "PromilNifas" | "">("");
+  const [warningSymptom, setWarningSymptom] = useState<"N" | "Y" | "">("");
+  const [weight, setWeight] = useState("");
+  const [height, setHeight] = useState("");
+  const [gestationWindow, setGestationWindow] = useState("");
+  const [systolicBp, setSystolicBp] = useState("");
+  const [calcResult, setCalcResult] = useState<{
+    badge: "Edukasi Rutin" | "Anjuran Konsultasi Poli" | "Segera Evaluasi Medis / IGD";
+    bmi: string;
+    milestoneNote: string;
+    actionNote: string;
+  } | null>(null);
+
+  const [activeArticlePill, setActiveArticlePill] = useState<string>("Semua");
+
+  const partnerBarRef = useRef<HTMLElement | null>(null);
+  const [partnerBarVisible, setPartnerBarVisible] = useState(false);
+
+  useEffect(() => {
+    const el = partnerBarRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setPartnerBarVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setPartnerBarVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setPlaceholderIdx((prev) => (prev + 1) % SMART_PLACEHOLDERS.length);
+    }, 4500);
+    return () => clearInterval(id);
+  }, []);
+
+  const visibleCoeCards = useMemo(() => {
+    return [0, 1, 2].map(
+      (offset) => COE_SHOWCASE_SLIDES[(coeStart + offset) % COE_SHOWCASE_SLIDES.length],
+    );
+  }, [coeStart]);
+
+  const filteredArticles = useMemo(() => {
+    if (activeArticlePill === "Semua") return HEALTH_ARTICLES.slice(0, 3);
+    const exact = HEALTH_ARTICLES.filter((a) => a.category === activeArticlePill);
+    const rest = HEALTH_ARTICLES.filter((a) => a.category !== activeArticlePill);
+    return [...exact, ...rest].slice(0, 3);
+  }, [activeArticlePill]);
+
+  const smartResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return {
+        doctors: DOCTORS.slice(0, 3),
+        services: MCU_PACKAGES.slice(0, 2),
+      };
+    }
+    return {
+      doctors: DOCTORS.filter(
+        (d) =>
+          d.name.toLowerCase().includes(q) ||
+          d.specialty.toLowerCase().includes(q) ||
+          d.subSpecialty.toLowerCase().includes(q),
+      ).slice(0, 4),
+      services: MCU_PACKAGES.filter(
+        (s) => s.title.toLowerCase().includes(q) || s.category.toLowerCase().includes(q),
+      ).slice(0, 3),
+    };
+  }, [searchQuery]);
+
+  const handleHeroSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSmartDropdownOpen(false);
+    const q = searchQuery.trim();
+    if (selectedTab === "service") {
+      router.push(q ? `/mcu?q=${encodeURIComponent(q)}` : "/mcu");
+      return;
+    }
+    router.push(q ? `/cari-dokter?q=${encodeURIComponent(q)}` : "/cari-dokter");
+  };
+
+  const isCalcFormComplete =
+    maternalStage !== "" &&
+    warningSymptom !== "" &&
+    weight.trim() !== "" &&
+    height.trim() !== "" &&
+    gestationWindow !== "" &&
+    systolicBp !== "";
+
+  const handleCalculateMaternalScreening = () => {
+    if (!isCalcFormComplete) return;
+    const w = Number(weight) || 60;
+    const h = (Number(height) || 160) / 100;
+    const bmiVal = w / (h * h);
+
+    const hasHighBp = systolicBp === "140-159" || systolicBp === ">=160";
+    const needsUrgentEval = warningSymptom === "Y" || systolicBp === ">=160";
+
+    const milestoneMap: Record<string, string> = {
+      promil:
+        "Pra-Hamil: Mulai konsumsi asam folat harian, cek kesehatan dasar, dan konsultasi rencana hamil bersama dokter kandungan.",
+      t1: "Trimester 1 (1–13 Minggu): Lanjutkan asam folat, USG awal kehamilan, dan opsi tes darah M-NIPT mulai minggu ke-10.",
+      t2: "Trimester 2 (14–27 Minggu): Waktu ideal untuk USG 4D, cek kadar Hb, dan pemeriksaan gula darah kehamilan.",
+      t3_tdap:
+        "Trimester 3 Awal (28–36 Minggu): Waktu yang tepat untuk vaksin Tdap ibu hamil (27–36 minggu) dan memantau gerak bayi setiap hari.",
+      t3_term:
+        "Trimester 3 Akhir (37–40+ Minggu): Siapkan tas bersalin, Buku KIA, dan diskusikan pilihan persalinan normal atau SC ERACS.",
+      nifas:
+        "Masa Nifas & Menyusui: Jaga asupan protein untuk pemulihan luka, jadwalkan kontrol nifas, konseling laktasi, dan imunisasi dasar bayi.",
+    };
+
+    const badge = needsUrgentEval
+      ? "Segera Evaluasi Medis / IGD"
+      : hasHighBp || bmiVal >= 30 || bmiVal < 18.5
+        ? "Anjuran Konsultasi Poli"
+        : "Edukasi Rutin";
+
+    const actionNote = needsUrgentEval
+      ? "Ada tanda waspada atau tekanan darah tinggi yang perlu segera diperiksa. Hubungi atau datang langsung ke IGD 24 Jam RSIA Melinda DHAI (0354-691016)."
+      : hasHighBp
+        ? "Tekanan darah perlu dipantau lebih dekat bersama dokter kandungan atau dokter penyakit dalam pada jadwal kontrol terdekat."
+        : "Parameter dasar terlihat baik untuk panduan harian. Tetap lanjutkan kontrol kehamilan rutin minimal 6 kali bersama dokter.";
+
+    setCalcResult({
+      badge,
+      bmi: bmiVal.toFixed(1),
+      milestoneNote: milestoneMap[gestationWindow] ?? milestoneMap.t2,
+      actionNote,
+    });
+  };
+
+  return (
+    <div id="Home">
+      {/* =====================================================================
+          SECTION 1: HERO (#homepage, Tall Panoramic Showcase + Lowered Cards & 6 Swiss Tiles)
+         ===================================================================== */}
+      <section
+        id="homepage"
+        className="relative flex min-h-[720px] flex-col justify-end overflow-hidden bg-[#f4f1ec] sm:min-h-[790px] lg:min-h-[860px]"
+      >
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[78%] overflow-hidden sm:h-[82%]">
+          <img
+            src="/media/hero/maternity-hero.webp"
+            alt="Selamat Datang di RSIA Melinda DHAI Kediri"
+            className="h-full w-full object-cover object-[48%_88%] contrast-[1.03] saturate-[1.04]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(15,23,42,0.06) 0%, rgba(244,241,236,0) 18%, rgba(244,241,236,0.04) 54%, rgba(244,241,236,0.82) 82%, #f4f1ec 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-[52%]"
+            style={{
+              background:
+                "radial-gradient(ellipse 52% 85% at 18% 78%, rgba(244,241,236,0.86) 0%, rgba(244,241,236,0.38) 58%, rgba(244,241,236,0) 100%)",
+            }}
+          />
+        </div>
+
+        <div className="siloam-container relative z-10 pt-64 pb-10 sm:pt-80 lg:pt-[365px] lg:pb-12">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/88 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#0b646b] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.06)] backdrop-blur-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ee6225]" />
+              <span>RSIA Melinda DHAI Kediri</span>
+            </p>
+            <h1 className="melinda-h1 mt-3 text-[#0b646b] drop-shadow-[0_1px_10px_rgba(255,255,255,0.75)]">
+              Kehangatan keluarga,
+              <br />
+              standar klinis terbaik.
+            </h1>
+          </div>
+
+          {/* Aligned 2-Column Hero Cards Row */}
+          <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+            {/* Left Column: White Search Box with EasyUI AnimatedTabs */}
+            <div className="lg:col-span-6">
+              <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:p-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="melinda-caption font-[460]">Temukan</span>
+                  <AnimatedTabs
+                    variant="pill"
+                    renderContent={false}
+                    ariaLabel="Filter pencarian beranda"
+                    activeTab={selectedTab}
+                    onChange={(id) => setSelectedTab(id as HeroTab)}
+                    tabs={[
+                      { id: "all", label: "Semua" },
+                      { id: "doctor", label: "Dokter" },
+                      { id: "service", label: "Layanan" },
+                    ]}
+                  />
+                </div>
+
+                <form onSubmit={handleHeroSearchSubmit} className="mt-4">
+                  <div className="relative">
+                    <input
+                      id="inputSearchDesktop"
+                      type="text"
+                      value={searchQuery}
+                      onFocus={() => setSmartDropdownOpen(true)}
+                      onChange={(e) => {
+                        setSearchQuery(e.target.value);
+                        setSmartDropdownOpen(true);
+                      }}
+                      placeholder={
+                        selectedTab === "doctor"
+                          ? "Cari nama dokter OBGYN, Anak, Penyakit Dalam..."
+                          : selectedTab === "service"
+                            ? "Cari layanan ERACS, USG 4D, M-NIPT, Hay Melinda..."
+                            : SMART_PLACEHOLDERS[placeholderIdx]
+                      }
+                      aria-label="Cari dokter, poliklinik, atau layanan RSIA Melinda DHAI"
+                      className="h-12 w-full rounded-lg border border-[#e3e8f0] bg-[#f7fafb] px-4 pr-20 text-[14px] text-[#11393e] placeholder:text-[#7c808e] focus:border-[#0b646b] focus:bg-white focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="absolute top-1.5 right-1.5 h-9 rounded-md bg-[#0b646b] px-3.5 text-[12.5px] font-[520] text-white transition hover:bg-[#0e7c86]"
+                    >
+                      Cari
+                    </button>
+                  </div>
+                </form>
+
+                <div className="mt-3.5 flex items-center gap-2 text-[12.5px]">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ee6225]" aria-hidden="true" />
+                  {geoEnabled ? (
+                    <a
+                      href={HOSPITAL_INFO.mapsQueryUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="font-[500] text-[#d95218] hover:underline"
+                    >
+                      Jl. Balowerti II No. 59, Kota Kediri — Buka Google Maps
+                    </a>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setGeoEnabled(true)}
+                        className="font-[500] text-[#0b646b] hover:underline"
+                      >
+                        Jl. Balowerti II No. 59, Kota Kediri
+                      </button>
+                      <span className="text-[#64748b]">· IGD Buka 24 Jam</span>
+                    </>
+                  )}
+                </div>
+
+                {smartDropdownOpen ? (
+                  <div className="absolute right-0 left-0 z-30 mt-3 rounded-xl border border-[#d6e8e9] bg-white p-4 shadow-xl">
+                    <div className="flex items-center justify-between border-b border-[#e5f1f2] pb-2">
+                      <span className="melinda-eyebrow">Rekomendasi Cepat</span>
+                      <button
+                        type="button"
+                        aria-label="Tutup rekomendasi"
+                        onClick={() => setSmartDropdownOpen(false)}
+                        className="text-[12px] font-[500] text-[#64748b] hover:text-[#0b646b]"
+                      >
+                        Tutup
+                      </button>
+                    </div>
+                    <ul className="mt-2 divide-y divide-[#f3f5fa] text-[12.5px]">
+                      {selectedTab !== "service" &&
+                        smartResults.doctors.map((doc) => (
+                          <li key={doc.slug}>
+                            <Link
+                              href={`/dokter/${doc.slug}`}
+                              onClick={() => setSmartDropdownOpen(false)}
+                              className="flex items-center justify-between py-2.5 hover:text-[#0e7c86]"
+                            >
+                              <div>
+                                <p className="font-[500] text-[#11393e]">{doc.name}</p>
+                                <p className="melinda-meta">
+                                  {doc.specialty} · {doc.scheduleSummary}
+                                </p>
+                              </div>
+                              <ChevronRight className="h-4 w-4 shrink-0 text-[#0b646b]" />
+                            </Link>
+                          </li>
+                        ))}
+                      {selectedTab !== "doctor" &&
+                        smartResults.services.map((srv) => (
+                          <li key={srv.slug}>
+                            <Link
+                              href={`/mcu/paket/${srv.slug}`}
+                              onClick={() => setSmartDropdownOpen(false)}
+                              className="flex items-center justify-between py-2 hover:text-[#0e7c86]"
+                            >
+                              <span className="font-[500] text-[#11393e]">{srv.title}</span>
+                              <span className="ml-2 shrink-0 text-[11px] text-[#039187]">
+                                {srv.category}
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            {/* Right Institutional Commitment Card (Verbatim Director Greeting) */}
+            <div className="hidden lg:col-span-6 lg:flex lg:justify-end">
+              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl bg-white/90 p-5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] backdrop-blur-xs sm:p-6">
+                <div>
+                  <p className="melinda-eyebrow">Sambutan Direktur Utama</p>
+                  <p className="melinda-h3 mt-1.5 text-[#0b646b]">
+                    {HOSPITAL_INFO.director.welcomeGreeting}
+                  </p>
+                  <p className="melinda-body mt-2">
+                    {HOSPITAL_INFO.director.quote}
+                  </p>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <p className="text-[12px] font-[520] text-[#0b646b]">
+                    — {HOSPITAL_INFO.director.name}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStoryModalOpen(true)}
+                    className="inline-flex items-center gap-1 text-[12px] font-[520] text-[#0e7c86] hover:text-[#0b646b] hover:underline"
+                  >
+                    <span>Baca selengkapnya</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 6 ARCHITECTURAL SHORTCUT TILES (Zero generic icons — clean Swiss numbering 01–06) */}
+          <div className="mt-9 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
+            {HERO_SHORTCUT_TILES.map((tile) => (
+              <Link
+                key={tile.label}
+                href={tile.href}
+                className="group relative flex flex-col justify-between gap-2.5 border-r border-b border-[#dce8e9] px-4 py-4 transition-colors hover:bg-[#f6fbfb]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] bg-[#ee6225] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                />
+                <div className="flex items-center justify-between">
+                  <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#0e7c86] group-hover:text-[#ee6225]">
+                    {tile.num}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#94a3b8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#ee6225]" />
+                </div>
+                <span className="text-[13.5px] font-[480] leading-tight text-[#11393e] group-hover:text-[#0b646b]">
+                  {tile.label}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 2: PARTNER KAMI (#counter-bar)
+         ===================================================================== */}
+      <section
+        id="counter-bar"
+        ref={partnerBarRef}
+        className="border-b border-[#e5ecec] bg-white py-7 sm:py-8"
+      >
+        <div className="siloam-container">
+          <div
+            className={`melinda-partner-reveal flex flex-wrap items-center justify-between gap-3 ${
+              partnerBarVisible ? "is-visible" : ""
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ee6225]" />
+              <span className="melinda-eyebrow text-[#0b646b]">
+                Partner Penjaminan &amp; Asuransi
+              </span>
+            </div>
+
+            <Link
+              href="/bpjs"
+              className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[#ee6225] transition hover:text-[#c94a14]"
+            >
+              <span>+159 Asuransi Swasta &amp; Korporasi Lainnya</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 text-[#4e5b6b]">
+            {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, homeClass }, idx) => (
+              <Link
+                key={name}
+                href="/bpjs"
+                title={name}
+                aria-label={`Mitra Penjaminan ${name}`}
+                style={{ animationDelay: `${80 + idx * 65}ms` }}
+                className={`melinda-partner-reveal inline-flex items-center text-[#4e5b6b] transition duration-150 hover:text-[#0b646b] ${
+                  partnerBarVisible ? "is-visible" : ""
+                }`}
+              >
+                <Logo className={homeClass} />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: PUSAT UNGGULAN — SWISS STYLE ORTHOGONAL GRID (#siloamCoes)
+         ===================================================================== */}
+      <section id="siloamCoes" className="border-b border-[#dbe9eb] bg-white py-16">
+        <div className="siloam-container">
+          {/* Swiss Style Top Masthead Bar */}
+          <div className="grid grid-cols-1 border-t border-l border-[#dbe9eb] lg:grid-cols-12">
+            <div className="flex flex-col justify-between border-r border-b border-[#dbe9eb] p-6 sm:p-7 lg:col-span-4">
+              <div>
+                <p className="melinda-eyebrow">01 — 06 · Pusat Unggulan</p>
+                <h2 className="melinda-h2 mt-2">
+                  Pusat Layanan Ibu, Anak &amp; Keluarga
+                </h2>
+                <p className="melinda-body mt-3">
+                  Mulai dari persalinan ERACS, poli kandungan &amp; anak, penyakit dalam, konseling laktasi, hingga pembiusan anestesi.
+                </p>
+              </div>
+
+              <div className="mt-6">
+                {/* Swiss Ruled Index Rail 01–06 */}
+                <div className="grid grid-cols-2 border-t border-l border-[#dbe9eb]">
+                  {COE_SHOWCASE_SLIDES.map((slide, idx) => {
+                    const isPrimary = idx === coeStart;
+                    return (
+                      <button
+                        key={slide.index}
+                        type="button"
+                        onClick={() => setCoeStart(idx)}
+                        className={`flex items-center gap-2 border-r border-b border-[#dbe9eb] px-3 py-2 text-left text-[11.5px] transition-colors ${
+                          isPrimary
+                            ? "bg-[#0b646b] font-[520] text-white"
+                            : "bg-white font-[430] text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#0b646b]"
+                        }`}
+                      >
+                        <span
+                          className={`tabular-nums text-[10px] ${
+                            isPrimary ? "text-[#ffb088]" : "text-[#0e7c86]"
+                          }`}
+                        >
+                          {slide.index}
+                        </span>
+                        <span className="truncate">{slide.eyebrow}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <div className="flex items-center border border-[#dbe9eb]">
+                    <button
+                      type="button"
+                      aria-label="Sebelumnya"
+                      onClick={() =>
+                        setCoeStart(
+                          (prev) => (prev - 1 + COE_SHOWCASE_SLIDES.length) % COE_SHOWCASE_SLIDES.length,
+                        )
+                      }
+                      className="flex h-9 w-9 items-center justify-center border-r border-[#dbe9eb] text-[#0b646b] transition hover:bg-[#f4fafa]"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Berikutnya"
+                      onClick={() => setCoeStart((prev) => (prev + 1) % COE_SHOWCASE_SLIDES.length)}
+                      className="flex h-9 w-9 items-center justify-center text-[#0b646b] transition hover:bg-[#f4fafa]"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <Link
+                    href="/pusat-unggulan"
+                    className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition hover:text-[#ee6225]"
+                  >
+                    <span>Lihat Semua Unit</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#ee6225]" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Right 8/12: 3 Swiss Orthogonal Grid Plates */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 lg:col-span-8">
+              {visibleCoeCards.map((card) => (
+                <Link
+                  key={card.title}
+                  href={card.href}
+                  className="group relative flex flex-col justify-between border-r border-b border-[#dbe9eb] bg-white transition-colors hover:bg-[#fafdfd]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 z-10 h-[2px] bg-[#ee6225] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  />
+                  <div>
+                    <div className="flex items-center justify-between border-b border-[#dbe9eb] px-4 py-2.5 text-[11px]">
+                      <span className="font-[540] tabular-nums tracking-[0.12em] text-[#0e7c86] group-hover:text-[#ee6225]">
+                        {card.index}
+                      </span>
+                      <span className="font-[440] text-[#64748b]">{card.eyebrow}</span>
+                    </div>
+                    <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#dbe9eb] bg-[#eef7f7]">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        style={{ objectPosition: card.objectPosition }}
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <h3 className="melinda-h3 transition-colors group-hover:text-[#0e7c86]">
+                        {card.title}
+                      </h3>
+                      <p className="melinda-caption mt-2 line-clamp-3">{card.desc}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between border-t border-[#eef5f6] px-5 py-3 text-[12px] font-[500] text-[#0b646b] group-hover:text-[#ee6225]">
+                    <span>Pelajari layanan</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 4: EDITORIAL 4 STATEMENTS (#siloamServices)
+         ===================================================================== */}
+      <section id="siloamServices" className="border-b border-[#e7eff0] bg-[#f8fbfb] py-16 sm:py-20">
+        <div className="siloam-container grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4 lg:pr-4">
+            <p className="melinda-eyebrow">Layanan Medis Terpadu</p>
+            <h2 className="melinda-h2 mt-2">
+              Solusi Kesehatan Ibu, Anak &amp; Keluarga
+            </h2>
+            <p className="melinda-body mt-3">
+              Empat layanan utama dalam satu lokasi di Jl. Balowerti II No. 59 Kota Kediri agar keluarga mendapat perawatan yang nyaman dan terarah.
+            </p>
+            <Link
+              href="/mcu"
+              className="mt-6 inline-flex items-center gap-2 text-[12.5px] font-[520] text-[#0b646b] transition hover:text-[#ee6225]"
+            >
+              <span>Lihat Semua Layanan</span>
+              <ArrowRight className="h-4 w-4 text-[#ee6225]" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+            {MELINDA_EDITORIAL_STATEMENTS.map((item) => (
+              <Link
+                key={item.num}
+                href={item.href}
+                className="group flex flex-col justify-between border-t border-[#d5e5e6] pt-5 transition hover:border-[#ee6225]"
+              >
+                <div>
+                  <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[#ee6225]">
+                    {item.num}
+                  </span>
+                  <h3 className="melinda-h3 mt-2 transition group-hover:text-[#0b646b]">
+                    {item.title}
+                  </h3>
+                  <p className="melinda-body mt-2">{item.statement}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-[500] text-[#0e7c86] group-hover:text-[#ee6225]">
+                  <span>{item.linkLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#ee6225] transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 5: SAMBUTAN DIREKTUR UTAMA (#patientStories — Verbatim)
+         ===================================================================== */}
+      <section id="patientStories" className="relative min-h-[480px] w-full overflow-hidden bg-[#06282d]">
+        <img
+          src={HOSPITAL_INFO.director.deskPhoto}
+          alt={`Aktivitas Pelayanan ${HOSPITAL_INFO.director.name} di RSIA Melinda DHAI Kediri`}
+          style={{ objectPosition: "55% 18%" }}
+          className="absolute inset-y-0 right-0 h-full w-full object-cover brightness-[0.76] contrast-[1.04] saturate-[0.88] lg:w-[60%]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #06282d 0%, #06282d 39%, rgba(6,40,45,0.94) 50%, rgba(8,48,54,0.62) 72%, rgba(7,36,41,0.48) 100%), linear-gradient(180deg, rgba(5,28,32,0.42) 0%, rgba(5,28,32,0.10) 45%, rgba(5,28,32,0.52) 100%)",
+          }}
+        />
+
+        <div className="siloam-container relative z-10 flex min-h-[470px] items-center py-14">
+          <div className="max-w-lg text-white">
+            <p className="melinda-eyebrow text-[#ff8c57]">Sambutan Direktur Utama</p>
+            <h2 className="melinda-h2 mt-2 text-white">
+              {HOSPITAL_INFO.director.welcomeGreeting}
+            </h2>
+
+            <Link href="/tentang-kami#sambutan" className="group mt-4 flex items-center gap-3">
+              <img
+                src={HOSPITAL_INFO.director.photo}
+                alt={HOSPITAL_INFO.director.name}
+                className="h-11 w-11 shrink-0 rounded-full border border-white/40 object-cover object-top"
+              />
+              <div>
+                <p className="text-[13.5px] font-[520] text-white group-hover:underline">
+                  {HOSPITAL_INFO.director.name}
+                </p>
+                <p className="text-[11.5px] text-white/75">
+                  {HOSPITAL_INFO.director.role} ({HOSPITAL_INFO.director.tenure})
+                </p>
+              </div>
+            </Link>
+
+            <p className="melinda-body mt-4 text-white/90">{HOSPITAL_INFO.director.quote}</p>
+            <p className="melinda-body mt-2.5 text-white/85">
+              {HOSPITAL_INFO.director.welcomeParagraphs[4]}
+            </p>
+
+            <div className="mt-5 flex flex-col items-start gap-2.5 text-[13px] font-[500] text-white">
+              <button
+                type="button"
+                onClick={() => setStoryModalOpen(true)}
+                className="inline-flex items-center gap-2 hover:text-[#ff8c57]"
+              >
+                <span>Baca Sambutan Lengkap</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <Link
+                href="/cerita-pasien"
+                className="inline-flex items-center gap-2 hover:text-[#ff8c57]"
+              >
+                <span>Lihat Sambutan &amp; Komitmen Kami</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 6: PENDAFTARAN POLIKLINIK (#makeAppointment)
+         ===================================================================== */}
+      <section id="makeAppointment" className="bg-white py-16">
+        <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="melinda-eyebrow">Pendaftaran &amp; Konfirmasi</p>
+            <h2 className="melinda-h2 mt-2">Rencanakan kunjungan lebih tenang</h2>
+            <p className="melinda-body mt-2.5">
+              Cek jam praktik dokter lewat WhatsApp Admission resmi atau isi pra-pendaftaran online sebelum datang ke rumah sakit.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-8">
+            <a
+              href={buildWhatsAppUrl(
+                "Halo Admission RSIA Melinda DHAI Kediri, saya ingin konfirmasi jadwal dokter dan pendaftaran poliklinik.",
+              )}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#0b646b]"
+            >
+              <img
+                src="/media/facilities/resepsionis.webp"
+                alt="Konfirmasi WhatsApp Admission RSIA Melinda DHAI"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(10,10,11,0.86) 100%)",
+                }}
+              />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 className="melinda-h3 text-white">
+                  WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay})
+                </h3>
+                <span className="mt-2 inline-flex items-center gap-2 text-[12.5px] font-[500] text-white/90 group-hover:text-[#ff8c57]">
+                  <span>Konfirmasi Jadwal &amp; Asuransi</span>
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => openDoctorBooking()}
+              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#0b646b] text-left"
+            >
+              <img
+                src="/media/facilities/hospital-galeri-2.webp"
+                alt="Pendaftaran Poliklinik Online RSIA Melinda DHAI"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(11,100,107,0.9) 100%)",
+                }}
+              />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 className="melinda-h3 text-white">Pendaftaran Poliklinik Online</h3>
+                <span className="mt-2 inline-flex items-center gap-2 text-[12.5px] font-[500] text-white/90 group-hover:text-[#ff8c57]">
+                  <span>Pilih Dokter &amp; Tanggal Kunjungan</span>
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 6A: BERITA MELINDA (#promoHomepage + EasyUI SpotlightCard)
+         ===================================================================== */}
+      <section id="promoHomepage" className="border-t border-[#e7eff0] bg-white py-16">
+        <div className="siloam-container">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="melinda-eyebrow text-[#ee6225]">Warta RSIA Melinda</p>
+              <h2 className="melinda-h2 mt-1.5">Berita Melinda</h2>
+            </div>
+            <Link
+              href="/berita"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] hover:text-[#ee6225]"
+            >
+              <span>Lihat Semua Berita</span>
+              <ArrowRight className="h-4 w-4 text-[#ee6225]" />
+            </Link>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {MELINDA_NEWS.map((news) => (
+              <SpotlightCard
+                key={news.slug}
+                className="rounded-xl border border-[#e5f1f2] bg-white transition hover:border-[#b9dfe2]"
+              >
+                <article className="group flex h-full flex-col justify-between">
+                  <div>
+                    <Link
+                      href={`/berita/${news.slug}`}
+                      className="relative block h-44 w-full overflow-hidden bg-[#0b646b]"
+                    >
+                      <img
+                        src={news.image}
+                        alt={news.title}
+                        style={{ objectPosition: news.objectPosition ?? "50% 35%" }}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="absolute top-3 left-3 rounded bg-[#ee6225] px-2.5 py-0.5 text-[10.5px] font-[520] text-white">
+                        {news.badge}
+                      </span>
+                    </Link>
+
+                    <div className="p-4">
+                      <p className="melinda-meta">
+                        {news.publishedDate} · {news.readMinutes} menit baca
+                      </p>
+                      <Link href={`/berita/${news.slug}`}>
+                        <h3 className="mt-1.5 line-clamp-2 text-[15px] font-[480] leading-[1.36] text-[#11393e] transition group-hover:text-[#0b646b]">
+                          {news.title}
+                        </h3>
+                      </Link>
+                      <p className="melinda-caption mt-2 line-clamp-3">{news.excerpt}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-[#eef5f5] px-4 py-3">
+                    <Link
+                      href={`/berita/${news.slug}`}
+                      className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[#0b646b] hover:text-[#ee6225]"
+                    >
+                      <span>Baca Berita</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#ee6225]" />
+                    </Link>
+                    {news.slug === "program-rujukan-cepat-satu-halaman-melinda" ? (
+                      <Link
+                        href="/rujukan-cepat"
+                        className="rounded bg-[#fff3ec] px-2.5 py-1 text-[11px] font-[520] text-[#d95218] transition hover:bg-[#ee6225] hover:text-white"
+                      >
+                        Form Rujukan
+                      </Link>
+                    ) : null}
+                  </div>
+                </article>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 6B: LOKASI PETA GREY & GOOGLE REVIEWS (#melindaLocationReviews)
+         ===================================================================== */}
+      <MelindaLocationAndReviews />
+
+      {/* =====================================================================
+          SECTION 7: KALKULATOR KEHAMILAN (#healthCalculator — Melinda Red-Orange)
+         ===================================================================== */}
+      <section
+        id="healthCalculator"
+        className="bg-gradient-to-br from-[#d74e15] via-[#ee6225] to-[#f47840] py-16 text-white"
+      >
+        <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="order-2 overflow-hidden rounded-xl bg-white text-[#525c73] shadow-[0_22px_50px_-14px_rgba(92,26,3,0.3)] lg:order-1 lg:col-span-7">
+            <div className="p-6 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#edf4f5] pb-4">
+                <div>
+                  <h3 className="melinda-h3">Cek Panduan Trimester &amp; Gizi Ibu</h3>
+                  <p className="melinda-caption mt-0.5">
+                    Isi data singkat di bawah untuk melihat ringkasan panduan harian.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMaternalStage("Hamil");
+                      setWarningSymptom("N");
+                      setGestationWindow("t2");
+                      setWeight("58");
+                      setHeight("160");
+                      setSystolicBp("<120");
+                    }}
+                    className="rounded-full border border-[#d6e8e9] bg-[#f8fcfc] px-2.5 py-1 text-[10.5px] font-[520] text-[#0b646b] transition hover:border-[#0e7c86] hover:bg-[#eef7f7]"
+                  >
+                    Isi Contoh
+                  </button>
+                  <span className="rounded-full bg-[#fff3ec] px-2.5 py-1 text-[10.5px] font-[520] text-[#d95218]">
+                    Edukatif · Non-Diagnostik
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-[12px] font-[500] text-[#11393e]">Fase Ibu Saat Ini</p>
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]">
+                    {(
+                      [
+                        { v: "Hamil" as const, label: "Sedang Hamil" },
+                        { v: "PromilNifas" as const, label: "Promil / Nifas" },
+                      ]
+                    ).map((g) => {
+                      const active = maternalStage === g.v;
+                      return (
+                        <button
+                          key={g.v}
+                          type="button"
+                          onClick={() => setMaternalStage(g.v)}
+                          className={`h-8.5 rounded-md text-xs font-[520] transition ${
+                            active
+                              ? "bg-[#0b646b] text-white"
+                              : "text-[#525c73] hover:text-[#0b646b]"
+                          }`}
+                        >
+                          {g.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-[12px] font-[500] text-[#11393e]">
+                    Tanda Waspada (Flek / Pusing Berat)?
+                  </p>
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]">
+                    {(
+                      [
+                        { v: "N" as const, label: "Tidak Ada" },
+                        { v: "Y" as const, label: "Ada Keluhan" },
+                      ]
+                    ).map((s) => {
+                      const active = warningSymptom === s.v;
+                      return (
+                        <button
+                          key={s.v}
+                          type="button"
+                          onClick={() => setWarningSymptom(s.v)}
+                          className={`h-8.5 rounded-md text-xs font-[520] transition ${
+                            active
+                              ? s.v === "Y"
+                                ? "bg-[#ee6225] text-white"
+                                : "bg-[#0b646b] text-white"
+                              : "text-[#525c73] hover:text-[#0b646b]"
+                          }`}
+                        >
+                          {s.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <p className="text-[12px] font-[500] text-[#11393e]">
+                  Usia Kehamilan / Tahap Saat Ini
+                </p>
+                <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {(
+                    [
+                      { v: "promil", label: "Pra-Hamil", sub: "Program Hamil" },
+                      { v: "t1", label: "Trimester 1", sub: "1 – 13 Minggu" },
+                      { v: "t2", label: "Trimester 2", sub: "14 – 27 Minggu" },
+                      { v: "t3_tdap", label: "Trimester 3 Awal", sub: "28 – 36 Minggu" },
+                      { v: "t3_term", label: "Trimester 3 Akhir", sub: "37 – 40+ Minggu" },
+                      { v: "nifas", label: "Masa Nifas", sub: "Menyusui & ASI" },
+                    ] as const
+                  ).map((stage) => {
+                    const active = gestationWindow === stage.v;
+                    return (
+                      <button
+                        key={stage.v}
+                        type="button"
+                        onClick={() => setGestationWindow(stage.v)}
+                        className={`flex flex-col items-start rounded-lg px-3 py-2 text-left transition ${
+                          active
+                            ? "bg-[#eef8f8] ring-1.5 ring-[#0e7c86]"
+                            : "bg-[#f8fbfb] ring-1 ring-[#e5eff0] hover:bg-[#f2f8f8]"
+                        }`}
+                      >
+                        <span
+                          className={`text-xs font-[520] ${
+                            active ? "text-[#0b646b]" : "text-[#11393e]"
+                          }`}
+                        >
+                          {stage.label}
+                        </span>
+                        <span className="text-[10.5px] text-[#64748b]">{stage.sub}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                <div>
+                  <label htmlFor="calc-weight" className="block text-[12px] font-[500] text-[#11393e]">
+                    Berat Badan Ibu
+                  </label>
+                  <div className="relative mt-1.5">
+                    <input
+                      id="calc-weight"
+                      type="number"
+                      min="30"
+                      max="200"
+                      value={weight}
+                      onChange={(e) => setWeight(e.target.value)}
+                      placeholder="58"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#11393e] placeholder:text-[#94a3b8] focus:border-[#0e7c86] focus:bg-white focus:outline-none"
+                    />
+                    <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
+                      kg
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="calc-height" className="block text-[12px] font-[500] text-[#11393e]">
+                    Tinggi Badan Ibu
+                  </label>
+                  <div className="relative mt-1.5">
+                    <input
+                      id="calc-height"
+                      type="number"
+                      min="120"
+                      max="210"
+                      value={height}
+                      onChange={(e) => setHeight(e.target.value)}
+                      placeholder="160"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#11393e] placeholder:text-[#94a3b8] focus:border-[#0e7c86] focus:bg-white focus:outline-none"
+                    />
+                    <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
+                      cm
+                    </span>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="calc-bp" className="block text-[12px] font-[500] text-[#11393e]">
+                    Tekanan Darah Sistolik
+                  </label>
+                  <select
+                    id="calc-bp"
+                    value={systolicBp}
+                    onChange={(e) => setSystolicBp(e.target.value)}
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-xs font-[460] text-[#11393e] focus:border-[#0e7c86] focus:bg-white focus:outline-none"
+                  >
+                    <option value="">Pilih Rentang</option>
+                    <option value="<120">&lt; 120 mmHg (Normal)</option>
+                    <option value="120-139">120 – 139 mmHg (Pantau)</option>
+                    <option value="140-159">140 – 159 mmHg (Evaluasi)</option>
+                    <option value=">=160">≥ 160 mmHg (Segera IGD)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="mt-5">
+                <MagneticButton
+                  disabled={!isCalcFormComplete}
+                  onClick={handleCalculateMaternalScreening}
+                  className={`flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-[13px] font-[520] transition ${
+                    isCalcFormComplete
+                      ? "bg-[#0b646b] text-white hover:bg-[#085259]"
+                      : "cursor-not-allowed bg-[#edf3f4] text-[#8b98a9]"
+                  }`}
+                >
+                  <span>Lihat Ringkasan Panduan Kehamilan</span>
+                  <ArrowRight className="h-4 w-4" />
+                </MagneticButton>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e7f1f2] bg-[#f4fafa] px-6 py-3.5 text-[12.5px] sm:px-7">
+              <span className="text-[#525c73]">
+                Ingin cek <strong className="font-[540] text-[#0b646b]">USG 4D</strong> atau{" "}
+                <strong className="font-[540] text-[#0b646b]">M-NIPT</strong> bersama dokter?
+              </span>
+              <Link
+                href="/mcu/paket/skrining-genetik-m-nipt-hpv"
+                className="inline-flex items-center gap-1.5 font-[520] text-[#ee6225] transition hover:text-[#c94a14]"
+              >
+                <span>Layanan Skrining Kehamilan</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="order-1 lg:order-2 lg:col-span-5">
+            <p className="melinda-eyebrow text-white/90">Kalkulator Ibu &amp; Anak</p>
+            <h2 className="melinda-h2 mt-2 text-white">
+              Panduan Kehamilan &amp; Skrining Mandiri
+            </h2>
+            <p className="melinda-body mt-2.5 text-white/90">
+              Ketahui jadwal pemeriksaan penting di setiap trimester: tes darah M-NIPT, USG 4D, vaksin Tdap, hingga pemantauan berat badan ibu.
+            </p>
+
+            <div className="mt-6 divide-y divide-white/20 border-y border-white/20">
+              {(
+                [
+                  {
+                    step: "01",
+                    window: "Trimester 1 · Minggu 1–13",
+                    detail: "USG awal kehamilan, asam folat, dan opsi tes darah M-NIPT mulai minggu ke-10.",
+                  },
+                  {
+                    step: "02",
+                    window: "Trimester 2 · Minggu 14–27",
+                    detail: "Waktu ideal untuk USG 4D dan pengecekan kadar gula darah serta Hb ibu.",
+                  },
+                  {
+                    step: "03",
+                    window: "Trimester 3 · Minggu 28–40+",
+                    detail: "Vaksin Tdap ibu hamil (27–36 minggu), diskusi rencana SC ERACS, dan persiapan menyusui.",
+                  },
+                ] as const
+              ).map((m) => (
+                <div key={m.step} className="flex items-start gap-3.5 py-3.5">
+                  <span className="mt-0.5 text-[11px] font-[540] tabular-nums tracking-[0.1em] text-white/90">
+                    {m.step}
+                  </span>
+                  <div>
+                    <p className="text-[12.5px] font-[540] text-white">{m.window}</p>
+                    <p className="mt-0.5 text-[12.5px] leading-[1.58] text-white/85">{m.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 border-l-2 border-white/60 bg-white/12 p-3.5 text-[12px] leading-[1.58] text-white/90">
+              <strong className="font-[560] text-white">Catatan Non-Diagnostik:</strong>{" "}
+              Alat ini untuk edukasi umum dan bukan pengganti pemeriksaan dokter. Bila muncul tanda bahaya kehamilan, segera ke{" "}
+              <a
+                href={HOSPITAL_INFO.admissionTelHref}
+                className="font-[540] text-white underline underline-offset-2"
+              >
+                IGD 24 Jam ({HOSPITAL_INFO.admissionPhone})
+              </a>
+              .
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 8: BLOG EDUKASI (#articleHomepage + EasyUI AnimatedTabs & SpotlightCard)
+         ===================================================================== */}
+      <section id="articleHomepage" className="border-b border-[#e7eff0] bg-white py-16">
+        <div className="siloam-container grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="melinda-eyebrow text-[#d95218]">Blog · Edukasi Medis</p>
+            <h2 className="melinda-h2 mt-2">Edukasi Kesehatan Ibu &amp; Anak</h2>
+            <p className="melinda-body mt-2.5">
+              Bacaan singkat seputar kehamilan, tanda bahaya yang perlu diwaspadai, tes M-NIPT, hingga imunisasi anak yang disusun tim medis RSIA Melinda.
+            </p>
+            <Link
+              href="/informasi-siloam/artikel"
+              className="mt-4 inline-flex items-center gap-2 text-[12.5px] font-[520] text-[#0b646b] transition hover:text-[#ee6225]"
+            >
+              <span>Lihat Semua Artikel</span>
+              <ArrowRight className="h-4 w-4 text-[#ee6225]" />
+            </Link>
+
+            <div className="my-6 h-px w-16 bg-[#dbe9eb]" />
+
+            <p className="melinda-meta">Topik Populer</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {POPULAR_TOPIC_TAGS.map((topic) => (
+                <Link
+                  key={topic}
+                  href={`/informasi-siloam/artikel?topik=${encodeURIComponent(topic)}`}
+                  className="rounded-full border border-[#d6e8e9] bg-[#f7fbfb] px-3 py-1 text-[12px] font-[440] text-[#11393e] transition hover:border-[#0e7c86] hover:bg-[#eef7f7] hover:text-[#0b646b]"
+                >
+                  {topic}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <AnimatedTabs
+              variant="underline"
+              renderContent={false}
+              ariaLabel="Kategori artikel edukasi"
+              activeTab={activeArticlePill}
+              onChange={setActiveArticlePill}
+              tabs={ARTICLE_FILTER_PILLS.map((pill) => ({ id: pill, label: pill }))}
+            />
+
+            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+              {filteredArticles.map((art) => (
+                <SpotlightCard
+                  key={art.slug}
+                  className="rounded-xl border border-[#e5f1f2] bg-white transition hover:border-[#b9dfe2]"
+                >
+                  <Link
+                    href={`/informasi-siloam/artikel/${art.slug}`}
+                    className="group flex h-full flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative h-40 w-full overflow-hidden bg-[#eef7f7]">
+                        <img
+                          src={art.heroImage}
+                          alt={art.title}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <span className="absolute top-2.5 left-2.5 rounded bg-[#ee6225] px-2 py-0.5 text-[10px] font-[520] text-white">
+                          Blog
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <span className="text-[11px] font-[520] text-[#0e7c86]">
+                          {art.category}
+                        </span>
+                        <h3 className="mt-1 line-clamp-2 text-[14.5px] font-[480] leading-[1.38] text-[#11393e] group-hover:text-[#0b646b]">
+                          {art.title}
+                        </h3>
+                      </div>
+                    </div>
+                    <div className="px-4 pb-4">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[#0b646b] group-hover:text-[#d95218]">
+                        <span>Selengkapnya</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#ee6225]" />
+                      </span>
+                    </div>
+                  </Link>
+                </SpotlightCard>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MODAL: DIRECTOR MESSAGE (VERBATIM) */}
+      {storyModalOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+        >
+          <div className="max-h-[90vh] max-w-xl overflow-y-auto rounded-xl bg-white p-6 shadow-2xl sm:p-8">
+            <div className="flex items-start justify-between border-b border-[#e5f1f2] pb-4">
+              <div>
+                <p className="melinda-eyebrow">Sambutan Direktur Utama</p>
+                <h3 className="melinda-h3 mt-1">{HOSPITAL_INFO.director.name}</h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup"
+                onClick={() => setStoryModalOpen(false)}
+                className="rounded-lg p-1.5 text-[#64748b] hover:bg-[#eef7f7]"
+              >
+                <MorphingIcon active={true} from="menu" to="close" className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="melinda-body mt-4 space-y-3">
+              {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph, idx) => (
+                <p key={paragraph} className={idx === 0 ? "font-[520] text-[#0b646b]" : undefined}>
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#e5f1f2] pt-4">
+              <div>
+                <p className="melinda-body font-[500]">{HOSPITAL_INFO.director.welcomeSignoff}</p>
+                <img
+                  src={HOSPITAL_INFO.director.signature}
+                  alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
+                  className="mt-1.5 h-10 object-contain opacity-85"
+                />
+                <p className="mt-1 text-[12.5px] font-[520] text-[#0b646b]">
+                  {HOSPITAL_INFO.director.name}
+                </p>
+                <p className="melinda-meta">{HOSPITAL_INFO.director.role}</p>
+              </div>
+              <Link
+                href="/tentang-kami#sambutan"
+                onClick={() => setStoryModalOpen(false)}
+                className="siloam-btn-primary shrink-0 px-4 py-2 text-[12.5px]"
+              >
+                Profil &amp; Manajemen
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      {/* MODAL: EDUCATIONAL MATERNAL CALCULATOR RESULT (NON-DIAGNOSTIC) */}
+      {calcResult ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
+        >
+          <div className="max-w-md rounded-xl bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between border-b border-[#e5f1f2] pb-3">
+              <h3 className="melinda-h3">Ringkasan Panduan Kehamilan</h3>
+              <button
+                type="button"
+                aria-label="Tutup"
+                onClick={() => setCalcResult(null)}
+                className="rounded-lg p-1.5 text-[#64748b] hover:bg-[#eef7f7]"
+              >
+                <MorphingIcon active={true} from="menu" to="close" className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-4 rounded-lg bg-[#f7fafb] p-4 text-center">
+              <p className="melinda-meta">Status Panduan Edukatif</p>
+              <p
+                className={`mt-1 text-lg font-[540] ${
+                  calcResult.badge === "Segera Evaluasi Medis / IGD"
+                    ? "text-[#e30000]"
+                    : calcResult.badge === "Anjuran Konsultasi Poli"
+                      ? "text-[#b86e00]"
+                      : "text-[#4bb43a]"
+                }`}
+              >
+                {calcResult.badge}
+              </p>
+              <p className="melinda-caption mt-1">
+                Indeks Massa Tubuh (IMT): {calcResult.bmi} kg/m²
+              </p>
+            </div>
+            <p className="melinda-caption mt-4 font-[500] text-[#0b646b]">
+              {calcResult.milestoneNote}
+            </p>
+            <p className="melinda-caption mt-2 text-[#525c73]">{calcResult.actionNote}</p>
+            <p className="melinda-meta mt-3 rounded-lg bg-[#f6fbfb] p-2.5">
+              Catatan Non-Diagnostik: Hasil ini bersifat edukasi umum dan tidak menggantikan pemeriksaan dokter.
+            </p>
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setCalcResult(null);
+                  setLoginOpen(false);
+                }}
+                className="rounded-lg border border-[#d6e8e9] py-2.5 text-[12.5px] font-[500] text-[#525c73]"
+              >
+                Hitung Ulang
+              </button>
+              <Link
+                href="/cari-dokter"
+                onClick={() => setCalcResult(null)}
+                className="siloam-btn-gold flex items-center justify-center py-2.5 text-[12.5px]"
+              >
+                Jadwal Dokter
+              </Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
