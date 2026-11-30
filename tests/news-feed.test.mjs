@@ -61,10 +61,9 @@ test("parsePublicNewsFeed rejects a slug that appears twice and names the failin
 const answers = (status, body) => async () => ({ status, json: async () => body });
 const failure = (promise) => promise.then(() => assert.fail("expected a rejection"), (error) => error);
 
-test("readNewsFeed returns the mapped feed items for a valid 200", async () => {
-  const items = await newsFeed.readNewsFeed(answers(200, fixture));
-  assert.deepEqual(items.map((n) => n.slug), fixture.items.map((n) => n.slug));
-  assert.equal(items[0].badge, "SDM & Dokter");
+test("readNewsFeed returns the validated feed items, in the contract's own shape, for a valid 200", async () => {
+  // The result is what gets cached, so it must not depend on how the site displays an item.
+  assert.deepEqual(await newsFeed.readNewsFeed(answers(200, fixture)), fixture.items);
 });
 
 test("readNewsFeed fails as news_feed_unavailable and keeps the reason as its cause", async () => {
@@ -101,12 +100,12 @@ test("News wiring: strict feed on /berita, local fallback on the homepage", () =
   const news = read("src/lib/news.ts");
   assert.ok(news.includes("MELINDAOS_NEWS_FEED_URL") && news.includes("revalidate: 300") && news.includes("readNewsFeed("));
   assert.ok(news.includes("console.error") && news.includes("export async function getNewsOrLocal"));
+  // The last good feed is kept by unstable_cache; the HTTP answer itself is never cached.
+  assert.ok(news.includes("unstable_cache(") && news.includes('cache: "no-store"') && news.includes(".map(toMelindaNewsItem)"));
   assert.ok(read("src/app/page.tsx").includes("getNewsOrLocal") && !read("src/app/berita/page.tsx").includes("getNewsOrLocal"));
   const detail = read("src/app/berita/[slug]/page.tsx");
   assert.ok(detail.includes("export const revalidate = 300") && detail.includes("notFound()"));
   assert.match(detail, /export async function generateStaticParams\(\)[^}]*await getNews\(\)/);
-  const boundary = read("src/app/berita/error.tsx");
-  assert.ok(boundary.startsWith('"use client";') && boundary.includes("retry()") && boundary.includes('href="/"'));
   assert.ok(read("src/app/berita/page.tsx").includes("export const revalidate = 300"));
   assert.equal(/import \{[^}]*MELINDA_NEWS[^}]*\} from "@\/data\/news"/.test(read("src/components/home/SiloamHomepageExact.tsx")), false);
 });

@@ -132,7 +132,7 @@ export interface NewsFeedResponse {
 export async function readNewsFeed(
   request: (signal: AbortSignal) => Promise<NewsFeedResponse>,
   timeoutMs = 4000,
-): Promise<MelindaNewsItem[]> {
+): Promise<PublicNewsItem[]> {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const timeout = new Promise<never>((_resolve, reject) => {
@@ -147,7 +147,7 @@ export async function readNewsFeed(
     return response.json();
   };
   try {
-    return parsePublicNewsFeed(await Promise.race([body(), timeout])).map(toMelindaNewsItem);
+    return parsePublicNewsFeed(await Promise.race([body(), timeout]));
   } catch (cause) {
     throw new Error("news_feed_unavailable", { cause });
   } finally {
