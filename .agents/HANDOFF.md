@@ -3,6 +3,10 @@
 Last updated: 2026-11-30 (Claude Code, monorepo `main`, `projects/healthcare/melindasite`)
 
 ## Current state
+- **2026-11-30, Claude Code (consolidation plan, Task 1 up to gate G1)**: on `feat/siloam-website-rebuild` the folder is renamed to `projects/healthcare/melindasite` (commit `e13aa4a8`), and `package.json`, `project.contract.json`, `CLAUDE.md` and this file are ported from the untracked copy on `main`. Nothing is merged into `main`.
+  - Observed in worktree `siloam-rebuild-185c`: `install --frozen-lockfile` exit 0; `check` exit 0 (lint `68 files`, tests `7/7`, build `65` pages); `deploy:dry-run` exit 0. `diff -rq` between the branch folder and the untracked copy on `main` reports no difference (`node_modules`, `.next` and `docs/superpowers` excluded). The untracked copy is backed up at `D:\DEV\Monorepo.backup\melindasite-untracked-2026-11-30` (241 files).
+  - Merge rehearsal on a detached copy of `main` (`03e3406d`): the merge applies without conflict. Governance on `main` already fails at `check_topology` and `check_project_independence`, both caused by other capsules. The merge adds two failures that must be settled before it: `check_task_ownership` (needs a lease for `projects/healthcare/melindasite/` in worktree `main`; previewed as `TASK-20261130-MELINDASITE-MERGE`, not claimed) and `check_sensitive_changes` (R2; `AGENTS.md`, `package.json` and `pnpm-lock.yaml` are sensitive, and only Gaffer records the verification-integrity review against diff base `03e3406d`).
+  - The branch does not touch `projects/healthcare/README.md`. That file is leased to `TASK-20261110-SAFRS-GATE-REPAIR`, and changing it also requires a root handoff update, so the `melindasite` row is a follow-up.
 - **2026-11-30, Claude Code (read-only study plus `CLAUDE.md`)**: added `CLAUDE.md` (adapter that imports `AGENTS.md`). No source, data or test file changed.
   - This folder is a copy of `projects/healthcare/melinda` from worktree `siloam-rebuild-185c`; only `package.json` and `project.contract.json` differ (renamed to `melindasite`). On `main` the whole folder is untracked, so the committed history exists only on `feat/siloam-website-rebuild`.
   - Observed here: `node --test tests/*.test.mjs` PASS (`7/7`), `biome lint src scripts tests` PASS (`68 files`), `tsc --noEmit` PASS, each run directly. `node scripts/pnpm.mjs run <script>` FAILS with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY` because `node_modules` was copied; `build` and `deploy:dry-run` were not run in this folder.
@@ -35,8 +39,9 @@ Last updated: 2026-11-30 (Claude Code, monorepo `main`, `projects/healthcare/mel
 
 ## Next action
 - Gaffer decided on 2026-11-30: rename `melinda` to `melindasite` on the branch and merge once; refresh the stale documents; staff may publish public news from MelindaOS without Director approval per item; `melinda.co.id` (old site on Hostinger) moves to this site; the MelindaOS portal link goes in the top menu.
-- Two implementation plans are written and wait for Gaffer's review and choice of execution method. Nothing in them is implemented. Both are local only (`**/docs/superpowers/` is git-ignored at the monorepo root):
+- Gate G1 is open: Gaffer's approval to remove the untracked copy on `main` and merge `feat/siloam-website-rebuild`, after the verification-integrity review is recorded.
+- Gaffer chose inline execution for both plans. Only Task 1 of the first plan is in progress. Both plans are local only (`**/docs/superpowers/` is git-ignored at the monorepo root):
   - `docs/superpowers/plans/2026-11-30-melindasite-consolidation-and-launch.md` (this capsule, six tasks);
   - `projects/healthcare/melindaos/docs/superpowers/plans/2026-11-30-public-news-feed.md` (MelindaOS, six tasks).
 - Open questions for Gaffer, each tied to a gate in the plans: the roles that may publish news; whether the public routes `/informasi-siloam/artikel` and `/mysiloam` keep their names on `melinda.co.id`; repository name and visibility, and the Vercel team; the Director's name, which this site and MelindaOS spell differently.
-- Upon Gaffer's approval, commit cleanly on `feat/siloam-website-rebuild` and handle merge/review gates before integrating into `main`.
+- After the merge: Tasks 2 to 5 on `feat/melindasite-launch-prep`, then the MelindaOS public news plan.
