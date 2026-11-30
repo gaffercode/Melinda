@@ -18,8 +18,8 @@ Last updated: 2026-11-30 (Claude Code, branch `feat/melindasite-launch-prep`, wo
 - On this branch, variable unset: `check` exit 0 (lint `76 files`, `tsc` clean, tests `22/22`, build `67` pages); `deploy:dry-run` exit 0.
 - Production builds (`next build`, `next start`) with the variable set and a stand-in feed serving the test fixture:
   - Feed down, hanging, or answering an invalid 200: the homepage, `/berita` and item pages nobody had opened keep the last good feed and answer 200; a junk slug answers 404. A hanging feed costs at most about 4 s on the first render of such an item page.
-  - Item withdrawn: 310 s later the first request still shows it; from the second request `/berita` drops it and its page answers 404. When the two 300 s timers are out of step this can take one more window (about 10 minutes in all).
-  - Fresh build with the variable set and the feed down: exit 1 (`news_feed_unavailable`). Variable unset: exit 0.
+  - Item withdrawn: 310 s later the first request still shows it on `/`, `/berita` and its page; from the second request they drop it and its page answers 404. When the two 300 s timers are out of step this takes one more window. A page nobody opens keeps its old copy until its next visitor, so there is no immediate takedown.
+  - Fresh build with the variable set and the feed down: exit 1 (`news_feed_unavailable`, cause `ECONNREFUSED`), observed again after the cache change. Variable unset: exit 0.
 - Browser, dev server on port 4361, 1440 px and 390 px: the portal link shows in the top bar and in the drawer, opens in a new tab, no horizontal overflow.
 - Production build on port 4362: `/layanan-nipt` answers `307` to `/mcu/paket/skrining-genetik-m-nipt-hpv`; `/robots.txt` names `https://melinda.co.id/sitemap.xml`; the sitemap lists 62 URLs.
 
