@@ -84,7 +84,7 @@ const COE_SHOWCASE_SLIDES = [
     eyebrow: "Anestesi & KIC",
     title: "Anestesi ERACS & Perawatan Intensif",
     desc: "Pembiusan dosis terukur oleh dokter spesialis anestesi konsultan intensif agar nyeri lebih ringan dan minim mual.",
-    image: "/media/facilities/hospital-galeri-4.webp",
+    image: "/media/facilities/coe-anestesi-perawatan.webp",
     objectPosition: "50% 42%",
     href: "/pusat-unggulan/anestesi-perioperatif",
   },

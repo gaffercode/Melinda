@@ -77,7 +77,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     fastingRequired: true,
     durationEstimate: "60 – 90 Menit",
     testsCount: 6,
-    image: "/media/facilities/coe-mcu-penyakit-dalam-v2.webp",
+    image: "/media/facilities/mcu-maternal-safe-couple.webp",
     summary:
       "Cek kesehatan pasangan sebelum program hamil serta pendampingan ibu dengan riwayat darah tinggi, diabetes, anemia, atau tiroid.",
     includedItems: [
@@ -131,7 +131,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     fastingRequired: false,
     durationEstimate: "30 – 45 Menit",
     testsCount: 5,
-    image: "/media/facilities/program-nipt.webp",
+    image: "/media/facilities/mcu-skrining-m-nipt-hpv.webp",
     summary:
       "Deteksi dini risiko kelainan kromosom janin (Down, Edwards, Patau) cukup lewat sampel darah lengan ibu mulai usia hamil 10 minggu, aman tanpa menyentuh kantung ketuban.",
     includedItems: [
@@ -250,7 +250,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     fastingRequired: false,
     durationEstimate: "30 – 45 Menit",
     testsCount: 6,
-    image: "/media/facilities/tumbuh-kembang.webp",
+    image: "/media/facilities/mcu-imunisasi-anak-vaksin-hamil.webp",
     summary:
       "Imunisasi bayi dan anak lengkap sesuai jadwal IDAI, ditambah vaksin Tdap dan Influenza bagi ibu hamil untuk melindungi bayi sejak lahir.",
     includedItems: [
@@ -302,7 +302,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     fastingRequired: false,
     durationEstimate: "Kunjungan Terjadwal",
     testsCount: 4,
-    image: "/media/facilities/program-voyage.webp",
+    image: "/media/facilities/mcu-melinda-voyage-usg.webp",
     summary:
       "Program kunjungan dokter kandungan RSIA Melinda membawa alat USG portabel ke puskesmas dan komunitas agar ibu hamil di pelosok mendapat deteksi dini.",
     includedItems: [

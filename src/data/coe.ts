@@ -219,7 +219,7 @@ export const CENTERS_OF_EXCELLENCE: readonly CenterOfExcellence[] = [
     iconKey: "brain",
     accentBg: "#e6f5f6",
     accentText: "#067577",
-    heroImage: "/media/facilities/hospital-galeri-4.webp",
+    heroImage: "/media/facilities/coe-anestesi-perawatan.webp",
     subSpecialties: [
       "Pembiusan khusus operasi sesar metode ERACS",
       "Pengendalian nyeri setelah operasi",
