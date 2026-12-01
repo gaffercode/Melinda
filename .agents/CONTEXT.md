@@ -1,6 +1,6 @@
 # CONTEXT — `healthcare/melindasite`
 
-- **Owner**: Gaffer (`dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD`)
+- **Owner**: Gaffer (`dr. Ferdi Iskandar, S.H., M.Kn`)
 - **Domain**: `healthcare`
 - **Institution**: RSIA Melinda DHAI Kediri (`PT. Adianda Melinda Putri Iskandar`, Jl. Balowerti II No. 59 Kota Kediri)
 - **Stack**: Next.js 16.3.8 (App Router), React 19, TypeScript 5.9, Tailwind CSS 4, Biome 2.5, Node 24

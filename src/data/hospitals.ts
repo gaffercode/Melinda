@@ -101,23 +101,28 @@ export const HOSPITAL_INFO = {
     "Memberikan kontribusi nyata terhadap peningkatan derajat kesehatan ibu dan anak melalui pelayanan, edukasi, dan pemberdayaan masyarakat.",
   ],
   director: {
-    name: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
+    name: "dr. Ferdi Iskandar, S.H., M.Kn",
     role: "Direktur Utama RSIA Melinda DHAI Kediri",
     tenure: "2020–sekarang",
     photo: "/media/brand/director-ferdi.webp",
     deskPhoto: "/media/brand/director-ferdi-desk.webp",
     signature: "/media/brand/director-signature.webp",
+    // Sambutan Direktur supplied by Gaffer on 2026-12-01, verbatim. `quote` is its first sentence after the greeting.
     welcomeGreeting: "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
-    quote:
-      "Sejak 2001, RSIA Melinda DHAI Kediri melayani ibu, bayi baru lahir, dan keluarga. Tim kami mengutamakan keselamatan dan kenyamanan pasien, dengan dukungan fasilitas kesehatan dan teknologi digital.",
+    quote: "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
     welcomeParagraphs: [
       "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
-      "Sejak 2001, RSIA Melinda DHAI Kediri melayani ibu, bayi baru lahir, dan keluarga. Tim kami mengutamakan keselamatan dan kenyamanan pasien, dengan dukungan fasilitas kesehatan dan teknologi digital.",
-      "Pelayanan kami didukung oleh staf, dokter, perawat, bidan, dan tenaga pendukung medis di RSIA Melinda DHAI Kediri. Saya berterima kasih kepada seluruh tim atas dedikasinya dalam merawat setiap pasien dan mendampingi keluarga.",
-      "Di situs ini, Anda dapat melihat layanan medis, memeriksa jadwal dokter, mengenal program kesehatan, dan mengajukan pendaftaran.",
-      "Terima kasih telah mempercayakan RSIA Melinda DHAI Kediri sebagai mitra kesehatan keluarga Anda.",
+      "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya. Perjalanan ini tentu tidak terlepas dari kepercayaan masyarakat, dukungan berbagai pihak, serta kerja keras seluruh keluarga besar Melinda.",
+      "Kami menyadari bahwa masih banyak hal yang perlu terus dipelajari dan diperbaiki. Karena itu, kami berkomitmen untuk senantiasa mengembangkan pelayanan yang profesional, mengutamakan keselamatan pasien, serta memberikan perhatian dan kepedulian kepada setiap orang yang mempercayakan kesehatannya kepada kami.",
+      "Bagi kami, rumah sakit bukan hanya tempat untuk mendapatkan pelayanan medis. Lebih dari itu, rumah sakit adalah tempat di mana kepercayaan dititipkan, harapan dijaga, dan keluarga membutuhkan kehadiran serta dukungan.",
+      "Saya menyampaikan penghargaan dan terima kasih yang tulus kepada seluruh keluarga besar RSIA Melinda DHAI Kediri, para dokter, perawat, bidan, tenaga kesehatan, dan seluruh staf atas dedikasi, kerja keras, serta kebersamaan dalam menjalankan tanggung jawab pelayanan. Setiap peran, sekecil apa pun, memiliki arti dalam perjalanan dan perkembangan rumah sakit ini.",
+      "Kami juga mengucapkan terima kasih kepada masyarakat, mitra, dan seluruh keluarga pasien yang telah memberikan kepercayaan kepada RSIA Melinda DHAI Kediri. Kepercayaan tersebut merupakan amanah yang akan terus kami jaga dan menjadi dorongan bagi kami untuk berbenah serta memberikan pelayanan yang lebih baik.",
+      "Melalui situs ini, kami berharap masyarakat dapat memperoleh informasi mengenai layanan kesehatan, jadwal dokter, program kesehatan, serta berbagai kemudahan akses pelayanan RSIA Melinda DHAI Kediri.",
+      "Kami percaya bahwa perjalanan untuk menjadi lebih baik tidak pernah selesai. Dengan semangat kebersamaan, kerendahan hati, dan komitmen untuk terus belajar, kami berharap dapat memberikan manfaat yang semakin luas bagi kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
     ],
-    welcomeSignoff: "Salam sehat,",
+    welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri.",
+    welcomeSignoff: "Salam hormat,",
+    welcomeSignatureTitle: "Direktur RSIA Melinda DHAI Kediri",
   },
   bedSummary: {
     totalBeds: 42,
@@ -403,14 +408,14 @@ export const MELINDA_STORY = {
   title: "The Story of Melinda",
   subtitle: "Sebuah Perjalanan, Sebuah Keluarga, Sebuah Pengabdian",
   scope: "Sejarah dan Perkembangan Rumah Sakit Ibu dan Anak (RSIA) Melinda Kediri",
-  // Directors in order (Gaffer, 2026-12-01). dr. Wahyu's name follows the doctor roster spelling.
+  // Directors in order (Gaffer, 2026-12-01), names as Gaffer wrote them.
   leaders: [
     { period: "2001–2005", name: "dr. H. Achmad Iskandar Nawawie SPOG" },
     { period: "2005–2008", name: "dr. Ava Adenia Rahmi" },
     { period: "2008–2016", name: "dr. H. Achmad Iskandar Nawawie SPOG" },
-    { period: "2016–2018", name: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD" },
-    { period: "2018–2020", name: "dr. Dedi Wahyu Indrawijaya" },
-    { period: "2020–sekarang", name: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD" },
+    { period: "2016–2018", name: "dr. Ferdi Iskandar, S.H., M.Kn" },
+    { period: "2018–2020", name: "dr. Dedi Wahyu Indrawijaya MH" },
+    { period: "2020–sekarang", name: "dr. Ferdi Iskandar, S.H., M.Kn" },
   ],
   prolog: {
     period: "Prolog",
@@ -656,7 +661,7 @@ export const SERVICE_PROMISE = {
 
 export const LEADERSHIP_TEAM: readonly LeadershipMember[] = [
   {
-    name: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
+    name: "dr. Ferdi Iskandar, S.H., M.Kn",
     title: "Direktur Utama RSIA Melinda DHAI Kediri",
     group: "Direksi",
     quote:

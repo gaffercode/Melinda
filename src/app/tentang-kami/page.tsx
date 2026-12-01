@@ -144,15 +144,15 @@ export default function TentangKamiPage() {
             {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className="melinda-eyebrow">Dari pimpinan</p>
-              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur Utama</h2>
+              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur</h2>
               <div className={`mt-6 ${styles.signatory}`}>
                 <div className={styles.portraitFrame}>
                   <img
                     src={HOSPITAL_INFO.director.photo}
                     alt={HOSPITAL_INFO.director.name}
                     width={640}
-                    height={800}
-                    className="aspect-[4/5] w-full object-cover object-top"
+                    height={640}
+                    className="aspect-square w-full object-cover object-top"
                   />
                 </div>
                 <div>
@@ -164,6 +164,7 @@ export default function TentangKamiPage() {
                 {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (
                   <p key={paragraph} className="melinda-body">{paragraph}</p>
                 ))}
+                <p className="melinda-body font-medium text-[var(--text-title)]">{HOSPITAL_INFO.director.welcomeClosing}</p>
               </div>
               <div className="mt-6 border-t border-[var(--swiss-line)] pt-6">
                 <p className="melinda-body text-[var(--text-title)]">{HOSPITAL_INFO.director.welcomeSignoff}</p>
@@ -175,7 +176,7 @@ export default function TentangKamiPage() {
                   className="mt-3 h-12 w-auto object-contain"
                 />
                 <p className="melinda-h3 mt-2">{HOSPITAL_INFO.director.name}</p>
-                <p className="melinda-caption">{HOSPITAL_INFO.skMenkumham}</p>
+                <p className="melinda-caption">{HOSPITAL_INFO.director.welcomeSignatureTitle}</p>
               </div>
             </section>
 

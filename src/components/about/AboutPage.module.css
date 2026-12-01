@@ -174,16 +174,6 @@
   }
 }
 
-/* Sejarah runs far longer than the letter; the letter stays in view beside it where the screen is tall enough
-   to show it whole (704 px of content + the 150 px header). */
-@media (min-width: 1024px) and (min-height: 56rem) {
-  .pairCol:first-child {
-    position: sticky;
-    top: calc(var(--site-header-height, 150px) + 1.5rem);
-    align-self: start;
-  }
-}
-
 @media (max-width: 1023px) {
   .pairCol + .pairCol {
     padding-top: 2rem;

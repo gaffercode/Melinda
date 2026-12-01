@@ -779,7 +779,7 @@ export function SiloamHomepageExact({
 
             <p className="melinda-body mt-4 text-white/90">{HOSPITAL_INFO.director.quote}</p>
             <p className="melinda-body mt-2.5 text-white/85">
-              {HOSPITAL_INFO.director.welcomeParagraphs[4]}
+              {HOSPITAL_INFO.director.welcomeClosing}
             </p>
 
             <div className="mt-5 flex flex-col items-start gap-2.5 text-[13px] font-[500] text-white">
@@ -1465,6 +1465,7 @@ export function SiloamHomepageExact({
                 {paragraph}
               </p>
             ))}
+            <p className="font-[520] text-[#0f172a]">{HOSPITAL_INFO.director.welcomeClosing}</p>
           </div>
           <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#e5f1f2] pt-4">
             <div>
@@ -1477,7 +1478,7 @@ export function SiloamHomepageExact({
               <p className="mt-1 text-[12.5px] font-[520] text-[#067577]">
                 {HOSPITAL_INFO.director.name}
               </p>
-              <p className="melinda-meta">{HOSPITAL_INFO.director.role}</p>
+              <p className="melinda-meta">{HOSPITAL_INFO.director.welcomeSignatureTitle}</p>
             </div>
             <Link
               href="/tentang-kami#sambutan"

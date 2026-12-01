@@ -77,6 +77,9 @@ test("/tentang-kami sets its type only through the site's .melinda-* classes", (
   const page = read("src/app/tentang-kami/page.tsx");
   assert.match(page, /<h1 id="tentang-judul" className="melinda-h1 mt-2">/);
   // Gaffer, 2026-12-01: hero copy.
+  for (const file of ["src/data/hospitals.ts", "src/data/articles.ts"]) {
+    assert.doesNotMatch(read(file), /melayani ibu, bayi baru lahir, dan keluarga/, `${file}: the welcome says "ibu, anak, dan keluarga"`);
+  }
   assert.match(page, />Tentang \{HOSPITAL_INFO\.brandName\}</);
   assert.match(page, /Melayani ibu, anak, dan keluarga sejak 2001\./);
   for (const id of ["sambutan-judul", "sejarah-judul", "perjalanan-judul", "visi-judul", "filosofi-judul", "janji-judul", "manajemen-judul", "kunjungan-judul"]) {
@@ -96,9 +99,9 @@ test("Sejarah tells The Story of Melinda: prolog, six chapters, epilog and both 
     "2001–2005 dr. H. Achmad Iskandar Nawawie SPOG",
     "2005–2008 dr. Ava Adenia Rahmi",
     "2008–2016 dr. H. Achmad Iskandar Nawawie SPOG",
-    "2016–2018 dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
-    "2018–2020 dr. Dedi Wahyu Indrawijaya",
-    "2020–sekarang dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
+    "2016–2018 dr. Ferdi Iskandar, S.H., M.Kn",
+    "2018–2020 dr. Dedi Wahyu Indrawijaya MH",
+    "2020–sekarang dr. Ferdi Iskandar, S.H., M.Kn",
   ]);
   assert.match(story, /title: "Semua Berawal dari Sebuah Harapan"/);
   assert.match(story, /motto: "Growing Together, Caring as a Family\."/);
@@ -159,4 +162,20 @@ test("Perjalanan manajemen starts with the yayasan in 2001 and the PT from 1 Jun
   assert.ok(yayasan > 0 && pt > yayasan, "yayasan first, then the PT");
   assert.match(page, /title: "Menjadi Perseroan Terbatas"/);
   assert.doesNotMatch(page, /Pendirian Badan Hukum/, "the PT was not the 2001 founding body");
+});
+
+// Gaffer, 2026-12-01: "sambutan saya", the Director's welcome, verbatim on every surface that shows it.
+test("the Director's welcome is Gaffer's text: greeting, seven paragraphs, closing, Salam hormat", () => {
+  const data = read("src/data/hospitals.ts");
+  const start = data.indexOf("    welcomeParagraphs: [");
+  const paragraphs = data.slice(start, data.indexOf("    ],", start)).match(/^ {6}"/gm) ?? [];
+  assert.equal(paragraphs.length, 8, "greeting plus seven paragraphs");
+  assert.match(data, /"Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya\. Perjalanan ini/);
+  assert.match(data, /welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri\."/);
+  assert.match(data, /welcomeSignoff: "Salam hormat,"/);
+  assert.match(data, /welcomeSignatureTitle: "Direktur RSIA Melinda DHAI Kediri"/);
+  for (const file of ["src/app/tentang-kami/page.tsx", "src/app/cerita-pasien/page.tsx", "src/components/home/SiloamHomepageExact.tsx"]) {
+    assert.match(read(file), /director\.welcomeClosing/, `${file} shows the closing line`);
+  }
+  assert.doesNotMatch(read("src/components/home/SiloamHomepageExact.tsx"), /welcomeParagraphs\[\d\]/, "no paragraph picked by position");
 });

@@ -24,7 +24,7 @@ test("RSIA Melinda DHAI official institutional identity & 12 AdMedika partners a
 
   assert.ok(hospitalsTs.includes("RSIA Melinda DHAI Kediri"));
   assert.ok(hospitalsTs.includes("PT. Adianda Melinda Putri Iskandar"));
-  assert.ok(hospitalsTs.includes("dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD"));
+  assert.ok(hospitalsTs.includes("dr. Ferdi Iskandar, S.H., M.Kn"));
   assert.ok(hospitalsTs.includes("+62 811-3650-101"));
   assert.ok(hospitalsTs.includes("0354-691016"));
   assert.ok(hospitalsTs.includes("Jl. Balowerti II No. 59, Kota Kediri"));
