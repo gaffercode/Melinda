@@ -1,8 +1,15 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-01 (Claude Code, `main`, DNS cut over to Vercel; `melinda.co.id` live on Vercel)
+Last updated: 2026-12-01 (Claude Code, `feat/melindasite-brand-palette`, palette/links/fade branch awaiting review)
 
 ## Current state
+- **2026-12-01, brand palette, partner links, page fade (branch `feat/melindasite-brand-palette`, NOT merged, NOT deployed).**
+  - Worktree `D:\DEV\Monorepo.worktrees\melindasite-brand-palette`, from `cf339363`; lease `TASK-20261201-MELINDASITE-BRAND-PALETTE` (R1). Three commits, so each can be dropped alone: `541c3de2` partner logos link to `dhp.or.id`, `bpjs-kesehatan.go.id`, `satusehat.kemkes.go.id`, `www.medify.id`, `persijatim.id` (new tab, all answered 200); `8c86fe06` page fade (`src/app/template.tsx` + `page-fade-*` in `globals.css`, see `docs/ui-motion-and-visual-decisions.md`); `6b5c381e` palette (mapping and contrast in `.agents/DECISIONS.md`).
+  - Tests changed with the implementation (integrity review needed before merge): `tests/siloam-portal.test.mjs` now pins `#078d8f` and `#f97316` in `AGENTS.md`.
+  - Verified in the worktree: lint exit 0 (96 files), typecheck exit 0, tests 22/22, build exit 0 (66 static pages), `deploy:dry-run` exit 0; zero old-family hex or rgba values left in `src`. Dev server: a route change runs `page-fade` on the old page (240 ms) then the new page (320 ms after a 240 ms delay); `?tab=` and back/forward do not fade. Before/after screenshots (home, tentang-kami, cari-dokter at 1440 and 390 px): `docs/superpowers/palette-shots/` in the main checkout (git-ignored).
+  - `next dev` appends a `nextjs-agent-rules` block to `AGENTS.md`; it was reverted, not committed.
+  - Not changed: `README.md` still names `#0b646b` in a badge (another party's uncommitted rewrite is in the main checkout); `docs/ui-audit.md` is a dated audit and keeps the old values.
+  - Next, each on Gaffer's word: merge into `main`, split, push and PR to `gaffercode/Melinda`, production deploy.
 - **2026-12-01, cutover (G5) DONE: `melinda.co.id` serves the Vercel site (supersedes the bullets below where they differ).**
   - Gaffer's "Silahkan pindah domain". Hostinger API, zone `melinda.co.id`: the first attempt (add the apex `A` records while the `ALIAS` stays, then delete the `ALIAS`) was refused with 422 `DNS:4005` ("ALIAS must not be used with A on the same name"), although `dns_records_validate` had accepted the same set; the zone was read back unchanged. Then in one chained call at about 10:08Z: `dns_records_delete` apex `ALIAS`, `dns_records_update` (`overwrite: true`) apex `A` `216.150.1.1` + `216.150.16.1` and `www` `CNAME` `f16d5c764cc1ab92.vercel-dns-016.com.`, both TTL 300. The apex had no `A` answer for about a second between the two calls.
   - Zone read back right after and again at 10:11Z: only those two record sets changed; MX `mx1`/`mx2.hostinger.com`, the four DKIM records, `simrs` `36.92.175.183`, `cdds`, `api.cdds`, `staff`, `h1`–`h3`, `autodiscover`, `autoconfig` and the `openai-business-claim` TXT are identical to the snapshot.
