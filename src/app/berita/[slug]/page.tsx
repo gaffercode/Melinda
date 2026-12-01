@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton } from "@/components/easyui";
+import { MELINDAOS_NEWS_SLUG } from "@/data/news";
 import { getNews, getNewsBySlug } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { MelindaArchitecture } from "./MelindaArchitecture";
 
 export const revalidate = 300;
 
@@ -38,18 +40,26 @@ export default async function BeritaDetailPage({
 
       <div className="siloam-container mt-4 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <article className="lg:col-span-8">
-          <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
-            <img
-              src={news.image}
-              alt={news.title}
-              style={{ objectPosition: news.objectPosition ?? "50% 35%" }}
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </div>
+          <figure>
+            <div className={`overflow-hidden rounded-xl ${news.imageFit ? "bg-white" : "bg-[#eef7f7]"}`}>
+              <img
+                src={news.image}
+                alt={news.imageAlt ?? news.title}
+                style={{
+                  objectFit: news.imageFit ?? "cover",
+                  objectPosition: news.objectPosition ?? (news.imageFit ? "center" : "50% 35%"),
+                }}
+                className="aspect-[16/9] w-full"
+              />
+            </div>
+            {news.imageCaption ? (
+              <figcaption className="melinda-caption mt-2">{news.imageCaption}</figcaption>
+            ) : null}
+          </figure>
 
           {news.highlights.length > 0 ? (
             <div className="mt-8 border-y border-[#e2efef] py-6">
-              <p className="melinda-eyebrow text-[#ee6225]">Sorotan Utama</p>
+              <p className="melinda-eyebrow text-[var(--text-accent)]">Sorotan Utama</p>
               <ul className="melinda-body mt-3.5 space-y-2.5">
                 {news.highlights.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
@@ -61,17 +71,28 @@ export default async function BeritaDetailPage({
             </div>
           ) : null}
 
-          <div className="melinda-lead mt-8 space-y-5">
+          <div className="melinda-body mt-8 space-y-5">
             {news.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
 
+          {slug === MELINDAOS_NEWS_SLUG ? <MelindaArchitecture /> : null}
+
+          {news.sections?.map((section) => (
+            <section key={section.heading} className="mt-8">
+              <h2 className="melinda-h2">{section.heading}</h2>
+              <div className="melinda-body mt-3 space-y-4">
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </section>
+          ))}
+
           {news.primaryCtaHref && news.primaryCtaLabel ? (
             <div className="mt-10 border-t border-[#e5f1f2] pt-6">
               <MagneticButton
                 href={news.primaryCtaHref}
-                className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+                className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
               >
                 <span>{news.primaryCtaLabel}</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
@@ -86,7 +107,7 @@ export default async function BeritaDetailPage({
             <div className="mt-4 divide-y divide-[#edf4f5]">
               {otherNews.map((item) => (
                 <Link key={item.slug} href={`/berita/${item.slug}`} className="group block py-4 first:pt-0">
-                  <span className="melinda-eyebrow text-[#ee6225]">{item.badge}</span>
+                  <span className="melinda-eyebrow text-[var(--text-accent)]">{item.badge}</span>
                   <h3 className="melinda-h3 mt-1 transition-colors group-hover:text-[#0e7c86]">
                     {item.title}
                   </h3>
@@ -96,14 +117,14 @@ export default async function BeritaDetailPage({
           </div>
 
           <div className="border-t border-[#ee6225] bg-[#fffaf7] p-6">
-            <p className="melinda-eyebrow text-[#d95218]">Jejaring Bidan &amp; Faskes</p>
+            <p className="melinda-eyebrow text-[var(--text-accent)]">Jejaring Bidan &amp; Faskes</p>
             <h3 className="melinda-h3 mt-1.5">Rujukan Cepat 1 Halaman Tanpa Login</h3>
             <p className="melinda-caption mt-2">
               Kirim kabar awal langsung ke tim IGD, Kamar Bersalin, dan NICU 24 jam.
             </p>
             <Link
               href="/rujukan-cepat"
-              className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#ee6225] hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[var(--text-accent)] hover:underline"
             >
               <span>Buka Rujukan Cepat</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

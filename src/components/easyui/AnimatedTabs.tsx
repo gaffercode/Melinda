@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 export interface AnimatedTabItem {
   id: string;
@@ -50,19 +50,22 @@ export function AnimatedTabs({
     const listEl = listRef.current;
     const activeEl = btnRefs.current[currentId];
     if (!listEl || !activeEl) return;
-    setIndicator({
-      left: activeEl.offsetLeft,
-      width: activeEl.offsetWidth,
-      ready: true,
-    });
+    const left = activeEl.offsetLeft;
+    const width = activeEl.offsetWidth;
+    setIndicator((previous) => previous.ready && previous.left === left && previous.width === width
+      ? previous
+      : { left, width, ready: true });
   }, [currentId]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     syncIndicator();
     const listEl = listRef.current;
     if (!listEl || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => syncIndicator());
     ro.observe(listEl);
+    for (const button of Object.values(btnRefs.current)) {
+      if (button) ro.observe(button);
+    }
     window.addEventListener("resize", syncIndicator);
     return () => {
       ro.disconnect();
@@ -83,7 +86,14 @@ export function AnimatedTabs({
     const nextTab = tabs[nextIdx];
     if (nextTab) {
       selectTab(nextTab.id);
-      btnRefs.current[nextTab.id]?.focus();
+      const next = btnRefs.current[nextTab.id];
+      const list = listRef.current;
+      if (!next || !list) return;
+      next.focus({ preventScroll: true });
+      const left = next.offsetLeft;
+      const right = left + next.offsetWidth;
+      if (left < list.scrollLeft) list.scrollLeft = left;
+      else if (right > list.scrollLeft + list.clientWidth) list.scrollLeft = right - list.clientWidth;
     }
   };
 
@@ -95,7 +105,8 @@ export function AnimatedTabs({
         ref={listRef}
         role="tablist"
         aria-label={ariaLabel}
-        className={`relative flex flex-nowrap items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        data-indicator-ready={indicator.ready}
+        className={`motion-tab-track relative flex flex-nowrap items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           variant === "underline"
             ? "gap-x-5 border-b border-[#e5f1f2]"
             : variant === "swiss"
@@ -111,7 +122,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#0b646b] transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#0b646b] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           ) : variant === "swiss" ? (
             <span
@@ -120,7 +131,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#ee6225] transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#ee6225] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           ) : (
             <span
@@ -129,7 +140,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#0b646b] transition-[transform,width] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#0b646b] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           )
         ) : null}
@@ -144,6 +155,7 @@ export function AnimatedTabs({
               }}
               type="button"
               role="tab"
+              data-pill={variant === "pill" ? "" : undefined}
               aria-selected={isSelected}
               tabIndex={isSelected ? 0 : -1}
               onClick={() => selectTab(tab.id)}
@@ -172,7 +184,7 @@ export function AnimatedTabs({
               {tab.badge !== undefined ? (
                 <span
                   className={`ml-1.5 text-[11px] tabular-nums ${
-                    variant === "pill" && isSelected ? "text-white/75" : "text-[#94a3b8]"
+                    variant === "pill" && isSelected ? "text-white/75" : "text-[var(--text-muted)]"
                   }`}
                 >
                   {tab.badge}

@@ -6,15 +6,15 @@ import { SpotlightCard } from "@/components/easyui";
 import type { McuPackage } from "@/data/mcu";
 import { usePortal } from "@/components/layout/PortalProvider";
 
-export function McuPackageCard({ pkg }: { pkg: McuPackage }) {
+export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage; motionOnEntry?: boolean }) {
   const { openMcuBooking } = usePortal();
 
   return (
-    <SpotlightCard className="border-t border-[#ddeceb] bg-white transition-colors">
+    <SpotlightCard className={`${motionOnEntry ? "motion-item-enter" : ""} border-t border-[#ddeceb] bg-white transition-colors`}>
       <article className="group relative flex h-full flex-col justify-between pt-4 pb-3">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#0b646b] to-[#ee6225] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#0b646b] to-[#ee6225] opacity-0 transition-opacity group-hover:opacity-100"
         />
 
         <div>
@@ -26,7 +26,7 @@ export function McuPackageCard({ pkg }: { pkg: McuPackage }) {
               src={pkg.image}
               alt={pkg.title}
               loading="lazy"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="aspect-[16/10] w-full object-cover"
             />
           </Link>
 
@@ -36,7 +36,7 @@ export function McuPackageCard({ pkg }: { pkg: McuPackage }) {
                 {pkg.category}
               </span>
               {pkg.badge ? (
-                <span className="shrink-0 font-[480] text-[#d95218]">{pkg.badge}</span>
+                <span className="shrink-0 font-[480] text-[var(--text-accent)]">{pkg.badge}</span>
               ) : null}
             </div>
 
@@ -52,7 +52,7 @@ export function McuPackageCard({ pkg }: { pkg: McuPackage }) {
             <p className="melinda-caption mt-1.5 line-clamp-2">{pkg.summary}</p>
 
             <p className="melinda-meta mt-3">
-              {pkg.testsCount} cakupan · {pkg.durationEstimate}
+              {pkg.isInformational ? `${pkg.testsCount} misi` : `${pkg.testsCount} cakupan · ${pkg.durationEstimate}`}
             </p>
           </div>
         </div>
@@ -74,17 +74,19 @@ export function McuPackageCard({ pkg }: { pkg: McuPackage }) {
             >
               <span>Detail</span>
               <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5"
                 strokeWidth={1.6}
               />
             </Link>
-            <button
-              type="button"
-              onClick={() => openMcuBooking(pkg.slug)}
-              className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-[#ee6225] px-3.5 text-[12px] font-[500] text-white transition-colors hover:bg-[#d95218]"
-            >
-              Reservasi
-            </button>
+            {!pkg.isInformational ? (
+              <button
+                type="button"
+                onClick={() => openMcuBooking(pkg.slug)}
+                className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-[var(--text-accent)] px-3.5 text-[12px] font-[500] text-white transition-colors hover:bg-[var(--accent-hover)]"
+              >
+                Reservasi
+              </button>
+            ) : null}
           </div>
         </div>
       </article>

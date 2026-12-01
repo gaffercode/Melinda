@@ -81,7 +81,7 @@ export function HospitalDirectoryClient({
                     src={hosp.image}
                     alt={hosp.name}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </Link>
 
@@ -105,7 +105,7 @@ export function HospitalDirectoryClient({
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#edf4f5] pt-4 text-[12.5px]">
                 <span className="text-[#64748b]">
-                  IGD <span className="font-[520] text-[#d95218]">{hosp.emergencyPhone}</span> ·{" "}
+                  IGD <span className="font-[520] text-[var(--text-accent)]">{hosp.emergencyPhone}</span> ·{" "}
                   {hosp.bedsCount} Unit/Bed
                 </span>
                 <div className="flex items-center gap-5">
@@ -117,7 +117,7 @@ export function HospitalDirectoryClient({
                   </Link>
                   <Link
                     href={`/rumah-sakit/${hosp.slug}`}
-                    className="inline-flex items-center gap-1 font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+                    className="inline-flex items-center gap-1 font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
                   >
                     <span>Detail &amp; Kamar</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -152,7 +152,7 @@ export function HospitalDirectoryClient({
                     src={room.photo}
                     alt={room.name}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="mt-3.5">
@@ -193,7 +193,8 @@ export function HospitalDirectoryClient({
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  style={img.objectPosition ? { objectPosition: img.objectPosition } : undefined}
+                  className="aspect-[16/10] w-full object-cover"
                 />
               </div>
               <figcaption className="melinda-caption mt-2.5 font-[460] text-[#11393e]">

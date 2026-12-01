@@ -44,7 +44,7 @@ export default function BpjsAndInsurancePage() {
           <MagneticButton
             href={waLoaUrl}
             external
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#ee6225] px-4 text-[12.5px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-4 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
           >
             <span>Cek Polis via WA</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -61,12 +61,12 @@ export default function BpjsAndInsurancePage() {
                 key={name}
                 title={name}
                 style={{ animationDelay: `${60 + idx * 60}ms` }}
-                className="melinda-partner-reveal is-visible inline-flex items-center"
+                className="inline-flex items-center"
               >
                 <Logo className={bpjsClass} />
               </div>
             ))}
-            <span className="text-[12.5px] font-[520] text-[#ee6225]">
+            <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
               +159 Asuransi Swasta &amp; Korporasi Lainnya
             </span>
           </div>
@@ -83,7 +83,7 @@ export default function BpjsAndInsurancePage() {
                   key={step.num}
                   className="melinda-body flex items-start gap-3.5 border-t border-[#edf4f5] pt-4"
                 >
-                  <span className="mt-0.5 text-[11.5px] font-[540] tabular-nums text-[#ee6225]">
+                  <span className="mt-0.5 text-[11.5px] font-[540] tabular-nums text-[var(--text-accent)]">
                     {step.num}
                   </span>
                   <span>{step.text}</span>

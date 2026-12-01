@@ -95,14 +95,14 @@ export function MorphingIcon({
   return (
     <span className={`relative inline-flex items-center justify-center ${className}`} aria-hidden="true">
       <span
-        className={`absolute inset-0 inline-flex items-center justify-center transition-all duration-200 ease-out ${
+        className={`absolute inset-0 inline-flex items-center justify-center transition-[opacity,scale,rotate] duration-(--motion-standard) ease-(--motion-ease) ${
           active ? "scale-75 rotate-45 opacity-0" : "scale-100 rotate-0 opacity-100"
         }`}
       >
         {fromNode ?? (from ? <MinimalGlyph name={from} className={className} /> : null)}
       </span>
       <span
-        className={`absolute inset-0 inline-flex items-center justify-center transition-all duration-200 ease-out ${
+        className={`absolute inset-0 inline-flex items-center justify-center transition-[opacity,scale,rotate] duration-(--motion-standard) ease-(--motion-ease) ${
           active ? "scale-100 rotate-0 opacity-100" : "scale-75 -rotate-45 opacity-0"
         }`}
       >

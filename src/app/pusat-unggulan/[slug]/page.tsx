@@ -5,6 +5,7 @@ import { Breadcrumb, MagneticButton } from "@/components/easyui";
 import { CENTERS_OF_EXCELLENCE, getCoeBySlug } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
+import { OximeterFigure } from "@/components/hospital/OximeterFigure";
 
 export function generateStaticParams() {
   return CENTERS_OF_EXCELLENCE.map((c) => ({ slug: c.slug }));
@@ -59,7 +60,7 @@ export default async function CoeDetailPage({
                 >
                   <span
                     className={`block text-[10px] font-[540] tabular-nums tracking-[0.12em] ${
-                      isCurrent ? "text-[#ffb088]" : "text-[#0e7c86]"
+                      isCurrent ? "text-[var(--text-accent-on-dark)]" : "text-[#0e7c86]"
                     }`}
                   >
                     {String(idx + 1).padStart(2, "0")}
@@ -78,7 +79,7 @@ export default async function CoeDetailPage({
               <div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-[#dbe9eb] pb-4">
                   <p className="melinda-eyebrow">{coe.nameEn}</p>
-                  <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[#ee6225] sm:text-[34px]">
+                  <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[var(--text-accent)] sm:text-[34px]">
                     {unitNum}
                   </span>
                 </div>
@@ -91,7 +92,7 @@ export default async function CoeDetailPage({
                 <p className="melinda-caption font-[480] text-[#0b646b]">{coe.statsLabel}</p>
                 <MagneticButton
                   href={`/cari-dokter?coe=${coe.slug}`}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   <span>Lihat Jadwal Dokter</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -125,14 +126,14 @@ export default async function CoeDetailPage({
               >
                 <div className="flex items-baseline justify-between border-b border-[#dbe9eb] pb-3.5">
                   <h2 className="melinda-h3">{col.title}</h2>
-                  <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[#ee6225]">
+                  <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                     {unitNum}.{col.num}
                   </span>
                 </div>
                 <ul className="mt-4 divide-y divide-[#edf5f6] text-[13.5px] leading-[1.65] text-[#525c73]">
                   {col.items.map((item, idx) => (
                     <li key={item} className="flex items-baseline gap-3 py-2.5 first:pt-0 last:pb-0">
-                      <span className="shrink-0 text-[10.5px] font-[500] tabular-nums text-[#94a3b8]">
+                      <span className="shrink-0 text-[10.5px] font-[500] tabular-nums text-[var(--text-muted)]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span>{item}</span>
@@ -144,6 +145,8 @@ export default async function CoeDetailPage({
           </div>
         </section>
 
+        {coe.slug === "anak-perinatologi" ? <OximeterFigure /> : null}
+
         {/* Clinicians Roster */}
         <section>
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#dbe9eb] pt-6">
@@ -153,7 +156,7 @@ export default async function CoeDetailPage({
             </div>
             <Link
               href={`/cari-dokter?coe=${coe.slug}`}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] hover:text-[#ee6225]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] hover:text-[var(--text-accent)]"
             >
               <span>Semua Jadwal Dokter</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

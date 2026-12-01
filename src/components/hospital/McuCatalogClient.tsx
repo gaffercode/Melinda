@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatedTabs, ExpandableSearch } from "@/components/easyui";
+import { Alert } from "@/components/easeui/Alert";
 import { MCU_CATEGORIES, MCU_PACKAGES } from "@/data/mcu";
 import { McuPackageCard } from "./McuPackageCard";
 
@@ -17,6 +18,7 @@ export function McuCatalogClient({
     : MCU_CATEGORIES[0];
   const [category, setCategory] = useState(validCat);
   const [query, setQuery] = useState(initialQuery);
+  const hasFilters = category !== MCU_CATEGORIES[0] || Boolean(query.trim());
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -50,16 +52,26 @@ export function McuCatalogClient({
           className="w-full sm:max-w-xs"
         />
 
-        <p className="melinda-caption">
+        <p className="melinda-caption" aria-live="polite">
           Menampilkan <span className="font-[520] text-[#0b646b]">{filtered.length}</span> Program
           &amp; Layanan Kesehatan
         </p>
       </div>
 
-      <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {filtered.map((pkg) => (
-          <McuPackageCard key={pkg.slug} pkg={pkg} />
-        ))}
+      <div className={hasFilters ? "motion-filter-results" : undefined}>
+        {filtered.length ? (
+          <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {filtered.map((pkg) => <McuPackageCard key={pkg.slug} pkg={pkg} motionOnEntry={hasFilters} />)}
+          </div>
+        ) : (
+          <Alert title="Paket tidak ditemukan">
+            Coba kata kunci lain atau{" "}
+            <button type="button" className="patient-inline-action" onClick={() => {
+              setQuery("");
+              setCategory(MCU_CATEGORIES[0]);
+            }}>tampilkan semua paket</button>.
+          </Alert>
+        )}
       </div>
     </div>
   );

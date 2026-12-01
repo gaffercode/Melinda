@@ -1,109 +1,163 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { HEALTH_ARTICLES, getArticleBySlug } from "@/data/articles";
-import { getDoctorBySlug } from "@/data/doctors";
-import { DoctorCard } from "@/components/hospital/DoctorCard";
+import { ArticleProgress } from "@/components/easeui/ArticleProgress";
+import { BlogBanner } from "@/components/layout/BlogBanner";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { getArticleBySlug, HEALTH_ARTICLES, type HealthArticle } from "@/data/articles";
+import styles from "../article-editorial.module.css";
+
+const articleIndex = "/berita?rubrik=jurnal#jurnal-kesehatan";
+const readingId = "reading-article";
+
+type ArticlePageProps = { params: Promise<{ slug: string }> };
+type ArticleBlock = HealthArticle["blocks"][number];
 
 export function generateStaticParams() {
-  return HEALTH_ARTICLES.map((a) => ({ slug: a.slug }));
+  return HEALTH_ARTICLES.map(({ slug }) => ({ slug }));
 }
 
-export default async function ArticleDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const article = getArticleBySlug(slug);
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const article = getArticleBySlug((await params).slug);
+  if (!article) return {};
+
+  const title = `${article.title} | Jurnal Kesehatan RSIA Melinda`;
+  return {
+    title,
+    description: article.excerpt,
+    authors: [{ name: article.author }],
+    robots: { index: false, follow: false },
+    openGraph: {
+      type: "article",
+      title,
+      description: article.excerpt,
+    },
+  };
+}
+
+function ReadingBlock({ block }: { block: ArticleBlock }) {
+  switch (block.kind) {
+    case "heading": {
+      const Heading = `h${block.level}` as const;
+      return <Heading id={block.id} className={block.level === 2 ? "melinda-h2" : "melinda-h3"}>{block.text}</Heading>;
+    }
+    case "list": {
+      const List = block.ordered ? "ol" : "ul";
+      return <List>{block.items.map((item) => <li key={item}>{item}</li>)}</List>;
+    }
+    case "quote":
+      return <blockquote>{block.text}</blockquote>;
+    case "paragraph":
+      return <p>{block.text}</p>;
+  }
+}
+
+export default async function ArticleDetailPage({ params }: ArticlePageProps) {
+  const article = getArticleBySlug((await params).slug);
   if (!article) notFound();
 
-  const reviewer = getDoctorBySlug(article.reviewerDoctorSlug);
+  const headings = article.blocks.filter((block) => block.kind === "heading");
+  const majorHeadings = headings.filter((heading) => heading.level === 2);
+  const toc = majorHeadings.length > 0 ? majorHeadings : headings;
+  const related = HEALTH_ARTICLES.filter((item) => item.slug !== article.slug)
+    .sort((first, second) =>
+      Number(second.category === article.category) - Number(first.category === article.category),
+    )
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
-      <EditorialPageHeader
-        crumbs={[
-          { label: "Beranda", href: "/" },
-          { label: "Edukasi Kesehatan", href: "/informasi-siloam/artikel" },
-          { label: article.title },
-        ]}
-        eyebrow={`${article.category} · ${article.publishedDate} · ${article.readMinutes} menit baca`}
-        title={article.title}
-      />
+      <article id={readingId}>
+        <ArticleProgress articleId={readingId} />
+        <EditorialPageHeader
+          crumbs={[
+            { label: "Beranda", href: "/" },
+            { label: "Jurnal Kesehatan", href: articleIndex },
+            { label: article.category, href: `/berita?rubrik=jurnal&topik=${encodeURIComponent(article.category)}#jurnal-kesehatan` },
+            { label: article.title },
+          ]}
+          eyebrow={article.category}
+          title={article.title}
+          description={article.excerpt}
+          descriptionVariant="body"
+          whiteBackground
+        />
 
-      <div className="siloam-container mt-4 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        <article className="lg:col-span-8">
-          <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
-            <img
-              src={article.heroImage}
-              alt={article.title}
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e5f1f2] pb-5 text-[13px]">
-            <span className="melinda-caption">Ditinjau secara medis oleh</span>
-            <Link
-              href={`/dokter/${article.reviewerDoctorSlug}`}
-              className="font-[520] text-[#0b646b] hover:text-[#ee6225]"
-            >
-              {article.reviewerDoctorName} — {article.reviewerSpecialty}
-            </Link>
-          </div>
-
-          <div className="mt-7 border-l-2 border-[#0e7c86] pl-5">
-            <p className="melinda-eyebrow">Poin Penting</p>
-            <ul className="melinda-body mt-3 space-y-2">
-              {article.keyTakeaways.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-10 space-y-8">
-            {article.sections.map((sec) => (
-              <section key={sec.id} id={sec.id}>
-                <h2 className="melinda-h2">{sec.heading}</h2>
-                <div className="melinda-lead mt-3 space-y-4">
-                  {sec.body.map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </div>
-
-          <p className="melinda-meta mt-10 border-t border-[#e5f1f2] pt-5 leading-[1.68]">
-            Catatan Edukatif: Artikel ini hanya untuk informasi umum dan bukan pengganti pemeriksaan dokter. Bila ada keluhan darurat, segera ke IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).
-          </p>
-        </article>
-
-        <aside className="space-y-10 lg:col-span-4">
-          <div className="border-t border-[#ddeceb] pt-5">
-            <p className="melinda-eyebrow">Daftar Isi</p>
-            <ul className="mt-4 space-y-2.5 text-[13px] font-[450] text-[#526075]">
-              {article.sections.map((sec, idx) => (
-                <li key={sec.id}>
-                  <a href={`#${sec.id}`} className="inline-flex gap-2.5 hover:text-[#0b646b]">
-                    <span className="text-[11px] font-[540] tabular-nums text-[#ee6225]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span>{sec.heading}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {reviewer ? (
-            <div>
-              <p className="melinda-eyebrow mb-3">Dokter Peninjau</p>
-              <DoctorCard doctor={reviewer} />
+        <div className={`siloam-container mt-4 ${styles.readingLayout}`}>
+          <div className={styles.banner}>
+            <div className="overflow-hidden rounded-xl">
+              <BlogBanner image={article.heroImage} loading="eager" />
             </div>
+            <div className={styles.byline}>
+              <p className="melinda-meta">Oleh {article.author} · {article.readMinutes} menit baca</p>
+              <p className="melinda-meta text-[var(--text-accent)]">Pratinjau editorial · Menunggu tinjauan medis</p>
+            </div>
+          </div>
+          {toc.length ? (
+            <aside className={styles.articleSidebar}>
+              <nav className={styles.toc} aria-labelledby="article-contents">
+                <h2 id="article-contents" className="melinda-h3">Daftar isi</h2>
+                <ul>
+                  {toc.map((heading) => (
+                    <li key={heading.id}>
+                      <a href={`#${heading.id}`} className="melinda-body">{heading.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
           ) : null}
-        </aside>
-      </div>
+          <div className={styles.readingColumn}>
+            {article.editorialNote ? (
+              <aside className={`${styles.editorialNote} melinda-body`} aria-label="Catatan editorial">
+                <p className="melinda-eyebrow">Catatan editorial</p>
+                <p>{article.editorialNote}</p>
+                {article.editorialSources?.length ? (
+                  <ul>
+                    {article.editorialSources.map((source) => (
+                      <li key={source.href}>
+                        <a href={source.href}>{source.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </aside>
+            ) : null}
+            <div id="manuscript" className={`${styles.prose} melinda-body`}>
+              {article.blocks.map((block) => (
+                <ReadingBlock
+                  key={block.kind === "heading" ? block.id : block.kind === "list" ? block.items.join("|") : block.text}
+                  block={block}
+                />
+              ))}
+            </div>
+            <p className={`${styles.disclaimer} melinda-caption`}>
+              Artikel ini bersifat edukatif. Untuk diagnosis dan perawatan, konsultasikan dengan
+              tenaga kesehatan. Bila ada keluhan darurat, hubungi IGD 24 Jam RSIA Melinda DHAI
+              Kediri di <a href="tel:0354691016">0354-691016</a>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      {related.length ? (
+        <section className={`siloam-container ${styles.related}`} aria-labelledby="article-related">
+          <div className={styles.relatedHeader}>
+            <h2 id="article-related" className="melinda-h2">Baca juga</h2>
+            <Link href={articleIndex} className="melinda-caption">Semua artikel <span aria-hidden="true">→</span></Link>
+          </div>
+          <ul>
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/informasi-siloam/artikel/${item.slug}`}>
+                  <span className="melinda-eyebrow">{item.category}</span>
+                  <span className="melinda-h3">{item.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -18,7 +18,7 @@ const DIGITAL_PILLARS = [
   {
     num: "02",
     title: "WhatsApp Admission",
-    desc: `Cek jam praktik dokter, Saturday Clinic, dan manfaat polis asuransi di ${HOSPITAL_INFO.whatsappDisplay}.`,
+    desc: `Cek jam praktik dokter dan manfaat polis asuransi di ${HOSPITAL_INFO.whatsappDisplay}.`,
     status: "Respons Harian",
   },
   {
@@ -53,7 +53,7 @@ export default function LayananDigitalMelindaPage() {
         <div className="grid grid-cols-1 border-t border-l border-[#dbe9eb] sm:grid-cols-2 lg:grid-cols-4">
           {DIGITAL_PILLARS.map((f) => (
             <SpotlightCard key={f.num} className="border-r border-b border-[#dbe9eb] bg-white p-6">
-              <span className="text-[11px] font-[540] tabular-nums tracking-[0.1em] text-[#ee6225]">
+              <span className="text-[11px] font-[540] tabular-nums tracking-[0.1em] text-[var(--text-accent)]">
                 {f.num}
               </span>
               <h2 className="melinda-h3 mt-2.5">{f.title}</h2>
@@ -81,7 +81,7 @@ export default function LayananDigitalMelindaPage() {
             <MagneticButton
               href={waUrl}
               external
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#ee6225] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--text-accent)] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               <span>Chat WA Admission</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />

@@ -8,16 +8,20 @@ export function EditorialPageHeader({
   eyebrow,
   title,
   description,
+  descriptionVariant = "lead",
   aside,
+  whiteBackground = false,
 }: {
   crumbs: readonly EditorialCrumb[];
   eyebrow?: string;
   title: string;
   description?: string;
+  descriptionVariant?: "lead" | "body";
   aside?: React.ReactNode;
+  whiteBackground?: boolean;
 }) {
   return (
-    <header className="relative bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white pt-6 pb-8 sm:pt-9 sm:pb-10">
+    <header className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${whiteBackground ? "bg-white" : "bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white"}`}>
       <div className="siloam-container relative z-10">
         <Breadcrumb items={crumbs} />
 
@@ -25,7 +29,11 @@ export function EditorialPageHeader({
           <div className="max-w-2xl">
             {eyebrow ? <p className="melinda-eyebrow">{eyebrow}</p> : null}
             <h1 className="melinda-h1 mt-2">{title}</h1>
-            {description ? <p className="melinda-lead mt-3">{description}</p> : null}
+            {description ? (
+              <p className={`mt-3 ${descriptionVariant === "body" ? "melinda-body" : "melinda-lead"}`}>
+                {description}
+              </p>
+            ) : null}
           </div>
 
           {aside ? <div className="shrink-0">{aside}</div> : null}

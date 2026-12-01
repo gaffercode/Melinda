@@ -1,23 +1,41 @@
-import { AnimatedNumber, InteractiveTimeline } from "@/components/easyui";
+import { ArchiveTimeline, type ArchiveEntry } from "@/components/about/ArchiveTimeline";
+import { AnimatedNumber } from "@/components/easyui";
 import {
   HISTORY_MILESTONES,
   HOSPITAL_INFO,
   LEADERSHIP_TEAM,
 } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { getMelindaNewsBySlug } from "@/data/news";
 
 export const metadata = {
   title: "Tentang Kami, Sejarah & Manajemen — RSIA Melinda DHAI Kediri",
 };
 
-export default function TentangKamiPage() {
-  const historyTimeline = HISTORY_MILESTONES.map((ms) => ({
-    id: ms.period,
-    marker: ms.period,
-    title: ms.title,
-    description: ms.items.join(" "),
-  }));
+const governanceNews = getMelindaNewsBySlug("rsia-melinda-dan-sentra-ai-membangun-melindaos");
 
+const directorStart = HOSPITAL_INFO.director.tenure.split("–")[0];
+
+const MANAGEMENT_MILESTONES: ArchiveEntry[] = [
+  {
+    period: HOSPITAL_INFO.foundedDateDisplay,
+    title: "Pendirian Badan Hukum",
+    items: [`RSIA Melinda Kediri berdiri di bawah ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}).`],
+  },
+  {
+    period: directorStart,
+    title: "Awal Masa Jabatan Direktur Utama",
+    items: [`${HOSPITAL_INFO.director.name} menjabat sebagai Direktur Utama sejak ${directorStart}.`],
+  },
+  ...(governanceNews ? [{
+    period: governanceNews.publishedDate,
+    title: "Pengembangan MelindaOS untuk Tata Kelola Rumah Sakit",
+    items: [governanceNews.excerpt],
+    source: { href: `/berita/${governanceNews.slug}`, label: "Baca berita MelindaOS" },
+  }] : []),
+];
+
+export default function TentangKamiPage() {
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
       <EditorialPageHeader
@@ -120,7 +138,7 @@ export default function TentangKamiPage() {
                 key={mis}
                 className="melinda-body flex items-start gap-3 border-t border-[#edf4f5] pt-4"
               >
-                <span className="mt-0.5 text-[11px] font-[540] tabular-nums text-[#ee6225]">
+                <span className="mt-0.5 text-[11px] font-[540] tabular-nums text-[var(--text-accent)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span>{mis}</span>
@@ -129,20 +147,26 @@ export default function TentangKamiPage() {
           </div>
         </section>
 
-        {/* History Milestones — EasyUI InteractiveTimeline */}
-        <section id="sejarah">
+        {/* Hospital archive */}
+        <section id="sejarah" className="scroll-mt-24 lg:scroll-mt-44">
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <p className="melinda-eyebrow">Kronologi Institusi</p>
           <h2 className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
 
-          <InteractiveTimeline items={historyTimeline} variant="vertical" className="mt-7" />
+          <div className="mt-7">
+            <ArchiveTimeline id="arsip-sejarah" title="Perjalanan Waktu RSIA Melinda" entries={HISTORY_MILESTONES} />
+          </div>
         </section>
 
         {/* Leadership & Medical Committee */}
-        <section id="manajemen">
+        <section id="manajemen" className="scroll-mt-24 lg:scroll-mt-44">
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <p className="melinda-eyebrow">Manajemen &amp; Komite Medik</p>
           <h2 className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+
+          <div className="mt-7">
+            <ArchiveTimeline id="arsip-manajemen" title="Perjalanan Waktu Manajemen" entries={MANAGEMENT_MILESTONES} />
+          </div>
 
           <div className="mt-7 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {LEADERSHIP_TEAM.map((member) => (

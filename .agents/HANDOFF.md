@@ -1,8 +1,22 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-11-30 (Claude Code, branch `feat/melindasite-launch-prep`, worktree `melindasite-launch-prep`)
+Last updated: 2026-12-01 (Claude Code, `main`, repository and first push to `gaffercode/Melinda`)
 
 ## Current state
+- **2026-12-01 (supersedes the bullets below where they differ).**
+  - Launch prep is merged into monorepo `main` (`9b28fed5`). The MelindaOS side is merged too (`08ab3d05`); its migration `202611300001` is applied in production; its public pull request is https://github.com/gaffercode/MelindaOs/pull/17 (open; Gaffer adds the Vercel Firewall rule on `/api/public/news`, then merges = production deploy).
+  - Repository: Gaffer chose the private `gaffercode/Melinda`. `project.contract.json` declares it and a capsule `.gitattributes` repeats the root rules (LFS for the two brand PNGs, `eol=lf`): commit `4cee8fa6` (R1 in ref mode).
+  - capsule-extract: root attributes 248 `eol: lf` and 2 `filter: lfs`, now also in the capsule; ignored local path only `docs/superpowers/` (plans, not read by tests or build); 0 `i/crlf`. `pnpm project:status` fails on other capsules without a contract (`corporate/slave-barbershop`, `healthcare/balowerti`, `healthcare/balowerti-os`), not on this one.
+  - Split proof: `git subtree split --prefix=projects/healthcare/melindasite -b split/melindasite` → `c30ca9b1` (11 commits). Fresh clone of that branch: LFS PNGs smudged; install (frozen lockfile), lint, typecheck, test (22/22) and build (67 static pages) exit 0. History scan: no secret files or token patterns, no 16-digit numbers.
+  - Pushed on Gaffer's word ("Ya, push"): `split/melindasite` → `gaffercode/Melinda` `main` (`c30ca9b1`, 2 LFS objects uploaded). A fresh clone of GitHub shows both PNGs as real images; the repository is private.
+  - Vercel (Task 6 step 4, created by Gaffer in team Sentraverse Technology; the agent's Vercel connector got 403 on create, its CLI sees the project): project `melinda`, Git `gaffercode/Melinda` `main`, framework Next.js, project Node setting `26.x` while `package.json` `engines` says `>=24 <25` (the build log does not show which ran; set the project to 24.x to match the contract). First production deployment `melinda-ahvmwxxoa-sentraverse.vercel.app` Ready in 22 s (pnpm 11.21.0, 67 static pages); production URL `https://melinda-six.vercel.app`. No variables set, so `/berita` shows the local items only.
+  - Step 5 verified on `https://melinda-six.vercel.app` (2026-12-01): all 62 `/sitemap.xml` routes 200; all 21 old paths 307 to their mapped destination; `/robots.txt` names `https://melinda.co.id/sitemap.xml` and disallows `/api/`; the page links `https://melindaos.app`; `/berita` lists 4 local items.
+  - Feed live on production (2026-12-01, on Gaffer's "Ya, lanjut" and "Ya, pindah ke sin1"):
+    - Vercel outage check PASSED on a preview (`melinda-3urcrgg82`) fed by a throwaway static project `melinda-feed-stub` (fictional fixture): with the stub answering 404, the refresh at 01:31:33Z failed (`[news] feed unavailable: status 404` in the runtime log) and the pages rendered at 01:31:54Z and 01:32:21Z still listed both stub items. The Vercel data cache keeps the last good feed as `next start` does.
+    - First production redeploy with `MELINDAOS_NEWS_FEED_URL=https://melindaos.app/api/public/news` FAILED: `feed unavailable: timeout after 4000 ms` while prerendering. Cause: MelindaOS functions ran in `iad1` while Supabase is in `ap-southeast-1`, so one feed call took 2.0–3.9 s. The live site stayed on the previous deployment.
+    - Fix: MelindaOS function region set to `sin1` (Vercel API, `resourceConfig.functionDefaultRegions`), MelindaOS redeployed (`X-Vercel-Id sin1::sin1`); feed latency 0.24–1.2 s, also with 8 concurrent calls. Website redeployed: production `melinda-jj30hijfp` Ready; no feed error in build or runtime logs; `/berita` 200 with the 4 local items (the feed has no published item yet).
+    - Open: delete `melinda-feed-stub` (Gaffer's word); set project `melinda` Node to 24.x (contract); a feed-down cold build still fails by design, so a website deploy during a MelindaOS outage fails and the live deployment stays.
+  - Next, each behind its own approval: the Vercel project for this repository (team, build settings; `MELINDAOS_NEWS_FEED_URL` unset until PR #17 is live and the preview outage check passes), the route names `/informasi-siloam/artikel` and `/mysiloam`, then the DNS steps of the launch plan (Task 6, steps 5–9). Later updates reach `gaffercode/Melinda` by re-running the split on `main` and pushing it.
 - **Capsule on `main`**: the rename from `melinda` to `melindasite` merged into `main` as `7a6121a7` (2026-11-30, approved by Gaffer, integrity review written by Gaffer). The untracked copy that `main` held before is backed up at `D:\DEV\Monorepo.backup\melindasite-untracked-2026-11-30` (241 files).
 - **This branch** holds the launch preparation, committed here and not merged:
   - Capsule documents name `healthcare/melindasite`, describe the current design tokens, the real data modules and the news feed.
@@ -39,3 +53,59 @@ Last updated: 2026-11-30 (Claude Code, branch `feat/melindasite-launch-prep`, wo
 - Then, each behind its own approval: the MelindaOS branch (review, merge, migration), the repository, Vercel project and domain move for this site, and the Vercel outage check above before setting `MELINDAOS_NEWS_FEED_URL`.
 - Open questions for Gaffer: whether `/informasi-siloam/artikel` and `/mysiloam` keep their names on `melinda.co.id` (5 of the 21 redirects point at them, which is why all 21 stay temporary); repository name and visibility, and the Vercel team; the Director's name, which this site and MelindaOS spell differently.
 - The implementation plans are local only (`**/docs/superpowers/` is git-ignored at the monorepo root).
+
+## Design and content line (`melindasite-motion-polish`, integrated 2026-12-01)
+
+Made in a separate local repository (8 commits, `1536090`..`6a11410`) and brought into the monorepo on branch `feat/melindasite-design-merge`. Its handoff, as written there:
+
+Updated 2026-11-30.
+
+### Current state
+
+The MelindaOS article includes a responsive two-path architecture diagram and technical sections covering document governance, scheduled Medify snapshots, and AI source selection with human review. The source is the public MelindaOS README. Edge verified nine diagram steps, the direct section link, 14 px copy, and no overflow at 390, 768, and 1440 px. Lint, typecheck, tests (7/7), and build passed.
+
+The MelindaOS news article now credits dr. Ferdi's 14-month build and describes the documented knowledge pipeline, dashboard, scheduled Medify integration, and AI authority boundaries. It links to the public MelindaOS repository. Edge verified the updated detail, homepage card, and news feed at 390 and 1440 px. Lint, typecheck, tests (7/7), and build passed.
+
+News and journal descriptions and body copy use the site's 14 px body typography. Edge measured 14 px across ten detail pages and three feed views at 390, 768, and 1440 px. Lint, typecheck, tests (7/7), and build passed.
+
+Health article details use the standard editorial header, typography classes, and news-width content columns on a white surface. Homepage blog cards use the same heading and category typography as the default site. Edge compared computed typography, header width, and banner width across all six articles against the existing site at 390, 768, and 1440 px. Interaction smoke (13/13), lint, typecheck, tests (7/7), and build passed.
+
+Five blog illustrations were regenerated with GPT Image to vary Melinda's pose and framing. The child-fever kneeling scene remains. All six articles now display the owner-specified author attribution across the feed, homepage, and detail pages. Edge verified the images and exact credits at 390, 768, and 1440 px. Lint, typecheck, tests (7/7), and build passed.
+
+A shared static 16:9 banner adds a red-orange BLOG label to all six health articles. Each article uses a distinct GPT Image illustration based on the supplied Melinda character reference. The illustrations are local WebP assets under public/media/blog. Edge verified all six images, matching labels, and placement across both feeds, homepage topic filters, and article detail pages at 390, 768, and 1440 px. Lint, typecheck, tests (7/7), and build passed.
+
+Images remain stationary on pointer hover across the public site. Removed image zoom, pointer-tracked card lighting, and magnetic CTA translation. NEST selection still works with keyboard and click. Edge scanned 60 public routes with 79 representative image hover checks, plus header logo, CTA and NEST checks. The interaction smoke passed 13/13 and the motion smoke passed 24/24. Capsule lint, typecheck, tests (7/7), and build passed.
+
+MelindaOS and Sky Bridge news use local WebP artwork generated with the built-in GPT Image tool. The MelindaOS lockup takes its emblem and palette from the hospital header asset. The Sky Bridge artwork transforms the previous concept render into a blueprint and carries a concept caption on the article. Edge verified both images on the articles, news feed, and homepage at 390, 768, and 1440 px. Capsule lint, typecheck, tests (7/7), and build passed.
+
+Berita & Edukasi at /berita uses one editorial feed with a lead story and a responsive grid. The default feed alternates four hospital news stories with six DOCX-based health articles and preserves the order within each source. Section and topic filters use the URL. Legacy journal links open the relevant filter and current detail URLs are preserved. Lint, typecheck, tests (7/7), and build passed. Edge at 390, 768, and 1440 px verified the ten unique stories, image decoding, section and topic filters, old deep links, article return links, and no horizontal overflow. Preview: http://127.0.0.1:4353/berita.
+
+The About page pairs vertical timelines with isometric archive cabinets drawn using the vendored MIT-licensed Anatomy kit. Selecting a date opens its corresponding drawer. History has five milestones, Management has three, and the leadership roster follows. Lint, typecheck, tests (7/7), and build passed. Edge verified both timelines on desktop and mobile, keyboard and touch selection, and reduced motion with JavaScript disabled. Local preview is at port 4353.
+
+The facilities directory and detail pages use the supplied Poliklinik Spesialis and Paviliun Persalinan & Rawat Inap Keluarga photos. The landscape Tulip photo is the main room photo across room grids and NEST. The portrait Tulip photo replaces the VIP Tulip gallery tile. All four photos are local WebP assets with no EXIF metadata. Lint, tests (7/7), build and typecheck passed. Edge confirmed image decoding and responsive layout at 390 px and 1440 px on the local preview.
+
+Saturday Clinic is retired from the public catalogue and navigation. Its dedicated page returns 404, and only its provisional Saturday schedule entry was removed. Dapur Sehat Jawa replaces Rasayana as an informational programme with three missions and a WhatsApp information link. The old Rasayana URL returns a 308 redirect. Capsule lint, typecheck, tests (7/7), and build passed. Edge verified the new copy at 390 px and 1440 px, and the existing public UI smoke passed 13/13 on the updated local preview.
+
+The homepage accreditation and network row follows Warta RSIA Melinda on the motion-polish baseline `60a59de`. It displays five larger logos in their original colors: LARS DHP, BPJS Kesehatan, SATUSEHAT, Medify and PERSI Jawa Timur. The LARS DHP artwork matches the accreditor that lists RSIA Melinda Kediri (hospital code `3571148`) and has a separate 14 px bold text label. The original 348 × 304 image covers native device pixels at up to 3× density in the tested layouts. The [asset credits](../public/media/brand/accreditation-network-sources.txt) record provenance. The MelindaOS Medify feed returned a current snapshot received on 2026-11-30 at 06:00 WIB. The [Kemenkes integration dashboard](https://satusehat.kemkes.go.id/data/dashboard/7afbe4cf-32df-4738-a833-2ab378271300) identifies SATUSEHAT Production as its data source and lists successful November 2026 submissions for RS Ibu dan Anak Melinda, Kota Kediri, facility ID `1000278102`.
+
+The final logo revision passed capsule lint, typecheck, unit tests (7/7) and production build (65 static pages generated). Edge checks at 390, 768 and 1440 px verified section order, five larger full-color logos, accessible names, no horizontal overflow or failed images, and stable placement while logo requests were delayed. The existing patient/UI smoke script passed 13/13 checks on the initial logo-row revision. Local preview is `http://127.0.0.1:4353/`.
+
+The motion-polish candidate is in the isolated worktree `D:/DEV/Monorepo.worktrees/melindasite-motion-polish` on `codex/melindasite-motion-polish`, based on `74886d1`. The clean baseline remains at port 4350 and the candidate production build runs at port 4352. See [the motion audit](../docs/ui-motion-polish.md) for changed files, before/after traces and remaining measurement limits.
+
+The motion candidate passed the capsule lint, typecheck, test and build gates, 24/24 motion checks, 13/13 patient-flow checks, 201 route/viewport observations and 134 axe observations. Calculator and registration results matched the baseline with synthetic inputs. The intermittent long traced frames on the 4× profile remain recorded in the audit.
+
+The UI audit and implementation use the standalone local snapshot `1536090` on branch `codex/melindasite-ui-audit`. The original untracked capsule is the source of truth for this working baseline. Worktree `siloam-rebuild-185c` remains historical and belongs to this capsule under its name before the rename to `melindasite`.
+
+The audited UI updates include direct hero links, improved contrast and focus, compact tablet navigation, native shared dialogs, doctor/MCU filter feedback, three adapted easeUI patterns, a scoped NEST GSAP sequence, and one server-rendered educational oximeter Figure. The GSAP versions are pinned in the capsule lockfile. Patient and service catalogs, clinical calculator rules, and the reviews route source were preserved.
+
+### Observed verification
+
+- Capsule wrapper install, lint, typecheck, unit tests (7/7), production build and deployment dry-run exited 0.
+- Playwright ran 201 viewport/route observations per phase and 13 local patient and UI interactions on production mode port 4350. The final crawl had zero HTTP or local asset/runtime faults. 134 axe observations had zero reported violations.
+- Two NEST client-navigation cycles removed two of three attached listener instances; one current instance remained. Oximeter server art also rendered with JavaScript disabled.
+- The local reviews endpoint returned the curated fallback and the homepage displayed it. Google Places live mode remains unverified.
+- See `docs/ui-audit.md`, `docs/easeui-component-inventory.md`, and `docs/ui-motion-and-visual-decisions.md` for detailed evidence and scope.
+
+### Open decisions
+
+The active Inter and teal/orange identity was retained. Aligning the brand with inherited Nunito Sans/Mulish and navy/royal blue/gold needs Gaffer’s decision. Room photos remain the verified facility view; a 3D prototype requires a validated measured plan or model. Spoken screen-reader output, native browser zoom and field Core Web Vitals have no verification in this audit. Publication actions require separate Gaffer authorization.

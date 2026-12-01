@@ -9,12 +9,18 @@ export interface MelindaNewsItem {
   cardSubtitle: string;
   excerpt: string;
   image: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageFit?: "contain";
   objectPosition?: string;
   primaryCtaLabel?: string;
   primaryCtaHref?: string;
   highlights: string[];
   paragraphs: string[];
+  sections?: { heading: string; paragraphs: string[] }[];
 }
+
+export const MELINDAOS_NEWS_SLUG = "rsia-melinda-dan-sentra-ai-membangun-melindaos";
 
 export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
   {
@@ -43,28 +49,51 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     ],
   },
   {
-    slug: "rsia-melinda-dan-sentra-ai-membangun-melindaos",
+    slug: MELINDAOS_NEWS_SLUG,
     badge: "Transformasi Digital",
     publishedDate: "November 2026",
     readMinutes: 3,
     title:
-      "RSIA Melinda DHAI & Sentra AI Mengembangkan MelindaOS untuk Tata Kelola Rumah Sakit",
-    cardSubtitle: "487 Dokumen Standar Terverifikasi, Keputusan Klinis Tetap di Tangan Dokter",
+      "MelindaOS: 14 Bulan Membangun Platform AI untuk Tata Kelola Rumah Sakit",
+    cardSubtitle: "Arsitektur Data Operasional, Basis Pengetahuan, dan AI",
     excerpt:
-      "RSIA Melinda DHAI Kediri bersama Sentra AI membangun MelindaOS agar dokumen prosedur rumah sakit rapi dan mudah diakses, sementara keputusan medis tetap 100% berada di tangan dokter.",
-    image: "/media/news/berita-melindaos-sentra.webp",
-    objectPosition: "50% 45%",
-    primaryCtaLabel: "Pelajari Profil RSIA Melinda",
-    primaryCtaHref: "/tentang-kami",
+      "Dibangun oleh dr. Ferdi selama 14 bulan, MelindaOS membantu RSIA Melinda DHAI Kediri menata prosedur, menyederhanakan pekerjaan administrasi, dan memantau operasional rumah sakit.",
+    image: "/media/news/melindaos-logo.webp",
+    imageAlt: "Logo MelindaOS dengan lambang oranye dan teal RSIA Melinda",
+    imageFit: "contain",
+    primaryCtaLabel: "Baca Dokumentasi MelindaOS di GitHub",
+    primaryCtaHref: "https://github.com/gaffercode/MelindaOs",
     highlights: [
-      "Prinsip utama: teknologi merapikan administrasi, keputusan medis tetap 100% di tangan dokter.",
-      "487 dokumen standar keselamatan pasien, prosedur perawatan, dan kepatuhan akreditasi.",
-      "Perlindungan penuh terhadap privasi data pasien dan pengawasan langsung oleh Direksi.",
+      "Dua jalur memasok dashboard. Jalur dokumen membangun rujukan yang disetujui, sedangkan jalur SIMRS membawa ringkasan operasional terjadwal.",
+      "MelindaOS menentukan sumber yang layak dipakai berdasarkan jenis pertanyaan, kewenangan sumber, dan kebaruan informasi.",
+      "Otomasi menangani pekerjaan berulang seperti ekstraksi dokumen, sinkronisasi, dan peringkasan. Pengesahan dan keputusan tetap dipegang pihak yang berwenang.",
     ],
     paragraphs: [
-      "Di bawah pimpinan dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD, RSIA Melinda DHAI Kediri bekerja sama dengan Sentra AI mengembangkan MelindaOS sebagai pusat tata kelola dokumen rumah sakit.",
-      "MelindaOS menyatukan 487 dokumen standar prosedur pelayanan dari Poli Kandungan, Anak, Anestesi, Penyakit Dalam, hingga alur BPJS dan asuransi agar setiap staf bekerja dengan panduan yang seragam dan terverifikasi.",
-      "Dengan beban administrasi yang lebih ringkas, dokter, bidan, dan perawat dapat mencurahkan perhatian lebih penuh kepada keselamatan serta kenyamanan ibu dan bayi.",
+      "Dr. Ferdi membangun MelindaOS selama 14 bulan untuk RSIA Melinda DHAI Kediri. Platform manajemen dan analisis operasional berbasis AI ini dirancang untuk menyederhanakan pekerjaan administrasi, mengotomatiskan tugas berulang, dan memberi Direksi gambaran operasional dari sumber yang dapat diperiksa.",
+      "Arsitekturnya berangkat dari dua pertanyaan yang berbeda. Apa prosedur yang berlaku? Bagaimana kondisi operasional berdasarkan pembaruan terakhir? Pertanyaan pertama memerlukan dokumen yang disahkan. Pertanyaan kedua memerlukan data dari sistem operasional. MelindaOS memberi masing-masing jalur aturan pengolahan dan pembaruan sendiri, lalu menyatukan hasilnya di dashboard.",
+    ],
+    sections: [
+      {
+        heading: "Dari PDF ke indeks pengetahuan yang bisa diaudit",
+        paragraphs: [
+          "Dokumen masuk dari PDF dengan lapisan teks atau hasil pindai yang dibaca melalui OCR. Halaman dengan hasil baca meragukan masuk antrean pemeriksaan manusia. Setelah itu sistem menata metadata dan mencatat asal isian, sehingga tim dapat menelusuri bagaimana informasi masuk ke dokumen.",
+          "Pemeriksa otomatis memvalidasi struktur dan aturan tata kelola. Dokumen yang masih membutuhkan keputusan Direksi masuk antrean tinjauan. Ketika dipublikasikan ke indeks, hanya dokumen berstatus disetujui yang tersedia sebagai rujukan aktif bagi dashboard.",
+        ],
+      },
+      {
+        heading: "Dari Medify ke dashboard Direksi",
+        paragraphs: [
+          "Proses terjadwal di Biznet GIO mengambil agregat dari SIMRS Medify dua kali sehari. Kiriman berisi ringkasan jumlah dan total. Sebelum menyimpan snapshot, aplikasi memeriksa kesesuaian format dan mendeteksi pengiriman ulang agar pembaruan yang sama tidak tercatat dua kali.",
+          "Dashboard berbasis Next.js dirancang berjalan di Vercel. Supabase menyediakan layanan untuk PostgreSQL dan penyimpanan berkas, sementara izin berbasis peran menentukan bagian dashboard yang boleh dibuka pengguna. Pemisahan ini memungkinkan data operasional diperbarui sesuai jadwalnya sendiri, sementara dokumen mengikuti proses persetujuan yang terpisah.",
+        ],
+      },
+      {
+        heading: "AI memilih rujukan sebelum menyusun jawaban",
+        paragraphs: [
+          "Sistem mengarahkan pertanyaan sesuai jenisnya. Pertanyaan tentang prosedur mencari dokumen aktif yang disetujui. Pertanyaan tentang kondisi yang berubah memerlukan data dari sistem operasional. Jika ada perbedaan antar-sumber, sistem mempertimbangkan kewenangan dan kebaruan masing-masing. Konflik yang belum terselesaikan diteruskan untuk tinjauan manusia.",
+          "Untuk penyusunan jawaban, MelindaOS menggunakan Claude dan memeriksa masukan untuk mendeteksi identitas pasien sebelum teks dikirim ke model. Jawaban dapat menyertakan dasar informasi dan menunjukkan bagian yang belum pasti. Persetujuan dokumen, keputusan manajemen, dan tindakan klinis tetap dilakukan oleh pihak yang berwenang.",
+        ],
+      },
     ],
   },
   {
@@ -102,8 +131,10 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     cardSubtitle: "Jembatan Tertutup Ramah Ibu Hamil, Kursi Roda & Transfer Medis",
     excerpt:
       "RSIA Melinda DHAI menyiapkan pembangunan Sky Bridge tertutup yang menghubungkan gedung pelayanan agar ibu, bayi, dan keluarga berpindah ruangan dengan aman di segala cuaca.",
-    image: "/media/news/berita-skybridge-melinda.webp",
-    objectPosition: "50% 45%",
+    image: "/media/news/sky-bridge-blueprint.webp",
+    imageAlt: "Ilustrasi blueprint jembatan tertutup yang menghubungkan dua gedung rumah sakit",
+    imageCaption: "Ilustrasi konsep Sky Bridge RSIA Melinda",
+    objectPosition: "50% 47%",
     primaryCtaLabel: "Lihat Kamar & Fasilitas",
     primaryCtaHref: "/rumah-sakit",
     highlights: [

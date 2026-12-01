@@ -81,7 +81,7 @@ function EditorialChapterDivider({
       <div aria-hidden="true" className="melinda-editorial-rule" />
       <div className="mt-4 flex items-baseline justify-between gap-4">
         <div className="flex items-baseline gap-3">
-          <span className="text-[12px] font-[540] tabular-nums tracking-[0.1em] text-[#ee6225]">
+          <span className="text-[12px] font-[540] tabular-nums tracking-[0.1em] text-[var(--text-accent)]">
             {num}
           </span>
           <h2 className="melinda-h2">{title}</h2>
@@ -229,7 +229,7 @@ export function DoctorDirectoryClient({
                     isSelected
                       ? "bg-[#0b646b] font-[500] text-white"
                       : isEmpty
-                        ? "font-[400] text-[#b0c0d0] hover:text-[#64748b]"
+                        ? "font-[400] text-[var(--text-muted)] hover:text-[var(--primary)]"
                         : isWeekend
                           ? "font-[460] text-[#b8501c] hover:bg-[#fff3ec]"
                           : "font-[420] text-[#526075] hover:bg-[#eef7f7] hover:text-[#0b646b]"
@@ -244,7 +244,7 @@ export function DoctorDirectoryClient({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="ml-2 cursor-pointer text-[12px] font-[500] text-[#d95218] hover:underline"
+                className="ml-2 cursor-pointer text-[12px] font-[500] text-[var(--text-accent)] hover:underline"
               >
                 Reset
               </button>
@@ -280,7 +280,7 @@ export function DoctorDirectoryClient({
 
       {/* Clinician Roster */}
       {filteredDoctors.length === 0 ? (
-        <div className="mt-10 border-t border-[#e2efef] py-14 text-center">
+        <div className="motion-filter-results motion-item-enter mt-8 border-t border-[#e2efef] py-14 text-center">
           <p className="melinda-h3">Jadwal dokter tidak ditemukan untuk filter ini</p>
           <p className="melinda-body mt-1.5">
             Pilih hari praktik lain atau tampilkan kembali seluruh {DOCTORS.length} dokter kami.
@@ -304,16 +304,16 @@ export function DoctorDirectoryClient({
           </div>
         </div>
       ) : hasActiveFilters ? (
-        <div className="mt-8">
+        <div className="motion-filter-results mt-8">
           <div className="mb-5 flex items-baseline justify-between gap-2">
-            <p className="melinda-caption">
+            <p className="melinda-caption" aria-live="polite">
               Menampilkan <span className="font-[520] text-[#0b646b]">{filteredDoctors.length}</span>{" "}
               dari {DOCTORS.length} dokter &amp; klinisi
             </p>
           </div>
           <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {filteredDoctors.map((doc) => (
-              <DoctorCard key={doc.slug} doctor={doc} />
+              <DoctorCard key={doc.slug} doctor={doc} motionOnEntry />
             ))}
           </div>
         </div>

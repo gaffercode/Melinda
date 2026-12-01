@@ -18,7 +18,7 @@ export default function PusatUnggulanPage() {
         aside={
           <Link
             href="/cari-dokter"
-            className="inline-flex items-center gap-1.5 text-[13px] font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+            className="inline-flex items-center gap-1.5 text-[13px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
           >
             <span>Lihat Jadwal 11 Dokter</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
@@ -48,7 +48,7 @@ export default function PusatUnggulanPage() {
                 <div>
                   {/* Swiss Top Index Bar */}
                   <div className="grid grid-cols-12 items-center border-b border-[#dbe9eb]">
-                    <div className="col-span-2 border-r border-[#dbe9eb] px-4 py-3 text-[13px] font-[540] tabular-nums tracking-[0.12em] text-[#ee6225]">
+                    <div className="col-span-2 border-r border-[#dbe9eb] px-4 py-3 text-[13px] font-[540] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                       {num}
                     </div>
                     <div className="col-span-10 px-4 py-3 text-[11px] font-[500] tracking-[0.09em] text-[#64748b] uppercase">
@@ -72,7 +72,7 @@ export default function PusatUnggulanPage() {
                     <ul className="mt-5 divide-y divide-[#edf5f6] border-t border-[#dbe9eb] text-[12.5px] text-[#525c73]">
                       {coe.subSpecialties.slice(0, 3).map((item, sIdx) => (
                         <li key={item} className="flex items-baseline gap-3 py-2">
-                          <span className="text-[10.5px] font-[520] tabular-nums text-[#94a3b8]">
+                          <span className="text-[10.5px] font-[520] tabular-nums text-[var(--text-muted)]">
                             {num}.{sIdx + 1}
                           </span>
                           <span>{item}</span>
@@ -94,7 +94,7 @@ export default function PusatUnggulanPage() {
                     </Link>
                     <Link
                       href={detailHref}
-                      className="inline-flex items-center gap-1 font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+                      className="inline-flex items-center gap-1 font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
                     >
                       <span>Detail Unit</span>
                       <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

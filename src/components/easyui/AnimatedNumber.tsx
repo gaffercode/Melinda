@@ -4,74 +4,58 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * EasyUI Animated Number (adapted from https://easyui.site/components/animated-number)
- * Viewport-triggered smooth numeric roll with decimal, prefix, and suffix support.
+ * Stable first paint; interpolate only when a new value arrives.
  */
 export function AnimatedNumber({
   value,
   decimals = 0,
   prefix = "",
   suffix = "",
-  duration = 750,
   className = "",
 }: {
   value: number;
   decimals?: number;
   prefix?: string;
   suffix?: string;
-  duration?: number;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [display, setDisplay] = useState<number>(value);
-  const animatedRef = useRef(false);
+  const current = useRef(value);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!el || current.current === value) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const duration = Number.parseFloat(getComputedStyle(el).getPropertyValue("--motion-standard"));
+    let frame = 0;
+    const settle = () => {
+      cancelAnimationFrame(frame);
+      current.current = value;
       setDisplay(value);
-      return;
-    }
-
-    const startAnimation = () => {
-      if (animatedRef.current) return;
-      animatedRef.current = true;
-      const startTime = performance.now();
-      const from = 0;
-
-      const tick = (now: number) => {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        const eased = 1 - (1 - progress) ** 4;
-        setDisplay(from + (value - from) * eased);
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        } else {
-          setDisplay(value);
-        }
-      };
-
-      requestAnimationFrame(tick);
     };
-
-    if (typeof IntersectionObserver === "undefined") {
-      startAnimation();
+    if (preference.matches || !(duration > 0)) {
+      settle();
       return;
     }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          startAnimation();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [value, duration]);
+    const from = current.current;
+    const start = performance.now();
+    const tick = (time: number) => {
+      const progress = Math.min(1, (time - start) / duration);
+      current.current = from + (value - from) * (1 - (1 - progress) ** 3);
+      setDisplay(current.current);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    const onPreferenceChange = () => {
+      if (preference.matches) settle();
+    };
+    frame = requestAnimationFrame(tick);
+    preference.addEventListener("change", onPreferenceChange);
+    return () => {
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", onPreferenceChange);
+    };
+  }, [value]);
 
   const formatted = decimals > 0 ? display.toFixed(decimals) : Math.round(display).toString();
 

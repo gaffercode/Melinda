@@ -91,6 +91,16 @@ export function MelindaLocationAndReviews() {
   const totalPages = Math.max(1, Math.ceil(reviews.length / 2));
 
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pauseIfReduced = () => {
+      if (preference.matches) setIsAutoPlaying(false);
+    };
+    pauseIfReduced();
+    preference.addEventListener("change", pauseIfReduced);
+    return () => preference.removeEventListener("change", pauseIfReduced);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     fetch("/api/google-reviews")
       .then((res) => (res.ok ? res.json() : null))
@@ -199,7 +209,7 @@ export function MelindaLocationAndReviews() {
 
             <div className="relative z-10 m-3 mt-auto space-y-1.5 sm:m-4">
               <div className="flex justify-end pr-1">
-                <span className="rounded bg-white/75 px-1.5 py-0.5 text-[9.5px] font-[450] text-[#94a3b8]">
+                <span className="rounded bg-white/75 px-1.5 py-0.5 text-[9.5px] font-[450] text-[var(--text-muted)]">
                   Peta Vektor © OpenStreetMap
                 </span>
               </div>
@@ -223,7 +233,7 @@ export function MelindaLocationAndReviews() {
                     className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0b646b] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#085259]"
                   >
                     <span>Petunjuk Arah</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#ffb088]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-accent-on-dark)]" />
                   </a>
                 </div>
               </div>
@@ -256,7 +266,7 @@ export function MelindaLocationAndReviews() {
                     type="button"
                     aria-label={isAutoPlaying ? "Jeda putar otomatis ulasan" : "Putar otomatis ulasan"}
                     onClick={() => setIsAutoPlaying((v) => !v)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#6f88a7] ring-1 ring-[#dceaeb] transition hover:text-[#0b646b]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[var(--text-muted)] ring-1 ring-[#dceaeb] transition hover:text-[#0b646b]"
                   >
                     <MorphingIcon active={isAutoPlaying} from="play" to="pause" className="h-3.5 w-3.5" />
                   </button>
@@ -287,7 +297,7 @@ export function MelindaLocationAndReviews() {
                       decimals={1}
                       className="text-[40px] font-[520] leading-none tracking-tight text-[#11393e] sm:text-[44px]"
                     />
-                    <span className="whitespace-nowrap text-xs font-[500] text-[#94a3b8]">
+                    <span className="whitespace-nowrap text-xs font-[500] text-[var(--text-muted)]">
                       / 5.0
                     </span>
                   </div>
@@ -310,22 +320,26 @@ export function MelindaLocationAndReviews() {
                           className="h-full rounded-full bg-[#fbbc04]"
                         />
                       </div>
-                      <span className="w-7 text-right font-[450] text-[#94a3b8]">{row.pct}%</span>
+                      <span className="w-7 text-right font-[450] text-[var(--text-muted)]">{row.pct}%</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div key={safePage} className="melinda-partner-reveal is-visible mt-4 space-y-3">
+              <div className="mt-4 space-y-3">
                 {visibleReviews.map((rev) => (
                   <article
                     key={rev.id}
-                    className="rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.03)] ring-1 ring-[#e8f1f2] transition hover:ring-[#cde4e6]"
+                    className="motion-item-enter rounded-xl bg-white p-4 shadow-[0_2px_12px_rgba(15,23,42,0.03)] ring-1 ring-[#e8f1f2] transition hover:ring-[#cde4e6]"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span
-                          style={{ backgroundColor: rev.avatarBg }}
+                          style={{
+                            backgroundColor: ["#ee6225", "#d95218"].includes(rev.avatarBg)
+                              ? "var(--text-accent)"
+                              : rev.avatarBg,
+                          }}
                           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-[520] text-white"
                         >
                           {rev.authorInitials}
@@ -335,7 +349,7 @@ export function MelindaLocationAndReviews() {
                             <p className="text-[12.5px] font-[520] text-[#11393e]">
                               {rev.authorLabel}
                             </p>
-                            <span className="text-[10.5px] text-[#94a3b8]">
+                            <span className="text-[10.5px] text-[var(--text-muted)]">
                               · {rev.badgeLabel}
                             </span>
                           </div>
@@ -344,7 +358,7 @@ export function MelindaLocationAndReviews() {
                             <span className="text-[10.5px] font-[500] text-[#0e7c86]">
                               {rev.serviceTag}
                             </span>
-                            <span className="text-[10.5px] text-[#94a3b8]">
+                            <span className="text-[10.5px] text-[var(--text-muted)]">
                               · {rev.relativeTime}
                             </span>
                           </div>
@@ -375,11 +389,14 @@ export function MelindaLocationAndReviews() {
                     key={`page-${pageNum}`}
                     type="button"
                     aria-label={`Halaman ulasan ${pageNum + 1}`}
+                    aria-current={safePage === pageNum ? "true" : undefined}
                     onClick={() => setPageIdx(pageNum)}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      safePage === pageNum ? "w-6 bg-[#ee6225]" : "w-1.5 bg-[#cbd5e1]"
-                    }`}
-                  />
+                    className="grid size-8 place-items-center rounded-full"
+                  >
+                    <span aria-hidden="true" className={`h-1.5 w-5 rounded-full transition-[transform,background-color] duration-(--motion-fast) ${
+                      safePage === pageNum ? "bg-[var(--text-accent)]" : "scale-x-40 bg-[#64748b]"
+                    }`} />
+                  </button>
                 ))}
               </div>
 
@@ -398,7 +415,7 @@ export function MelindaLocationAndReviews() {
                   href={HOSPITAL_INFO.mapsQueryUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[#ee6225] px-3 text-xs font-[520] text-white transition hover:bg-[#d95218]"
+                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-[var(--text-accent)] px-3 text-xs font-[520] text-white transition hover:bg-[var(--accent-hover)]"
                 >
                   <span>Tulis Ulasan</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

@@ -56,7 +56,7 @@ export function SiteFooter() {
                   />
                   <span className="hidden h-9 w-px bg-[#dceaea] sm:inline-block" />
                   <div>
-                    <p className="melinda-eyebrow text-[#d95218]">
+                    <p className="melinda-eyebrow text-[var(--text-accent)]">
                       1 Halaman · Tanpa Login
                     </p>
                     <p className="melinda-caption mt-0.5">
@@ -96,7 +96,7 @@ export function SiteFooter() {
                 <div className="mt-4">
                   <MagneticButton
                     href="/rujukan-cepat"
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[13px] font-[520] text-white transition hover:bg-[#d95218]"
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[13px] font-[520] text-white transition hover:bg-[var(--accent-hover)]"
                   >
                     <span>Buka Form Rujukan Cepat</span>
                     <ArrowRight className="h-4 w-4" />
@@ -128,13 +128,13 @@ export function SiteFooter() {
 
       {/* 2. INSTITUTIONAL SEO PARAGRAPH */}
       <div className="border-t border-[#eaebed] bg-white">
-        <div className="siloam-container py-6 text-[12.5px] leading-[1.65] text-[#7c889b]">
+        <div className="siloam-container py-6 text-[12.5px] leading-[1.65] text-[var(--text-muted)]">
           <p>
             RSIA Melinda DHAI Kediri di bawah PT. Adianda Melinda Putri Iskandar melayani kesehatan ibu dan anak sejak 6 Juni 2001 di Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur. Terakreditasi LARS dan dipimpin oleh dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD, kami mendampingi setiap keluarga dengan layanan ramah dan standar keselamatan medis yang jelas.
           </p>
           {expandedSeo ? (
             <p className="mt-3">
-              Didukung 42 tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, 20 Box Bayi, dan 2 Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu gizi Rasayana, foto bayi baru lahir, serta antar obat Hay Melinda.
+              Didukung 42 tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, 20 Box Bayi, dan 2 Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu Dapur Sehat Jawa, foto bayi baru lahir, serta antar obat Hay Melinda.
             </p>
           ) : null}
           <button
@@ -148,7 +148,7 @@ export function SiteFooter() {
       </div>
 
       {/* 3. FOOTER COLUMNS (#0e7c86) */}
-      <footer className="bg-[#0e7c86] text-white">
+      <footer className="bg-[var(--primary)] text-white">
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>
@@ -180,7 +180,7 @@ export function SiteFooter() {
                 <li><Link href="/bpjs" className="hover:underline">Mitra Asuransi AdMedika</Link></li>
                 <li><Link href="/mcu/paket/skrining-genetik-m-nipt-hpv" className="hover:underline">Skrining M-NIPT &amp; HPV DNA</Link></li>
                 <li><Link href="/mcu/paket/baby-newborn-photography" className="hover:underline">Baby Newborn Photography</Link></li>
-                <li><Link href="/mcu/paket/program-nutrisi-rasayana" className="hover:underline">Nutrisi Ibu Rasayana</Link></li>
+                <li><Link href="/mcu/paket/dapur-sehat-jawa" className="hover:underline">Dapur Sehat Jawa</Link></li>
               </ul>
             </div>
 
@@ -188,7 +188,7 @@ export function SiteFooter() {
               <h4 className="text-[13.5px] font-[540] text-white">Edukasi &amp; Jejaring</h4>
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
-                <li><Link href="/informasi-siloam/artikel" className="hover:underline">Artikel Ibu &amp; Anak</Link></li>
+                <li><Link href="/berita" className="hover:underline">Berita &amp; Edukasi</Link></li>
                 <li><Link href="/cerita-pasien" className="hover:underline">Sambutan &amp; Kisah Keluarga</Link></li>
                 <li><Link href="/hubungi-kami" className="hover:underline">Kontak IGD &amp; Admission</Link></li>
               </ul>
@@ -199,7 +199,7 @@ export function SiteFooter() {
               <p className="mt-3 text-[12.5px] font-[390] leading-[1.6] text-white/90">
                 {HOSPITAL_INFO.address}
               </p>
-              <p className="mt-2 text-[12.5px] font-[540] text-[#ffb088]">
+              <p className="mt-2 text-[12.5px] font-[540] text-[var(--text-accent-on-dark)]">
                 IGD 24 Jam: {HOSPITAL_INFO.admissionPhone}
               </p>
               <p className="mt-0.5 text-[12.5px] font-[480] text-white">
@@ -236,7 +236,7 @@ export function SiteFooter() {
         </div>
 
         {/* 4. BOTTOM COPYRIGHT BAR */}
-        <div className="bg-[#0b646b]">
+        <div className="bg-[var(--primary-dark)]">
           <div className="siloam-container flex flex-col items-center justify-between gap-2 py-4 text-[12px] text-white/90 sm:flex-row">
             <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
             <div className="flex items-center gap-3 font-[500]">

@@ -59,7 +59,7 @@ export function SmoothAccordion({
             >
               <div className="flex items-baseline gap-4">
                 {showIndex ? (
-                  <span className="shrink-0 text-[11px] font-[500] tabular-nums tracking-[0.08em] text-[#94a3b8]">
+                  <span className="shrink-0 text-[11px] font-[500] tabular-nums tracking-[0.08em] text-[var(--text-muted)]">
                     {indexLabel}
                   </span>
                 ) : null}
@@ -95,11 +95,12 @@ export function SmoothAccordion({
             <section
               id={`accordion-panel-${item.id}`}
               aria-labelledby={`accordion-trigger-${item.id}`}
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              inert={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-(--motion-panel) ease-(--motion-shift-ease) ${
                 isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
               }`}
             >
-              <div className="overflow-hidden">
+              <div className="min-h-0 overflow-hidden">
                 <div className={`${showIndex ? "pl-8 sm:pl-9" : ""} pr-10 pb-5`}>
                   <p className="melinda-body">{item.answer}</p>
                 </div>

@@ -138,7 +138,7 @@ export default async function DoctorDetailPage({
             <div className="mt-5 overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#d6e8e9] text-[11px] font-[520] tracking-[0.06em] text-[#7c94ad] uppercase">
+                  <tr className="border-b border-[#d6e8e9] text-[11px] font-[520] tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     <th className="py-3 pr-4">Hari</th>
                     <th className="px-4 py-3">Jam Layanan</th>
                     <th className="px-4 py-3">Unit</th>
@@ -200,7 +200,7 @@ export default async function DoctorDetailPage({
                 className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
               >
                 <span>Konfirmasi via WA Admission</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#7c94ad]" strokeWidth={1.6} />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.6} />
               </a>
             </div>
 

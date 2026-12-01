@@ -36,7 +36,8 @@ test("Old-site paths redirect: 21 temporary redirects, none shadowing a live pag
 test("Every redirect destination is a page that exists", () => {
   assert.ok(pairs.length > 0, "no redirects found");
   const slugData = read("src/data/mcu.ts") + read("src/data/articles.ts");
-  for (const { source, destination } of pairs) {
+  for (const { source, destination: target } of pairs) {
+    const destination = target.split(/[?#]/)[0];
     if (existsSync(join(ROOT, "src/app", destination, "page.tsx"))) continue;
     const cut = destination.lastIndexOf("/");
     const parent = destination.slice(0, cut);

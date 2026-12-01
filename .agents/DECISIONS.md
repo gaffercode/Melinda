@@ -19,3 +19,33 @@
 ## 2026-11-30 — Capsule renamed to `healthcare/melindasite`; MelindaOS joined by link and HTTP feed
 - **Context**: The website existed twice (`melinda` on a branch, `melindasite` untracked on `main`). Gaffer decided to rename on the branch and merge once, to link the site to MelindaOS from the top bar, and to show MelindaOS-published news on the site without Director approval per item.
 - **Decision**: One capsule, `healthcare/melindasite`. The website and MelindaOS stay separate repositories and deployments. The site pulls `GET /api/public/news` (contract public-news v1) on the server and falls back to `src/data/news.ts`. No code is shared.
+
+## 2026-11-30 — Melindasite UI audit
+
+- The audit baseline uses the active `healthcare/melindasite` contract and capsule-local lockfile, captured as standalone Git snapshot `1536090`.
+- Keep the active Inter and teal/orange identity. Apply role-specific contrast tokens and native interaction semantics.
+- Use GSAP only for the NEST stage sequence. Adapt easeUI Alert, Copy Button and Progress against existing dependencies and preserve the upstream MIT notice.
+- Limit the Anatomy illustration to a sourced, generic transmissive sensor on the child/perinatology detail page. Preserve the existing room gallery until validated 3D geometry is available.
+
+## 2026-11-30 — Motion polish
+
+- Use local 140/200/260 ms motion tokens and a shared native dialog lifecycle. Keep hover feedback to fine pointers and use reduced-motion media state across CSS and JavaScript.
+- Keep result and command shells stable across changes, derive anchor offset from the sticky header height, and keep GSAP scoped to the existing NEST sequence.
+
+## 2026-11-30 - Jurnal Kesehatan editorial preview
+
+- Preserve the six DOCX manuscripts as source text for local editorial review. Keep guidance notes separate from the manuscript and avoid inherited doctor-review credits for replacement articles.
+- Keep the existing article index URL and the matching pregnancy warning article URL. Route the five retired article URLs temporarily to the index.
+
+## 2026-11-30 - Unified news and education index
+
+- Use /berita for both editorial sections and deep-link journal filters to #jurnal-kesehatan. Preserve the four news and six current article detail URLs. Redirect the old journal index to the matching section.
+- Apply the standard site typography and white surface to the unified index and journal details. The combined index carries noindex during local review of the health manuscripts.
+
+## 2026-11-30 - Combined editorial feed
+
+- Supersede the two stacked editorial sections with a single default feed. Alternate the existing editorial orders without assigning dates to manuscripts. Section and topic filters are shareable URL state.
+
+## 2026-11-30 - Stationary imagery on hover
+
+- Keep image geometry and crop fixed while browsing. Use color, border, opacity, or underline for passive pointer feedback. Reserve motion for intentional interactions.
