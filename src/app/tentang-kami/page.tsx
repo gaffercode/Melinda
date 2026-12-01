@@ -19,6 +19,12 @@ export const metadata = {
   title: "Tentang Kami, Sejarah & Manajemen — RSIA Melinda DHAI Kediri",
 };
 
+// The current director's own terms, read from the leaders list (Gaffer, 2026-12-01).
+const directorTerms = MELINDA_STORY.leaders
+  .filter((leader) => leader.name === HOSPITAL_INFO.director.name)
+  .map((leader) => leader.period)
+  .join(" dan ");
+
 const governanceNews = getMelindaNewsBySlug("rsia-melinda-dan-sentra-ai-membangun-melindaos");
 
 const directorStart = HOSPITAL_INFO.director.tenure.split("–")[0];
@@ -145,14 +151,36 @@ export default function TentangKamiPage() {
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className="melinda-eyebrow">Dari pimpinan</p>
               <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur</h2>
-              <div className={`mt-6 ${styles.portraitFrame}`}>
-                <img
-                  src={HOSPITAL_INFO.director.photo}
-                  alt={HOSPITAL_INFO.director.name}
-                  width={640}
-                  height={480}
-                  className="aspect-[4/3] w-full object-cover object-top"
-                />
+              <div className={`mt-6 ${styles.signatory}`}>
+                <div className={styles.portraitFrame}>
+                  <img
+                    src={HOSPITAL_INFO.director.photo}
+                    alt={HOSPITAL_INFO.director.name}
+                    width={640}
+                    height={480}
+                    className="aspect-[4/3] w-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
+                  <p className="melinda-caption mt-1">{HOSPITAL_INFO.director.welcomeSignatureTitle}</p>
+                  <p className="melinda-meta mt-1">Masa jabatan {directorTerms}</p>
+                  <p className="melinda-meta mt-1">
+                    <a href={`mailto:${HOSPITAL_INFO.director.email}`} className="text-[var(--primary-ink)] underline underline-offset-2">
+                      {HOSPITAL_INFO.director.email}
+                    </a>
+                  </p>
+                  <p className="melinda-meta mt-1">
+                    <a
+                      href={HOSPITAL_INFO.director.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--primary-ink)] underline underline-offset-2"
+                    >
+                      ferdiiskandar.com
+                    </a>
+                  </p>
+                </div>
               </div>
               <div className="mt-6 max-w-[62ch] space-y-3">
                 {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (

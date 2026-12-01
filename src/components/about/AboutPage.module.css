@@ -181,11 +181,25 @@
   }
 }
 
-/* The name and title sit under the signature, so the portrait stands alone. */
+/* Portrait on the left; name, title and terms beside it. */
+.signatory {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* 8rem on phones keeps the email on one line beside the portrait. */
+@media (min-width: 640px) {
+  .signatory {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+/* Gaffer, 2026-12-01: rounded corners on the portrait. */
 .portraitFrame {
-  width: 10rem;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 0.75rem;
   background-color: var(--light-blue-1);
 }
 

@@ -104,6 +104,9 @@ export const HOSPITAL_INFO = {
     name: "dr. Ferdi Iskandar, S.H., M.Kn",
     role: "Direktur Utama RSIA Melinda DHAI Kediri",
     tenure: "2020–sekarang",
+    // Gaffer, 2026-12-01: the director's email and website, shown beside the portrait on /tentang-kami.
+    email: "drferdiiskandar@melinda.co.id",
+    website: "https://ferdiiskandar.com",
     photo: "/media/brand/director-ferdi.webp",
     deskPhoto: "/media/brand/director-ferdi-desk.webp",
     signature: "/media/brand/director-signature.webp",
