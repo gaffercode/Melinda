@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { FastReferralClient } from "@/components/hospital/FastReferralClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { HOSPITAL_INFO } from "@/data/hospitals";
@@ -24,7 +25,26 @@ export default function RujukanCepatPage() {
       />
 
       <div className="siloam-container mt-4">
-        <FastReferralClient />
+        <section className="flex flex-wrap items-center justify-between gap-5 rounded-xl border border-[#cde2e4] bg-[#f6fbfb] p-5 sm:p-6">
+          <div>
+            <h2 className="melinda-h2">Lembar Rujukan Pasien</h2>
+            <p className="melinda-body mt-1">Langsung diterima sistem rumah sakit, bisa dicetak sebagai PDF.</p>
+          </div>
+          <a
+            href={HOSPITAL_INFO.referralSheetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#067577] px-6 text-[13px] font-[520] text-white transition-colors hover:bg-[#055f61]"
+          >
+            <span>Isi Lembar Rujukan</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </section>
+
+        <p className="melinda-caption mt-10">Atau kabari IGD lewat WhatsApp:</p>
+        <div className="mt-3">
+          <FastReferralClient />
+        </div>
       </div>
     </div>
   );

@@ -130,7 +130,7 @@ export function SiteFooter() {
       <div className="border-t border-[#eaebed] bg-white">
         <div className="siloam-container py-6 text-[12.5px] leading-[1.65] text-[var(--text-muted)]">
           <p>
-            RSIA Melinda DHAI Kediri di bawah PT. Adianda Melinda Putri Iskandar melayani kesehatan ibu dan anak sejak 6 Juni 2001 di Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur. Terakreditasi LARS dan dipimpin oleh dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD, kami mendampingi setiap keluarga dengan layanan ramah dan standar keselamatan medis yang jelas.
+            RSIA Melinda DHAI Kediri di bawah PT. Adianda Melinda Putri Iskandar melayani kesehatan ibu dan anak sejak 6 Juni 2001 di Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur. Terakreditasi LARS dan dipimpin oleh dr. Ferdi Iskandar, S.H., M.Kn, kami mendampingi setiap keluarga dengan layanan ramah dan standar keselamatan medis yang jelas.
           </p>
           {expandedSeo ? (
             <p className="mt-3">

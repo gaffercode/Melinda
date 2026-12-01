@@ -1319,8 +1319,8 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
 export const PATIENT_STORIES: readonly PatientStory[] = [
   {
     slug: "sambutan-direktur-utama-rsia-melinda-dhai",
-    patientName: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
-    ageLabel: "Direktur Utama RSIA Melinda DHAI Kediri (2016–sekarang)",
+    patientName: "dr. Ferdi Iskandar, S.H., M.Kn",
+    ageLabel: "Direktur Utama RSIA Melinda DHAI Kediri (2020–sekarang)",
     city: "Kota Kediri",
     coeSlug: "ibu-dan-anak",
     coeLabel: "Sambutan Direktur Utama",
@@ -1328,9 +1328,8 @@ export const PATIENT_STORIES: readonly PatientStory[] = [
     doctorName: "Manajemen & Tim Medis Terakreditasi LARS",
     headline: "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
     quote:
-      "Sejak 2001, RSIA Melinda DHAI Kediri melayani ibu, bayi baru lahir, dan keluarga. Tim kami mengutamakan keselamatan dan kenyamanan pasien, dengan dukungan fasilitas kesehatan dan teknologi digital.",
-    summary:
-      "Pelayanan kami didukung oleh staf, dokter, perawat, bidan, dan tenaga pendukung medis di RSIA Melinda DHAI Kediri. Terima kasih telah mempercayakan RSIA Melinda DHAI Kediri sebagai mitra kesehatan keluarga Anda.",
+      "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
+    summary: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri.",
   },
   {
     slug: "komitmen-komite-medik-keselamatan-ibu-anak",

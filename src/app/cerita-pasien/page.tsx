@@ -51,6 +51,7 @@ export default function CeritaPasienPage() {
                   {paragraph}
                 </p>
               ))}
+              <p className="font-medium text-[#0f172a]">{HOSPITAL_INFO.director.welcomeClosing}</p>
             </div>
             <div className="mt-7 border-t border-[#edf4f5] pt-5">
               <p className="melinda-body font-[480] text-[#0f172a]">
@@ -59,6 +60,7 @@ export default function CeritaPasienPage() {
               <p className="melinda-h3 mt-1 text-[#067577]">
                 {HOSPITAL_INFO.director.name}
               </p>
+              <p className="melinda-caption">{HOSPITAL_INFO.director.welcomeSignatureTitle}</p>
             </div>
           </div>
         </section>
