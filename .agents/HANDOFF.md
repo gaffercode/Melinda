@@ -1,8 +1,17 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-11-30 (Claude Code, branch `feat/melindasite-launch-prep`, worktree `melindasite-launch-prep`)
+Last updated: 2026-12-01 (Claude Code, `main`, repository and first push to `gaffercode/Melinda`)
 
 ## Current state
+- **2026-12-01 (supersedes the bullets below where they differ).**
+  - Launch prep is merged into monorepo `main` (`9b28fed5`). The MelindaOS side is merged too (`08ab3d05`); its migration `202611300001` is applied in production; its public pull request is https://github.com/gaffercode/MelindaOs/pull/17 (open; Gaffer adds the Vercel Firewall rule on `/api/public/news`, then merges = production deploy).
+  - Repository: Gaffer chose the private `gaffercode/Melinda`. `project.contract.json` declares it and a capsule `.gitattributes` repeats the root rules (LFS for the two brand PNGs, `eol=lf`): commit `4cee8fa6` (R1 in ref mode).
+  - capsule-extract: root attributes 248 `eol: lf` and 2 `filter: lfs`, now also in the capsule; ignored local path only `docs/superpowers/` (plans, not read by tests or build); 0 `i/crlf`. `pnpm project:status` fails on other capsules without a contract (`corporate/slave-barbershop`, `healthcare/balowerti`, `healthcare/balowerti-os`), not on this one.
+  - Split proof: `git subtree split --prefix=projects/healthcare/melindasite -b split/melindasite` → `c30ca9b1` (11 commits). Fresh clone of that branch: LFS PNGs smudged; install (frozen lockfile), lint, typecheck, test (22/22) and build (67 static pages) exit 0. History scan: no secret files or token patterns, no 16-digit numbers.
+  - Pushed on Gaffer's word ("Ya, push"): `split/melindasite` → `gaffercode/Melinda` `main` (`c30ca9b1`, 2 LFS objects uploaded). A fresh clone of GitHub shows both PNGs as real images; the repository is private.
+  - Vercel (Task 6 step 4, created by Gaffer in team Sentraverse Technology; the agent's Vercel connector got 403 on create, its CLI sees the project): project `melinda`, Git `gaffercode/Melinda` `main`, framework Next.js, project Node setting `26.x` while `package.json` `engines` says `>=24 <25` (the build log does not show which ran; set the project to 24.x to match the contract). First production deployment `melinda-ahvmwxxoa-sentraverse.vercel.app` Ready in 22 s (pnpm 11.21.0, 67 static pages); production URL `https://melinda-six.vercel.app`. No variables set, so `/berita` shows the local items only.
+  - Step 5 verified on `https://melinda-six.vercel.app` (2026-12-01): all 62 `/sitemap.xml` routes 200; all 21 old paths 307 to their mapped destination; `/robots.txt` names `https://melinda.co.id/sitemap.xml` and disallows `/api/`; the page links `https://melindaos.app`; `/berita` lists 4 local items.
+  - Next, each behind its own approval: the Vercel project for this repository (team, build settings; `MELINDAOS_NEWS_FEED_URL` unset until PR #17 is live and the preview outage check passes), the route names `/informasi-siloam/artikel` and `/mysiloam`, then the DNS steps of the launch plan (Task 6, steps 5–9). Later updates reach `gaffercode/Melinda` by re-running the split on `main` and pushing it.
 - **Capsule on `main`**: the rename from `melinda` to `melindasite` merged into `main` as `7a6121a7` (2026-11-30, approved by Gaffer, integrity review written by Gaffer). The untracked copy that `main` held before is backed up at `D:\DEV\Monorepo.backup\melindasite-untracked-2026-11-30` (241 files).
 - **This branch** holds the launch preparation, committed here and not merged:
   - Capsule documents name `healthcare/melindasite`, describe the current design tokens, the real data modules and the news feed.
