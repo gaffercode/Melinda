@@ -76,23 +76,29 @@ function OrgBranch({ node, level, parentId, path, activeId, selectedId, onPrevie
  * connectors are an SVG overlay measured from the rendered boxes. Hovering or focusing a box
  * previews its reporting line; clicking or tapping pins it. The line is also written out as text.
  */
-export function OrgChart() {
+export function OrgChart({
+  root = ORG_CHART,
+  caption = "Struktur organisasi RSIA Melinda DHAI Kediri",
+}: {
+  root?: OrgChartNode;
+  caption?: string;
+}) {
   const chartRef = useRef<HTMLDivElement>(null);
   const maskId = `org-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const [links, setLinks] = useState<OrgLink[]>([]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const parents = useMemo(() => buildParentMap(ORG_CHART), []);
+  const parents = useMemo(() => buildParentMap(root), [root]);
   const titles = useMemo(() => {
     const map = new Map<string, string>();
     const visit = (node: OrgChartNode) => {
       map.set(node.id, node.title);
       node.children?.forEach(visit);
     };
-    visit(ORG_CHART);
+    visit(root);
     return map;
-  }, []);
+  }, [root]);
 
   const activeId = previewId ?? selectedId;
   const pathIds = reportingPath(activeId, parents);
@@ -124,9 +130,9 @@ export function OrgChart() {
       : "Arahkan kursor atau ketuk salah satu kotak untuk melihat garis laporannya.";
 
   return (
-    <figure className={styles.figure} aria-labelledby="org-chart-title">
-      <figcaption id="org-chart-title" className="melinda-caption">
-        Struktur organisasi RSIA Melinda DHAI Kediri
+    <figure className={styles.figure} aria-labelledby={`${maskId}-title`}>
+      <figcaption id={`${maskId}-title`} className="melinda-caption">
+        {caption}
       </figcaption>
       <div ref={chartRef} className={styles.chart} data-has-path={pathIds.length > 0 || undefined}>
         {/* Dashed lines cannot be drawn with a dash offset, so each layer is revealed through a mask of solid strokes. */}
@@ -156,7 +162,7 @@ export function OrgChart() {
         </svg>
         <ul className={styles.tree}>
           <OrgBranch
-            node={ORG_CHART}
+            node={root}
             level={0}
             path={path}
             activeId={activeId}

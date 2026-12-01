@@ -118,6 +118,8 @@
   font-weight: 500;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  /* A board box lists several members, one per line. */
+  white-space: pre-line;
 }
 
 /* MelindaOS `.org-node.is-root > .org-card`. */

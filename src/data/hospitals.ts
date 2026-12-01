@@ -574,6 +574,49 @@ export const ORG_CHART: OrgChartNode = {
   ],
 };
 
+/**
+ * Governance chart above the organisational chart on /tentang-kami#manajemen (Gaffer, 2026-12-01:
+ * the Komisaris, Direksi & Komite Medik list becomes a chart too). Every name comes from
+ * LEADERSHIP_TEAM; the Director's branches follow ORG_CHART. The board box lists all three members.
+ */
+export const GOVERNANCE_CHART: OrgChartNode = {
+  id: "dewan-komisaris",
+  title: "Dewan Komisaris",
+  holder: [
+    leaderName("Komisaris"),
+    leaderName("Komisaris & Ketua Komite Medik"),
+    leaderName("Wakil Direktur SDM dan Keuangan & Komisaris"),
+  ].join("\n"),
+  children: [
+    {
+      id: "gov-direktur",
+      title: "Direktur Utama",
+      holder: leaderName("Direktur Utama RSIA Melinda DHAI Kediri"),
+      children: [
+        {
+          id: "gov-komite-medik",
+          title: "Ketua Komite Medik",
+          holder: leaderName("Komisaris & Ketua Komite Medik"),
+          children: [
+            { id: "gov-komite-obgyn", title: "Anggota Komite Medik, Spesialis OBGYN", holder: leaderName("Anggota Komite Medik • Spesialis OBGYN") },
+            { id: "gov-komite-umum", title: "Anggota Komite Medik, Poli Umum", holder: leaderName("Anggota Komite Medik • Poli Umum") },
+          ],
+        },
+        {
+          id: "gov-wadir-operasional",
+          title: "Plt. Wakil Direktur Operasional",
+          holder: leaderName("Plt. Wakil Direktur Operasional & Kepala Bagian Pelayanan Penunjang"),
+        },
+        {
+          id: "gov-wadir-sdm-keuangan",
+          title: "Wakil Direktur SDM & Keuangan",
+          holder: leaderName("Wakil Direktur SDM dan Keuangan & Komisaris"),
+        },
+      ],
+    },
+  ],
+};
+
 export const HOSPITAL_GALLERY_MEDIA: readonly {
   src: string;
   alt: string;

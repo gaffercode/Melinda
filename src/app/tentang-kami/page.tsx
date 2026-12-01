@@ -7,10 +7,10 @@ import { OrgChart } from "@/components/about/OrgChart";
 import { Breadcrumb } from "@/components/easyui";
 import {
   buildWhatsAppUrl,
+  GOVERNANCE_CHART,
   HISTORY_MILESTONES,
   HOSPITAL_INFO,
   LEADERSHIP_TEAM,
-  type LeadershipMember,
 } from "@/data/hospitals";
 import { getMelindaNewsBySlug } from "@/data/news";
 
@@ -54,8 +54,6 @@ const METRICS = [
   { value: 24, suffix: "/7", label: "IGD ibu-anak & ambulance buka setiap hari" },
   { value: 11, suffix: "", label: "Dokter spesialis & dokter umum aktif" },
 ];
-
-const GROUP_ORDER: readonly LeadershipMember["group"][] = ["Komisaris", "Direksi", "Manajemen", "Komite Medik"];
 
 export default function TentangKamiPage() {
   return (
@@ -124,29 +122,34 @@ export default function TentangKamiPage() {
           </section>
         ) : null}
 
-        {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
-        <section id="sambutan" className={styles.chapter} aria-labelledby="sambutan-judul">
-          <div className={`siloam-container ${styles.grid}`}>
-            <div className={styles.portrait}>
+        {/* Sambutan (left) and Sejarah (right) share one row (Gaffer, 2026-12-01); they stack on phones. */}
+        <div className={styles.chapter}>
+          <div className={`siloam-container ${styles.pair}`}>
+            {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
+            <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className={styles.label}>Dari pimpinan</p>
-              <div className={`${styles.portraitFrame} mt-6`}>
-                <img
-                  src={HOSPITAL_INFO.director.photo}
-                  alt={HOSPITAL_INFO.director.name}
-                  width={640}
-                  height={800}
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
+              <h2 id="sambutan-judul" className={`${styles.pairTitle} mt-3`}>Sambutan Direktur Utama</h2>
+              <div className={styles.signatory}>
+                <div className={styles.portraitFrame}>
+                  <img
+                    src={HOSPITAL_INFO.director.photo}
+                    alt={HOSPITAL_INFO.director.name}
+                    width={640}
+                    height={800}
+                    className="aspect-[4/5] w-full object-cover object-top"
+                  />
+                </div>
+                <div>
+                  <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
+                  <p className="melinda-caption mt-1">{HOSPITAL_INFO.director.role}</p>
+                </div>
               </div>
-            </div>
-            <div className={styles.letter}>
-              <h2 id="sambutan-judul" className={styles.title}>Sambutan Direktur Utama</h2>
               <div className={styles.letterBody}>
                 {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className="mt-8 max-w-[62ch] border-t border-[var(--swiss-line)] pt-6">
+              <div className="mt-8 border-t border-[var(--swiss-line)] pt-6">
                 <p className="melinda-body text-[var(--text-title)]">{HOSPITAL_INFO.director.welcomeSignoff}</p>
                 <img
                   src={HOSPITAL_INFO.director.signature}
@@ -156,39 +159,34 @@ export default function TentangKamiPage() {
                   className="mt-3 h-12 w-auto object-contain"
                 />
                 <p className="melinda-h3 mt-2">{HOSPITAL_INFO.director.name}</p>
-                <p className="melinda-caption">{HOSPITAL_INFO.director.role}</p>
                 <p className="melinda-caption">{HOSPITAL_INFO.skMenkumham}</p>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section id="sejarah" className={styles.chapter} aria-labelledby="sejarah-judul">
-          <div className={`siloam-container ${styles.grid}`}>
-            <p className={styles.label}>Kronologi institusi</p>
-            <div className={styles.body}>
-              <h2 id="sejarah-judul" className={styles.title}>Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
+            <section id="sejarah" className={styles.pairCol} aria-labelledby="sejarah-judul">
+              <p className={styles.label}>Kronologi institusi</p>
+              <h2 id="sejarah-judul" className={`${styles.pairTitle} mt-3`}>Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
               <div className={styles.timeline} data-timeline>
                 <span aria-hidden="true" className={styles.track}>
                   <span className={styles.progress} data-timeline-progress />
                 </span>
                 <ol>
-                {HISTORY_MILESTONES.map((milestone) => (
-                  <li key={milestone.period} className={styles.milestone} data-milestone>
-                    <p className={styles.period}>{milestone.period}</p>
-                    <div>
-                      <h3 className={styles.milestoneTitle}>{milestone.title}</h3>
-                      <ul className={styles.milestoneList}>
-                        {milestone.items.map((item) => <li key={item}>{item}</li>)}
-                      </ul>
-                    </div>
-                  </li>
-                ))}
+                  {HISTORY_MILESTONES.map((milestone) => (
+                    <li key={milestone.period} className={styles.milestone} data-milestone>
+                      <p className={styles.period}>{milestone.period}</p>
+                      <div>
+                        <h3 className={styles.milestoneTitle}>{milestone.title}</h3>
+                        <ul className={styles.milestoneList}>
+                          {milestone.items.map((item) => <li key={item}>{item}</li>)}
+                        </ul>
+                      </div>
+                    </li>
+                  ))}
                 </ol>
               </div>
-            </div>
+            </section>
           </div>
-        </section>
+        </div>
 
         <section id="visi-misi" className={styles.chapter} aria-labelledby="visi-judul">
           <div className={`siloam-container ${styles.grid}`}>
@@ -231,24 +229,11 @@ export default function TentangKamiPage() {
         <section id="manajemen" className={styles.chapter} aria-labelledby="manajemen-judul">
           <div className={`siloam-container ${styles.grid}`}>
             <p className={styles.label}>Manajemen &amp; Komite Medik</p>
-            <div className={styles.body}>
-              <h2 id="manajemen-judul" className={styles.title}>Dewan Komisaris, Direksi &amp; Komite Medik</h2>
-              <div className="mt-10">
-                {GROUP_ORDER.map((group) => (
-                  <div key={group} className={styles.group}>
-                    <h3 className={styles.groupName}>{group}</h3>
-                    <ul className={styles.groupMembers}>
-                      {LEADERSHIP_TEAM.filter((member) => member.group === group).map((member) => (
-                        <li key={member.name}>
-                          <p className={styles.memberName}>{member.name}</p>
-                          <p className={styles.memberRole}>{member.title}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <h2 id="manajemen-judul" className={`${styles.body} ${styles.title}`}>Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+          </div>
+
+          <div className="siloam-container mt-10">
+            <OrgChart root={GOVERNANCE_CHART} caption="Dewan Komisaris, Direksi & Komite Medik RSIA Melinda DHAI Kediri" />
           </div>
 
           <div className="siloam-container mt-16">
