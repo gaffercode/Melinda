@@ -971,55 +971,95 @@ export function SiloamHomepageExact({
           </h2>
           <ul className="mx-auto mt-5 grid max-w-[20.5rem] grid-cols-2 gap-x-5 gap-y-3 md:max-w-[66rem] md:grid-cols-5">
             <li className="flex h-24 min-w-0 flex-col items-center justify-center gap-1 sm:h-28">
-              <img
-                src="/media/brand/lars-emblem.png"
-                alt="LARS DHP"
-                width={348}
-                height={304}
-                className="h-[4.5rem] w-auto shrink-0 sm:h-20 lg:h-[5.75rem]"
-              />
-              <span
-                aria-hidden="true"
-                className="text-sm leading-4 font-bold text-[var(--text-title)]"
+              <a
+                href="https://dhp.or.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi LARS DHP (tab baru)"
+                className="flex flex-col items-center justify-center gap-1 transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
               >
-                LARS DHP
-              </span>
+                <img
+                  src="/media/brand/lars-emblem.png"
+                  alt="LARS DHP"
+                  width={348}
+                  height={304}
+                  className="h-[4.5rem] w-auto shrink-0 sm:h-20 lg:h-[5.75rem]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="text-sm leading-4 font-bold text-[var(--text-title)]"
+                >
+                  LARS DHP
+                </span>
+              </a>
             </li>
             <li className="flex h-24 min-w-0 items-center justify-center sm:h-28">
-              <img
-                src="/media/brand/bpjs-kesehatan.svg"
-                alt="BPJS Kesehatan"
-                width={195}
-                height={30}
-                className="h-auto w-36 max-w-full lg:w-44"
-              />
+              <a
+                href="https://bpjs-kesehatan.go.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi BPJS Kesehatan (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/bpjs-kesehatan.svg"
+                  alt="BPJS Kesehatan"
+                  width={195}
+                  height={30}
+                  className="h-auto w-36 max-w-full lg:w-44"
+                />
+              </a>
             </li>
             <li className="flex h-24 min-w-0 items-center justify-center sm:h-28">
-              <img
-                src="/media/brand/satusehat.png"
-                alt="SATUSEHAT"
-                width={326}
-                height={73}
-                className="h-auto w-36 max-w-full lg:w-44"
-              />
+              <a
+                href="https://satusehat.kemkes.go.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi SATUSEHAT (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/satusehat.png"
+                  alt="SATUSEHAT"
+                  width={326}
+                  height={73}
+                  className="h-auto w-36 max-w-full lg:w-44"
+                />
+              </a>
             </li>
             <li className="flex h-24 min-w-0 items-center justify-center sm:h-28">
-              <img
-                src="/media/brand/medify.png"
-                alt="Medify"
-                width={146}
-                height={31}
-                className="h-auto w-36 max-w-full lg:w-44"
-              />
+              <a
+                href="https://www.medify.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi Medify (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/medify.png"
+                  alt="Medify"
+                  width={146}
+                  height={31}
+                  className="h-auto w-36 max-w-full lg:w-44"
+                />
+              </a>
             </li>
             <li className="col-span-2 flex h-24 min-w-0 items-center justify-center sm:h-28 md:col-span-1">
-              <img
-                src="/media/brand/persi-jawa-timur.webp"
-                alt="PERSI Jawa Timur"
-                width={96}
-                height={96}
-                className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.5rem]"
-              />
+              <a
+                href="https://persijatim.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi PERSI Jawa Timur (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/persi-jawa-timur.webp"
+                  alt="PERSI Jawa Timur"
+                  width={96}
+                  height={96}
+                  className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.5rem]"
+                />
+              </a>
             </li>
           </ul>
         </div>
