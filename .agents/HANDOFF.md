@@ -1,17 +1,19 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-01 (Claude Code, branch `feat/melindasite-route-names`, route rename waiting for merge approval)
+Last updated: 2026-12-01 (Claude Code, `main`, route rename merged locally; not published, not deployed)
 
 ## Current state
 - **2026-12-01, route names (G2a decided; supersedes the bullets below where they differ).**
   - Gaffer's "Diganti", then his choice of names: `/mysiloam` → `/daftar-online`, `/informasi-siloam/artikel` → `/jurnal-kesehatan`, `/informasi-siloam/artikel/[slug]` → `/jurnal-kesehatan/[slug]`.
-  - On branch `feat/melindasite-route-names` (worktree `D:\DEV\Monorepo.worktrees\melindasite-route-names`, lease `TASK-20261201-MELINDASITE-ROUTE-NAMES`, R2), NOT merged and NOT deployed: production still serves the old names.
+  - Gaffer's "Ya, merge": `feat/melindasite-route-names` merged into monorepo `main` as `9e3313f4` (local, unpushed); lease `TASK-20261201-MELINDASITE-ROUTE-NAMES` walked VERIFYING, REVIEW, MERGED and closed. NOT published to `gaffercode/Melinda` and NOT deployed: production still serves the old names.
+  - Gates before the merge: `check_sensitive_changes.py` on the branch classified the change set R1 with no integrity review required (capsule tests are not registered verification controls). `pnpm run governance` exits 1 on `check_topology.py` for `healthcare/balowerti` (6 missing capsule paths), the same on `main` before the merge; nothing in it names this capsule.
+  - On `main` after the merge: lint exit 0 (95 files), tests 22/22, build exit 0 (66 static pages), typecheck exit 0, `deploy:dry-run` exit 0.
   - Changed: the two route folders, every link to them, `activeRouteKey` checks in `TopBarAndHeader`, the sitemap, the destinations of three old-site redirects and the source of the retired-article redirects in `next.config.ts`, `scripts/ui-interaction-smoke.mjs`, and the documents that name the routes.
   - Tests changed with the implementation (integrity review needed before merge): `tests/siloam-portal.test.mjs` lists the new route files; `tests/melinda-ssot-and-ui.test.mjs` no longer strips the two route paths, so the word in any `.tsx` path now fails.
-  - Agent's assumption, reported to Gaffer and not yet confirmed: no redirect from the old names, because they were only ever served on `melinda-six.vercel.app`, never on `melinda.co.id`. They answer 404.
+  - Agent's assumption, reported to Gaffer before the merge with an offer to add redirects; he approved the merge without asking for one: no redirect from the old names, because they were only ever served on `melinda-six.vercel.app`, never on `melinda.co.id`. They answer 404.
   - Kept as they are: the CSS classes `.siloam-*`, the section ids, the component `SiloamHomepageExact`, and all 21 old-site redirects as temporary (Task 6 step 11 makes them permanent after the cutover).
   - Verified in the worktree: lint exit 0 (95 files), typecheck exit 0, tests 22/22, build exit 0 (66 static pages), `deploy:dry-run` exit 0. `next start` on port 4364: `/daftar-online` 200; `/jurnal-kesehatan` 307 to `/berita?rubrik=jurnal#jurnal-kesehatan`; two article pages 200; a retired slug 307 to the journal feed; `/pendaftaran-online`, `/blog-post` and `/red-flag-pada-kehamilan` 307 to the new names; the three old names 404; sitemap 61 URLs with none carrying the old word.
-  - Next, each on Gaffer's word: merge into `main` (integrity review by Gaffer), then split, push and PR to `gaffercode/Melinda` (the merge-commit step from the design release applies again), then the cutover (G5).
+  - Next, each on Gaffer's word: split, push and PR to `gaffercode/Melinda` (the merge-commit step from the design release applies again), then the cutover (G5).
 - **2026-12-01, launch follow-ups (supersedes the bullets below where they differ).**
   - Node: on Gaffer's "Lanjutkan … Node 24.x", Vercel project `melinda` Node.js setting changed `26.x` → `24.x` (`vercel api PATCH /v9/projects/…`; the Vercel connector answers 404 for this project, the CLI works). Read back with `vercel project ls`: `24.x`. No deployment was triggered; the setting applies from the next build.
   - `melinda-feed-stub`: not found in team Sentraverse Technology, the only scope the CLI identity has (`vercel teams ls`), so the agent deleted nothing. `vercel project inspect melinda-feed-stub --scope sentraverse` answers `project_not_found` and `https://melinda-feed-stub.vercel.app/` answers 404 `DEPLOYMENT_NOT_FOUND`. Who removed it is not recorded here.

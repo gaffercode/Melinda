@@ -54,4 +54,4 @@
 
 - **Context**: Gate G2a of the launch plan. Two public routes still carried the name of the portal the layout was studied from, and the site is about to take over `melinda.co.id`.
 - **Decision** (Gaffer): `/mysiloam` becomes `/daftar-online`; `/informasi-siloam/artikel` and its `[slug]` become `/jurnal-kesehatan` and `/jurnal-kesehatan/[slug]`. CSS classes, section ids and the homepage component keep their names.
-- **Assumption** (agent, awaiting Gaffer's confirmation): the old names get no redirect, because they were only ever served on `melinda-six.vercel.app`, never on the public domain.
+- **Assumption** (agent; reported to Gaffer before the merge, who approved the merge without asking for a redirect): the old names get no redirect, because they were only ever served on `melinda-six.vercel.app`, never on the public domain.
