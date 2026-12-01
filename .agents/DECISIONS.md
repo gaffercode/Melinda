@@ -55,3 +55,9 @@
 - **Context**: Gate G2a of the launch plan. Two public routes still carried the name of the portal the layout was studied from, and the site is about to take over `melinda.co.id`.
 - **Decision** (Gaffer): `/mysiloam` becomes `/daftar-online`; `/informasi-siloam/artikel` and its `[slug]` become `/jurnal-kesehatan` and `/jurnal-kesehatan/[slug]`. CSS classes, section ids and the homepage component keep their names.
 - **Assumption** (agent; reported to Gaffer before the merge, who approved the merge without asking for a redirect): the old names get no redirect, because they were only ever served on `melinda-six.vercel.app`, never on the public domain.
+
+## 2026-12-01 - Melinda brand palette
+
+- **Decision** (Gaffer, with the brand sheet): Deep Teal `#078d8f`, Neon Orange `#f97316`, Soft Lavender `#e2e8f0`, Obsidian Black `#0f172a` replace the teal `#0b646b` / orange `#ee6225` family.
+- **Mapping** (agent): Deep Teal for fills, borders, icons and SVG art; `--primary-ink` `#067577` (same hue) for teal text and hover fills, because Deep Teal is 4.03:1 on white and text needs 4.5:1; `#055f61` for dark teal surfaces; Obsidian Black for titles and the patient-stories overlay; Soft Lavender for the two line tokens. The teal-tinted near-white surfaces keep their values.
+- **Known limit**: white text on Deep Teal fills is 4.03:1 and on Neon Orange 2.80:1 (was 6.89:1 and 3.28:1). It passes for large text and UI shapes, not for small text.

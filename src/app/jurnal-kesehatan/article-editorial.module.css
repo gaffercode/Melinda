@@ -96,7 +96,7 @@
 }
 
 .prose li::marker {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .prose blockquote {
@@ -127,7 +127,7 @@
 }
 
 .relatedHeader a {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 .related ul {
@@ -148,7 +148,7 @@
 }
 
 .related a:hover {
-  color: var(--primary);
+  color: var(--primary-ink);
 }
 
 @media (min-width: 40rem) {

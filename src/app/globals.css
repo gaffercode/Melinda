@@ -4,15 +4,18 @@
   color-scheme: light only;
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --default-font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --primary: #0b646b;
-  --primary-light: #0e7c86;
-  --primary-dark: #063d42;
-  --primary-80: #11939e;
-  --bottom-bg: #085259;
-  --secondary: #ee6225;
-  --secondary-hover: #d95218;
-  --secondary-soft: #fff3ec;
-  --turquoise: #039187;
+  /* Melinda brand palette: Deep Teal #078d8f, Neon Orange #f97316, Soft Lavender #e2e8f0,
+     Obsidian Black #0f172a. Deep Teal is 4.0:1 on white, so teal text uses --primary-ink. */
+  --primary: #078d8f;
+  --primary-ink: #067577;
+  --primary-light: var(--primary-ink);
+  --primary-dark: #055f61;
+  --primary-80: #078d8f;
+  --bottom-bg: #055f61;
+  --secondary: #f97316;
+  --secondary-hover: #ea580c;
+  --secondary-soft: #fff7ed;
+  --turquoise: #078d8f;
   --toska-70: #85b9af;
   --red-emergency: #ff5c5d;
   --error: #e30000;
@@ -21,9 +24,9 @@
   --page-background-2: #eef7f7;
   --light-blue-1: #eef7f7;
   --light-blue-10: #e6f5f6;
-  --card-line: #d6e8e9;
-  --swiss-line: #dbe9eb;
-  --text-title: #11393e;
+  --card-line: #e2e8f0;
+  --swiss-line: #e2e8f0;
+  --text-title: #0f172a;
   --text-body: #525c73;
   --text-body-strong: #374151;
   --text-label: #64748b;
@@ -31,7 +34,7 @@
   --text-accent: #a43b13;
   --accent-hover: #7d2b10;
   --text-accent-on-dark: #ffd1b4;
-  --focus-ring: #07565d;
+  --focus-ring: #067577;
   --motion-fast: 140ms;
   --motion-standard: 200ms;
   --motion-panel: 260ms;
@@ -186,13 +189,13 @@
   background-color: #ffffff;
   border: 1px solid var(--card-line);
   border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(14, 124, 134, 0.06);
+  box-shadow: 0 2px 12px rgba(7, 141, 143, 0.06);
   transition: box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .siloam-card:hover {
   border-color: #9fd3d6;
-  box-shadow: 0 8px 24px rgba(11, 100, 107, 0.09);
+  box-shadow: 0 8px 24px rgba(7, 141, 143, 0.09);
 }
 
 .siloam-btn-gold {
@@ -200,7 +203,7 @@
   color: #ffffff;
   font-weight: 560;
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(238, 98, 37, 0.22);
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.22);
   transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
@@ -210,7 +213,7 @@
 }
 
 .siloam-btn-primary {
-  background-color: var(--primary);
+  background-color: var(--primary-ink);
   color: #ffffff;
   font-weight: 560;
   border-radius: 8px;
@@ -222,7 +225,7 @@
 }
 
 .siloam-mysiloam-banner {
-  background: linear-gradient(135deg, #e7f5f6 0%, #f5fbfb 58%, #fff3ec 100%);
+  background: linear-gradient(135deg, #e7f5f6 0%, #f5fbfb 58%, #fff7ed 100%);
 }
 
 /* Crisp static Swiss architectural hairline (zero heartbeat / beam oscillation) */
@@ -396,7 +399,7 @@ html:has(.portal-dialog[open]) {
 }
 
 .patient-inline-action {
-  color: var(--primary);
+  color: var(--primary-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
   min-height: 24px;
@@ -410,7 +413,7 @@ html:has(.portal-dialog[open]) {
   padding-inline: 0.75rem;
   border: 1px solid var(--card-line);
   border-radius: 0.5rem;
-  color: var(--primary);
+  color: var(--primary-ink);
   transition: background-color var(--motion-fast) var(--motion-ease);
 }
 

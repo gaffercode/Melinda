@@ -14,7 +14,7 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
       <article className="group relative flex h-full flex-col justify-between pt-4 pb-3">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#0b646b] to-[#ee6225] opacity-0 transition-opacity group-hover:opacity-100"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#078d8f] to-[#f97316] opacity-0 transition-opacity group-hover:opacity-100"
         />
 
         <div>
@@ -32,7 +32,7 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
 
           <div className="mt-4">
             <div className="flex items-center justify-between gap-2 text-[10.5px]">
-              <span className="truncate font-[520] tracking-[0.06em] text-[#0e7c86] uppercase">
+              <span className="truncate font-[520] tracking-[0.06em] text-[#067577] uppercase">
                 {pkg.category}
               </span>
               {pkg.badge ? (
@@ -43,7 +43,7 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
             <h3 className="melinda-h3 mt-1.5 line-clamp-2 min-h-[44px]">
               <Link
                 href={`/mcu/paket/${pkg.slug}`}
-                className="transition-colors group-hover:text-[#0e7c86]"
+                className="transition-colors group-hover:text-[#067577]"
               >
                 {pkg.title}
               </Link>
@@ -64,13 +64,13 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
                 {pkg.originalPriceDisplay}
               </span>
             ) : null}
-            <span className="text-[13px] font-[500] text-[#11393e]">{pkg.priceDisplay}</span>
+            <span className="text-[13px] font-[500] text-[#0f172a]">{pkg.priceDisplay}</span>
           </div>
 
           <div className="flex items-center justify-between gap-3">
             <Link
               href={`/mcu/paket/${pkg.slug}`}
-              className="inline-flex items-center gap-1 text-[12.5px] font-[480] text-[#526075] transition-colors hover:text-[#0b646b]"
+              className="inline-flex items-center gap-1 text-[12.5px] font-[480] text-[#526075] transition-colors hover:text-[#067577]"
             >
               <span>Detail</span>
               <ArrowRight

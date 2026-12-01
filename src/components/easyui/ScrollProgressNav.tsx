@@ -42,7 +42,7 @@ export function ScrollProgressNav({ className = "" }: { className?: string }) {
         style={{
           transform: `scaleX(${progress})`,
           opacity: progress > 0.008 ? 1 : 0,
-          background: "linear-gradient(90deg, #0b646b 0%, #0e7c86 62%, #ee6225 100%)",
+          background: "linear-gradient(90deg, #078d8f 0%, #078d8f 62%, #f97316 100%)",
         }}
       />
     </div>

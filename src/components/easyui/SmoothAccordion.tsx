@@ -42,7 +42,7 @@ export function SmoothAccordion({
   };
 
   return (
-    <div className={`divide-y divide-[#dbe9eb] border-y border-[#dbe9eb] ${className}`}>
+    <div className={`divide-y divide-[#e2e8f0] border-y border-[#e2e8f0] ${className}`}>
       {items.map((item, idx) => {
         const isOpen = openIds.includes(item.id);
         const indexLabel = String(idx + 1).padStart(2, "0");
@@ -65,15 +65,15 @@ export function SmoothAccordion({
                 ) : null}
                 <div>
                   {item.category ? (
-                    <span className="mb-1 block text-[10.5px] font-[500] tracking-[0.09em] text-[#0e7c86] uppercase">
+                    <span className="mb-1 block text-[10.5px] font-[500] tracking-[0.09em] text-[#067577] uppercase">
                       {item.category}
                     </span>
                   ) : null}
                   <span
                     className={`block text-[15px] leading-[1.45] transition-colors ${
                       isOpen
-                        ? "font-[500] text-[#0b646b]"
-                        : "font-[460] text-[#11393e] group-hover:text-[#0b646b]"
+                        ? "font-[500] text-[#067577]"
+                        : "font-[460] text-[#0f172a] group-hover:text-[#067577]"
                     }`}
                   >
                     {item.question}
@@ -84,8 +84,8 @@ export function SmoothAccordion({
               <span
                 className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                   isOpen
-                    ? "border-[#0b646b] bg-[#0b646b] text-white"
-                    : "border-[#dbe9eb] bg-white text-[#64748b] group-hover:border-[#0e7c86] group-hover:text-[#0b646b]"
+                    ? "border-[#078d8f] bg-[#078d8f] text-white"
+                    : "border-[#e2e8f0] bg-white text-[#64748b] group-hover:border-[#078d8f] group-hover:text-[#067577]"
                 }`}
               >
                 <MorphingIcon active={isOpen} from="plus" to="minus" className="h-3.5 w-3.5" />

@@ -31,11 +31,11 @@ export function Breadcrumb({
               </span>
             ) : null}
             {item.href && !isLast ? (
-              <Link href={item.href} className="transition-colors hover:text-[#0b646b]">
+              <Link href={item.href} className="transition-colors hover:text-[#067577]">
                 {item.label}
               </Link>
             ) : (
-              <span className="line-clamp-1 font-[480] text-[#0b646b]">{item.label}</span>
+              <span className="line-clamp-1 font-[480] text-[#067577]">{item.label}</span>
             )}
           </span>
         );

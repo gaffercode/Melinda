@@ -172,8 +172,8 @@ export function MelindaLocationAndReviews() {
             />
 
             <div className="relative z-10 flex items-start justify-between gap-3 p-3 sm:p-4">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-[11px] font-[500] text-[#11393e] shadow-[0_2px_10px_rgba(15,23,42,0.05)] backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ee6225]" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-[11px] font-[500] text-[#0f172a] shadow-[0_2px_10px_rgba(15,23,42,0.05)] backdrop-blur-xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
                 <span>Pusat Kota Kediri · Buka 24 Jam</span>
               </span>
 
@@ -182,7 +182,7 @@ export function MelindaLocationAndReviews() {
                   type="button"
                   aria-label="Perbesar peta"
                   onClick={() => setMapZoom((z) => Math.min(1.85, Number((z + 0.35).toFixed(2))))}
-                  className="flex h-8 w-8 items-center justify-center text-[#525c73] transition hover:bg-[#f8fafc] hover:text-[#0b646b]"
+                  className="flex h-8 w-8 items-center justify-center text-[#525c73] transition hover:bg-[#f8fafc] hover:text-[#067577]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -190,7 +190,7 @@ export function MelindaLocationAndReviews() {
                   type="button"
                   aria-label="Perkecil peta"
                   onClick={() => setMapZoom((z) => Math.max(1, Number((z - 0.35).toFixed(2))))}
-                  className="flex h-8 w-8 items-center justify-center border-t border-slate-100 text-[#525c73] transition hover:bg-[#f8fafc] hover:text-[#0b646b]"
+                  className="flex h-8 w-8 items-center justify-center border-t border-slate-100 text-[#525c73] transition hover:bg-[#f8fafc] hover:text-[#067577]"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -199,7 +199,7 @@ export function MelindaLocationAndReviews() {
                     type="button"
                     aria-label="Reset zoom peta"
                     onClick={() => setMapZoom(1)}
-                    className="flex h-8 w-8 items-center justify-center border-t border-slate-100 text-[#0e7c86] transition hover:bg-[#f8fafc]"
+                    className="flex h-8 w-8 items-center justify-center border-t border-slate-100 text-[#067577] transition hover:bg-[#f8fafc]"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                   </button>
@@ -217,7 +217,7 @@ export function MelindaLocationAndReviews() {
               <div className="rounded-xl bg-white/95 p-4 shadow-[0_6px_22px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/[0.04] backdrop-blur-xs sm:p-5">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
-                    <p className="text-[14px] font-[520] text-[#0b646b]">
+                    <p className="text-[14px] font-[520] text-[#067577]">
                       {HOSPITAL_INFO.brandName}
                     </p>
                     <p className="melinda-caption mt-0.5">{HOSPITAL_INFO.address}</p>
@@ -230,7 +230,7 @@ export function MelindaLocationAndReviews() {
                     href={HOSPITAL_INFO.mapsQueryUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0b646b] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#085259]"
+                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#078d8f] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
                   >
                     <span>Petunjuk Arah</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-accent-on-dark)]" />
@@ -253,7 +253,7 @@ export function MelindaLocationAndReviews() {
                     <GoogleLogoG className="h-5 w-5" />
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[13px] font-[520] text-[#11393e]">Google Reviews</span>
+                    <span className="text-[13px] font-[520] text-[#0f172a]">Google Reviews</span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-[520] text-emerald-700 ring-1 ring-emerald-500/20">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       <span>{isLivePlacesApi ? "Google Live API" : "Live Review Stream"}</span>
@@ -266,7 +266,7 @@ export function MelindaLocationAndReviews() {
                     type="button"
                     aria-label={isAutoPlaying ? "Jeda putar otomatis ulasan" : "Putar otomatis ulasan"}
                     onClick={() => setIsAutoPlaying((v) => !v)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[var(--text-muted)] ring-1 ring-[#dceaeb] transition hover:text-[#0b646b]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[var(--text-muted)] ring-1 ring-[#dceaeb] transition hover:text-[#067577]"
                   >
                     <MorphingIcon active={isAutoPlaying} from="play" to="pause" className="h-3.5 w-3.5" />
                   </button>
@@ -274,7 +274,7 @@ export function MelindaLocationAndReviews() {
                     type="button"
                     aria-label="Ulasan sebelumnya"
                     onClick={() => setPageIdx((p) => (p - 1 + totalPages) % totalPages)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0b646b] ring-1 ring-[#dceaeb] transition hover:bg-[#eef7f7]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#067577] ring-1 ring-[#dceaeb] transition hover:bg-[#eef7f7]"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
@@ -282,7 +282,7 @@ export function MelindaLocationAndReviews() {
                     type="button"
                     aria-label="Ulasan berikutnya"
                     onClick={() => setPageIdx((p) => (p + 1) % totalPages)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0b646b] ring-1 ring-[#dceaeb] transition hover:bg-[#eef7f7]"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#067577] ring-1 ring-[#dceaeb] transition hover:bg-[#eef7f7]"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
@@ -295,7 +295,7 @@ export function MelindaLocationAndReviews() {
                     <AnimatedNumber
                       value={ratingScore}
                       decimals={1}
-                      className="text-[40px] font-[520] leading-none tracking-tight text-[#11393e] sm:text-[44px]"
+                      className="text-[40px] font-[520] leading-none tracking-tight text-[#0f172a] sm:text-[44px]"
                     />
                     <span className="whitespace-nowrap text-xs font-[500] text-[var(--text-muted)]">
                       / 5.0
@@ -305,7 +305,7 @@ export function MelindaLocationAndReviews() {
                   <div className="border-l border-[#e8f0f1] pl-4">
                     <FractionalRatingStars rating={ratingScore} />
                     <p className="melinda-meta mt-1">
-                      <span className="font-[540] text-[#0b646b]">Sangat Memuaskan</span> · Keluarga Pasien Kediri
+                      <span className="font-[540] text-[#067577]">Sangat Memuaskan</span> · Keluarga Pasien Kediri
                     </p>
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export function MelindaLocationAndReviews() {
                       <div className="flex items-center gap-3">
                         <span
                           style={{
-                            backgroundColor: ["#ee6225", "#d95218"].includes(rev.avatarBg)
+                            backgroundColor: ["#f97316", "#ea580c"].includes(rev.avatarBg)
                               ? "var(--text-accent)"
                               : rev.avatarBg,
                           }}
@@ -346,7 +346,7 @@ export function MelindaLocationAndReviews() {
                         </span>
                         <div>
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="text-[12.5px] font-[520] text-[#11393e]">
+                            <p className="text-[12.5px] font-[520] text-[#0f172a]">
                               {rev.authorLabel}
                             </p>
                             <span className="text-[10.5px] text-[var(--text-muted)]">
@@ -355,7 +355,7 @@ export function MelindaLocationAndReviews() {
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-2">
                             <FiveStars sizeClass="h-3 w-3" />
-                            <span className="text-[10.5px] font-[500] text-[#0e7c86]">
+                            <span className="text-[10.5px] font-[500] text-[#067577]">
                               {rev.serviceTag}
                             </span>
                             <span className="text-[10.5px] text-[var(--text-muted)]">
@@ -373,7 +373,7 @@ export function MelindaLocationAndReviews() {
                     </p>
 
                     {rev.ownerReplied && (
-                      <p className="mt-2 text-[11px] font-[480] text-[#0b646b]">
+                      <p className="mt-2 text-[11px] font-[480] text-[#067577]">
                         Direspons oleh Manajemen RSIA Melinda DHAI
                       </p>
                     )}
@@ -405,10 +405,10 @@ export function MelindaLocationAndReviews() {
                   href={HOSPITAL_INFO.mapsQueryUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-[520] text-[#0b646b] ring-1 ring-[#d6e8e9] transition hover:bg-[#eef7f7]"
+                  className="inline-flex h-8.5 items-center gap-1.5 rounded-lg bg-white px-3 text-xs font-[520] text-[#067577] ring-1 ring-[#e2e8f0] transition hover:bg-[#eef7f7]"
                 >
                   <span>Lihat di Google Maps</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#0e7c86]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#067577]" />
                 </a>
 
                 <a

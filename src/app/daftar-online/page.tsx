@@ -50,15 +50,15 @@ export default function LayananDigitalMelindaPage() {
       />
 
       <div className="siloam-container mt-6 space-y-16">
-        <div className="grid grid-cols-1 border-t border-l border-[#dbe9eb] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 border-t border-l border-[#e2e8f0] sm:grid-cols-2 lg:grid-cols-4">
           {DIGITAL_PILLARS.map((f) => (
-            <SpotlightCard key={f.num} className="border-r border-b border-[#dbe9eb] bg-white p-6">
+            <SpotlightCard key={f.num} className="border-r border-b border-[#e2e8f0] bg-white p-6">
               <span className="text-[11px] font-[540] tabular-nums tracking-[0.1em] text-[var(--text-accent)]">
                 {f.num}
               </span>
               <h2 className="melinda-h3 mt-2.5">{f.title}</h2>
               <p className="melinda-caption mt-2">{f.desc}</p>
-              <p className="mt-4 text-[11.5px] font-[500] text-[#0e7c86]">{f.status}</p>
+              <p className="mt-4 text-[11.5px] font-[500] text-[#067577]">{f.status}</p>
             </SpotlightCard>
           ))}
         </div>
@@ -73,7 +73,7 @@ export default function LayananDigitalMelindaPage() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/cari-dokter"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#cde2e4] px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#cde2e4] px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
             >
               <span>Lihat Jadwal Dokter</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

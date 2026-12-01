@@ -26,7 +26,7 @@ export default function FaqsPage() {
       <div className="siloam-container mt-6 space-y-12">
         <SmoothAccordion items={accordionItems} defaultOpenId="faq-1" />
 
-        <section className="max-w-3xl border-l-2 border-[#0e7c86] pl-5">
+        <section className="max-w-3xl border-l-2 border-[#078d8f] pl-5">
           <p className="melinda-eyebrow">Privasi &amp; Batas Edukasi</p>
           <p className="melinda-body mt-2">
             Seluruh artikel dan kalkulator kehamilan di situs {HOSPITAL_INFO.brandName} (

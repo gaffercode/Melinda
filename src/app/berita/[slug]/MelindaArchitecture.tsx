@@ -40,13 +40,13 @@ export function MelindaArchitecture() {
         {paths.map(({ title, Icon, stages }) => (
           <div key={title} className="min-w-0 rounded-lg border border-[var(--card-line)] bg-white p-3">
             <h3 className="melinda-h3 mb-3 flex items-center gap-2">
-              <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--primary)]" />
+              <Icon aria-hidden="true" className="size-4 shrink-0 text-[var(--primary-ink)]" />
               {title}
             </h3>
             <ol className="grid gap-2" aria-label={title}>
               {stages.map(([label, description], index) => (
                 <li key={label}>
-                  {index > 0 ? <ArrowDown aria-hidden="true" className="mx-auto mb-2 size-4 text-[var(--primary)]" /> : null}
+                  {index > 0 ? <ArrowDown aria-hidden="true" className="mx-auto mb-2 size-4 text-[var(--primary-ink)]" /> : null}
                   <div className="rounded-md bg-[var(--page-background-1)] px-3 py-2">
                     <p className="melinda-body font-semibold">{label}</p>
                     <p className="melinda-body mt-1">{description}</p>
@@ -57,7 +57,7 @@ export function MelindaArchitecture() {
           </div>
         ))}
       </div>
-      <div aria-hidden="true" className="my-3 flex items-center gap-3 text-[var(--primary)]">
+      <div aria-hidden="true" className="my-3 flex items-center gap-3 text-[var(--primary-ink)]">
         <span className="h-px flex-1 bg-[var(--card-line)]" />
         <ArrowDown className="size-4" />
         <span className="h-px flex-1 bg-[var(--card-line)]" />
@@ -65,7 +65,7 @@ export function MelindaArchitecture() {
       <ol className="grid gap-2" aria-label="Alur dashboard dan bantuan AI">
         {workflow.map(([label, description], index) => (
           <li key={label}>
-            {index > 0 ? <ArrowDown aria-hidden="true" className="mx-auto mb-2 size-4 text-[var(--primary)]" /> : null}
+            {index > 0 ? <ArrowDown aria-hidden="true" className="mx-auto mb-2 size-4 text-[var(--primary-ink)]" /> : null}
             <div className="rounded-md border border-[var(--card-line)] bg-white px-3 py-2">
               <p className="melinda-body font-semibold">{label}</p>
               <p className="melinda-body mt-1">{description}</p>

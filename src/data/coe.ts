@@ -146,7 +146,7 @@ export const CENTERS_OF_EXCELLENCE: readonly CenterOfExcellence[] = [
       "Bersama dr. Al Imroatus Sholihah, Sp.PD, kami melayani Medical Check-Up dewasa, perawatan diabetes, tekanan darah tinggi, lambung, serta pendampingan bagi ibu hamil yang memiliki keluhan penyakit dalam.",
     iconKey: "stomach",
     accentBg: "#e9faf6",
-    accentText: "#039187",
+    accentText: "#067577",
     heroImage: "/media/facilities/coe-mcu-penyakit-dalam-v2.webp",
     subSpecialties: [
       "Melinda PrimeCare MCU (cek metabolik, EKG & rontgen)",
@@ -218,7 +218,7 @@ export const CENTERS_OF_EXCELLENCE: readonly CenterOfExcellence[] = [
       "Dipimpin oleh dokter spesialis anestesi konsultan perawatan intensif (Sp.An-KIC), setiap tindakan operasi sesar maupun kandungan dilakukan dengan pembiusan yang aman, rasa nyeri lebih terkendali, dan pemulihan lebih cepat.",
     iconKey: "brain",
     accentBg: "#e6f5f6",
-    accentText: "#0e7c86",
+    accentText: "#067577",
     heroImage: "/media/facilities/hospital-galeri-4.webp",
     subSpecialties: [
       "Pembiusan khusus operasi sesar metode ERACS",
@@ -254,7 +254,7 @@ export const CENTERS_OF_EXCELLENCE: readonly CenterOfExcellence[] = [
       "Unit penunjang kami memudahkan pasien dalam satu tempat: mulai dari tes darah skrining janin M-NIPT yang aman tanpa menyentuh kantung ketuban, cek laboratorium 24 jam, rontgen, hingga layanan antar obat Hay Melinda langsung ke rumah.",
     iconKey: "kidney",
     accentBg: "#eef7f7",
-    accentText: "#0e7c86",
+    accentText: "#067577",
     heroImage: "/media/facilities/program-nipt.webp",
     subSpecialties: [
       "Tes darah skrining kromosom janin M-NIPT (usia ≥10 minggu)",

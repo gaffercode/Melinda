@@ -14,7 +14,7 @@ export default function NotFound() {
         </Link>
         <Link
           href="/cari-dokter"
-          className="rounded-lg border border-[#0b646b] px-5 py-2.5 text-[13px] font-[520] text-[#0b646b] hover:bg-[#eef7f7]"
+          className="rounded-lg border border-[#078d8f] px-5 py-2.5 text-[13px] font-[520] text-[#067577] hover:bg-[#eef7f7]"
         >
           Cari Dokter
         </Link>

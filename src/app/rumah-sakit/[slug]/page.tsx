@@ -55,11 +55,11 @@ export default async function HospitalDetailPage({
             <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-b border-[#e5f1f2] pb-6 text-[13.5px] sm:grid-cols-2">
               <div>
                 <dt className="melinda-eyebrow text-[var(--text-muted)]">Alamat</dt>
-                <dd className="mt-1 font-[450] text-[#11393e]">{hospital.address}</dd>
+                <dd className="mt-1 font-[450] text-[#0f172a]">{hospital.address}</dd>
               </div>
               <div>
                 <dt className="melinda-eyebrow text-[var(--text-muted)]">Jam Operasional</dt>
-                <dd className="mt-1 font-[450] text-[#11393e]">{hospital.operatingHours}</dd>
+                <dd className="mt-1 font-[450] text-[#0f172a]">{hospital.operatingHours}</dd>
               </div>
               <div>
                 <dt className="melinda-eyebrow text-[var(--text-muted)]">IGD 24 Jam</dt>
@@ -67,7 +67,7 @@ export default async function HospitalDetailPage({
               </div>
               <div>
                 <dt className="melinda-eyebrow text-[var(--text-muted)]">Admission</dt>
-                <dd className="mt-1 font-[500] text-[#0b646b]">{hospital.generalPhone}</dd>
+                <dd className="mt-1 font-[500] text-[#067577]">{hospital.generalPhone}</dd>
               </div>
             </dl>
 
@@ -76,7 +76,7 @@ export default async function HospitalDetailPage({
               <ul className="melinda-body mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
                 {hospital.facilities.map((fac) => (
                   <li key={fac} className="flex items-start gap-2.5">
-                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/70" />
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#078d8f]/70" />
                     <span>{fac}</span>
                   </li>
                 ))}
@@ -110,7 +110,7 @@ export default async function HospitalDetailPage({
                   />
                 </div>
                 <h3 className="melinda-h3 mt-3">{room.name}</h3>
-                <p className="melinda-caption mt-0.5 font-[500] text-[#0e7c86]">
+                <p className="melinda-caption mt-0.5 font-[500] text-[#067577]">
                   {room.pricePerNight}
                 </p>
                 <p className="melinda-meta mt-1">{room.bedsLabel}</p>

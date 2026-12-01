@@ -42,7 +42,7 @@ export default async function CoeDetailPage({
           {/* Horizontal Swiss Unit Switcher (01–08) */}
           <nav
             aria-label="Navigasi unit Pusat Unggulan"
-            className="mt-5 grid grid-cols-2 border-t border-l border-[#dbe9eb] sm:grid-cols-4 lg:grid-cols-8"
+            className="mt-5 grid grid-cols-2 border-t border-l border-[#e2e8f0] sm:grid-cols-4 lg:grid-cols-8"
           >
             {CENTERS_OF_EXCELLENCE.map((item, idx) => {
               const isCurrent = item.slug === coe.slug;
@@ -52,15 +52,15 @@ export default async function CoeDetailPage({
                   key={item.slug}
                   href={href}
                   aria-current={isCurrent ? "page" : undefined}
-                  className={`relative border-r border-b border-[#dbe9eb] px-3 py-2.5 transition-colors ${
+                  className={`relative border-r border-b border-[#e2e8f0] px-3 py-2.5 transition-colors ${
                     isCurrent
-                      ? "bg-[#0b646b] text-white"
-                      : "bg-white text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#0b646b]"
+                      ? "bg-[#078d8f] text-white"
+                      : "bg-white text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#067577]"
                   }`}
                 >
                   <span
                     className={`block text-[10px] font-[540] tabular-nums tracking-[0.12em] ${
-                      isCurrent ? "text-[var(--text-accent-on-dark)]" : "text-[#0e7c86]"
+                      isCurrent ? "text-[var(--text-accent-on-dark)]" : "text-[#067577]"
                     }`}
                   >
                     {String(idx + 1).padStart(2, "0")}
@@ -74,10 +74,10 @@ export default async function CoeDetailPage({
           </nav>
 
           {/* Swiss Style Asymmetric 12-Column Architectural Masthead */}
-          <div className="mt-6 grid grid-cols-1 border border-[#dbe9eb] lg:grid-cols-12">
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-[#dbe9eb] lg:p-10">
+          <div className="mt-6 grid grid-cols-1 border border-[#e2e8f0] lg:grid-cols-12">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-[#e2e8f0] lg:p-10">
               <div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-[#dbe9eb] pb-4">
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#e2e8f0] pb-4">
                   <p className="melinda-eyebrow">{coe.nameEn}</p>
                   <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[var(--text-accent)] sm:text-[34px]">
                     {unitNum}
@@ -88,8 +88,8 @@ export default async function CoeDetailPage({
                 <p className="melinda-lead mt-4">{coe.description}</p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#dbe9eb] pt-5">
-                <p className="melinda-caption font-[480] text-[#0b646b]">{coe.statsLabel}</p>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#e2e8f0] pt-5">
+                <p className="melinda-caption font-[480] text-[#067577]">{coe.statsLabel}</p>
                 <MagneticButton
                   href={`/cari-dokter?coe=${coe.slug}`}
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
@@ -100,7 +100,7 @@ export default async function CoeDetailPage({
               </div>
             </div>
 
-            <div className="border-t border-[#dbe9eb] bg-[#eef7f7] lg:col-span-5 lg:border-t-0">
+            <div className="border-t border-[#e2e8f0] bg-[#eef7f7] lg:col-span-5 lg:border-t-0">
               <img
                 src={coe.heroImage}
                 alt={coe.name}
@@ -114,7 +114,7 @@ export default async function CoeDetailPage({
       <div className="siloam-container space-y-16 pt-4">
         {/* SWISS STYLE 3-COLUMN ORTHOGONAL SPECIFICATION GRID */}
         <section aria-label="Rincian layanan unit">
-          <div className="grid grid-cols-1 border-t border-l border-[#dbe9eb] lg:grid-cols-3">
+          <div className="grid grid-cols-1 border-t border-l border-[#e2e8f0] lg:grid-cols-3">
             {[
               { num: "01", title: "Cakupan Layanan", items: coe.subSpecialties },
               { num: "02", title: "Kondisi yang Ditangani", items: coe.conditions },
@@ -122,9 +122,9 @@ export default async function CoeDetailPage({
             ].map((col) => (
               <div
                 key={col.num}
-                className="border-r border-b border-[#dbe9eb] bg-white p-6 sm:p-7"
+                className="border-r border-b border-[#e2e8f0] bg-white p-6 sm:p-7"
               >
-                <div className="flex items-baseline justify-between border-b border-[#dbe9eb] pb-3.5">
+                <div className="flex items-baseline justify-between border-b border-[#e2e8f0] pb-3.5">
                   <h2 className="melinda-h3">{col.title}</h2>
                   <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                     {unitNum}.{col.num}
@@ -149,14 +149,14 @@ export default async function CoeDetailPage({
 
         {/* Clinicians Roster */}
         <section>
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#dbe9eb] pt-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#e2e8f0] pt-6">
             <div>
               <p className="melinda-eyebrow">Tim Medis · Unit {unitNum}</p>
               <h2 className="melinda-h2 mt-1">Dokter {coe.shortName}</h2>
             </div>
             <Link
               href={`/cari-dokter?coe=${coe.slug}`}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] hover:text-[var(--text-accent)]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#067577] hover:text-[var(--text-accent)]"
             >
               <span>Semua Jadwal Dokter</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

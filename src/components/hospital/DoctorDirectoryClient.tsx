@@ -227,12 +227,12 @@ export function DoctorDirectoryClient({
                   aria-pressed={isSelected}
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-[12px] transition-colors focus-visible:outline-none ${
                     isSelected
-                      ? "bg-[#0b646b] font-[500] text-white"
+                      ? "bg-[#078d8f] font-[500] text-white"
                       : isEmpty
-                        ? "font-[400] text-[var(--text-muted)] hover:text-[var(--primary)]"
+                        ? "font-[400] text-[var(--text-muted)] hover:text-[var(--primary-ink)]"
                         : isWeekend
-                          ? "font-[460] text-[#b8501c] hover:bg-[#fff3ec]"
-                          : "font-[420] text-[#526075] hover:bg-[#eef7f7] hover:text-[#0b646b]"
+                          ? "font-[460] text-[#b8501c] hover:bg-[#fff7ed]"
+                          : "font-[420] text-[#526075] hover:bg-[#eef7f7] hover:text-[#067577]"
                   }`}
                 >
                   {item === "Semua Hari" ? "Semua" : item.slice(0, 3)}
@@ -258,7 +258,7 @@ export function DoctorDirectoryClient({
               <button
                 type="button"
                 onClick={() => setCoe("all")}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#cfe5e7] bg-[#f2fafa] px-3 py-0.5 font-[460] text-[#0b646b] hover:bg-[#e4f4f5]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#cfe5e7] bg-[#f2fafa] px-3 py-0.5 font-[460] text-[#067577] hover:bg-[#e4f4f5]"
               >
                 <span>Unit: {activeCoeObj.shortName}</span>
                 <span aria-hidden="true">×</span>
@@ -268,7 +268,7 @@ export function DoctorDirectoryClient({
               <button
                 type="button"
                 onClick={() => setHospital("all")}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#cfe5e7] bg-[#f2fafa] px-3 py-0.5 font-[460] text-[#0b646b] hover:bg-[#e4f4f5]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#cfe5e7] bg-[#f2fafa] px-3 py-0.5 font-[460] text-[#067577] hover:bg-[#e4f4f5]"
               >
                 <span>Lokasi: {activeHospitalLabel}</span>
                 <span aria-hidden="true">×</span>
@@ -289,7 +289,7 @@ export function DoctorDirectoryClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-[#0b646b] px-4 text-[12.5px] font-[500] text-white hover:bg-[#0e7c86]"
+              className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-[#078d8f] px-4 text-[12.5px] font-[500] text-white hover:bg-[#067577]"
             >
               Tampilkan Semua Dokter
             </button>
@@ -297,7 +297,7 @@ export function DoctorDirectoryClient({
               href={waAssistUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="text-[12.5px] font-[500] text-[#0b646b] hover:underline"
+              className="text-[12.5px] font-[500] text-[#067577] hover:underline"
             >
               Tanya WA Admission ({HOSPITAL_INFO.whatsappDisplay}) →
             </a>
@@ -307,7 +307,7 @@ export function DoctorDirectoryClient({
         <div className="motion-filter-results mt-8">
           <div className="mb-5 flex items-baseline justify-between gap-2">
             <p className="melinda-caption" aria-live="polite">
-              Menampilkan <span className="font-[520] text-[#0b646b]">{filteredDoctors.length}</span>{" "}
+              Menampilkan <span className="font-[520] text-[#067577]">{filteredDoctors.length}</span>{" "}
               dari {DOCTORS.length} dokter &amp; klinisi
             </p>
           </div>

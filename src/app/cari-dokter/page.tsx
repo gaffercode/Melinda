@@ -34,7 +34,7 @@ export default async function CariDokterPage({
               href={waAdmissionUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1 text-[13.5px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
+              className="inline-flex items-center gap-1 text-[13.5px] font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
             >
               <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.65} />

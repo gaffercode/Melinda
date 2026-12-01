@@ -106,8 +106,8 @@ export default function BpjsAndInsurancePage() {
                   key={ins.code}
                   className="flex items-center justify-between border-t border-[#edf4f5] py-3 text-[13.5px]"
                 >
-                  <span className="font-[460] text-[#11393e]">{ins.name}</span>
-                  <span className="ml-3 shrink-0 text-[11px] font-[520] tracking-[0.04em] text-[#0e7c86]">
+                  <span className="font-[460] text-[#0f172a]">{ins.name}</span>
+                  <span className="ml-3 shrink-0 text-[11px] font-[520] tracking-[0.04em] text-[#067577]">
                     {ins.ri && ins.rj ? "RI & RJ" : "RI"}
                   </span>
                 </div>

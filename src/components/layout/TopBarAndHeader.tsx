@@ -21,7 +21,7 @@ export function MelindaWordmark() {
         alt="Logo RSIA Melinda DHAI"
         className="h-8 w-8 shrink-0 object-contain"
       />
-      <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#0b646b] transition-colors duration-200 group-hover:text-[#0e7c86] sm:text-[20px]">
+      <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#067577] transition-colors duration-200 group-hover:text-[#067577] sm:text-[20px]">
         RSIA Melinda DHAI
       </span>
     </div>
@@ -277,7 +277,7 @@ export function TopBarAndHeader() {
         onMouseEnter={clearCloseTimer}
       >
         {/* 1. TOP INSTITUTIONAL UTILITY BAR (Fixed 40px height, zero decorative generic icons) */}
-        <div className="bg-[#0b646b] text-white">
+        <div className="bg-[#078d8f] text-white">
           <nav
             aria-label="Top Navigation"
             className="siloam-container flex h-10 items-center justify-between text-[12.5px] tracking-[0.01em]"
@@ -382,7 +382,7 @@ export function TopBarAndHeader() {
 
         {/* 2. TOP PROMO RIBBON BANNER */}
         {showPromoStrip ? (
-          <div className="bg-gradient-to-r from-[#084e54] via-[#0e7c86] to-[#084e54] text-white">
+          <div className="bg-gradient-to-r from-[#055f61] via-[#078d8f] to-[#055f61] text-white">
             <div className="siloam-container flex min-h-[46px] items-center justify-between gap-4 py-1.5">
               <Link
                 href="/nest"
@@ -394,7 +394,7 @@ export function TopBarAndHeader() {
                 <span className="font-[390] tracking-[0.008em] text-white/95">
                   di Jl. Balowerti II No. 59 Kota Kediri
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-[500] text-[#0b646b]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-[500] text-[#067577]">
                   <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
                   <span className="rounded-full bg-[var(--text-accent)] px-1.5 py-0.2 text-[9.5px] font-[600] tracking-wider text-white">
                     LARS
@@ -417,7 +417,7 @@ export function TopBarAndHeader() {
         <div
           className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled || openMenu
-              ? "border-[#e1ecee] bg-white/95 shadow-[0_10px_28px_-14px_rgba(11,100,107,0.12)] backdrop-blur-md"
+              ? "border-[#e1ecee] bg-white/95 shadow-[0_10px_28px_-14px_rgba(7, 141, 143,0.12)] backdrop-blur-md"
               : "border-[#edf1f3] bg-white"
           }`}
         >
@@ -460,7 +460,7 @@ export function TopBarAndHeader() {
                     ? "transform var(--motion-standard) var(--motion-shift-ease), width var(--motion-standard) var(--motion-shift-ease), opacity var(--motion-fast) var(--motion-ease)"
                     : "opacity var(--motion-fast) var(--motion-ease)",
                 }}
-                className="pointer-events-none absolute bottom-0 left-0 h-[1.75px] rounded-full bg-gradient-to-r from-[#0e7c86] via-[#ee6225] to-[#ff9b6a]"
+                className="pointer-events-none absolute bottom-0 left-0 h-[1.75px] rounded-full bg-gradient-to-r from-[#078d8f] via-[#f97316] to-[#ff9b6a]"
               />
 
               <Link
@@ -471,7 +471,7 @@ export function TopBarAndHeader() {
                 onMouseEnter={() => handleDirectNavHover("dokter")}
                 className={`${navItemBaseClass} ${
                   activeRouteKey === "dokter" || hoveredNav === "dokter"
-                    ? "text-[#0b646b]"
+                    ? "text-[#067577]"
                     : "text-[#58647a]"
                 }`}
               >
@@ -490,7 +490,7 @@ export function TopBarAndHeader() {
                 }
                 className={`${navItemBaseClass} gap-1.5 ${
                   openMenu === "layanan" || activeRouteKey === "layanan" || hoveredNav === "layanan"
-                    ? "text-[#0b646b]"
+                    ? "text-[#067577]"
                     : "text-[#58647a]"
                 }`}
               >
@@ -511,7 +511,7 @@ export function TopBarAndHeader() {
                 onMouseEnter={() => handleDirectNavHover("igd")}
                 onClick={() => setCareModalOpen(true)}
                 className={`${navItemBaseClass} ${
-                  hoveredNav === "igd" ? "text-[#0b646b]" : "text-[#58647a]"
+                  hoveredNav === "igd" ? "text-[#067577]" : "text-[#58647a]"
                 }`}
               >
                 {isEn ? "Admission & Emergency" : "Konsultasi & IGD"}
@@ -527,7 +527,7 @@ export function TopBarAndHeader() {
                 onClick={() => (openMenu === "coe" ? closeMegaMenuNow() : activateMegaMenu("coe"))}
                 className={`${navItemBaseClass} gap-1.5 ${
                   openMenu === "coe" || activeRouteKey === "coe" || hoveredNav === "coe"
-                    ? "text-[#0b646b]"
+                    ? "text-[#067577]"
                     : "text-[#58647a]"
                 }`}
               >
@@ -548,7 +548,7 @@ export function TopBarAndHeader() {
                 onMouseEnter={() => handleDirectNavHover("kamar")}
                 className={`${navItemBaseClass} ${
                   activeRouteKey === "kamar" || hoveredNav === "kamar"
-                    ? "text-[#0b646b]"
+                    ? "text-[#067577]"
                     : "text-[#58647a]"
                 }`}
               >
@@ -567,7 +567,7 @@ export function TopBarAndHeader() {
                 }
                 className={`${navItemBaseClass} gap-1.5 ${
                   openMenu === "info" || activeRouteKey === "info" || hoveredNav === "info"
-                    ? "text-[#0b646b]"
+                    ? "text-[#067577]"
                     : "text-[#58647a]"
                 }`}
               >
@@ -585,7 +585,7 @@ export function TopBarAndHeader() {
             <div className="flex items-center gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#0e7c86] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(14,124,134,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
+                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7, 141, 143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
               >
                 <input
                   id="inputSearchNavbar"
@@ -600,7 +600,7 @@ export function TopBarAndHeader() {
                   type="button"
                   onClick={() => setCommandOpen(true)}
                   aria-label="Buka pencarian cepat (Ctrl+K)"
-                  className="ml-1 shrink-0 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[var(--text-muted)] transition hover:border-[#0e7c86] hover:text-[#0b646b]"
+                  className="ml-1 shrink-0 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[var(--text-muted)] transition hover:border-[#078d8f] hover:text-[#067577]"
                 >
                   ⌘K
                 </button>
@@ -613,7 +613,7 @@ export function TopBarAndHeader() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d6e8e9] text-[#0b646b] transition hover:bg-[#eef7f7] lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2e8f0] text-[#067577] transition hover:bg-[#eef7f7] lg:hidden"
               >
                 <MorphingIcon active={mobileOpen} from="menu" to="close" className="h-5 w-5" />
               </button>
@@ -665,7 +665,7 @@ export function TopBarAndHeader() {
                             <Link
                               href={item.href}
                               onClick={closeMegaMenuNow}
-                              className="group flex items-center justify-between px-2 py-1.5 font-[420] text-[#3d485c] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                              className="group flex items-center justify-between px-2 py-1.5 font-[420] text-[#3d485c] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                             >
                               <span>{item.label}</span>
                               <ArrowRight
@@ -722,7 +722,7 @@ export function TopBarAndHeader() {
                             key={item.label}
                             href={item.href}
                             onClick={closeMegaMenuNow}
-                            className="px-2 py-1.5 text-[13px] font-[400] text-[#525e73] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="px-2 py-1.5 text-[13px] font-[400] text-[#525e73] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             {item.label}
                           </Link>
@@ -730,7 +730,7 @@ export function TopBarAndHeader() {
                       </div>
                     </div>
 
-                    <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#0b646b] via-[#0c6c74] to-[#0e7c86] p-6 text-white">
+                    <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#078d8f] via-[#067577] to-[#078d8f] p-6 text-white">
                       <div>
                         <span className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                           Terakreditasi LARS
@@ -745,7 +745,7 @@ export function TopBarAndHeader() {
                       <Link
                         href="/mcu"
                         onClick={closeMegaMenuNow}
-                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-[500] text-[#0b646b] transition hover:bg-[#fff3ec] hover:text-[var(--text-accent)]"
+                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-[500] text-[#067577] transition hover:bg-[#fff7ed] hover:text-[var(--text-accent)]"
                       >
                         <span>Lihat Semua Layanan</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -759,8 +759,8 @@ export function TopBarAndHeader() {
               {renderedMenu === "coe" ? (
                 <div key="panel-coe">
                   <div className="siloam-container py-7">
-                    <div className="grid grid-cols-12 border-t border-l border-[#dbe9eb]">
-                      <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#dbe9eb] bg-[#0b646b] p-6 text-white">
+                    <div className="grid grid-cols-12 border-t border-l border-[#e2e8f0]">
+                      <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#078d8f] p-6 text-white">
                         <div>
                           <p className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                             01 — 08 · Pusat Unggulan
@@ -775,7 +775,7 @@ export function TopBarAndHeader() {
                         <Link
                           href="/pusat-unggulan"
                           onClick={closeMegaMenuNow}
-                          className="mt-5 inline-flex w-full items-center justify-between border border-white/30 px-4 py-2 text-[12px] font-[500] text-white transition hover:border-white hover:bg-white hover:text-[#0b646b]"
+                          className="mt-5 inline-flex w-full items-center justify-between border border-white/30 px-4 py-2 text-[12px] font-[500] text-white transition hover:border-white hover:bg-white hover:text-[#067577]"
                         >
                           <span>Semua Pusat Unggulan</span>
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -790,17 +790,17 @@ export function TopBarAndHeader() {
                               coe.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${coe.slug}`
                             }
                             onClick={closeMegaMenuNow}
-                            className="group relative flex flex-col justify-between border-r border-b border-[#dbe9eb] bg-white p-4 transition-colors duration-200 hover:bg-[#f6fbfb]"
+                            className="group relative flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-white p-4 transition-colors duration-200 hover:bg-[#f6fbfb]"
                           >
                             <span
                               aria-hidden="true"
-                              className="absolute inset-x-0 top-0 h-[2px] bg-[#ee6225] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                              className="absolute inset-x-0 top-0 h-[2px] bg-[#f97316] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                             />
                             <div>
-                              <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#0e7c86] transition-colors group-hover:text-[var(--text-accent)]">
+                              <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#067577] transition-colors group-hover:text-[var(--text-accent)]">
                                 {String(idx + 1).padStart(2, "0")}
                               </span>
-                              <p className="mt-1.5 text-[13.5px] font-[480] leading-[1.32] text-[#11393e] transition-colors group-hover:text-[#0b646b]">
+                              <p className="mt-1.5 text-[13.5px] font-[480] leading-[1.32] text-[#0f172a] transition-colors group-hover:text-[#067577]">
                                 {isEn ? coe.nameEn : coe.shortName}
                               </p>
                               <p className="mt-1.5 line-clamp-2 text-[11.5px] font-[400] leading-[1.52] text-[#64748b]">
@@ -832,7 +832,7 @@ export function TopBarAndHeader() {
                             <Link
                               href={item.href}
                               onClick={closeMegaMenuNow}
-                              className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                              className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                             >
                               {item.label}
                             </Link>
@@ -852,7 +852,7 @@ export function TopBarAndHeader() {
                             onClick={closeMegaMenuNow}
                             className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[var(--text-accent)] transition hover:bg-[#fff5ef]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#ee6225]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
                             <span>Berita Melinda &amp; Jurnal Kesehatan</span>
                           </Link>
                         </li>
@@ -860,7 +860,7 @@ export function TopBarAndHeader() {
                           <Link
                             href="/cerita-pasien"
                             onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             Sambutan Direktur &amp; Kisah Keluarga
                           </Link>
@@ -877,7 +877,7 @@ export function TopBarAndHeader() {
                           <Link
                             href="/tentang-kami"
                             onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             Sejarah &amp; Manajemen RSIA Melinda
                           </Link>
@@ -886,7 +886,7 @@ export function TopBarAndHeader() {
                           <Link
                             href="/daftar-online"
                             onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             Pendaftaran Online &amp; Hay Melinda
                           </Link>
@@ -903,9 +903,9 @@ export function TopBarAndHeader() {
                           <Link
                             href="/rujukan-cepat"
                             onClick={closeMegaMenuNow}
-                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[#0b646b] transition hover:bg-[#f0f9f9]"
+                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[#067577] transition hover:bg-[#f0f9f9]"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#0e7c86]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#078d8f]" />
                             <span>Rujukan Cepat 1 Halaman</span>
                           </Link>
                         </li>
@@ -913,7 +913,7 @@ export function TopBarAndHeader() {
                           <Link
                             href="/hubungi-kami"
                             onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             Hubungi Kami ({HOSPITAL_INFO.admissionPhone})
                           </Link>
@@ -922,7 +922,7 @@ export function TopBarAndHeader() {
                           <Link
                             href="/faqs"
                             onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
+                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
                             Pertanyaan Umum (FAQ)
                           </Link>
@@ -941,11 +941,11 @@ export function TopBarAndHeader() {
           id="mobile-navigation"
           inert={!mobileOpen}
           data-open={mobileOpen}
-          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#d6e8e9] bg-white px-4 py-4 shadow-lg lg:hidden"
+          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#e2e8f0] bg-white px-4 py-4 shadow-lg lg:hidden"
         >
           <form
             onSubmit={handleNavSearch}
-            className="mb-3 flex h-10 items-center rounded-xl border border-[#d6e8e9] bg-[#f4f7f9] px-3"
+            className="mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
           >
             <input
               type="text"
@@ -999,7 +999,7 @@ export function TopBarAndHeader() {
             target="_blank"
             rel="noreferrer noopener"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0b646b] text-xs font-[500] text-white"
+            className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#078d8f] text-xs font-[500] text-white"
           >
             <span>WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay})</span>
           </a>

@@ -62,7 +62,7 @@ export function HospitalDirectoryClient({
           className="w-full sm:max-w-xs"
         />
         <p className="melinda-caption">
-          Menampilkan <span className="font-[520] text-[#0b646b]">{filtered.length}</span> Unit
+          Menampilkan <span className="font-[520] text-[#067577]">{filtered.length}</span> Unit
           Pelayanan
         </p>
       </div>
@@ -93,7 +93,7 @@ export function HospitalDirectoryClient({
                   <h2 className="melinda-h3 mt-1.5">
                     <Link
                       href={`/rumah-sakit/${hosp.slug}`}
-                      className="transition-colors group-hover:text-[#0e7c86]"
+                      className="transition-colors group-hover:text-[#067577]"
                     >
                       {hosp.name}
                     </Link>
@@ -111,13 +111,13 @@ export function HospitalDirectoryClient({
                 <div className="flex items-center gap-5">
                   <Link
                     href={`/cari-dokter?rs=${hosp.slug}`}
-                    className="font-[460] text-[#64748b] transition-colors hover:text-[#0b646b]"
+                    className="font-[460] text-[#64748b] transition-colors hover:text-[#067577]"
                   >
                     Dokter Terkait
                   </Link>
                   <Link
                     href={`/rumah-sakit/${hosp.slug}`}
-                    className="inline-flex items-center gap-1 font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
+                    className="inline-flex items-center gap-1 font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
                   >
                     <span>Detail &amp; Kamar</span>
                     <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -157,17 +157,17 @@ export function HospitalDirectoryClient({
                 </div>
                 <div className="mt-3.5">
                   <div className="flex items-baseline justify-between gap-2 text-[11px]">
-                    <span className="font-[520] tracking-[0.04em] text-[#0e7c86] uppercase">
+                    <span className="font-[520] tracking-[0.04em] text-[#067577] uppercase">
                       {room.sizeSqm}
                     </span>
-                    <span className="font-[500] text-[#11393e]">{room.pricePerNight}</span>
+                    <span className="font-[500] text-[#0f172a]">{room.pricePerNight}</span>
                   </div>
                   <h3 className="melinda-h3 mt-1.5">{room.name}</h3>
                   <p className="melinda-caption mt-1">{room.tagline}</p>
                   <ul className="mt-3 space-y-1.5 border-t border-[#edf4f5] pt-3 text-[12px] text-[#525c73]">
                     {room.highlights.slice(0, 3).map((hl) => (
                       <li key={hl} className="flex items-start gap-2">
-                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#0e7c86]/70" />
+                        <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#078d8f]/70" />
                         <span>{hl}</span>
                       </li>
                     ))}
@@ -197,7 +197,7 @@ export function HospitalDirectoryClient({
                   className="aspect-[16/10] w-full object-cover"
                 />
               </div>
-              <figcaption className="melinda-caption mt-2.5 font-[460] text-[#11393e]">
+              <figcaption className="melinda-caption mt-2.5 font-[460] text-[#0f172a]">
                 {img.caption}
               </figcaption>
             </figure>
