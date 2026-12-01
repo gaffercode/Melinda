@@ -37,3 +37,7 @@ The route list follows the production build. Every detail URL inherits its templ
 ## Motion tokens and cleanup
 
 `globals.css` defines 160 ms and 220 ms motion durations, an 8 px travel limit for surface entry feedback, a CSS ease-out curve, and a GSAP ease. The easeUI Playground's Easing and Press demonstrations were used to choose short opacity/transform feedback. NEST uses `useGSAP` with a scope, `contextSafe` click activation and cleanup on unmount or reduced-motion preference change. Article progress disconnects its observer and detaches scroll/resize listeners. No UI action depends on an animation completing.
+
+## Page transition
+
+Route changes fade the old page out (`--motion-page-exit`, 240 ms) and then fade the new page in (`--motion-page-enter`, 320 ms, starting after the exit), after the opacity-only fade on anthropic.com. `src/app/template.tsx` wraps each page in React's `<ViewTransition>`; a template remounts on every route change, while a wrapper in the layout would never get enter or exit. The root snapshot does not animate, so the header and footer stay still. Not animated: `?tab=` and `?rubrik=` changes (same route), hash links, and browser back/forward (React restores those synchronously). Browsers without the View Transitions API and visitors with reduced motion get an instant swap.

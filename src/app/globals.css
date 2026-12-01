@@ -35,6 +35,8 @@
   --motion-fast: 140ms;
   --motion-standard: 200ms;
   --motion-panel: 260ms;
+  --motion-page-exit: 240ms;
+  --motion-page-enter: 320ms;
   --motion-distance: 6px;
   --motion-press-distance: 1px;
   --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -469,11 +471,37 @@ html:has(.portal-dialog[open]) {
   stroke-width: 4px;
 }
 
+/* Route change (src/app/template.tsx): the old page fades out, then the new page fades in.
+   The root snapshot (header, footer) does not animate, so only the page content fades. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.page-fade-out) {
+  animation: var(--motion-page-exit) ease-out both page-fade reverse;
+}
+
+::view-transition-new(.page-fade-in) {
+  animation: var(--motion-page-enter) ease-in var(--motion-page-exit) both page-fade;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
     --motion-standard: 0ms;
     --motion-panel: 0ms;
+    --motion-page-exit: 0ms;
+    --motion-page-enter: 0ms;
     --motion-distance: 0px;
     --motion-press-distance: 0px;
   }
