@@ -75,7 +75,7 @@ Hospital information is distributed across service descriptions, clinician sched
 
 The following figures describe the checked-in content model and institutional information. They are not live occupancy, staffing, appointment, or service-availability telemetry.
 
-| Repository evidence | Content represented |
+| <small>Repository evidence</small> | <small>Content represented</small> |
 |---|---|
 | <small>Institution profile</small> | <small>Founded 6 June 2001; 42 inpatient beds; 20 neonatal boxes; 2 NICU beds.</small> |
 | <small>Clinician directory</small> | <small>11 clinician records with explicit KB, SK, or provisional WhatsApp-confirmation states.</small> |
@@ -225,7 +225,7 @@ Admission and referral actions generate a prefilled WhatsApp URL for a human rec
 
 ### Public route map
 
-| Route | Responsibility |
+| <small>Route</small> | <small>Responsibility</small> |
 |---|---|
 | <small><code>/</code></small> | <small>Homepage, hospital highlights, search entry points, and selected news.</small> |
 | <small><code>/cari-dokter</code></small> | <small>Clinician directory and specialty search.</small> |
@@ -253,7 +253,7 @@ Admission and referral actions generate a prefilled WhatsApp URL for a human rec
 
 ### Capability matrix
 
-| Capability | Status | Repository evidence | Boundary |
+| <small>Capability</small> | <small>Status</small> | <small>Repository evidence</small> | <small>Boundary</small> |
 |---|---|---|---|
 | <small>Institution profile and public pages</small> | <small>IMPLEMENTED</small> | <small><code>src/data/hospitals.ts</code>, <code>src/app/</code></small> | <small>Repository content; not a live hospital operations feed.</small> |
 | <small>Clinician directory and schedules</small> | <small>IMPLEMENTED</small> | <small><code>src/data/doctors.ts</code>; verification badges are explicit.</small> | <small>Schedule changes require confirmation through the hospital.</small> |
@@ -478,7 +478,7 @@ flowchart TB
 
 ### Prerequisites
 
-| Requirement | Version / value |
+| <small>Requirement</small> | <small>Version / value</small> |
 |---|---|
 | <small>Node.js</small> | <small>24.x (<code>&gt;=24 &lt;25</code>)</small> |
 | <small>Package manager</small> | <small>pnpm 11.21.0</small> |
@@ -511,7 +511,7 @@ The production start script binds to <code>127.0.0.1:4350</code>.
 
 ### Configuration
 
-| Variable / file | Required | Scope | Safe description |
+| <small>Variable / file</small> | <small>Required</small> | <small>Scope</small> | <small>Safe description</small> |
 |---|---:|---|---|
 | <small><code>MELINDAOS_NEWS_FEED_URL</code></small> | <small>No</small> | <small>Server</small> | <small>Optional URL for the MelindaOS public-news v1 feed. If unset, the local news dataset is used.</small> |
 | <small><code>GOOGLE_PLACES_API_KEY</code></small> | <small>No</small> | <small>Server</small> | <small>Google Places API key. Required together with the Place ID for live review retrieval.</small> |
@@ -598,7 +598,7 @@ flowchart LR
 
 ### Testing matrix
 
-| Gate | Command | Scope | Expected evidence |
+| <small>Gate</small> | <small>Command</small> | <small>Scope</small> | <small>Expected evidence</small> |
 |---|---|---|---|
 | <small>Lint</small> | <small><code>node scripts/pnpm.mjs run lint</code></small> | <small>Source, scripts, tests</small> | <small>Biome exits 0.</small> |
 | <small>Typecheck</small> | <small><code>node scripts/pnpm.mjs run typecheck</code></small> | <small>TypeScript project</small> | <small><code>tsc --noEmit</code> exits 0.</small> |
@@ -720,13 +720,13 @@ This README does not claim a privacy certification, regulatory certification, or
 
 ### Repository-owned API
 
-| Method / interface | Route / channel | Responsibility | Auth / trust | Failure behavior |
+| <small>Method / interface</small> | <small>Route / channel</small> | <small>Responsibility</small> | <small>Auth / trust</small> | <small>Failure behavior</small> |
 |---|---|---|---|---|
 | <small>GET</small> | <small><code>/api/google-reviews</code></small> | <small>Returns Google Places reviews when both environment variables are configured and enough review text is available.</small> | <small>Server-side Google Places credential; external API is trusted only as a data source.</small> | <small>Returns curated fallback reviews if configuration is absent, retrieval fails, or fewer than two usable reviews are returned.</small> |
 
 ### External integration contracts
 
-| Interface | Configuration | Data behavior | Status |
+| <small>Interface</small> | <small>Configuration</small> | <small>Data behavior</small> | <small>Status</small> |
 |---|---|---|---|
 | <small>Google Places API</small> | <small><code>GOOGLE_PLACES_API_KEY</code> + <code>GOOGLE_PLACE_ID</code></small> | <small>Retrieves rating, review count, review text, and Google Maps URI. Public display labels are reduced to initials and a masked reviewer label.</small> | <small>Optional; code implemented, live credentials not verified here.</small> |
 | <small>MelindaOS public news</small> | <small><code>MELINDAOS_NEWS_FEED_URL</code></small> | <small>Reads the public-news v1 JSON feed, validates its shape, and maps feed items into the local news presentation model.</small> | <small>Optional; upstream endpoint readiness is unverified.</small> |
@@ -754,7 +754,7 @@ The news adapter logs feed failure reasons to server logs. Dedicated distributed
 
 ### Data ownership map
 
-| Module | Responsibility |
+| <small>Module</small> | <small>Responsibility</small> |
 |---|---|
 | <small><code>src/data/hospitals.ts</code></small> | <small>Hospital identity, address, contact information, branches, rooms, history, and leadership.</small> |
 | <small><code>src/data/doctors.ts</code></small> | <small>Clinician profiles, specialties, schedule entries, and explicit verification states.</small> |
@@ -781,7 +781,7 @@ The cache behavior is tied to the current Next.js 16.3.8 implementation of <code
 
 ### Known failure modes
 
-| Failure | Observable behavior | Practical response |
+| <small>Failure</small> | <small>Observable behavior</small> | <small>Practical response</small> |
 |---|---|---|
 | <small>Google Places credentials absent</small> | <small>API returns curated fallback review data.</small> | <small>Confirm both server environment variables if live reviews are intended.</small> |
 | <small>Google Places request fails</small> | <small>Curated fallback is returned after the external request path fails.</small> | <small>Check Place ID, API credential, provider access, and server logs.</small> |
@@ -956,7 +956,7 @@ A dedicated public security-reporting channel is not declared in the repository.
 
 The following table describes the repository evidence and the verification scope of this README update. The documentation change itself does not execute the application test suite or establish a production deployment.
 
-| Surface | Status | Evidence / command | Notes |
+| <small>Surface</small> | <small>Status</small> | <small>Evidence / command</small> | <small>Notes</small> |
 |---|---|---|---|
 | <small>Repository contract</small> | <small>CONFIGURED</small> | <small><code>project.contract.json</code></small> | <small>Lifecycle commands and local HTTP smoke contract are declared.</small> |
 | <small>Install</small> | <small>CONFIGURED · NOT RUN HERE</small> | <small><code>node scripts/pnpm.mjs install --frozen-lockfile</code></small> | <small>Requires Node 24 and pnpm 11.21.0.</small> |
