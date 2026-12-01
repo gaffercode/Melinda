@@ -947,7 +947,7 @@ export function SiloamHomepageExact({
                     {news.slug === "program-rujukan-cepat-satu-halaman-melinda" ? (
                       <Link
                         href="/rujukan-cepat"
-                        className="rounded bg-[#fff7ed] px-2.5 py-1 text-[11px] font-[520] text-[var(--text-accent)] transition hover:bg-[#f97316] hover:text-white"
+                        className="rounded bg-[#fff7ed] px-2.5 py-1 text-[11px] font-[520] text-[var(--text-accent)] transition hover:bg-[#f97316] hover:text-[#fdf8f0]"
                       >
                         Form Rujukan
                       </Link>
@@ -1075,7 +1075,7 @@ export function SiloamHomepageExact({
          ===================================================================== */}
       <section
         id="healthCalculator"
-        className="bg-gradient-to-br from-[#d74e15] via-[#f97316] to-[#f47840] py-16 text-white"
+        className="bg-gradient-to-br from-[#d74e15] via-[#f97316] to-[#f47840] py-16 text-[#fdf8f0]"
       >
         <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="order-2 overflow-hidden rounded-xl bg-white text-[#525c73] shadow-[0_22px_50px_-14px_rgba(92,26,3,0.3)] lg:order-1 lg:col-span-7">
@@ -1306,11 +1306,11 @@ export function SiloamHomepageExact({
           </div>
 
           <div className="order-1 lg:order-2 lg:col-span-5">
-            <p className="melinda-eyebrow text-white/90">Kalkulator Ibu &amp; Anak</p>
-            <h2 className="melinda-h2 mt-2 text-white">
+            <p className="melinda-eyebrow text-[#fdf8f0]/90">Kalkulator Ibu &amp; Anak</p>
+            <h2 className="melinda-h2 mt-2 text-[#fdf8f0]">
               Panduan Kehamilan &amp; Skrining Mandiri
             </h2>
-            <p className="melinda-body mt-2.5 text-white/90">
+            <p className="melinda-body mt-2.5 text-[#fdf8f0]/90">
               Ketahui jadwal pemeriksaan penting di setiap trimester: tes darah M-NIPT, USG 4D, vaksin Tdap, hingga pemantauan berat badan ibu.
             </p>
 
@@ -1335,23 +1335,23 @@ export function SiloamHomepageExact({
                 ] as const
               ).map((m) => (
                 <div key={m.step} className="flex items-start gap-3.5 py-3.5">
-                  <span className="mt-0.5 text-[11px] font-[540] tabular-nums tracking-[0.1em] text-white/90">
+                  <span className="mt-0.5 text-[11px] font-[540] tabular-nums tracking-[0.1em] text-[#fdf8f0]/90">
                     {m.step}
                   </span>
                   <div>
-                    <p className="text-[12.5px] font-[540] text-white">{m.window}</p>
-                    <p className="mt-0.5 text-[12.5px] leading-[1.58] text-white/85">{m.detail}</p>
+                    <p className="text-[12.5px] font-[540] text-[#fdf8f0]">{m.window}</p>
+                    <p className="mt-0.5 text-[12.5px] leading-[1.58] text-[#fdf8f0]/85">{m.detail}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 border-l-2 border-white/60 bg-white/12 p-3.5 text-[12px] leading-[1.58] text-white/90">
-              <strong className="font-[560] text-white">Catatan Non-Diagnostik:</strong>{" "}
+            <div className="mt-5 border-l-2 border-white/60 bg-white/12 p-3.5 text-[12px] leading-[1.58] text-[#fdf8f0]/90">
+              <strong className="font-[560] text-[#fdf8f0]">Catatan Non-Diagnostik:</strong>{" "}
               Alat ini untuk edukasi umum dan bukan pengganti pemeriksaan dokter. Bila muncul tanda bahaya kehamilan, segera ke{" "}
               <a
                 href={HOSPITAL_INFO.admissionTelHref}
-                className="font-[540] text-white underline underline-offset-2"
+                className="font-[540] text-[#fdf8f0] underline underline-offset-2"
               >
                 IGD 24 Jam ({HOSPITAL_INFO.admissionPhone})
               </a>
