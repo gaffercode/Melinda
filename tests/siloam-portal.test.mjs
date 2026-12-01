@@ -81,7 +81,7 @@ test("Capsule documents name healthcare/melindasite and the current design token
     assert.equal(stale.test(readFileSync(join(ROOT, rel), "utf8")), false, `Stale capsule name in ${rel}`);
   }
   const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
-  assert.ok(agents.includes("#078d8f") && agents.includes("#f97316") && agents.includes("Inter"));
+  assert.ok(agents.includes("#0b646b") && agents.includes("#ee6225") && agents.includes("Inter"));
   assert.equal(/Nunito|Mulish|#1c2674|#ffcf00/.test(agents), false);
   const arch = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
   assert.equal(arch.includes("navigation.ts"), false);
