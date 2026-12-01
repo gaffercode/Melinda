@@ -114,7 +114,7 @@ The following figures describe the checked-in content model and institutional in
 </tr>
 <tr>
 <td width="50%" valign="top"><small><b><code>ONE PROBLEM, THEN DEPTH</code></b></small><br /><small>Keep the public portal focused on hospital discovery, service understanding, and communication pathways instead of turning it into an unbounded hospital operating system.</small></td>
-<td width="50%" valign="top"><small><b><code>NO MAGIC WITHOUT AUDIT</code></b></small><br /><small>Local data, optional integrations, fallback behavior, and verification status are documented separately. A configured integration is not automatically a live integration.</small></td>
+<td width="50%" valign="top"><small><b><code>INTEGRATION STATUS</code></b></small><br /><small>Local data, optional integrations, fallback behavior, and verification status are documented separately. A configured integration is not automatically a live integration.</small></td>
 </tr>
 </table>
 
