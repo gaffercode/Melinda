@@ -24,12 +24,12 @@ const pairs = [
   ),
 ].map(([, source, destination, permanent]) => ({ source, destination, permanent }));
 
-test("Old-site paths redirect: 21 temporary redirects, none shadowing a live page", () => {
+test("Old-site paths redirect: 21 permanent redirects, none shadowing a live page", () => {
   assert.equal(pairs.length, 21, `expected 21 pairs, found ${pairs.length}`);
   assert.deepEqual(pairs.map((pair) => pair.source).sort(), [...OLD_PATHS].sort());
   for (const { source, permanent } of pairs) {
     assert.ok(source !== "/" && source !== "/jadwal-dokter", `${source} is a live page`);
-    assert.equal(permanent, "false", `${source} must stay temporary until the route names are final`);
+    assert.equal(permanent, "true", `${source} must be permanent (308) now the route names are final`);
   }
 });
 

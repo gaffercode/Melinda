@@ -50,7 +50,7 @@ export interface HistoryMilestone {
 export interface LeadershipMember {
   name: string;
   title: string;
-  group: "Komisaris" | "Direksi" | "Komite Medik";
+  group: "Komisaris" | "Direksi" | "Manajemen" | "Komite Medik";
   quote?: string;
 }
 
@@ -433,9 +433,29 @@ export const LEADERSHIP_TEAM: readonly LeadershipMember[] = [
       "Kami ingin setiap pasien merasakan keramahan seperti keluarga sendiri, sekaligus memperoleh manfaat dari standar klinis terbaik.",
   },
   {
-    name: "dr. Novia Dwi Anggraini",
-    title: "Wakil Direktur Operasional",
+    name: "Widya Putimelinda, S.Psi., M.M.",
+    title: "Wakil Direktur SDM dan Keuangan & Komisaris",
     group: "Direksi",
+  },
+  {
+    name: "Heri Cahyono",
+    title: "Plt. Wakil Direktur Operasional & Kepala Bagian Pelayanan Penunjang",
+    group: "Direksi",
+  },
+  {
+    name: "Oriza Rahmawati, A.Md.Keb.",
+    title: "Kepala Bagian SDM dan Layanan Umum",
+    group: "Manajemen",
+  },
+  {
+    name: "Rahayu Wahyuni",
+    title: "Kepala Keuangan",
+    group: "Manajemen",
+  },
+  {
+    name: "Amalya Rizki Susanti, A.Md.Keb.",
+    title: "Kepala Bagian Pelayanan Klinis",
+    group: "Manajemen",
   },
   {
     name: "Ibu Hj. Eva Meliandri",
@@ -448,11 +468,6 @@ export const LEADERSHIP_TEAM: readonly LeadershipMember[] = [
     group: "Komisaris",
     quote:
       "Komisaris dan Manajemen bergerak sebagai satu tim untuk menciptakan pelayanan berkelanjutan bagi seluruh keluarga pasien.",
-  },
-  {
-    name: "Widya Puti Melinda, S.Psi., M.M.",
-    title: "Komisaris & Wakil Direktur Keuangan & SDM",
-    group: "Komisaris",
   },
   {
     name: "dr. Boyong Baskoro, Sp.OG",
