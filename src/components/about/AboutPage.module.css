@@ -292,8 +292,6 @@
 .journey[data-mode="horizontal"] {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: calc(100svh - var(--site-header-height, 150px));
   background-color: #ffffff;
 }
 

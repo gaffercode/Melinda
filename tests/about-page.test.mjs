@@ -165,11 +165,12 @@ test("Perjalanan manajemen starts with the yayasan in 2001 and the PT from 1 Jun
 });
 
 // Gaffer, 2026-12-01: "sambutan saya", the Director's welcome, verbatim on every surface that shows it.
-test("the Director's welcome is Gaffer's text: greeting, seven paragraphs, closing, Salam hormat", () => {
+test("the Director's welcome is Gaffer's text: greeting, four paragraphs, closing, Salam hormat", () => {
   const data = read("src/data/hospitals.ts");
   const start = data.indexOf("    welcomeParagraphs: [");
   const paragraphs = data.slice(start, data.indexOf("    ],", start)).match(/^ {6}"/gm) ?? [];
-  assert.equal(paragraphs.length, 8, "greeting plus seven paragraphs");
+  assert.equal(paragraphs.length, 5, "greeting plus four paragraphs");
+  assert.match(data, /mitra utama kami BPJS Kesehatan, rekanan Asuransi dan seluruh keluarga pasien/);
   assert.match(data, /"Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya\. Perjalanan ini/);
   assert.match(data, /welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri\."/);
   assert.match(data, /welcomeSignoff: "Salam hormat,"/);

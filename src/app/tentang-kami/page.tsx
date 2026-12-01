@@ -193,8 +193,8 @@ export default function TentangKamiPage() {
                 <img
                   src={HOSPITAL_INFO.director.signature}
                   alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
-                  width={240}
-                  height={96}
+                  width={271}
+                  height={150}
                   className="mt-3 h-12 w-auto object-contain"
                 />
                 <p className="melinda-h3 mt-2">{HOSPITAL_INFO.director.name}</p>

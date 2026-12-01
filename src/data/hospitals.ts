@@ -85,6 +85,8 @@ export const HOSPITAL_INFO = {
   websiteUrl: "https://melinda.co.id",
   staffPortalUrl: "https://melindaos.app",
   staffPortalLabel: "Portal MelindaOS",
+  // Gaffer, 2026-12-01: the MelindaOS referral sheet is the main referral route on /rujukan-cepat; the WhatsApp form stays as a fallback.
+  referralSheetUrl: "https://melindaos.app/rujukan",
   tagline: "Advancing Maternal-Child Wellness: Joyful Service, Familial Commitment",
   // Visi, misi and filosofi pelayanan supplied by Gaffer on 2026-12-01, verbatim.
   vision:
@@ -110,18 +112,16 @@ export const HOSPITAL_INFO = {
     photo: "/media/brand/director-ferdi.webp",
     deskPhoto: "/media/brand/director-ferdi-desk.webp",
     signature: "/media/brand/director-signature.webp",
-    // Sambutan Direktur supplied by Gaffer on 2026-12-01, verbatim. `quote` is its first sentence after the greeting.
+    // Sambutan Direktur supplied by Gaffer on 2026-12-01, verbatim (revised the same day: four paragraphs; the full stop
+    // after "lebih baik" was added). `quote` is its first sentence after the greeting.
     welcomeGreeting: "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
     quote: "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
     welcomeParagraphs: [
       "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
       "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya. Perjalanan ini tentu tidak terlepas dari kepercayaan masyarakat, dukungan berbagai pihak, serta kerja keras seluruh keluarga besar Melinda.",
       "Kami menyadari bahwa masih banyak hal yang perlu terus dipelajari dan diperbaiki. Karena itu, kami berkomitmen untuk senantiasa mengembangkan pelayanan yang profesional, mengutamakan keselamatan pasien, serta memberikan perhatian dan kepedulian kepada setiap orang yang mempercayakan kesehatannya kepada kami.",
-      "Bagi kami, rumah sakit bukan hanya tempat untuk mendapatkan pelayanan medis. Lebih dari itu, rumah sakit adalah tempat di mana kepercayaan dititipkan, harapan dijaga, dan keluarga membutuhkan kehadiran serta dukungan.",
-      "Saya menyampaikan penghargaan dan terima kasih yang tulus kepada seluruh keluarga besar RSIA Melinda DHAI Kediri, para dokter, perawat, bidan, tenaga kesehatan, dan seluruh staf atas dedikasi, kerja keras, serta kebersamaan dalam menjalankan tanggung jawab pelayanan. Setiap peran, sekecil apa pun, memiliki arti dalam perjalanan dan perkembangan rumah sakit ini.",
-      "Kami juga mengucapkan terima kasih kepada masyarakat, mitra, dan seluruh keluarga pasien yang telah memberikan kepercayaan kepada RSIA Melinda DHAI Kediri. Kepercayaan tersebut merupakan amanah yang akan terus kami jaga dan menjadi dorongan bagi kami untuk berbenah serta memberikan pelayanan yang lebih baik.",
+      "Saya menyampaikan penghargaan dan terima kasih yang tulus kepada seluruh keluarga besar RSIA Melinda DHAI Kediri, para spesialis, dokter, perawat, bidan, tenaga kesehatan, dan seluruh staf, juga mengucapkan terima kasih kepada masyarakat, mitra utama kami BPJS Kesehatan, rekanan Asuransi dan seluruh keluarga pasien yang telah memberikan kepercayaan kepada RSIA Melinda DHAI Kediri. Kepercayaan tersebut merupakan amanah yang akan terus kami jaga dan menjadi dorongan bagi kami untuk berbenah serta memberikan pelayanan yang lebih baik.",
       "Melalui situs ini, kami berharap masyarakat dapat memperoleh informasi mengenai layanan kesehatan, jadwal dokter, program kesehatan, serta berbagai kemudahan akses pelayanan RSIA Melinda DHAI Kediri.",
-      "Kami percaya bahwa perjalanan untuk menjadi lebih baik tidak pernah selesai. Dengan semangat kebersamaan, kerendahan hati, dan komitmen untuk terus belajar, kami berharap dapat memberikan manfaat yang semakin luas bagi kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
     ],
     welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri.",
     welcomeSignoff: "Salam hormat,",
