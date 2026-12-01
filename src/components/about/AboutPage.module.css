@@ -181,14 +181,9 @@
   }
 }
 
-.signatory {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  align-items: end;
-  gap: 1.25rem;
-}
-
+/* The name and title sit under the signature, so the portrait stands alone. */
 .portraitFrame {
+  width: 10rem;
   overflow: hidden;
   border-radius: 2px;
   background-color: var(--light-blue-1);

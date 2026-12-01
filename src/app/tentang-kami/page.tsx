@@ -145,20 +145,14 @@ export default function TentangKamiPage() {
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className="melinda-eyebrow">Dari pimpinan</p>
               <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur</h2>
-              <div className={`mt-6 ${styles.signatory}`}>
-                <div className={styles.portraitFrame}>
-                  <img
-                    src={HOSPITAL_INFO.director.photo}
-                    alt={HOSPITAL_INFO.director.name}
-                    width={640}
-                    height={640}
-                    className="aspect-square w-full object-cover object-top"
-                  />
-                </div>
-                <div>
-                  <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
-                  <p className="melinda-caption mt-1">{HOSPITAL_INFO.director.role}</p>
-                </div>
+              <div className={`mt-6 ${styles.portraitFrame}`}>
+                <img
+                  src={HOSPITAL_INFO.director.photo}
+                  alt={HOSPITAL_INFO.director.name}
+                  width={640}
+                  height={480}
+                  className="aspect-[4/3] w-full object-cover object-top"
+                />
               </div>
               <div className="mt-6 max-w-[62ch] space-y-3">
                 {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (
