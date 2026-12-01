@@ -47,27 +47,27 @@ export default function TentangKamiPage() {
 
       <div className="siloam-container mt-4 space-y-16 sm:space-y-20">
         {/* 4 Animated KPIs (EasyUI AnimatedNumber) */}
-        <section className="grid grid-cols-2 border-t border-l border-[#dbe9eb] lg:grid-cols-4">
-          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+        <section className="grid grid-cols-2 border-t border-l border-[#e2e8f0] lg:grid-cols-4">
+          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
               <AnimatedNumber value={25} suffix="+" />
             </p>
             <p className="melinda-caption mt-2">Tahun melayani sejak 6 Juni 2001</p>
           </div>
-          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
               <AnimatedNumber value={42} />
             </p>
             <p className="melinda-caption mt-2">Tempat tidur, 20 box bayi &amp; 2 bed NICU</p>
           </div>
-          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
               <AnimatedNumber value={24} suffix="/7" />
             </p>
             <p className="melinda-caption mt-2">IGD ibu-anak &amp; ambulance buka setiap hari</p>
           </div>
-          <div className="border-r border-b border-[#dbe9eb] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#0b646b] sm:text-[38px]">
+          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
+            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
               <AnimatedNumber value={11} />
             </p>
             <p className="melinda-caption mt-2">Dokter spesialis &amp; dokter umum aktif</p>
@@ -86,7 +86,7 @@ export default function TentangKamiPage() {
             </div>
             <div className="mt-5">
               <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
-              <p className="melinda-caption mt-0.5 text-[#0e7c86]">
+              <p className="melinda-caption mt-0.5 text-[#067577]">
                 {HOSPITAL_INFO.director.role}
               </p>
               <img
@@ -106,7 +106,7 @@ export default function TentangKamiPage() {
               {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph, idx) => (
                 <p
                   key={paragraph}
-                  className={idx === 0 ? "melinda-h3 text-[#11393e]" : undefined}
+                  className={idx === 0 ? "melinda-h3 text-[#0f172a]" : undefined}
                 >
                   {paragraph}
                 </p>
@@ -114,10 +114,10 @@ export default function TentangKamiPage() {
             </div>
 
             <div className="mt-7 border-t border-[#edf4f5] pt-5">
-              <p className="melinda-body font-[480] text-[#11393e]">
+              <p className="melinda-body font-[480] text-[#0f172a]">
                 {HOSPITAL_INFO.director.welcomeSignoff}
               </p>
-              <p className="melinda-h3 mt-1 text-[#0b646b]">
+              <p className="melinda-h3 mt-1 text-[#067577]">
                 {HOSPITAL_INFO.director.name}
               </p>
               <p className="melinda-caption">{HOSPITAL_INFO.director.role}</p>
@@ -130,7 +130,7 @@ export default function TentangKamiPage() {
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <p className="melinda-eyebrow">Arah Pelayanan</p>
           <h2 className="melinda-h2 mt-1.5">Visi &amp; Misi Pelayanan Ibu dan Anak</h2>
-          <p className="melinda-lead mt-4 max-w-3xl text-[#11393e]">{HOSPITAL_INFO.vision}</p>
+          <p className="melinda-lead mt-4 max-w-3xl text-[#0f172a]">{HOSPITAL_INFO.vision}</p>
 
           <div className="mt-7 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
             {HOSPITAL_INFO.missions.map((mis, idx) => (

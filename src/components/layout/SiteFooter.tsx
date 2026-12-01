@@ -38,11 +38,11 @@ export function SiteFooter() {
       {/* 1. PROGRAM RUJUKAN CEPAT — ARCHITECTURAL DISPATCH CARD (#mySiloamFooter) */}
       <section id="mySiloamFooter" className="border-t border-[#e7eff0] bg-[#f5fafb] py-12">
         <div className="siloam-container">
-          <div className="relative overflow-hidden border border-[#d6e8e9] bg-white p-6 sm:p-8 lg:p-9">
+          <div className="relative overflow-hidden border border-[#e2e8f0] bg-white p-6 sm:p-8 lg:p-9">
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
               style={{
-                background: "linear-gradient(90deg, #0b646b 0%, #0e7c86 60%, #ee6225 100%)",
+                background: "linear-gradient(90deg, #067577 0%, #078d8f 60%, #f97316 100%)",
               }}
             />
 
@@ -80,11 +80,11 @@ export function SiteFooter() {
                 <div className="flex items-center justify-between gap-2 border-b border-[#dfeeee] pb-3.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-[#4bb43a]" />
-                    <span className="text-[12.5px] font-[500] text-[#0b646b]">
+                    <span className="text-[12.5px] font-[500] text-[#067577]">
                       Penerimaan Rujukan 24 Jam
                     </span>
                   </div>
-                  <span className="border border-[#dcebed] bg-white px-2 py-0.5 text-[11px] font-[500] text-[#0e7c86]">
+                  <span className="border border-[#dcebed] bg-white px-2 py-0.5 text-[11px] font-[500] text-[#067577]">
                     IGD {HOSPITAL_INFO.admissionPhone}
                   </span>
                 </div>
@@ -108,14 +108,14 @@ export function SiteFooter() {
                     href={waFastReferralUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#0b646b] transition hover:border-[#0e7c86] hover:bg-[#eef7f7]"
+                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#067577] transition hover:border-[#078d8f] hover:bg-[#eef7f7]"
                   >
                     WA Siaga Rujukan
                   </a>
 
                   <a
                     href={HOSPITAL_INFO.admissionTelHref}
-                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#0b646b] transition hover:border-[#0e7c86] hover:bg-[#eef7f7]"
+                    className="inline-flex h-10 items-center justify-center rounded-lg border border-[#cde3e5] bg-white px-3 text-[12.5px] font-[500] text-[#067577] transition hover:border-[#078d8f] hover:bg-[#eef7f7]"
                   >
                     Telp IGD 24 Jam
                   </a>
@@ -140,15 +140,15 @@ export function SiteFooter() {
           <button
             type="button"
             onClick={() => setExpandedSeo(!expandedSeo)}
-            className="mt-2 text-[12px] font-[520] text-[#0b646b] hover:underline"
+            className="mt-2 text-[12px] font-[520] text-[#067577] hover:underline"
           >
             {expandedSeo ? "Tutup Ringkasan" : "Lihat Lebih Banyak"}
           </button>
         </div>
       </div>
 
-      {/* 3. FOOTER COLUMNS (#0e7c86) */}
-      <footer className="bg-[var(--primary)] text-white">
+      {/* 3. FOOTER COLUMNS (#078d8f) */}
+      <footer className="bg-[var(--primary-ink)] text-white">
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>

@@ -53,7 +53,7 @@ export function McuCatalogClient({
         />
 
         <p className="melinda-caption" aria-live="polite">
-          Menampilkan <span className="font-[520] text-[#0b646b]">{filtered.length}</span> Program
+          Menampilkan <span className="font-[520] text-[#067577]">{filtered.length}</span> Program
           &amp; Layanan Kesehatan
         </p>
       </div>

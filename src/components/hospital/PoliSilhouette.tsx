@@ -22,8 +22,8 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Kebidanan & Kandungan",
     motifCaption: "Kehamilan, USG 4D & ERACS",
     specialtyFilter: "Kebidanan & Kandungan (OBGYN)",
-    strokeHex: "#0b646b",
-    accentHex: "#ee6225",
+    strokeHex: "#078d8f",
+    accentHex: "#f97316",
     washBg: "#eaf6f6",
   },
   {
@@ -33,8 +33,8 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Kesehatan Anak & NICU",
     motifCaption: "Bayi Baru Lahir & Tumbuh Kembang",
     specialtyFilter: "Kesehatan Anak (Pediatri)",
-    strokeHex: "#039187",
-    accentHex: "#ee6225",
+    strokeHex: "#078d8f",
+    accentHex: "#f97316",
     washBg: "#e9faf6",
   },
   {
@@ -44,8 +44,8 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Penyakit Dalam & MCU",
     motifCaption: "Kesehatan Dewasa & Skrining",
     specialtyFilter: "Penyakit Dalam (Interna)",
-    strokeHex: "#0d746d",
-    accentHex: "#ee6225",
+    strokeHex: "#067577",
+    accentHex: "#f97316",
     washBg: "#ebf7f6",
   },
   {
@@ -56,7 +56,7 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     motifCaption: "Pendampingan Menyusui & ASI",
     specialtyFilter: "Konseling Laktasi",
     strokeHex: "#5b3ea8",
-    accentHex: "#0e7c86",
+    accentHex: "#078d8f",
     washBg: "#f3f0fc",
   },
   {
@@ -66,8 +66,8 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Anestesi & Perawatan Intensif",
     motifCaption: "Pembiusan ERACS & Pemulihan",
     specialtyFilter: "Anestesi & Intensive Care",
-    strokeHex: "#0e7c86",
-    accentHex: "#ee6225",
+    strokeHex: "#078d8f",
+    accentHex: "#f97316",
     washBg: "#eaf6f7",
   },
   {
@@ -77,8 +77,8 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Poliklinik Umum",
     motifCaption: "Pemeriksaan Kesehatan Keluarga",
     specialtyFilter: "Poli Umum",
-    strokeHex: "#0b646b",
-    accentHex: "#039187",
+    strokeHex: "#078d8f",
+    accentHex: "#078d8f",
     washBg: "#eef7f7",
   },
   {
@@ -88,9 +88,9 @@ export const POLI_EDITORIAL_META: readonly PoliEditorialMeta[] = [
     fullLabel: "Gawat Darurat 24 Jam",
     motifCaption: "Penanganan Darurat Ibu & Anak",
     specialtyFilter: "IGD 24 Jam",
-    strokeHex: "#d95218",
-    accentHex: "#ee6225",
-    washBg: "#fff3ec",
+    strokeHex: "#ea580c",
+    accentHex: "#f97316",
+    washBg: "#fff7ed",
   },
 ] as const;
 
@@ -145,7 +145,7 @@ export function PoliSilhouette({
           />
           <path
             d="M62 79 C58 75 58 69 63 69 C65.4 69 67 70.8 67 72 C67 70.8 68.6 69 71 69 C76 69 76 75 72 79 L67 84 Z"
-            stroke="#ee6225"
+            stroke="#f97316"
             strokeWidth={accentStrokeWidth}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -174,7 +174,7 @@ export function PoliSilhouette({
           />
           <path
             d="M80 24 L82.2 31.5 L89.5 33.5 L82.2 35.5 L80 43 L77.8 35.5 L70.5 33.5 L77.8 31.5 Z"
-            stroke="#ee6225"
+            stroke="#f97316"
             strokeWidth={accentStrokeWidth}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -201,7 +201,7 @@ export function PoliSilhouette({
             strokeLinecap="round"
           />
           <circle cx="89" cy="55" r="8.5" stroke="currentColor" strokeWidth={strokeWidth} />
-          <circle cx="89" cy="55" r="3" stroke="#ee6225" strokeWidth={accentStrokeWidth} />
+          <circle cx="89" cy="55" r="3" stroke="#f97316" strokeWidth={accentStrokeWidth} />
         </>
       ) : null}
 
@@ -223,7 +223,7 @@ export function PoliSilhouette({
             strokeWidth={strokeWidth}
             strokeLinecap="round"
           />
-          <circle cx="65" cy="72" r="6.5" stroke="#ee6225" strokeWidth={accentStrokeWidth} />
+          <circle cx="65" cy="72" r="6.5" stroke="#f97316" strokeWidth={accentStrokeWidth} />
         </>
       ) : null}
 
@@ -240,7 +240,7 @@ export function PoliSilhouette({
             strokeLinejoin="round"
           />
           <line x1="42" y1="58" x2="78" y2="58" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" />
-          <line x1="60" y1="40" x2="60" y2="76" stroke="#ee6225" strokeWidth={accentStrokeWidth} strokeLinecap="round" />
+          <line x1="60" y1="40" x2="60" y2="76" stroke="#f97316" strokeWidth={accentStrokeWidth} strokeLinecap="round" />
         </>
       ) : null}
 
@@ -262,19 +262,19 @@ export function PoliSilhouette({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="24" cy="60" r="4" stroke="#ee6225" strokeWidth={accentStrokeWidth} />
+          <circle cx="24" cy="60" r="4" stroke="#f97316" strokeWidth={accentStrokeWidth} />
         </>
       ) : null}
 
       {poli === "IGD" ? (
         <>
           {isWatermark ? (
-            <circle cx="60" cy="60" r="27" fill="#ee6225" fillOpacity="0.06" />
+            <circle cx="60" cy="60" r="27" fill="#f97316" fillOpacity="0.06" />
           ) : null}
           <circle cx="60" cy="60" r="36" stroke="currentColor" strokeWidth={strokeWidth} />
           <path
             d="M60 36 V84 M36 60 H84"
-            stroke="#ee6225"
+            stroke="#f97316"
             strokeWidth={accentStrokeWidth}
             strokeLinecap="round"
           />

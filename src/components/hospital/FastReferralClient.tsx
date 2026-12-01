@@ -71,7 +71,7 @@ export function FastReferralClient() {
   };
 
   const inputClass =
-    "mt-1.5 h-10.5 w-full rounded-lg border border-[#d6e8e9] bg-[#f9fdfd] px-3.5 text-[13.5px] font-[400] text-[#11393e] placeholder:text-[#8fa3b8] transition-colors focus:border-[#0b646b] focus:bg-white focus:outline-none";
+    "mt-1.5 h-10.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] px-3.5 text-[13.5px] font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none";
 
   return (
     <div className="space-y-8">
@@ -98,7 +98,7 @@ export function FastReferralClient() {
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="ref-sender" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-sender" className="block text-[12px] font-[500] text-[#0f172a]">
                 Nama Bidan / Dokter / Pengirim *
               </label>
               <input
@@ -113,7 +113,7 @@ export function FastReferralClient() {
             </div>
 
             <div>
-              <label htmlFor="ref-facility" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-facility" className="block text-[12px] font-[500] text-[#0f172a]">
                 Asal Praktik Mandiri / Puskesmas / Klinik
               </label>
               <input
@@ -127,7 +127,7 @@ export function FastReferralClient() {
             </div>
 
             <div>
-              <label htmlFor="ref-patient" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-patient" className="block text-[12px] font-[500] text-[#0f172a]">
                 Nama / Inisial Pasien *
               </label>
               <input
@@ -142,7 +142,7 @@ export function FastReferralClient() {
             </div>
 
             <div>
-              <label htmlFor="ref-gestation" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-gestation" className="block text-[12px] font-[500] text-[#0f172a]">
                 Usia Kehamilan / Usia Bayi
               </label>
               <input
@@ -156,7 +156,7 @@ export function FastReferralClient() {
             </div>
 
             <div>
-              <label htmlFor="ref-unit" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-unit" className="block text-[12px] font-[500] text-[#0f172a]">
                 Unit Tujuan Rujukan
               </label>
               <select
@@ -174,7 +174,7 @@ export function FastReferralClient() {
             </div>
 
             <div>
-              <label htmlFor="ref-amb" className="block text-[12px] font-[500] text-[#11393e]">
+              <label htmlFor="ref-amb" className="block text-[12px] font-[500] text-[#0f172a]">
                 Perlu Penjemputan Ambulance?
               </label>
               <select
@@ -194,7 +194,7 @@ export function FastReferralClient() {
           </div>
 
           <div className="mt-5">
-            <label htmlFor="ref-phone" className="block text-[12px] font-[500] text-[#11393e]">
+            <label htmlFor="ref-phone" className="block text-[12px] font-[500] text-[#0f172a]">
               Nomor WhatsApp Pengirim (Opsional)
             </label>
             <input
@@ -208,7 +208,7 @@ export function FastReferralClient() {
           </div>
 
           <div className="mt-5">
-            <label htmlFor="ref-summary" className="block text-[12px] font-[500] text-[#11393e]">
+            <label htmlFor="ref-summary" className="block text-[12px] font-[500] text-[#0f172a]">
               Ringkasan Kondisi &amp; Tanda Vital Singkat *
             </label>
             <textarea
@@ -218,7 +218,7 @@ export function FastReferralClient() {
               value={clinicalSummary}
               onChange={(e) => setClinicalSummary(e.target.value)}
               placeholder="Contoh: TD 150/100 mmHg, keluhan pusing, DJJ 144x/menit, sudah terpasang infus..."
-              className="mt-1.5 w-full rounded-lg border border-[#d6e8e9] bg-[#f9fdfd] p-3.5 text-[13.5px] font-[400] text-[#11393e] placeholder:text-[#8fa3b8] transition-colors focus:border-[#0b646b] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] p-3.5 text-[13.5px] font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -228,7 +228,7 @@ export function FastReferralClient() {
               disabled={!isReady}
               className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-[13px] font-[520] transition-colors ${
                 isReady
-                  ? "cursor-pointer bg-[#0b646b] text-white hover:bg-[#0e7c86]"
+                  ? "cursor-pointer bg-[#067577] text-white hover:bg-[#055f61]"
                   : "cursor-not-allowed bg-[#e6f0f1] text-[#8fa3b8]"
               }`}
             >
@@ -242,7 +242,7 @@ export function FastReferralClient() {
               )}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-[#cde2e4] px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-[#cde2e4] px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
             >
               Chat Langsung WA ({HOSPITAL_INFO.whatsappDisplay})
             </a>
@@ -250,7 +250,7 @@ export function FastReferralClient() {
         </form>
 
         <aside className="space-y-6 lg:col-span-4">
-          <div className="border-t border-[#ee6225] bg-[#fffaf7] p-5">
+          <div className="border-t border-[#f97316] bg-[#fffaf7] p-5">
             <p className="text-[12.5px] font-[540] text-[#b53d10]">
               Catatan Keselamatan Gawat Darurat
             </p>

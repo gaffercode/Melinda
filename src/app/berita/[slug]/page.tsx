@@ -63,7 +63,7 @@ export default async function BeritaDetailPage({
               <ul className="melinda-body mt-3.5 space-y-2.5">
                 {news.highlights.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/75" />
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#078d8f]/75" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -108,7 +108,7 @@ export default async function BeritaDetailPage({
               {otherNews.map((item) => (
                 <Link key={item.slug} href={`/berita/${item.slug}`} className="group block py-4 first:pt-0">
                   <span className="melinda-eyebrow text-[var(--text-accent)]">{item.badge}</span>
-                  <h3 className="melinda-h3 mt-1 transition-colors group-hover:text-[#0e7c86]">
+                  <h3 className="melinda-h3 mt-1 transition-colors group-hover:text-[#067577]">
                     {item.title}
                   </h3>
                 </Link>
@@ -116,7 +116,7 @@ export default async function BeritaDetailPage({
             </div>
           </div>
 
-          <div className="border-t border-[#ee6225] bg-[#fffaf7] p-6">
+          <div className="border-t border-[#f97316] bg-[#fffaf7] p-6">
             <p className="melinda-eyebrow text-[var(--text-accent)]">Jejaring Bidan &amp; Faskes</p>
             <h3 className="melinda-h3 mt-1.5">Rujukan Cepat 1 Halaman Tanpa Login</h3>
             <p className="melinda-caption mt-2">

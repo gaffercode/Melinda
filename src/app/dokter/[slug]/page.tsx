@@ -32,11 +32,11 @@ export default async function DoctorDetailPage({
   const poliMeta = getPoliMeta(doctor.poli);
   const statusDot =
     doctor.poli === "IGD"
-      ? "bg-[#ee6225]"
+      ? "bg-[#f97316]"
       : doctor.verificationStatus === "kb_verified"
         ? "bg-[#059669]"
         : doctor.verificationStatus === "sk_verified"
-          ? "bg-[#0e7c86]"
+          ? "bg-[#078d8f]"
           : "bg-[#d97706]";
 
   return (
@@ -110,7 +110,7 @@ export default async function DoctorDetailPage({
               <ul className="melinda-body mt-4 space-y-2.5">
                 {doctor.clinicalFocus.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/70" />
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#078d8f]/70" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -122,7 +122,7 @@ export default async function DoctorDetailPage({
               <ul className="melinda-body mt-4 space-y-2.5">
                 {doctor.education.map((edu) => (
                   <li key={edu} className="flex items-start gap-2.5">
-                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#ee6225]/70" />
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#f97316]/70" />
                     <span>{edu}</span>
                   </li>
                 ))}
@@ -138,7 +138,7 @@ export default async function DoctorDetailPage({
             <div className="mt-5 overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[#d6e8e9] text-[11px] font-[520] tracking-[0.06em] text-[var(--text-muted)] uppercase">
+                  <tr className="border-b border-[#e2e8f0] text-[11px] font-[520] tracking-[0.06em] text-[var(--text-muted)] uppercase">
                     <th className="py-3 pr-4">Hari</th>
                     <th className="px-4 py-3">Jam Layanan</th>
                     <th className="px-4 py-3">Unit</th>
@@ -148,12 +148,12 @@ export default async function DoctorDetailPage({
                 <tbody className="divide-y divide-[#edf4f5] text-[13.5px]">
                   {doctor.schedules.map((slot) => (
                     <tr key={`${slot.day}-${slot.hours}`}>
-                      <td className="py-3.5 pr-4 font-[500] text-[#11393e]">{slot.day}</td>
+                      <td className="py-3.5 pr-4 font-[500] text-[#0f172a]">{slot.day}</td>
                       <td className="px-4 py-3.5 text-[#525c73]">{slot.hours}</td>
                       <td className="px-4 py-3.5">
                         <Link
                           href={`/rumah-sakit/${slot.hospitalSlug}`}
-                          className="font-[480] text-[#0e7c86] hover:underline"
+                          className="font-[480] text-[#067577] hover:underline"
                         >
                           {slot.hospitalName}
                         </Link>
@@ -172,13 +172,13 @@ export default async function DoctorDetailPage({
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="sticky top-40 border-t border-[#0b646b] bg-[#f9fdfd] p-6">
+          <div className="sticky top-40 border-t border-[#078d8f] bg-[#f9fdfd] p-6">
             <p className="melinda-eyebrow">Pendaftaran &amp; Konfirmasi</p>
             <h2 className="melinda-h3 mt-1.5">Buat Janji Konsultasi</h2>
 
             <div className="mt-5 border-y border-[#e2efef] py-4">
               <p className="melinda-meta">Metode Pembayaran</p>
-              <p className="mt-1 text-[15px] font-[520] text-[#11393e]">
+              <p className="mt-1 text-[15px] font-[520] text-[#0f172a]">
                 {doctor.consultationFeeDisplay}
               </p>
               <p className="melinda-caption mt-1.5">
@@ -197,7 +197,7 @@ export default async function DoctorDetailPage({
                 href={getDoctorWhatsAppBookingUrl(doctor)}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
+                className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
               >
                 <span>Konfirmasi via WA Admission</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.6} />

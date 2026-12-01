@@ -29,7 +29,7 @@ export default function CeritaPasienPage() {
             </div>
             <div className="mt-5">
               <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
-              <p className="melinda-caption mt-0.5 text-[#0e7c86]">
+              <p className="melinda-caption mt-0.5 text-[#067577]">
                 {HOSPITAL_INFO.director.role}
               </p>
               <img
@@ -46,17 +46,17 @@ export default function CeritaPasienPage() {
               {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph, idx) => (
                 <p
                   key={paragraph}
-                  className={idx === 0 ? "melinda-h3 text-[#11393e]" : undefined}
+                  className={idx === 0 ? "melinda-h3 text-[#0f172a]" : undefined}
                 >
                   {paragraph}
                 </p>
               ))}
             </div>
             <div className="mt-7 border-t border-[#edf4f5] pt-5">
-              <p className="melinda-body font-[480] text-[#11393e]">
+              <p className="melinda-body font-[480] text-[#0f172a]">
                 {HOSPITAL_INFO.director.welcomeSignoff}
               </p>
-              <p className="melinda-h3 mt-1 text-[#0b646b]">
+              <p className="melinda-h3 mt-1 text-[#067577]">
                 {HOSPITAL_INFO.director.name}
               </p>
             </div>
@@ -84,7 +84,7 @@ export default function CeritaPasienPage() {
                 </div>
 
                 <div className="mt-6 border-t border-[#edf4f5] pt-4 text-[12px]">
-                  <p className="font-[520] text-[#11393e]">{story.patientName}</p>
+                  <p className="font-[520] text-[#0f172a]">{story.patientName}</p>
                   <p className="melinda-meta mt-0.5">
                     {story.ageLabel} · {story.doctorName}
                   </p>

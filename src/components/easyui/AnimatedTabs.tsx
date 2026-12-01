@@ -110,7 +110,7 @@ export function AnimatedTabs({
           variant === "underline"
             ? "gap-x-5 border-b border-[#e5f1f2]"
             : variant === "swiss"
-              ? "gap-0 border-y border-[#dbe9eb]"
+              ? "gap-0 border-y border-[#e2e8f0]"
               : "inline-flex gap-1 rounded-full border border-[#dcebed] bg-[#f4fafa] p-1"
         } ${listClassName}`}
       >
@@ -122,7 +122,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#0b646b] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#078d8f] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           ) : variant === "swiss" ? (
             <span
@@ -131,7 +131,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#ee6225] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
+              className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-[#f97316] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           ) : (
             <span
@@ -140,7 +140,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#0b646b] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
+              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#067577] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           )
         ) : null}
@@ -164,19 +164,19 @@ export function AnimatedTabs({
                 variant === "underline"
                   ? `relative z-10 shrink-0 pb-3 text-[13px] whitespace-nowrap transition-colors ${
                       isSelected
-                        ? "font-[520] text-[#0b646b]"
-                        : "font-[420] text-[#64748b] hover:text-[#0b646b]"
+                        ? "font-[520] text-[#067577]"
+                        : "font-[420] text-[#64748b] hover:text-[#067577]"
                     }`
                   : variant === "swiss"
-                    ? `relative z-10 shrink-0 border-r border-[#dbe9eb] px-4 py-2.5 text-[12.5px] whitespace-nowrap transition-colors last:border-r-0 ${
+                    ? `relative z-10 shrink-0 border-r border-[#e2e8f0] px-4 py-2.5 text-[12.5px] whitespace-nowrap transition-colors last:border-r-0 ${
                         isSelected
-                          ? "bg-[#f4fafa] font-[520] text-[#0b646b]"
-                          : "font-[420] text-[#64748b] hover:bg-[#fafdfd] hover:text-[#0b646b]"
+                          ? "bg-[#f4fafa] font-[520] text-[#067577]"
+                          : "font-[420] text-[#64748b] hover:bg-[#fafdfd] hover:text-[#067577]"
                       }`
                     : `relative z-10 shrink-0 rounded-full px-3.5 py-1.5 text-[12.5px] whitespace-nowrap transition-colors ${
                         isSelected
                           ? "font-[500] text-white"
-                          : "font-[420] text-[#525c73] hover:text-[#0b646b]"
+                          : "font-[420] text-[#525c73] hover:text-[#067577]"
                       }`
               }
             >

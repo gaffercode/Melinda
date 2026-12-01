@@ -131,9 +131,9 @@ export function CommandMenu({
       initialFocus={inputRef}
       dismissOnBackdrop
     >
-      <div className="relative z-10 w-full max-w-xl overflow-hidden border border-[#d6e8e9] bg-white shadow-[0_24px_60px_rgba(11,100,107,0.18)]">
+      <div className="relative z-10 w-full max-w-xl overflow-hidden border border-[#e2e8f0] bg-white shadow-[0_24px_60px_rgba(7,141,143,0.18)]">
         <div className="flex items-center gap-3 border-b border-[#e5f1f2] px-4 py-3.5">
-          <MorphingIcon active={false} from="search" to="search" className="h-4 w-4 text-[#0e7c86]" />
+          <MorphingIcon active={false} from="search" to="search" className="h-4 w-4 text-[#067577]" />
           <input
             ref={inputRef}
             type="text"
@@ -145,13 +145,13 @@ export function CommandMenu({
               setActiveIndex(0);
             }}
             placeholder="Cari dokter, pusat unggulan, ERACS, kamar rawat inap..."
-            className="w-full bg-transparent text-[14px] font-[420] text-[#11393e] placeholder:text-[var(--text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-[14px] font-[420] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup pencarian cepat"
-            className="flex h-7 w-7 items-center justify-center border border-[#e5f1f2] text-[#64748b] transition-colors hover:border-[#0e7c86] hover:text-[#0b646b]"
+            className="flex h-7 w-7 items-center justify-center border border-[#e5f1f2] text-[#64748b] transition-colors hover:border-[#078d8f] hover:text-[#067577]"
           >
             <MorphingIcon active={true} from="search" to="close" className="h-3.5 w-3.5" />
           </button>
@@ -179,14 +179,14 @@ export function CommandMenu({
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[13.5px] font-[480] text-[#11393e]">
+                    <p className="truncate text-[13.5px] font-[480] text-[#0f172a]">
                       {entry.title}
                     </p>
                     <p className="mt-0.5 truncate text-[12px] font-[400] text-[#64748b]">
                       {entry.subtitle}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[10.5px] font-[500] tracking-[0.08em] text-[#0e7c86] uppercase">
+                  <span className="shrink-0 text-[10.5px] font-[500] tracking-[0.08em] text-[#067577] uppercase">
                     {entry.group}
                   </span>
                 </button>

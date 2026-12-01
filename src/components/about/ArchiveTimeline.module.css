@@ -93,7 +93,7 @@
 }
 
 .station input:checked + .period {
-  background: var(--primary);
+  background: var(--primary-ink);
   color: white;
 }
 

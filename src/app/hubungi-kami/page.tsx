@@ -30,14 +30,14 @@ export default function HubungiKamiPage() {
       />
 
       <div className="siloam-container mt-6 space-y-16">
-        <section className="grid grid-cols-1 border-t border-l border-[#dbe9eb] md:grid-cols-3">
-          <SpotlightCard className="border-r border-b border-[#dbe9eb] bg-white">
+        <section className="grid grid-cols-1 border-t border-l border-[#e2e8f0] md:grid-cols-3">
+          <SpotlightCard className="border-r border-b border-[#e2e8f0] bg-white">
             <a
               href={HOSPITAL_INFO.admissionTelHref}
               className="group block h-full p-6 transition-colors hover:bg-[#fffaf7]"
             >
               <p className="melinda-eyebrow text-[var(--text-accent)]">01 · IGD &amp; Ambulance 24 Jam</p>
-              <p className="mt-3 text-[24px] font-[460] tracking-[-0.02em] text-[#11393e] transition-colors group-hover:text-[var(--text-accent)]">
+              <p className="mt-3 text-[24px] font-[460] tracking-[-0.02em] text-[#0f172a] transition-colors group-hover:text-[var(--text-accent)]">
                 {HOSPITAL_INFO.admissionPhone}
               </p>
               <p className="melinda-caption mt-2">
@@ -46,7 +46,7 @@ export default function HubungiKamiPage() {
             </a>
           </SpotlightCard>
 
-          <SpotlightCard className="border-r border-b border-[#dbe9eb] bg-white">
+          <SpotlightCard className="border-r border-b border-[#e2e8f0] bg-white">
             <a
               href={waUrl}
               target="_blank"
@@ -54,7 +54,7 @@ export default function HubungiKamiPage() {
               className="group block h-full p-6 transition-colors hover:bg-[#f7fbfb]"
             >
               <p className="melinda-eyebrow">02 · WhatsApp Admission Resmi</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[21px] font-[460] tracking-[-0.02em] text-[#11393e] transition-colors group-hover:text-[#0b646b]">
+              <p className="mt-3 inline-flex items-center gap-1.5 text-[21px] font-[460] tracking-[-0.02em] text-[#0f172a] transition-colors group-hover:text-[#067577]">
                 <span>{HOSPITAL_INFO.whatsappDisplay}</span>
                 <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.6} />
               </p>
@@ -64,7 +64,7 @@ export default function HubungiKamiPage() {
             </a>
           </SpotlightCard>
 
-          <SpotlightCard className="border-r border-b border-[#dbe9eb] bg-white">
+          <SpotlightCard className="border-r border-b border-[#e2e8f0] bg-white">
             <a
               href={HOSPITAL_INFO.mapsQueryUrl}
               target="_blank"
@@ -72,7 +72,7 @@ export default function HubungiKamiPage() {
               className="group block h-full p-6 transition-colors hover:bg-[#f7fbfb]"
             >
               <p className="melinda-eyebrow">03 · Alamat &amp; Rute</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[18px] font-[480] leading-[1.35] text-[#11393e] transition-colors group-hover:text-[#0b646b]">
+              <p className="mt-3 inline-flex items-center gap-1.5 text-[18px] font-[480] leading-[1.35] text-[#0f172a] transition-colors group-hover:text-[#067577]">
                 <span>Jl. Balowerti II No. 59, Kediri</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.6} />
               </p>

@@ -138,7 +138,7 @@ export function KediriGreyMapCanvas({ zoom }: KediriGreyMapCanvasProps) {
         </g>
 
         {/* Subtle Highlight Around RSIA Melinda */}
-        <circle cx="330" cy="192" r="26" fill="#0e7c86" fillOpacity="0.06" />
+        <circle cx="330" cy="192" r="26" fill="#078d8f" fillOpacity="0.06" />
 
         {/* Softened Cartographic Street & River Labels */}
         <g
@@ -217,14 +217,14 @@ export function KediriGreyMapCanvas({ zoom }: KediriGreyMapCanvasProps) {
           {/* Teardrop Medical Marker */}
           <path
             d="M0 0 C-9 -10 -15 -17 -15 -25 A15 15 0 1 1 15 -25 C15 -17 9 -10 0 0 Z"
-            fill="#ee6225"
+            fill="#f97316"
             stroke="#ffffff"
             strokeWidth="2.2"
           />
           <circle cx="0" cy="-25" r="8.5" fill="#ffffff" />
           <path
             d="M-1.8 -29.5 H1.8 V-26.8 H4.5 V-23.2 H1.8 V-20.5 H-1.8 V-23.2 H-4.5 V-26.8 H-1.8 Z"
-            fill="#0b646b"
+            fill="#078d8f"
           />
 
           {/* Floating Callout Label Right Next to Pin */}
@@ -246,7 +246,7 @@ export function KediriGreyMapCanvas({ zoom }: KediriGreyMapCanvasProps) {
               fontFamily="var(--font-inter), system-ui, sans-serif"
               fontSize="9.5"
               fontWeight="700"
-              fill="#0b646b"
+              fill="#078d8f"
             >
               RSIA Melinda DHAI
             </text>

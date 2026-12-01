@@ -70,7 +70,7 @@ export default async function McuDetailPage({
                   key={item}
                   className="melinda-body flex items-start gap-2.5 border-t border-[#edf4f5] pt-3"
                 >
-                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#0e7c86]/70" />
+                  <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#078d8f]/70" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -84,7 +84,7 @@ export default async function McuDetailPage({
               <ul className="melinda-body mt-4 space-y-2.5">
                 {pkg.preparationNotes.map((note) => (
                   <li key={note} className="flex items-start gap-2.5">
-                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#ee6225]/70" />
+                    <span className="mt-[9px] h-[3px] w-2 shrink-0 rounded-full bg-[#f97316]/70" />
                     <span>{note}</span>
                   </li>
                 ))}
@@ -94,7 +94,7 @@ export default async function McuDetailPage({
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="sticky top-40 border-t border-[#0b646b] bg-[#f9fdfd] p-6">
+          <div className="sticky top-40 border-t border-[#078d8f] bg-[#f9fdfd] p-6">
             <p className="melinda-eyebrow">{pkg.isInformational ? "Informasi Program" : "Informasi & Reservasi"}</p>
             {pkg.originalPriceDisplay ? (
               <p className="mt-2 text-[12px] text-[#95a4b5] line-through">
@@ -119,7 +119,7 @@ export default async function McuDetailPage({
                 href={waUrl}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#0b646b] transition-colors hover:border-[#0b646b]"
+                className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
               >
                 <span>{pkg.isInformational ? "Tanya Program via WA Admission" : "Tanya Tarif via WA Admission"}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.6} />
@@ -128,7 +128,7 @@ export default async function McuDetailPage({
 
             <Link
               href="/mcu"
-              className="mt-5 inline-block text-[12px] font-[460] text-[#64748b] hover:text-[#0b646b]"
+              className="mt-5 inline-block text-[12px] font-[460] text-[#64748b] hover:text-[#067577]"
             >
               ← Kembali ke daftar layanan
             </Link>

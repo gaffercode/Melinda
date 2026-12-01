@@ -70,7 +70,7 @@ export function FloatingAndModals() {
         <button
           type="button"
           onClick={() => setCareModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#0b646b] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(11,100,107,0.28)] transition hover:bg-[#0e7c86]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#067577] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(7,141,143,0.28)] transition hover:bg-[#055f61]"
         >
           <span className="h-2 w-2 rounded-full bg-[#4bb43a]" aria-hidden="true" />
           <span>Chat Admission</span>
@@ -79,7 +79,7 @@ export function FloatingAndModals() {
 
       {/* MODAL 1: APPOINTMENT / PROGRAM BOOKING */}
       <PortalDialog open={booking.isOpen} titleId="booking-modal-title" onClose={closeBooking} wide>
-        <div className="rounded-xl border border-[#d6e8e9] bg-white p-6">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-6">
           <div className="flex items-start justify-between gap-4 border-b border-[#e5f1f2] pb-4">
             <div>
               <p className="melinda-eyebrow">
@@ -99,7 +99,7 @@ export function FloatingAndModals() {
               type="button"
               aria-label="Tutup"
               onClick={closeBooking}
-              className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[#eef7f7] hover:text-[#0b646b]"
+              className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[#eef7f7] hover:text-[#067577]"
             >
               <MorphingIcon active={true} from="menu" to="close" className="h-4 w-4" />
             </button>
@@ -107,28 +107,28 @@ export function FloatingAndModals() {
 
           {bookingReceipt ? (
             <div className="py-5 text-center" role="status">
-              <p className="melinda-eyebrow text-[#039187]">Nomor Referensi</p>
-              <p className="mt-1 text-2xl font-[520] text-[#0b646b]">{bookingReceipt}</p>
-              <div className="mt-4 space-y-1.5 border border-[#d6e8e9] bg-[#f6fbfb] p-4 text-left text-[12.5px]">
+              <p className="melinda-eyebrow text-[#067577]">Nomor Referensi</p>
+              <p className="mt-1 text-2xl font-[520] text-[#067577]">{bookingReceipt}</p>
+              <div className="mt-4 space-y-1.5 border border-[#e2e8f0] bg-[#f6fbfb] p-4 text-left text-[12.5px]">
                 <p>
                   <span className="text-[var(--text-muted)]">Layanan:</span>{" "}
-                  <span className="font-[500] text-[#11393e]">
+                  <span className="font-[500] text-[#0f172a]">
                     {booking.mode === "doctor" ? activeDoctor.name : activeMcu.title}
                   </span>
                 </p>
                 <p>
                   <span className="text-[var(--text-muted)]">Pasien:</span>{" "}
-                  <span className="font-[500] text-[#11393e]">
+                  <span className="font-[500] text-[#0f172a]">
                     {patientName || "Pasien Terdaftar"}
                   </span>
                 </p>
                 <p>
                   <span className="text-[var(--text-muted)]">Tanggal Rencana:</span>{" "}
-                  <span className="font-[500] text-[#11393e]">{visitDate}</span>
+                  <span className="font-[500] text-[#0f172a]">{visitDate}</span>
                 </p>
                 <p>
                   <span className="text-[var(--text-muted)]">Penjamin:</span>{" "}
-                  <span className="font-[500] text-[#11393e]">{payerType}</span>
+                  <span className="font-[500] text-[#0f172a]">{payerType}</span>
                 </p>
               </div>
               <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -155,7 +155,7 @@ export function FloatingAndModals() {
                 <div>
                   <label
                     htmlFor="booking-doctor"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Dokter Pilihan
                   </label>
@@ -163,7 +163,7 @@ export function FloatingAndModals() {
                     id="booking-doctor"
                     value={booking.doctorSlug || selectedDoctorSlug}
                     onChange={(e) => setSelectedDoctorSlug(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[#d6e8e9] bg-white px-3 text-[13.5px] text-[#11393e] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
                   >
                     {DOCTORS.map((doc) => (
                       <option key={doc.slug} value={doc.slug}>
@@ -176,7 +176,7 @@ export function FloatingAndModals() {
                 <div>
                   <label
                     htmlFor="booking-mcu"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Layanan / Program Pilihan
                   </label>
@@ -184,7 +184,7 @@ export function FloatingAndModals() {
                     id="booking-mcu"
                     value={booking.mcuSlug || selectedMcuSlug}
                     onChange={(e) => setSelectedMcuSlug(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[#d6e8e9] bg-white px-3 text-[13.5px] text-[#11393e] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
                   >
                     {bookablePackages.map((pkg) => (
                       <option key={pkg.slug} value={pkg.slug}>
@@ -198,7 +198,7 @@ export function FloatingAndModals() {
               <div>
                 <label
                   htmlFor="booking-hospital"
-                  className="block text-[12px] font-[500] text-[#11393e]"
+                  className="block text-[12px] font-[500] text-[#0f172a]"
                 >
                   Unit Layanan
                 </label>
@@ -206,7 +206,7 @@ export function FloatingAndModals() {
                   id="booking-hospital"
                   value={booking.hospitalSlug || selectedHospitalSlug}
                   onChange={(e) => setSelectedHospitalSlug(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-lg border border-[#d6e8e9] bg-white px-3 text-[13.5px] text-[#11393e] focus:border-[#0e7c86] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
                 >
                   {HOSPITAL_BRANCHES.map((hosp) => (
                     <option key={hosp.slug} value={hosp.slug}>
@@ -220,7 +220,7 @@ export function FloatingAndModals() {
                 <div>
                   <label
                     htmlFor="patient-name"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Nama Lengkap sesuai KTP / KIA
                   </label>
@@ -231,13 +231,13 @@ export function FloatingAndModals() {
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
                     placeholder="Contoh: Ibu Siti Aminah"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6e8e9] px-3 text-[13.5px] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="patient-phone"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Nomor WhatsApp Aktif
                   </label>
@@ -248,7 +248,7 @@ export function FloatingAndModals() {
                     value={patientPhone}
                     onChange={(e) => setPatientPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6e8e9] px-3 text-[13.5px] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
                   />
                 </div>
               </div>
@@ -257,7 +257,7 @@ export function FloatingAndModals() {
                 <div>
                   <label
                     htmlFor="visit-date"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Tanggal Rencana Kunjungan
                   </label>
@@ -267,13 +267,13 @@ export function FloatingAndModals() {
                     required
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6e8e9] px-3 text-[13.5px] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="payer-type"
-                    className="block text-[12px] font-[500] text-[#11393e]"
+                    className="block text-[12px] font-[500] text-[#0f172a]"
                   >
                     Metode Penjaminan
                   </label>
@@ -285,7 +285,7 @@ export function FloatingAndModals() {
                         e.target.value as "Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan",
                       )
                     }
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6e8e9] bg-white px-3 text-[13.5px] focus:border-[#0e7c86] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
                   >
                     <option value="Pribadi">Umum / Pribadi</option>
                     <option value="Asuransi AdMedika">Asuransi AdMedika</option>
@@ -308,7 +308,7 @@ export function FloatingAndModals() {
 
       {/* MODAL 2: PENDAFTARAN ONLINE */}
       <PortalDialog open={isLoginOpen} titleId="login-modal-title" onClose={closeLogin}>
-        <div className="rounded-xl border border-[#d6e8e9] bg-white p-6">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-6">
           <div className="flex items-start justify-between border-b border-[#e5f1f2] pb-4">
             <div>
               <p className="melinda-eyebrow">Layanan Pasien</p>
@@ -328,7 +328,7 @@ export function FloatingAndModals() {
 
           {loginSent ? (
             <div className="py-5 text-center">
-              <p className="melinda-h3 text-[#0b646b]">Permintaan Siap Dikirim</p>
+              <p className="melinda-h3 text-[#067577]">Permintaan Siap Dikirim</p>
               <p className="melinda-caption mt-2">
                 Lanjutkan ke WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay}) dengan nomor <strong>{loginPhone}</strong> untuk konfirmasi jam praktik dokter atau layanan Hay Melinda.
               </p>
@@ -358,7 +358,7 @@ export function FloatingAndModals() {
               <div>
                 <label
                   htmlFor="login-phone"
-                  className="block text-[12px] font-[500] text-[#11393e]"
+                  className="block text-[12px] font-[500] text-[#0f172a]"
                 >
                   Nomor WhatsApp Pasien / Keluarga
                 </label>
@@ -369,7 +369,7 @@ export function FloatingAndModals() {
                   value={loginPhone}
                   onChange={(e) => setLoginPhone(e.target.value)}
                   placeholder="Contoh: 081288990011"
-                  className="mt-1.5 h-11 w-full rounded-lg border border-[#d6e8e9] px-3.5 text-[13.5px] focus:border-[#0e7c86] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] px-3.5 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
                 />
               </div>
               <button type="submit" className="siloam-btn-primary h-11 w-full text-[13px]">
@@ -382,7 +382,7 @@ export function FloatingAndModals() {
 
       {/* MODAL 3: CHAT ADMISSION & IGD 24 JAM */}
       <PortalDialog open={isCareModalOpen} titleId="care-modal-title" onClose={() => setCareModalOpen(false)}>
-        <div className="rounded-xl border border-[#d6e8e9] bg-white p-6">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-6">
           <div className="flex items-start justify-between border-b border-[#e5f1f2] pb-4">
             <div>
               <p className="melinda-eyebrow">Admission &amp; IGD 24 Jam</p>
@@ -409,7 +409,7 @@ export function FloatingAndModals() {
                 <p className="text-[11px] font-[540] tracking-[0.08em] text-[#c81e3a] uppercase">
                   IGD &amp; Ambulance 24 Jam
                 </p>
-                <p className="mt-0.5 text-[15px] font-[520] text-[#11393e]">
+                <p className="mt-0.5 text-[15px] font-[520] text-[#0f172a]">
                   Telepon {HOSPITAL_INFO.admissionPhone}
                 </p>
               </div>
@@ -425,14 +425,14 @@ export function FloatingAndModals() {
               className="flex items-center justify-between bg-white p-4 transition hover:bg-[#f6fbfb]"
             >
               <div>
-                <p className="text-[11px] font-[540] tracking-[0.08em] text-[#0e7c86] uppercase">
+                <p className="text-[11px] font-[540] tracking-[0.08em] text-[#067577] uppercase">
                   WhatsApp Admission
                 </p>
-                <p className="mt-0.5 text-[14px] font-[500] text-[#11393e]">
+                <p className="mt-0.5 text-[14px] font-[500] text-[#0f172a]">
                   {HOSPITAL_INFO.whatsappDisplay}
                 </p>
               </div>
-              <ArrowRight className="h-4 w-4 text-[#0e7c86]" />
+              <ArrowRight className="h-4 w-4 text-[#067577]" />
             </a>
 
             <button
@@ -447,7 +447,7 @@ export function FloatingAndModals() {
                 <p className="text-[11px] font-[540] tracking-[0.08em] text-[var(--text-accent)] uppercase">
                   Pendaftaran Poliklinik
                 </p>
-                <p className="mt-0.5 text-[14px] font-[500] text-[#11393e]">
+                <p className="mt-0.5 text-[14px] font-[500] text-[#0f172a]">
                   Pilih Dokter &amp; Jadwal Kunjungan
                 </p>
               </div>

@@ -28,7 +28,7 @@ export function InteractiveTimeline({
   if (variant === "swiss-grid") {
     return (
       <div
-        className={`grid grid-cols-1 border-t border-l border-[#dbe9eb] md:grid-cols-2 lg:grid-cols-4 ${className}`}
+        className={`grid grid-cols-1 border-t border-l border-[#e2e8f0] md:grid-cols-2 lg:grid-cols-4 ${className}`}
       >
         {items.map((item) => {
           const isActive = item.id === activeId;
@@ -39,7 +39,7 @@ export function InteractiveTimeline({
               aria-pressed={isActive}
               onFocus={() => setActiveId(item.id)}
               onClick={() => setActiveId(item.id)}
-              className={`group relative border-r border-b border-[#dbe9eb] p-6 text-left transition-colors ${
+              className={`group relative border-r border-b border-[#e2e8f0] p-6 text-left transition-colors ${
                 isActive ? "bg-[#f6fbfb]" : "bg-white hover:bg-[#fafdfd]"
               }`}
             >
@@ -47,14 +47,14 @@ export function InteractiveTimeline({
                 aria-hidden="true"
                 data-stage-rail
                 className={`absolute inset-x-0 top-0 h-[2px] origin-left transition-opacity duration-(--motion-standard) ${
-                  isActive ? "bg-[#ee6225] opacity-100" : "bg-[#0e7c86] opacity-0 group-hover:opacity-40"
+                  isActive ? "bg-[#f97316] opacity-100" : "bg-[#078d8f] opacity-0 group-hover:opacity-40"
                 }`}
               />
               <div className="flex items-center justify-between gap-2">
                 <span
                   data-stage-marker
                   className={`text-[11px] font-[520] tabular-nums tracking-[0.12em] uppercase ${
-                    isActive ? "text-[var(--text-accent)]" : "text-[#0e7c86]"
+                    isActive ? "text-[var(--text-accent)]" : "text-[#067577]"
                   }`}
                 >
                   {item.marker}
@@ -73,7 +73,7 @@ export function InteractiveTimeline({
   }
 
   return (
-    <div className={`border-t border-[#dbe9eb] ${className}`}>
+    <div className={`border-t border-[#e2e8f0] ${className}`}>
       {items.map((item) => {
         const isActive = item.id === activeId;
         return (
@@ -83,17 +83,17 @@ export function InteractiveTimeline({
             aria-pressed={isActive}
             onFocus={() => setActiveId(item.id)}
             onClick={() => setActiveId(item.id)}
-            className={`group grid w-full grid-cols-1 gap-3 border-b border-[#dbe9eb] py-5 text-left transition-colors sm:grid-cols-12 sm:items-baseline ${
+            className={`group grid w-full grid-cols-1 gap-3 border-b border-[#e2e8f0] py-5 text-left transition-colors sm:grid-cols-12 sm:items-baseline ${
               isActive ? "bg-[#f7fbfb]" : "bg-white hover:bg-[#fafdfd]"
             }`}
           >
             <div className="flex items-center gap-3 px-2 sm:col-span-3 sm:px-3">
               <span
                 className={`h-2 w-2 shrink-0 rounded-full transition-colors ${
-                  isActive ? "bg-[#ee6225]" : "bg-[#cbd9dd] group-hover:bg-[#0e7c86]"
+                  isActive ? "bg-[#f97316]" : "bg-[#cbd9dd] group-hover:bg-[#067577]"
                 }`}
               />
-              <span className="text-[12px] font-[520] tabular-nums tracking-[0.06em] text-[#0b646b]">
+              <span className="text-[12px] font-[520] tabular-nums tracking-[0.06em] text-[#067577]">
                 {item.marker}
               </span>
             </div>
