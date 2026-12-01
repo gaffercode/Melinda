@@ -1,0 +1,202 @@
+/*
+ * Organisational chart.
+ * Below 64rem every level is a stacked, indented list with a rail on the left (no horizontal scroll).
+ * From 64rem the Director, Wadir and division levels spread into a tree; units stay stacked under
+ * their division. `--org-link` tells orgChartLinks.ts which connector shape to draw into each item.
+ *
+ * Boxes copy the "Struktur Organisasi" cards of MelindaOS `/hrd` (Gaffer, 2026-12-01: "Tiru sama dengan
+ * yang ada di Melindaos"; source `melindaos/dashboard/components/hrd/hrd-crm.css`, copied, not imported):
+ * white card, subtle border, 10px radius, centred text, position in the accent above the name, and the
+ * Director in the accent border and soft accent fill. MelindaOS's blue accent maps to this site's teal.
+ * Hover and the reporting-line states use `filter` and borders only, so they never fight the GSAP
+ * reveal, which animates `transform` and `opacity`.
+ */
+
+.figure {
+  margin: 0;
+}
+
+.chart {
+  position: relative;
+  margin-top: 0.75rem;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Hook-sidebar lines (RareUI "Hook Sidebar", Gaffer 2026-12-01): thin dashes, curved bends. */
+.link,
+.linkActive {
+  fill: none;
+  stroke-dasharray: 3 3;
+  stroke-linejoin: round;
+}
+
+.link {
+  stroke: color-mix(in srgb, var(--text-label) 55%, white);
+  stroke-width: 1.5;
+}
+
+/* The reporting line of the active box, in Melinda red-orange (3.56:1 on white, above 3:1 for graphics). */
+.linkActive {
+  stroke: var(--secondary-hover);
+  stroke-width: 2;
+}
+
+/* Mask strokes that reveal the dashed lines. With pathLength=1 this is one full-length dash, so the
+   animations move the offset from 1 (hidden) to 0 (drawn). Butt caps keep a hidden line fully hidden. */
+.mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+.tree,
+.children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree {
+  position: relative;
+}
+
+.item {
+  --org-link: rail;
+  position: relative;
+  min-width: 0;
+}
+
+/* The rail runs down this list's left edge; children start one tick to its right. */
+.children {
+  display: grid;
+  gap: 0.5rem;
+  margin-left: 0.75rem;
+  padding: 0.5rem 0 0 0.75rem;
+}
+
+/* MelindaOS `.org-card`. */
+.node {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 19, 18, 0.04);
+  color: var(--text-title);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    filter var(--motion-standard) var(--motion-ease);
+}
+
+/* MelindaOS `.org-position`. */
+.title {
+  color: var(--primary-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* MelindaOS `.org-name`. */
+.holder {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* MelindaOS `.org-node.is-root > .org-card`. */
+.item[data-level="0"] > .node {
+  border-color: var(--primary);
+  background: var(--light-blue-1);
+}
+
+.node:hover {
+  border-color: var(--primary);
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* While a reporting line is shown, everything off it steps back. */
+.chart[data-has-path] .item:not([data-on-path]) > .node {
+  filter: opacity(0.45);
+}
+
+/* Boxes on the line take the red-orange of the line. */
+.item[data-on-path] > .node {
+  border-color: var(--secondary-hover);
+}
+
+.item[data-active] > .node {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px var(--secondary-hover);
+}
+
+.line {
+  min-height: 2.6em;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 64rem) {
+  .item[data-level="1"],
+  .item[data-level="2"] {
+    --org-link: elbow;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree > .item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .item[data-level="0"] > .children,
+  .item[data-level="1"] > .children {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+    margin: 0;
+    padding: 2.25rem 0 0;
+  }
+
+  /* MelindaOS centres every card in the tree. */
+  .node {
+    text-align: center;
+  }
+
+  .item[data-level="0"] > .node {
+    width: min(100%, 20rem);
+  }
+
+  .item[data-level="1"] > .node {
+    width: min(100%, 17rem);
+  }
+
+  .item[data-level="2"] > .children {
+    align-self: stretch;
+  }
+}

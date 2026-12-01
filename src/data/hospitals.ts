@@ -481,6 +481,99 @@ export const LEADERSHIP_TEAM: readonly LeadershipMember[] = [
   },
 ] as const;
 
+/** One box in the organisational chart; every box names its holder (Gaffer, 2026-12-01). */
+export interface OrgChartNode {
+  id: string;
+  title: string;
+  holder: string;
+  children?: readonly OrgChartNode[];
+}
+
+/** Takes the holder's name from LEADERSHIP_TEAM so names live in one place; fails the build if a title drifts. */
+function leaderName(title: string): string {
+  const member = LEADERSHIP_TEAM.find((m) => m.title === title);
+  if (!member) throw new Error(`ORG_CHART: no LEADERSHIP_TEAM member titled "${title}"`);
+  return member.name;
+}
+
+/**
+ * Reporting structure shown on /tentang-kami#manajemen, following the hospital's official
+ * organisational chart 2026 (MelindaOS `knowledge/01_HOSPITAL/organization/structure_2026.yaml`,
+ * chosen by Gaffer on 2026-12-01). Posts already in LEADERSHIP_TEAM take their name from there;
+ * unit heads are copied by hand. Heri Cahyono stays Plt. Wadir Operasional as on the rest of the site.
+ */
+export const ORG_CHART: OrgChartNode = {
+  id: "direktur",
+  title: "Direktur Utama",
+  holder: leaderName("Direktur Utama RSIA Melinda DHAI Kediri"),
+  children: [
+    {
+      id: "komite-medik",
+      title: "Ketua Komite Medik",
+      holder: leaderName("Komisaris & Ketua Komite Medik"),
+    },
+    {
+      id: "wadir-operasional",
+      title: "Plt. Wakil Direktur Operasional",
+      holder: leaderName("Plt. Wakil Direktur Operasional & Kepala Bagian Pelayanan Penunjang"),
+      children: [
+        {
+          id: "bagian-pelayanan",
+          title: "Kepala Bagian Pelayanan",
+          holder: leaderName("Kepala Bagian Pelayanan Klinis"),
+          children: [
+            { id: "unit-bersalin", title: "Unit Bersalin / VK", holder: "Iin Purnamawati, A.Md.Keb." },
+            { id: "rawat-inap", title: "Rawat Inap", holder: "Novi Rahayu Wakhidatul Fitriyah, A.Md.Keb." },
+            { id: "rawat-jalan", title: "Rawat Jalan / Poliklinik", holder: "Erna Nita Aprilia, A.Md.Keb." },
+            { id: "ruang-anak", title: "Ruang Anak / Neonatus", holder: "Yasta Vida Oktavyati, A.Md.Keb." },
+            { id: "kamar-operasi", title: "Kamar Operasi (OK)", holder: "Anggi Apriliawati, A.Md.Kep." },
+          ],
+        },
+        {
+          id: "bagian-umum",
+          title: "Kepala Bagian Umum",
+          holder: leaderName("Kepala Bagian SDM dan Layanan Umum"),
+          children: [
+            { id: "layanan-pasien", title: "Layanan Pasien / Resepsionis", holder: "Aura Nurin Fauziah" },
+            { id: "keamanan", title: "Keamanan (Security)", holder: "Sukemi" },
+            { id: "ipsrs", title: "Sarana & Prasarana (IPSRS)", holder: "Alisabet" },
+            { id: "kebersihan", title: "Kebersihan, Lingkungan & Linen", holder: "Kukuh Bashu Dewa Santoso" },
+          ],
+        },
+        {
+          id: "bagian-penunjang",
+          title: "Kepala Bagian Penunjang",
+          holder: leaderName("Plt. Wakil Direktur Operasional & Kepala Bagian Pelayanan Penunjang"),
+          children: [
+            { id: "rmik", title: "Informasi Kesehatan & RMIK", holder: "Jamilatul Imroatussolihah, A.Md.Kes." },
+            { id: "laboratorium", title: "Laboratorium", holder: "Achmad Sholeh, A.Md.A.K." },
+            { id: "farmasi", title: "Farmasi", holder: "Siska Ayu Wardani, S.Farm., Apt." },
+            { id: "gizi", title: "Instalasi Gizi", holder: "Afivatus Sholichah" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "wadir-sdm-keuangan",
+      title: "Wakil Direktur SDM & Keuangan",
+      holder: leaderName("Wakil Direktur SDM dan Keuangan & Komisaris"),
+      children: [
+        { id: "sdm", title: "Kepala SDM", holder: leaderName("Kepala Bagian SDM dan Layanan Umum") },
+        {
+          id: "keuangan",
+          title: "Kepala Keuangan",
+          holder: leaderName("Kepala Keuangan"),
+          children: [
+            { id: "kasir", title: "Kasir & Pembayaran", holder: "Masfiah Sri Lestari" },
+            { id: "casemix", title: "Casemix & Klaim", holder: "Fadhian Dhea Cavrista Wijaya" },
+            { id: "asuransi", title: "Asuransi & Penjaminan", holder: "Destri Aprilia, S.M." },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const HOSPITAL_GALLERY_MEDIA: readonly {
   src: string;
   alt: string;
