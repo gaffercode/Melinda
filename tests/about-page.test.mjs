@@ -162,6 +162,9 @@ test("Perjalanan manajemen starts with the yayasan in 2001 and the PT from 1 Jun
   assert.ok(yayasan > 0 && pt > yayasan, "yayasan first, then the PT");
   assert.match(page, /title: "Menjadi Perseroan Terbatas"/);
   assert.doesNotMatch(page, /Pendirian Badan Hukum/, "the PT was not the 2001 founding body");
+  // Gaffer, 2026-12-02: "Yayasan Melinda"; keep the 2001 SK Menkumham.
+  assert.match(page, /di bawah naungan Yayasan Melinda\./);
+  assert.match(read("src/data/hospitals.ts"), /skMenkumham: "SK Menkumham C-15255 HT\.01\.01\.TH\.2001"/);
 });
 
 // Gaffer, 2026-12-01: "sambutan saya", the Director's welcome, verbatim on every surface that shows it.

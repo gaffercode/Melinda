@@ -30,11 +30,11 @@ const governanceNews = getMelindaNewsBySlug("rsia-melinda-dan-sentra-ai-membangu
 const directorStart = HOSPITAL_INFO.director.tenure.split("–")[0];
 
 const GOVERNANCE_RECORDS = [
-  // Gaffer, 2026-12-01: a yayasan from 2001, a PT from 1 June 2007.
+  // Gaffer, 2026-12-01: a yayasan from 2001, a PT from 1 June 2007; 2026-12-02: "Yayasan Melinda".
   {
     period: HOSPITAL_INFO.foundedDateDisplay,
     title: "Berdiri di Bawah Yayasan",
-    text: "RSIA Melinda Kediri mulai melayani di bawah naungan yayasan.",
+    text: "RSIA Melinda Kediri mulai melayani di bawah naungan Yayasan Melinda.",
   },
   {
     period: "1 Juni 2007",
