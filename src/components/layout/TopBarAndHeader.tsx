@@ -94,7 +94,7 @@ export function TopBarAndHeader() {
             ? "kamar"
             : pathname.startsWith("/tentang-kami") ||
                 pathname.startsWith("/berita") ||
-                pathname.startsWith("/informasi-siloam") ||
+                pathname.startsWith("/jurnal-kesehatan") ||
                 pathname.startsWith("/bpjs") ||
                 pathname.startsWith("/rujukan-cepat") ||
                 pathname.startsWith("/hubungi-kami") ||
@@ -286,7 +286,7 @@ export function TopBarAndHeader() {
               <Link
                 href="/"
                 className={`transition-colors duration-200 ${
-                  pathname !== "/tentang-kami" && !pathname.startsWith("/informasi-siloam")
+                  pathname !== "/tentang-kami" && !pathname.startsWith("/jurnal-kesehatan")
                     ? "font-[500] text-white"
                     : "font-[380] text-white/80 hover:text-white"
                 }`}
@@ -306,7 +306,7 @@ export function TopBarAndHeader() {
               <Link
                 href="/berita"
                 className={`transition-colors duration-200 ${
-                  pathname.startsWith("/berita") || pathname.startsWith("/informasi-siloam")
+                  pathname.startsWith("/berita") || pathname.startsWith("/jurnal-kesehatan")
                     ? "font-[500] text-white"
                     : "font-[380] text-white/80 hover:text-white"
                 }`}
@@ -621,7 +621,7 @@ export function TopBarAndHeader() {
           </nav>
 
           {/* EasyUI ScrollProgressNav — 120fps Reading Hairline */}
-          {!pathname.startsWith("/informasi-siloam/artikel/") ? (
+          {!pathname.startsWith("/jurnal-kesehatan/") ? (
             <ScrollProgressNav className="absolute right-0 bottom-0 left-0" />
           ) : null}
 
@@ -884,7 +884,7 @@ export function TopBarAndHeader() {
                         </li>
                         <li>
                           <Link
-                            href="/mysiloam"
+                            href="/daftar-online"
                             onClick={closeMegaMenuNow}
                             className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
                           >

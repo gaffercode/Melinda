@@ -37,7 +37,7 @@ const toNewsStory = (item: MelindaNewsItem) => ({
 
 const journal = HEALTH_ARTICLES.map((item) => ({
   category: item.category,
-  href: `/informasi-siloam/artikel/${item.slug}`,
+  href: `/jurnal-kesehatan/${item.slug}`,
   label: item.category,
   title: item.title,
   excerpt: item.excerpt,

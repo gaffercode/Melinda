@@ -215,10 +215,10 @@ flowchart TB
 | <small><code>/tentang-kami</code></small> | <small>Institutional profile, history, vision, mission, and leadership.</small> |
 | <small><code>/berita</code></small> | <small>Hospital news index.</small> |
 | <small><code>/berita/[slug]</code></small> | <small>Individual news item.</small> |
-| <small><code>/informasi-siloam/artikel</code></small> | <small>Maternal-child educational article index.</small> |
-| <small><code>/informasi-siloam/artikel/[slug]</code></small> | <small>Individual educational article.</small> |
+| <small><code>/jurnal-kesehatan</code></small> | <small>Maternal-child educational article index.</small> |
+| <small><code>/jurnal-kesehatan/[slug]</code></small> | <small>Individual educational article.</small> |
 | <small><code>/bpjs</code></small> | <small>BPJS information.</small> |
-| <small><code>/mysiloam</code></small> | <small>External patient-service navigation page.</small> |
+| <small><code>/daftar-online</code></small> | <small>External patient-service navigation page.</small> |
 | <small><code>/rujukan-cepat</code></small> | <small>Fast referral pre-notification form.</small> |
 | <small><code>/cerita-pasien</code></small> | <small>Patient-story surface.</small> |
 | <small><code>/faqs</code></small> | <small>Frequently asked questions.</small> |
@@ -345,9 +345,9 @@ Melinda/
 │   │   ├── cerita-pasien/ and faqs/
 │   │   ├── dokter/[slug]/
 │   │   ├── hubungi-kami/
-│   │   ├── informasi-siloam/artikel/ and artikel/[slug]/
+│   │   ├── jurnal-kesehatan/ and jurnal-kesehatan/[slug]/
 │   │   ├── mcu/ and mcu/paket/[slug]/
-│   │   ├── mysiloam/ and nest/
+│   │   ├── daftar-online/ and nest/
 │   │   ├── pusat-unggulan/ and pusat-unggulan/[slug]/
 │   │   ├── rujukan-cepat/
 │   │   ├── rumah-sakit/ and rumah-sakit/[slug]/

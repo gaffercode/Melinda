@@ -168,7 +168,7 @@ export function SiteFooter() {
                 <li><Link href="/cari-dokter" className="hover:underline">Jadwal 11 Dokter</Link></li>
                 <li><Link href="/nest" className="hover:underline">Persalinan Nyaman &amp; ERACS</Link></li>
                 <li><Link href="/pusat-unggulan" className="hover:underline">Pusat Layanan Unggulan</Link></li>
-                <li><Link href="/mysiloam" className="hover:underline">Antar Obat Hay Melinda</Link></li>
+                <li><Link href="/daftar-online" className="hover:underline">Antar Obat Hay Melinda</Link></li>
                 <li><Link href="/faqs" className="hover:underline">Pertanyaan Umum (FAQ)</Link></li>
               </ul>
             </div>

@@ -17,15 +17,15 @@ The route list follows the production build. Every detail URL inherits its templ
 | `/mcu/paket/[slug]` | Use the shared booking dialog and CTA feedback. | Existing package information is sufficient; a device figure needs a separate editorial use case. |
 | `/berita` | Keep listing stable. Use link and card feedback. | Use verified news photos. |
 | `/berita/[slug]` | Keep body available on first paint. Use link focus and hover. | Preserve journalism and attribution. |
-| `/informasi-siloam/artikel` | Preserve link/card feedback and stable layout. | Use the existing cover images. |
-| `/informasi-siloam/artikel/[slug]` | Show reading progress for articles with three or more sections. Use one transform-based progress display in the article; listeners and animation frames are cleaned up. | Current articles do not establish a better device teaching candidate than Perinatology. |
+| `/jurnal-kesehatan` | Preserve link/card feedback and stable layout. | Use the existing cover images. |
+| `/jurnal-kesehatan/[slug]` | Show reading progress for articles with three or more sections. Use one transform-based progress display in the article; listeners and animation frames are cleaned up. | Current articles do not establish a better device teaching candidate than Perinatology. |
 | `/tentang-kami` | Preserve timeline feedback and original attribution; avoid animating the official message itself. | Existing photos and official wording carry the page. |
 | `/cerita-pasien` | Preserve card and link feedback; keep narrative text stable. | Preserve the existing approved story material. |
 | `/faqs` | Preserve the existing expandable panels with keyboard access. | Text answers the questions directly. |
 | `/hubungi-kami` | Add copy feedback with polite status. Maintain direct tel, WhatsApp and maps links. | Street address and maps are sufficient. |
 | `/bpjs` | Keep action and link feedback; instructions remain immediately readable. | Keep patient steps in text. |
 | `/rujukan-cepat` | Keep the stepper and native validation; use accessible form focus styling. | Keep the referral flow and contact actions unchanged. |
-| `/mysiloam` | Keep entry actions simple and use the shared dialog. | Navigation and patient-access information are sufficient. |
+| `/daftar-online` | Keep entry actions simple and use the shared dialog. | Navigation and patient-access information are sufficient. |
 | 404 | Use link focus/hover only. | Return users to useful routes. |
 
 ## Figure and room assets
