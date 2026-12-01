@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   // route names are final, because a permanent redirect is cached by browsers and crawlers.
   async redirects() {
     return [
-      { source: "/pendaftaran-online", destination: "/mysiloam", permanent: false },
+      { source: "/pendaftaran-online", destination: "/daftar-online", permanent: false },
       { source: "/promo-rsia-melinda-kediri", destination: "/mcu", permanent: false },
       { source: "/program-rsia-melinda-kediri", destination: "/mcu", permanent: false },
       { source: "/pemotretan-bayi", destination: "/mcu/paket/baby-newborn-photography", permanent: false },
@@ -25,9 +25,9 @@ const nextConfig: NextConfig = {
       { source: "/sejarah-rumah-sakit-melinda", destination: "/tentang-kami", permanent: false },
       { source: "/tentang-rsia-melinda-kediri", destination: "/tentang-kami", permanent: false },
       { source: "/rsia-melinda-kediri", destination: "/tentang-kami", permanent: false },
-      { source: "/blog-post", destination: "/informasi-siloam/artikel", permanent: false },
+      { source: "/blog-post", destination: "/jurnal-kesehatan", permanent: false },
       { source: "/9-bulan-yang-menakjubkan", destination: "/berita?rubrik=jurnal#jurnal-kesehatan", permanent: false },
-      { source: "/red-flag-pada-kehamilan", destination: "/informasi-siloam/artikel/red-flag-pada-kehamilan", permanent: false },
+      { source: "/red-flag-pada-kehamilan", destination: "/jurnal-kesehatan/red-flag-pada-kehamilan", permanent: false },
       { source: "/memahami-kelainan-kromosom-pada-anak", destination: "/berita?rubrik=jurnal#jurnal-kesehatan", permanent: false },
       {
         source: "/jangan-sampai-terlewat-mengapa-ibu-hamil-perlu-tahu-jadwal-pemeriksaan-dan-vaksinasi",
@@ -42,7 +42,7 @@ const nextConfig: NextConfig = {
         "mengenal-persalinan-eracs-dan-laktasi-dini",
         "ekosistem-kesehatan-ibu-anak-sentra-kediri",
       ].map((slug) => ({
-        source: `/informasi-siloam/artikel/${slug}`,
+        source: `/jurnal-kesehatan/${slug}`,
         destination: "/berita?rubrik=jurnal#jurnal-kesehatan",
         permanent: false,
       })),

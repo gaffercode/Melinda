@@ -9,8 +9,8 @@ import { getNewsOrLocal } from "@/lib/news";
 export const revalidate = 300;
 
 const STATIC_PATHS = [
-  "", "/berita", "/bpjs", "/cari-dokter", "/cerita-pasien", "/faqs", "/hubungi-kami",
-  "/informasi-siloam/artikel", "/jadwal-dokter", "/mcu", "/mysiloam", "/nest", "/pusat-unggulan",
+  "", "/berita", "/bpjs", "/cari-dokter", "/cerita-pasien", "/daftar-online", "/faqs", "/hubungi-kami",
+  "/jadwal-dokter", "/jurnal-kesehatan", "/mcu", "/nest", "/pusat-unggulan",
   "/rujukan-cepat", "/rumah-sakit", "/tentang-kami",
 ];
 
@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...CENTERS_OF_EXCELLENCE.map((item) => `/pusat-unggulan/${item.slug}`),
     ...MCU_PACKAGES.map((item) => `/mcu/paket/${item.slug}`),
     ...HOSPITAL_BRANCHES.map((item) => `/rumah-sakit/${item.slug}`),
-    ...HEALTH_ARTICLES.map((item) => `/informasi-siloam/artikel/${item.slug}`),
+    ...HEALTH_ARTICLES.map((item) => `/jurnal-kesehatan/${item.slug}`),
     ...news.map((item) => `/berita/${item.slug}`),
   ];
   return paths.map((path) => ({ url: `${HOSPITAL_INFO.websiteUrl}${path}` }));

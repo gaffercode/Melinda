@@ -1373,7 +1373,7 @@ export function SiloamHomepageExact({
                   className="rounded-xl border border-[#e5f1f2] bg-white transition hover:border-[#b9dfe2]"
                 >
                   <Link
-                    href={`/informasi-siloam/artikel/${art.slug}`}
+                    href={`/jurnal-kesehatan/${art.slug}`}
                     className="group flex h-full flex-col justify-between"
                   >
                     <div>

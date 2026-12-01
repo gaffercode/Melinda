@@ -21,7 +21,7 @@ If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `nod
 
 ## Architecture
 
-**A content site with one optional live source.** There is no database, CMS, session or login. Every fact on the site is a typed constant in `src/data/*.ts` (a `readonly` array plus a `get…BySlug` helper); only news can also come from outside (next paragraph). Pages are server components that import those modules, and each dynamic route (`dokter`, `berita`, `pusat-unggulan`, `rumah-sakit`, `mcu/paket`, `informasi-siloam/artikel`) lists its slugs in `generateStaticParams`, so those pages are generated at build time. The homepage reads `searchParams` (`?tab=`). Changing content means editing a data module, not a page.
+**A content site with one optional live source.** There is no database, CMS, session or login. Every fact on the site is a typed constant in `src/data/*.ts` (a `readonly` array plus a `get…BySlug` helper); only news can also come from outside (next paragraph). Pages are server components that import those modules, and each dynamic route (`dokter`, `berita`, `pusat-unggulan`, `rumah-sakit`, `mcu/paket`, `jurnal-kesehatan`) lists its slugs in `generateStaticParams`, so those pages are generated at build time. The homepage reads `searchParams` (`?tab=`). Changing content means editing a data module, not a page.
 
 **Two server-side integrations**, both off until their environment variables are set.
 
@@ -39,7 +39,7 @@ If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `nod
 
 **Media.** `next.config.ts` sets `images.unoptimized`, components use plain `<img>`, and every asset named in `src` is a local file under `public/media/**`. The one exception is the cover of a news item from the feed, which may be a remote `https` image. A test fails when any `/media/…` string in `src` has no file on disk.
 
-**Legacy "Siloam" identifiers.** The site began as a layout study of another hospital portal. Technical names kept that word: the homepage component, the `.siloam-*` CSS classes, three section ids, and the routes `/informasi-siloam/artikel` and `/mysiloam`. No visitor-facing text may contain it. `tests/melinda-ssot-and-ui.test.mjs` strips an explicit allowlist of those identifiers and fails on any other occurrence, so a new identifier with that word needs an allowlist entry, and new copy must never use it.
+**Legacy "Siloam" identifiers.** The site began as a layout study of another hospital portal. Technical names kept that word: the homepage component, the `.siloam-*` CSS classes and three section ids. No visitor-facing text may contain it. `tests/melinda-ssot-and-ui.test.mjs` strips an explicit allowlist of those identifiers and fails on any other occurrence, so a new identifier with that word needs an allowlist entry, and new copy must never use it.
 
 ## What the tests pin
 

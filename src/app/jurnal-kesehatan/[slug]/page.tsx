@@ -149,7 +149,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           <ul>
             {related.map((item) => (
               <li key={item.slug}>
-                <Link href={`/informasi-siloam/artikel/${item.slug}`}>
+                <Link href={`/jurnal-kesehatan/${item.slug}`}>
                   <span className="melinda-eyebrow">{item.category}</span>
                   <span className="melinda-h3">{item.title}</span>
                 </Link>

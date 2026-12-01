@@ -166,7 +166,7 @@ try {
   });
   await expect("Article progress follows reading and survives repeat navigation", async () => {
     for (let index = 0; index < 2; index++) {
-      await route(page, "/informasi-siloam/artikel/demam-pada-anak");
+      await route(page, "/jurnal-kesehatan/demam-pada-anak");
       const progress = page.getByRole("progressbar", { name: "Progres membaca artikel" });
       await visible(progress);
       await page.locator("#reading-article").evaluate((article) => window.scrollTo(0, article.getBoundingClientRect().bottom + window.scrollY - window.innerHeight));
