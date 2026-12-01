@@ -1,9 +1,15 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-01 (Claude Code, `main`, repository and first push to `gaffercode/Melinda`)
+Last updated: 2026-12-01 (Claude Code, `main`, design and content line live on production)
 
 ## Current state
-- **2026-12-01 (supersedes the bullets below where they differ).**
+- **2026-12-01, design release (supersedes everything below where it differs).**
+  - Gaffer's "Ya, merge dan publish": `feat/melindasite-design-merge` merged into monorepo `main` as `3d926ea1`; lease `TASK-20261201-MELINDASITE-DESIGN-MERGE` walked VERIFYING, REVIEW, MERGED and closed.
+  - README edits made directly on `gaffercode/Melinda` (PRs #1–#4 and the direct pushes `2c539796`, `6b9026e2`) were copied back verbatim: `2f25088d`, `0559a4e5`, `9bda3520`.
+  - Split `f92666f8`; fresh clone: LFS PNGs real, install (frozen), lint, typecheck, test 22/22, build exit 0. Pushed to branch `release/design-content-20261201`; `main` there had moved, so a merge commit `a66e4897` with `gaffercode/Melinda` `main` as second parent (its tree equals the split tree) resolved the conflict. PR https://github.com/gaffercode/Melinda/pull/5 merged as `5c70aac7` after the Vercel preview passed.
+  - Production `melinda-bzywuptx7` (commit `5c70aac7`) Ready. On `https://melinda-six.vercel.app`: 61/61 sitemap routes 200 with the same `/media/` set as the design preview (port 4353, `next/font` file hashes excluded); homepage shows the LARS, Medify, SATUSEHAT and BPJS logos and the Portal MelindaOS link; 24/24 homepage media 200; `/rasayana`, `/poli-obgyn-sabtu` and retired articles 307 to their new destinations.
+  - Process risk: anything pushed straight to `gaffercode/Melinda` `main` makes the next split diverge. Edit the capsule in the monorepo only, then split and merge by PR. Next release needs the same merge-commit step because `5c70aac7` is not in monorepo history.
+- **2026-12-01, launch (supersedes the bullets below where they differ).**
   - Launch prep is merged into monorepo `main` (`9b28fed5`). The MelindaOS side is merged too (`08ab3d05`); its migration `202611300001` is applied in production; its public pull request is https://github.com/gaffercode/MelindaOs/pull/17 (open; Gaffer adds the Vercel Firewall rule on `/api/public/news`, then merges = production deploy).
   - Repository: Gaffer chose the private `gaffercode/Melinda`. `project.contract.json` declares it and a capsule `.gitattributes` repeats the root rules (LFS for the two brand PNGs, `eol=lf`): commit `4cee8fa6` (R1 in ref mode).
   - capsule-extract: root attributes 248 `eol: lf` and 2 `filter: lfs`, now also in the capsule; ignored local path only `docs/superpowers/` (plans, not read by tests or build); 0 `i/crlf`. `pnpm project:status` fails on other capsules without a contract (`corporate/slave-barbershop`, `healthcare/balowerti`, `healthcare/balowerti-os`), not on this one.
