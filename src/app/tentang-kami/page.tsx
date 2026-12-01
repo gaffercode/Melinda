@@ -1,13 +1,17 @@
-import { ArchiveTimeline, type ArchiveEntry } from "@/components/about/ArchiveTimeline";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { AboutChoreography } from "@/components/about/AboutChoreography";
+import { AboutHeroCanvas } from "@/components/about/AboutHeroCanvas";
+import styles from "@/components/about/AboutPage.module.css";
 import { OrgChart } from "@/components/about/OrgChart";
-import { SectionHookRail } from "@/components/about/SectionHookRail";
-import { AnimatedNumber } from "@/components/easyui";
+import { Breadcrumb } from "@/components/easyui";
 import {
+  buildWhatsAppUrl,
   HISTORY_MILESTONES,
   HOSPITAL_INFO,
   LEADERSHIP_TEAM,
+  type LeadershipMember,
 } from "@/data/hospitals";
-import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { getMelindaNewsBySlug } from "@/data/news";
 
 export const metadata = {
@@ -18,176 +22,277 @@ const governanceNews = getMelindaNewsBySlug("rsia-melinda-dan-sentra-ai-membangu
 
 const directorStart = HOSPITAL_INFO.director.tenure.split("–")[0];
 
-const MANAGEMENT_MILESTONES: ArchiveEntry[] = [
+const GOVERNANCE_RECORDS = [
   {
     period: HOSPITAL_INFO.foundedDateDisplay,
     title: "Pendirian Badan Hukum",
-    items: [`RSIA Melinda Kediri berdiri di bawah ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}).`],
+    text: `RSIA Melinda Kediri berdiri di bawah ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}).`,
   },
   {
     period: directorStart,
     title: "Awal Masa Jabatan Direktur Utama",
-    items: [`${HOSPITAL_INFO.director.name} menjabat sebagai Direktur Utama sejak ${directorStart}.`],
+    text: `${HOSPITAL_INFO.director.name} menjabat sebagai Direktur Utama sejak ${directorStart}.`,
   },
-  ...(governanceNews ? [{
-    period: governanceNews.publishedDate,
-    title: "Pengembangan MelindaOS untuk Tata Kelola Rumah Sakit",
-    items: [governanceNews.excerpt],
-    source: { href: `/berita/${governanceNews.slug}`, label: "Baca berita MelindaOS" },
-  }] : []),
+  ...(governanceNews
+    ? [{
+        period: governanceNews.publishedDate,
+        title: "Pengembangan MelindaOS untuk Tata Kelola Rumah Sakit",
+        text: governanceNews.excerpt,
+        source: { href: `/berita/${governanceNews.slug}`, label: "Baca berita MelindaOS" },
+      }]
+    : []),
 ];
+
+const HERO_LINES = ["Melayani ibu,", "bayi baru lahir,", "dan keluarga", "sejak 2001."];
+
+const PHILOSOPHY = LEADERSHIP_TEAM.find((member) => member.name === HOSPITAL_INFO.director.name);
+const PHILOSOPHY_WORDS = (PHILOSOPHY?.quote ?? "").split(" ").map((word, position) => ({ word, id: `${position}:${word}` }));
+
+const METRICS = [
+  { value: 25, suffix: "+", label: `Tahun melayani sejak ${HOSPITAL_INFO.foundedDateDisplay}` },
+  { value: HOSPITAL_INFO.bedSummary.totalBeds, suffix: "", label: "Tempat tidur, 20 box bayi & 2 bed NICU" },
+  { value: 24, suffix: "/7", label: "IGD ibu-anak & ambulance buka setiap hari" },
+  { value: 11, suffix: "", label: "Dokter spesialis & dokter umum aktif" },
+];
+
+const GROUP_ORDER: readonly LeadershipMember["group"][] = ["Komisaris", "Direksi", "Manajemen", "Komite Medik"];
 
 export default function TentangKamiPage() {
   return (
-    <div className="min-h-screen bg-white pb-20 sm:pb-24">
-      <EditorialPageHeader
-        crumbs={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]}
-        eyebrow={`${HOSPITAL_INFO.legalEntity} · ${HOSPITAL_INFO.accreditation}`}
-        title={`Tentang ${HOSPITAL_INFO.brandName}`}
-        description={`Melayani ibu, bayi baru lahir, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay} di ${HOSPITAL_INFO.address}.`}
-      />
+    <div className="bg-white">
+      <section className={styles.hero} aria-labelledby="tentang-judul">
+        <AboutHeroCanvas />
+        <div className={`siloam-container ${styles.heroInner}`}>
+          <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
+          <h1 id="tentang-judul" className={styles.heroTitle}>
+            <span className="sr-only">Tentang {HOSPITAL_INFO.brandName}: </span>
+            {HERO_LINES.map((line, index) => (
+              <span key={line} className={styles.line} style={{ "--line": index } as CSSProperties}>
+                <span>{line} </span>
+              </span>
+            ))}
+          </h1>
+          <p className={styles.heroLead}>
+            {HOSPITAL_INFO.brandName} adalah rumah sakit khusus ibu dan anak di {HOSPITAL_INFO.city},
+            dikelola {HOSPITAL_INFO.legalEntity}.
+          </p>
+          <div className={styles.heroFoot}>
+            <a href="#filosofi" className={styles.scrollCue}>
+              <span aria-hidden="true" className={styles.cueTrack} />
+              Gulir ke cerita kami
+            </a>
+            <dl className="contents">
+              <div className={styles.fact}>
+                <dt>Berdiri</dt>
+                <dd>{HOSPITAL_INFO.foundedDateDisplay}</dd>
+              </div>
+              <div className={styles.fact}>
+                <dt>Akreditasi</dt>
+                <dd>{HOSPITAL_INFO.accreditation}</dd>
+              </div>
+              <div className={styles.fact}>
+                <dt>Alamat</dt>
+                <dd>{HOSPITAL_INFO.address}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
-      <div className="siloam-container mt-4 space-y-16 sm:space-y-20">
-        {/* 4 Animated KPIs (EasyUI AnimatedNumber) */}
-        <section className="grid grid-cols-2 border-t border-l border-[#e2e8f0] lg:grid-cols-4">
-          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
-              <AnimatedNumber value={25} suffix="+" />
-            </p>
-            <p className="melinda-caption mt-2">Tahun melayani sejak 6 Juni 2001</p>
-          </div>
-          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
-              <AnimatedNumber value={42} />
-            </p>
-            <p className="melinda-caption mt-2">Tempat tidur, 20 box bayi &amp; 2 bed NICU</p>
-          </div>
-          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
-              <AnimatedNumber value={24} suffix="/7" />
-            </p>
-            <p className="melinda-caption mt-2">IGD ibu-anak &amp; ambulance buka setiap hari</p>
-          </div>
-          <div className="border-r border-b border-[#e2e8f0] p-5 sm:p-6">
-            <p className="text-[32px] font-[420] leading-none tracking-[-0.03em] text-[#067577] sm:text-[38px]">
-              <AnimatedNumber value={11} />
-            </p>
-            <p className="melinda-caption mt-2">Dokter spesialis &amp; dokter umum aktif</p>
-          </div>
-        </section>
+      <AboutChoreography>
+        {PHILOSOPHY?.quote ? (
+          <section id="filosofi" className={styles.chapter} aria-label="Filosofi pelayanan">
+            <div className={`siloam-container ${styles.grid}`}>
+              <p className={styles.label}>Filosofi pelayanan</p>
+              <figure className={styles.body}>
+                <blockquote className={styles.statement} data-scrub-words>
+                  <p>
+                    <span className="sr-only">{PHILOSOPHY.quote}</span>
+                    <span aria-hidden="true">
+                      {PHILOSOPHY_WORDS.map(({ word, id }) => (
+                        <span key={id} data-word>{word} </span>
+                      ))}
+                    </span>
+                  </p>
+                </blockquote>
+                <figcaption className={styles.attribution}>
+                  <strong>{PHILOSOPHY.name}</strong>
+                  {PHILOSOPHY.title}
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        ) : null}
 
-        {/* Hook-sidebar rail from the welcome down to the org chart (SectionHookRail) */}
-        <SectionHookRail className="space-y-16 sm:space-y-20">
-          {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
-          <section id="sambutan" className="grid grid-cols-1 gap-8 border-t border-[#e5f1f2] pt-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <div className="overflow-hidden rounded-xl bg-[#eef7f7]">
+        {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
+        <section id="sambutan" className={styles.chapter} aria-labelledby="sambutan-judul">
+          <div className={`siloam-container ${styles.grid}`}>
+            <div className={styles.portrait}>
+              <p className={styles.label}>Dari pimpinan</p>
+              <div className={`${styles.portraitFrame} mt-6`}>
                 <img
                   src={HOSPITAL_INFO.director.photo}
                   alt={HOSPITAL_INFO.director.name}
+                  width={640}
+                  height={800}
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
-              <div className="mt-5">
-                <p className="melinda-h3">{HOSPITAL_INFO.director.name}</p>
-                <p className="melinda-caption mt-0.5 text-[#067577]">
-                  {HOSPITAL_INFO.director.role}
-                </p>
+            </div>
+            <div className={styles.letter}>
+              <h2 id="sambutan-judul" className={styles.title}>Sambutan Direktur Utama</h2>
+              <div className={styles.letterBody}>
+                {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <div className="mt-8 max-w-[62ch] border-t border-[var(--swiss-line)] pt-6">
+                <p className="melinda-body text-[var(--text-title)]">{HOSPITAL_INFO.director.welcomeSignoff}</p>
                 <img
                   src={HOSPITAL_INFO.director.signature}
                   alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
-                  className="mt-4 h-12 object-contain opacity-85"
+                  width={240}
+                  height={96}
+                  className="mt-3 h-12 w-auto object-contain"
                 />
+                <p className="melinda-h3 mt-2">{HOSPITAL_INFO.director.name}</p>
+                <p className="melinda-caption">{HOSPITAL_INFO.director.role}</p>
+                <p className="melinda-caption">{HOSPITAL_INFO.skMenkumham}</p>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="lg:col-span-8">
-              <p className="melinda-eyebrow" data-hook-anchor>
-                Sambutan Direktur Utama · {HOSPITAL_INFO.skMenkumham}
-              </p>
+        <section id="sejarah" className={styles.chapter} aria-labelledby="sejarah-judul">
+          <div className={`siloam-container ${styles.grid}`}>
+            <p className={styles.label}>Kronologi institusi</p>
+            <div className={styles.body}>
+              <h2 id="sejarah-judul" className={styles.title}>Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
+              <div className={styles.timeline} data-timeline>
+                <span aria-hidden="true" className={styles.track}>
+                  <span className={styles.progress} data-timeline-progress />
+                </span>
+                <ol>
+                {HISTORY_MILESTONES.map((milestone) => (
+                  <li key={milestone.period} className={styles.milestone} data-milestone>
+                    <p className={styles.period}>{milestone.period}</p>
+                    <div>
+                      <h3 className={styles.milestoneTitle}>{milestone.title}</h3>
+                      <ul className={styles.milestoneList}>
+                        {milestone.items.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="melinda-lead mt-5 space-y-4">
-                {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph, idx) => (
-                  <p
-                    key={paragraph}
-                    className={idx === 0 ? "melinda-h3 text-[#0f172a]" : undefined}
-                  >
-                    {paragraph}
-                  </p>
+        <section id="visi-misi" className={styles.chapter} aria-labelledby="visi-judul">
+          <div className={`siloam-container ${styles.grid}`}>
+            <div className={`${styles.label} ${styles.sticky}`}>
+              <p>Arah pelayanan</p>
+              <h2 id="visi-judul" className={`${styles.title} mt-3`}>Visi &amp; Misi</h2>
+            </div>
+            <div className={styles.body}>
+              <p className={styles.label}>Visi</p>
+              <p className={`${styles.vision} mt-3`}>{HOSPITAL_INFO.vision}</p>
+              <p className={`${styles.label} mt-12`}>Misi</p>
+              <ol className={`${styles.missions} mt-4`}>
+                {HOSPITAL_INFO.missions.map((mission, index) => (
+                  <li key={mission}>
+                    <span className={styles.missionIndex}>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{mission}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.metrics} aria-label="RSIA Melinda dalam angka">
+          <div className={`siloam-container ${styles.metricGrid}`}>
+            {METRICS.map((metric) => (
+              <div key={metric.label} className={styles.metric} data-count={metric.value}>
+                <p className={styles.metricValue}>
+                  <span data-count-value style={{ minWidth: `${String(metric.value).length}ch` }}>
+                    {metric.value}
+                  </span>
+                  {metric.suffix}
+                </p>
+                <p className={styles.metricLabel}>{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="manajemen" className={styles.chapter} aria-labelledby="manajemen-judul">
+          <div className={`siloam-container ${styles.grid}`}>
+            <p className={styles.label}>Manajemen &amp; Komite Medik</p>
+            <div className={styles.body}>
+              <h2 id="manajemen-judul" className={styles.title}>Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+              <div className="mt-10">
+                {GROUP_ORDER.map((group) => (
+                  <div key={group} className={styles.group}>
+                    <h3 className={styles.groupName}>{group}</h3>
+                    <ul className={styles.groupMembers}>
+                      {LEADERSHIP_TEAM.filter((member) => member.group === group).map((member) => (
+                        <li key={member.name}>
+                          <p className={styles.memberName}>{member.name}</p>
+                          <p className={styles.memberRole}>{member.title}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
-
-              <div className="mt-7 border-t border-[#edf4f5] pt-5">
-                <p className="melinda-body font-[480] text-[#0f172a]">
-                  {HOSPITAL_INFO.director.welcomeSignoff}
-                </p>
-                <p className="melinda-h3 mt-1 text-[#067577]">
-                  {HOSPITAL_INFO.director.name}
-                </p>
-                <p className="melinda-caption">{HOSPITAL_INFO.director.role}</p>
-              </div>
             </div>
-          </section>
+          </div>
 
-          {/* Vision & Mission */}
-          <section>
-            <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-            <p className="melinda-eyebrow" data-hook-anchor>Arah Pelayanan</p>
-            <h2 className="melinda-h2 mt-1.5">Visi &amp; Misi Pelayanan Ibu dan Anak</h2>
-            <p className="melinda-lead mt-4 max-w-3xl text-[#0f172a]">{HOSPITAL_INFO.vision}</p>
-
-            <div className="mt-7 grid grid-cols-1 gap-x-10 gap-y-5 md:grid-cols-2">
-              {HOSPITAL_INFO.missions.map((mis, idx) => (
-                <div
-                  key={mis}
-                  className="melinda-body flex items-start gap-3 border-t border-[#edf4f5] pt-4"
-                >
-                  <span className="mt-0.5 text-[11px] font-[540] tabular-nums text-[var(--text-accent)]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <span>{mis}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Hospital archive */}
-          <section id="sejarah" className="scroll-mt-24 lg:scroll-mt-44">
-            <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-            <p className="melinda-eyebrow" data-hook-anchor>Kronologi Institusi</p>
-            <h2 className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
-
-            <div className="mt-7">
-              <ArchiveTimeline id="arsip-sejarah" title="Perjalanan Waktu RSIA Melinda" entries={HISTORY_MILESTONES} />
-            </div>
-          </section>
-
-          {/* Leadership & Medical Committee */}
-          <section id="manajemen" className="scroll-mt-24 lg:scroll-mt-44">
-            <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-            <p className="melinda-eyebrow" data-hook-anchor>Manajemen &amp; Komite Medik</p>
-            <h2 className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
-
-            <div className="mt-7">
-              <ArchiveTimeline id="arsip-manajemen" title="Perjalanan Waktu Manajemen" entries={MANAGEMENT_MILESTONES} />
-            </div>
-
-            <div className="mt-10">
+          <div className="siloam-container mt-16">
+            <h3 className={styles.subTitle}>Struktur organisasi</h3>
+            <div className="mt-6">
               <OrgChart />
             </div>
+          </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-              {LEADERSHIP_TEAM.map((member) => (
-                <div key={member.name} className="border-t border-[#ddeceb] pt-4">
-                  <span className="melinda-eyebrow">{member.group}</span>
-                  <h3 className="melinda-h3 mt-1.5">{member.name}</h3>
-                  <p className="melinda-caption mt-0.5">{member.title}</p>
-                </div>
+          <div className={`siloam-container ${styles.grid} mt-16`}>
+            <h3 className={`${styles.label} ${styles.subTitle}`}>Perjalanan manajemen</h3>
+            <ol className={`${styles.body} ${styles.records}`}>
+              {GOVERNANCE_RECORDS.map((record) => (
+                <li key={record.title}>
+                  <p className={styles.recordPeriod}>{record.period}</p>
+                  <div>
+                    <p className={styles.memberName}>{record.title}</p>
+                    <p className="melinda-body mt-1 max-w-[62ch]">{record.text}</p>
+                    {"source" in record && record.source ? (
+                      <Link href={record.source.href} className={styles.recordLink}>{record.source.label}</Link>
+                    ) : null}
+                  </div>
+                </li>
               ))}
-            </div>
-          </section>
-        </SectionHookRail>
-      </div>
+            </ol>
+          </div>
+        </section>
+      </AboutChoreography>
+
+      <section className={styles.closing} aria-labelledby="kunjungan-judul">
+        <div className="siloam-container">
+          <h2 id="kunjungan-judul" className={styles.closingTitle}>Rencanakan kunjungan Anda.</h2>
+          <p className={styles.closingText}>
+            {HOSPITAL_INFO.address}. Pendaftaran: {HOSPITAL_INFO.admissionPhone}.
+          </p>
+          <div className={styles.actions}>
+            <Link href="/jadwal-dokter" className={`${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>
+            <Link href="/hubungi-kami" className={styles.action}>Hubungi kami</Link>
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className={styles.action}>
+              WhatsApp {HOSPITAL_INFO.whatsappDisplay}
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
