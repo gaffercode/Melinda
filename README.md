@@ -1,21 +1,15 @@
 <table width="100%">
 <tr>
-<td width="34%" align="center" valign="middle">
-
-<a href="https://melinda.co.id">
+<td width="34%" align="center" valign="middle"><small><a href="https://melinda.co.id">
   <img src="./public/media/brand/logo-melinda.webp" alt="Official RSIA Melinda DHAI Kediri logo" width="170" />
 </a>
 <br /><br />
-<small><b><code>RSIA MELINDA DHAI KEDIRI</code></b></small><br />
-<small>Maternal &amp; Child Healthcare · Public Hospital Portal</small><br /><br />
+<b><code>RSIA MELINDA DHAI KEDIRI</code></b><br />
+Maternal &amp; Child Healthcare · Public Hospital Portal<br /><br />
 <img src="https://img.shields.io/badge/DOMAIN-HEALTHCARE-5B8CFF?style=flat-square" alt="Healthcare domain" />
 <img src="https://img.shields.io/badge/IMPLEMENTATION-REPOSITORY-14B8A6?style=flat-square" alt="Repository implementation" />
-<img src="https://img.shields.io/badge/DEPLOYMENT-UNVERIFIED-F59E0B?style=flat-square" alt="Deployment unverified" />
-
-</td>
-<td width="66%" valign="top">
-
-SENTRA / RSIA MELINDA DHAI KEDIRI
+<img src="https://img.shields.io/badge/DEPLOYMENT-UNVERIFIED-F59E0B?style=flat-square" alt="Deployment unverified" /></small></td>
+<td width="66%" valign="top"><small>SENTRA / RSIA MELINDA DHAI KEDIRI
 
 <a href="https://melinda.co.id">
   <img src="https://readme-typing-svg.demolab.com?font=Caveat&weight=700&size=30&duration=3400&pause=1500&color=EB5939&vCenter=true&width=710&height=48&lines=Advancing%20Maternal-Child%20Wellness%3A%20Joyful%20Service%2C%20Familial%20Commitment" alt="Advancing Maternal-Child Wellness: Joyful Service, Familial Commitment" />
@@ -26,7 +20,7 @@ SENTRA / RSIA MELINDA DHAI KEDIRI
 <a href="https://sentrahai.com/"><b>Sentra Artificial Intelligence</b></a><br />
 The public digital front door for RSIA Melinda DHAI Kediri: hospital information, clinician discovery, maternal-child services, educational content, and referral/contact pathways.
 
-<small>Architected and built by <b>dr. Ferdi Iskandar (the Gaffer)</b>.</small>
+Architected and built by <b>dr. Ferdi Iskandar (the Gaffer)</b>.
 
 <p>
   <a href="https://github.com/gaffercode/Melinda" title="GitHub repository"><img src="https://cdn.simpleicons.org/github/8B949E" width="22" height="22" alt="GitHub" /></a>&nbsp;&nbsp;
@@ -35,9 +29,7 @@ The public digital front door for RSIA Melinda DHAI Kediri: hospital information
   <a href="https://www.tiktok.com/@rsia.melinda.kediri" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/8B949E" width="22" height="22" alt="TikTok" /></a>
 </p>
 
-<sub><code>PUBLIC INFORMATION → NEXT.JS PORTAL → REPOSITORY DATA → OPTIONAL INTEGRATIONS → HUMAN HOSPITAL TEAM</code></sub>
-
-</td>
+<sub><code>PUBLIC INFORMATION → NEXT.JS PORTAL → REPOSITORY DATA → OPTIONAL INTEGRATIONS → HUMAN HOSPITAL TEAM</code></sub></small></td>
 </tr>
 </table>
 
@@ -103,18 +95,12 @@ The following figures describe the checked-in content model and institutional in
 
 <table width="100%">
 <tr>
-<td width="33%" valign="top">
-<small><b><code>LAYER I · PUBLIC EXPERIENCE</code></b></small><br />
-<small>Responsive Next.js pages for institutional information, clinician discovery, services, facilities, news, and referral navigation.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>LAYER II · CONTENT &amp; DOMAIN DATA</code></b></small><br />
-<small>Typed TypeScript datasets for hospital information, clinicians, clinical units, care packages, articles, news, and curated reviews.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>LAYER III · EXTERNAL HANDOFFS</code></b></small><br />
-<small>Optional server-side Google Places and MelindaOS news integrations, plus outbound WhatsApp contact and referral handoffs.</small>
-</td>
+<td width="33%" valign="top"><small><b><code>LAYER I · PUBLIC EXPERIENCE</code></b><br />
+Responsive Next.js pages for institutional information, clinician discovery, services, facilities, news, and referral navigation.</small></td>
+<td width="33%" valign="top"><small><b><code>LAYER II · CONTENT &amp; DOMAIN DATA</code></b><br />
+Typed TypeScript datasets for hospital information, clinicians, clinical units, care packages, articles, news, and curated reviews.</small></td>
+<td width="33%" valign="top"><small><b><code>LAYER III · EXTERNAL HANDOFFS</code></b><br />
+Optional server-side Google Places and MelindaOS news integrations, plus outbound WhatsApp contact and referral handoffs.</small></td>
 </tr>
 </table>
 
@@ -127,34 +113,22 @@ The following figures describe the checked-in content model and institutional in
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<small><b><code>PUBLIC INFORMATION FIRST</code></b></small><br />
-<small>Present hospital information and navigation in a clear public interface. The fast-referral page is designed to be used without creating a website account.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>REPOSITORY-OWNED CONTENT</code></b></small><br />
-<small>Institutional and clinical catalogue content is maintained in typed local data modules. Optional external sources do not replace the local baseline.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>PUBLIC INFORMATION FIRST</code></b><br />
+Present hospital information and navigation in a clear public interface. The fast-referral page is designed to be used without creating a website account.</small></td>
+<td width="50%" valign="top"><small><b><code>REPOSITORY-OWNED CONTENT</code></b><br />
+Institutional and clinical catalogue content is maintained in typed local data modules. Optional external sources do not replace the local baseline.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>HUMAN CLINICAL AUTHORITY</code></b></small><br />
-<small>Educational content is informational and non-diagnostic. Clinical assessment, emergency decisions, and patient-care actions remain with qualified human professionals.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>HONEST BOOKING BOUNDARY</code></b></small><br />
-<small>Contact and referral forms prepare WhatsApp messages. They do not create a confirmed appointment, reserve a bed, or prove that a receiving team has accepted a referral.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>HUMAN CLINICAL AUTHORITY</code></b><br />
+Educational content is informational and non-diagnostic. Clinical assessment, emergency decisions, and patient-care actions remain with qualified human professionals.</small></td>
+<td width="50%" valign="top"><small><b><code>HONEST BOOKING BOUNDARY</code></b><br />
+Contact and referral forms prepare WhatsApp messages. They do not create a confirmed appointment, reserve a bed, or prove that a receiving team has accepted a referral.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>ONE PROBLEM, THEN DEPTH</code></b></small><br />
-<small>Keep the public portal focused on hospital discovery, service understanding, and communication pathways instead of turning it into an unbounded hospital operating system.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>NO MAGIC WITHOUT AUDIT</code></b></small><br />
-<small>Local data, optional integrations, fallback behavior, and verification status are documented separately. A configured integration is not automatically a live integration.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>ONE PROBLEM, THEN DEPTH</code></b><br />
+Keep the public portal focused on hospital discovery, service understanding, and communication pathways instead of turning it into an unbounded hospital operating system.</small></td>
+<td width="50%" valign="top"><small><b><code>NO MAGIC WITHOUT AUDIT</code></b><br />
+Local data, optional integrations, fallback behavior, and verification status are documented separately. A configured integration is not automatically a live integration.</small></td>
 </tr>
 </table>
 
@@ -218,46 +192,34 @@ flowchart TB
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<small><b><code>01 · PUBLIC PAGE ROUTER</code></b></small><br />
-<small><b>Next.js App Router</b></small><br />
-<small>Owns the public page surfaces, dynamic detail pages, metadata, sitemap, robots output, and legacy redirects.</small><br />
-<sub>Implemented · <code>src/app/</code></sub>
-</td>
-<td width="50%" valign="top">
-<small><b><code>02 · DOMAIN DATA</code></b></small><br />
-<small><b>Typed TypeScript modules</b></small><br />
-<small>Provides the hospital profile, clinicians, clinical units, care packages, articles, local news, and curated review data.</small><br />
-<sub>Implemented · <code>src/data/</code></sub>
-</td>
+<td width="50%" valign="top"><small><b><code>01 · PUBLIC PAGE ROUTER</code></b><br />
+<b>Next.js App Router</b><br />
+Owns the public page surfaces, dynamic detail pages, metadata, sitemap, robots output, and legacy redirects.<br />
+<sub>Implemented · <code>src/app/</code></sub></small></td>
+<td width="50%" valign="top"><small><b><code>02 · DOMAIN DATA</code></b><br />
+<b>Typed TypeScript modules</b><br />
+Provides the hospital profile, clinicians, clinical units, care packages, articles, local news, and curated review data.<br />
+<sub>Implemented · <code>src/data/</code></sub></small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>03 · EXPERIENCE COMPONENTS</code></b></small><br />
-<small><b>Local EasyUI adaptations</b></small><br />
-<small>Twelve documented local React components for navigation, search, tabs, timelines, cards, counters, and interaction patterns.</small><br />
-<sub>Implemented · <code>src/components/easyui/</code></sub>
-</td>
-<td width="50%" valign="top">
-<small><b><code>04 · HOSPITAL EXPERIENCE</code></b></small><br />
-<small><b>Hospital-specific components</b></small><br />
-<small>Clinician directory, fast referral, MCU catalogue, hospital directory, and homepage sections.</small><br />
-<sub>Implemented · <code>src/components/hospital/</code> and <code>src/components/home/</code></sub>
-</td>
+<td width="50%" valign="top"><small><b><code>03 · EXPERIENCE COMPONENTS</code></b><br />
+<b>Local EasyUI adaptations</b><br />
+Twelve documented local React components for navigation, search, tabs, timelines, cards, counters, and interaction patterns.<br />
+<sub>Implemented · <code>src/components/easyui/</code></sub></small></td>
+<td width="50%" valign="top"><small><b><code>04 · HOSPITAL EXPERIENCE</code></b><br />
+<b>Hospital-specific components</b><br />
+Clinician directory, fast referral, MCU catalogue, hospital directory, and homepage sections.<br />
+<sub>Implemented · <code>src/components/hospital/</code> and <code>src/components/home/</code></sub></small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>05 · SERVER INTEGRATIONS</code></b></small><br />
-<small><b>Google Places and MelindaOS news</b></small><br />
-<small>Optional server-side retrieval with local fallback paths and explicit environment configuration.</small><br />
-<sub>Configured in code · live upstream state requires verification</sub>
-</td>
-<td width="50%" valign="top">
-<small><b><code>06 · CONTACT HANDOFF</code></b></small><br />
-<small><b>WhatsApp-based communication</b></small><br />
-<small>Admission and referral actions generate a prefilled WhatsApp URL for a human receiving team.</small><br />
-<sub>Implemented · outbound handoff, not an in-app transaction</sub>
-</td>
+<td width="50%" valign="top"><small><b><code>05 · SERVER INTEGRATIONS</code></b><br />
+<b>Google Places and MelindaOS news</b><br />
+Optional server-side retrieval with local fallback paths and explicit environment configuration.<br />
+<sub>Configured in code · live upstream state requires verification</sub></small></td>
+<td width="50%" valign="top"><small><b><code>06 · CONTACT HANDOFF</code></b><br />
+<b>WhatsApp-based communication</b><br />
+Admission and referral actions generate a prefilled WhatsApp URL for a human receiving team.<br />
+<sub>Implemented · outbound handoff, not an in-app transaction</sub></small></td>
 </tr>
 </table>
 
@@ -309,18 +271,12 @@ flowchart TB
 
 <table width="100%">
 <tr>
-<td width="33%" valign="top">
-<small><b><code>PUBLIC WEB RUNTIME</code></b></small><br />
-<small>Next.js 16 App Router with React 19 Server and Client Components. Tailwind CSS v4 supplies the responsive styling layer.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>CONTENT ENGINE</code></b></small><br />
-<small>Strongly typed local TypeScript datasets. The baseline application does not require an external runtime database.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>INTEGRATION EDGE</code></b></small><br />
-<small>Optional Google Places retrieval, optional MelindaOS public-news feed, and outbound WhatsApp handoffs.</small>
-</td>
+<td width="33%" valign="top"><small><b><code>PUBLIC WEB RUNTIME</code></b><br />
+Next.js 16 App Router with React 19 Server and Client Components. Tailwind CSS v4 supplies the responsive styling layer.</small></td>
+<td width="33%" valign="top"><small><b><code>CONTENT ENGINE</code></b><br />
+Strongly typed local TypeScript datasets. The baseline application does not require an external runtime database.</small></td>
+<td width="33%" valign="top"><small><b><code>INTEGRATION EDGE</code></b><br />
+Optional Google Places retrieval, optional MelindaOS public-news feed, and outbound WhatsApp handoffs.</small></td>
 </tr>
 </table>
 
@@ -581,34 +537,22 @@ node scripts/pnpm.mjs run check
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<small><b><code>FRONTEND</code></b></small><br />
-<small>Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, and local responsive React components.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>BACKEND / API</code></b></small><br />
-<small>Next.js server-side rendering and one repository-owned API route: <code>GET /api/google-reviews</code>.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>FRONTEND</code></b><br />
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, and local responsive React components.</small></td>
+<td width="50%" valign="top"><small><b><code>BACKEND / API</code></b><br />
+Next.js server-side rendering and one repository-owned API route: <code>GET /api/google-reviews</code>.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>AI / AUTOMATION RUNTIME</code></b></small><br />
-<small>No autonomous agent or clinical AI runtime is declared in this public website repository.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>DATA / INTEGRATION</code></b></small><br />
-<small>Typed local TypeScript data, optional Google Places retrieval, optional MelindaOS news feed, and outbound WhatsApp links.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>AI / AUTOMATION RUNTIME</code></b><br />
+No autonomous agent or clinical AI runtime is declared in this public website repository.</small></td>
+<td width="50%" valign="top"><small><b><code>DATA / INTEGRATION</code></b><br />
+Typed local TypeScript data, optional Google Places retrieval, optional MelindaOS news feed, and outbound WhatsApp links.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>SECURITY</code></b></small><br />
-<small>Server-side handling of optional integration credentials, local data boundaries, explicit fallback behavior, and no application-owned runtime database in the documented baseline.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>DEPLOYMENT</code></b></small><br />
-<small>A deployment dry-run script exists. A verified hosting target, production release, and rollback execution are not established by the repository evidence reviewed for this README.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>SECURITY</code></b><br />
+Server-side handling of optional integration credentials, local data boundaries, explicit fallback behavior, and no application-owned runtime database in the documented baseline.</small></td>
+<td width="50%" valign="top"><small><b><code>DEPLOYMENT</code></b><br />
+A deployment dry-run script exists. A verified hosting target, production release, and rollback execution are not established by the repository evidence reviewed for this README.</small></td>
 </tr>
 </table>
 
@@ -665,11 +609,7 @@ flowchart LR
 
 ## 07 / THE SENTRA OPERATING STANDARD
 
-No magic without audit.  
-No automation without verification.  
-No production promotion without rollback.  
-No sensitive data without explicit security boundaries.  
-No expansion without one solved problem first.
+
 
 > [!CAUTION]
 > The fast-referral form is a preliminary communication aid, not an emergency dispatch or clinical triage system. A high-impact clinical decision must never be inferred from a website form submission or automated page output.
@@ -724,16 +664,12 @@ The repository's <code>AGENTS.md</code> identifies this project as a SAFRS v1.1 
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/DIVISION-HEALTHCARE-22D3EE?style=flat-square" alt="Healthcare division" /><br />
-<small><b><code>SENTRA HEALTHCARE</code></b></small><br />
-<small>Repository domain classification for healthcare and hospital-facing digital systems.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/PRODUCT-MELINDA%20PUBLIC%20PORTAL-8B5CF6?style=flat-square" alt="Melinda public portal" /><br />
-<small><b><code>RSIA MELINDA DHAI KEDIRI PORTAL</code></b></small><br />
-<small>The public institutional website for hospital information, maternal-child service discovery, and communication navigation.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/DIVISION-HEALTHCARE-22D3EE?style=flat-square" alt="Healthcare division" /><br />
+<b><code>SENTRA HEALTHCARE</code></b><br />
+Repository domain classification for healthcare and hospital-facing digital systems.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/PRODUCT-MELINDA%20PUBLIC%20PORTAL-8B5CF6?style=flat-square" alt="Melinda public portal" /><br />
+<b><code>RSIA MELINDA DHAI KEDIRI PORTAL</code></b><br />
+The public institutional website for hospital information, maternal-child service discovery, and communication navigation.</small></td>
 </tr>
 </table>
 
@@ -747,24 +683,16 @@ This is a public-facing hospital information website. The repository's documente
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<small><b><code>AUTHENTICATION / AUTHORIZATION</code></b></small><br />
-<small>Public information pages are designed for public access. The MelindaOS staff workspace is a separate service. The fast-referral page does not require a website account.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>SENSITIVE DATA</code></b></small><br />
-<small>The fast-referral form can include a patient name or initials, age or gestation, contact details, destination unit, and a short clinical summary. Its destination is an outbound WhatsApp message.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>AUTHENTICATION / AUTHORIZATION</code></b><br />
+Public information pages are designed for public access. The MelindaOS staff workspace is a separate service. The fast-referral page does not require a website account.</small></td>
+<td width="50%" valign="top"><small><b><code>SENSITIVE DATA</code></b><br />
+The fast-referral form can include a patient name or initials, age or gestation, contact details, destination unit, and a short clinical summary. Its destination is an outbound WhatsApp message.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>SECRETS</code></b></small><br />
-<small>Google Places credentials and the optional feed URL are server-side environment configuration. Never expose credentials in client bundles or commit real secrets.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>PRIVILEGED ACTIONS</code></b></small><br />
-<small>The website does not authorize clinical actions, admission decisions, or referral acceptance. These remain with the responsible human hospital team.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>SECRETS</code></b><br />
+Google Places credentials and the optional feed URL are server-side environment configuration. Never expose credentials in client bundles or commit real secrets.</small></td>
+<td width="50%" valign="top"><small><b><code>PRIVILEGED ACTIONS</code></b><br />
+The website does not authorize clinical actions, admission decisions, or referral acceptance. These remain with the responsible human hospital team.</small></td>
 </tr>
 </table>
 
@@ -815,18 +743,12 @@ Therefore, the integration must be treated as **CONFIGURED IN THIS REPOSITORY / 
 
 <table width="100%">
 <tr>
-<td width="33%" valign="top">
-<small><b><code>DATA</code></b></small><br />
-<small>Strongly typed TypeScript modules under <code>src/data/</code> hold the institutional profile, clinician records, clinical units, MCU catalogue, articles, local news, and curated reviews.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>PERSISTENCE</code></b></small><br />
-<small>No external runtime database is required by the documented baseline architecture. Referral form fields are composed into a WhatsApp URL rather than saved as a site record.</small>
-</td>
-<td width="33%" valign="top">
-<small><b><code>OBSERVABILITY</code></b></small><br />
-<small>The news adapter logs feed failure reasons to server logs. Dedicated distributed tracing, metrics, and centralized audit-log infrastructure are not documented in this repository.</small>
-</td>
+<td width="33%" valign="top"><small><b><code>DATA</code></b><br />
+Strongly typed TypeScript modules under <code>src/data/</code> hold the institutional profile, clinician records, clinical units, MCU catalogue, articles, local news, and curated reviews.</small></td>
+<td width="33%" valign="top"><small><b><code>PERSISTENCE</code></b><br />
+No external runtime database is required by the documented baseline architecture. Referral form fields are composed into a WhatsApp URL rather than saved as a site record.</small></td>
+<td width="33%" valign="top"><small><b><code>OBSERVABILITY</code></b><br />
+The news adapter logs feed failure reasons to server logs. Dedicated distributed tracing, metrics, and centralized audit-log infrastructure are not documented in this repository.</small></td>
 </tr>
 </table>
 
@@ -924,54 +846,34 @@ For emergency conditions, use the direct IGD telephone channel rather than relyi
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<small><b><code>NEXT.JS 16.3.8</code></b></small><br />
-<small>App Router, server rendering, route metadata, redirects, sitemap, and server-side integration handlers.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>REACT 19.2.8</code></b></small><br />
-<small>Server and Client Components for the public user interface and interactive experiences.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>NEXT.JS 16.3.8</code></b><br />
+App Router, server rendering, route metadata, redirects, sitemap, and server-side integration handlers.</small></td>
+<td width="50%" valign="top"><small><b><code>REACT 19.2.8</code></b><br />
+Server and Client Components for the public user interface and interactive experiences.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>TYPESCRIPT 5.9.3</code></b></small><br />
-<small>Typed domain data, route components, and integration contracts.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>TAILWIND CSS 4.3.3</code></b></small><br />
-<small>Responsive utility styling and local design-token implementation.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>TYPESCRIPT 5.9.3</code></b><br />
+Typed domain data, route components, and integration contracts.</small></td>
+<td width="50%" valign="top"><small><b><code>TAILWIND CSS 4.3.3</code></b><br />
+Responsive utility styling and local design-token implementation.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>NODE.JS 24</code></b></small><br />
-<small>Declared runtime range: <code>&gt;=24 &lt;25</code>.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>PNPM 11.21.0</code></b></small><br />
-<small>Package management, frozen-lockfile installation, and repository lifecycle commands.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>NODE.JS 24</code></b><br />
+Declared runtime range: <code>&gt;=24 &lt;25</code>.</small></td>
+<td width="50%" valign="top"><small><b><code>PNPM 11.21.0</code></b><br />
+Package management, frozen-lockfile installation, and repository lifecycle commands.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>BIOME 2.5.7</code></b></small><br />
-<small>Linting and static code checks for source, scripts, and tests.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>PLAYWRIGHT TEST 1.62.1</code></b></small><br />
-<small>Declared development dependency for browser-oriented testing support.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>BIOME 2.5.7</code></b><br />
+Linting and static code checks for source, scripts, and tests.</small></td>
+<td width="50%" valign="top"><small><b><code>PLAYWRIGHT TEST 1.62.1</code></b><br />
+Declared development dependency for browser-oriented testing support.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<small><b><code>LUCIDE REACT 0.576.0</code></b></small><br />
-<small>Icon primitives used by the React interface.</small>
-</td>
-<td width="50%" valign="top">
-<small><b><code>POSTCSS / TAILWIND POSTCSS</code></b></small><br />
-<small>CSS processing and Tailwind v4 integration.</small>
-</td>
+<td width="50%" valign="top"><small><b><code>LUCIDE REACT 0.576.0</code></b><br />
+Icon primitives used by the React interface.</small></td>
+<td width="50%" valign="top"><small><b><code>POSTCSS / TAILWIND POSTCSS</code></b><br />
+CSS processing and Tailwind v4 integration.</small></td>
 </tr>
 </table>
 
@@ -981,64 +883,44 @@ For emergency conditions, use the direct IGD telephone channel rather than relyi
 
 <table width="100%">
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/01-LANGUAGES%20%26%20RUNTIMES-5B8CFF?style=flat-square" alt="Languages and runtimes" /><br />
-<small><b><code>LANGUAGES &amp; RUNTIMES</code></b></small><br />
-<small>TypeScript, JavaScript, Node.js 24, and CSS.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/02-FRONTEND%20%26%20UI-22D3EE?style=flat-square" alt="Frontend and UI" /><br />
-<small><b><code>FRONTEND &amp; UI</code></b></small><br />
-<small>Next.js App Router, React 19, Tailwind CSS v4, local React components, and Lucide React.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/01-LANGUAGES%20%26%20RUNTIMES-5B8CFF?style=flat-square" alt="Languages and runtimes" /><br />
+<b><code>LANGUAGES &amp; RUNTIMES</code></b><br />
+TypeScript, JavaScript, Node.js 24, and CSS.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/02-FRONTEND%20%26%20UI-22D3EE?style=flat-square" alt="Frontend and UI" /><br />
+<b><code>FRONTEND &amp; UI</code></b><br />
+Next.js App Router, React 19, Tailwind CSS v4, local React components, and Lucide React.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/03-BACKEND%20%26%20API-14B8A6?style=flat-square" alt="Backend and API" /><br />
-<small><b><code>BACKEND &amp; API</code></b></small><br />
-<small>Next.js server runtime and the Google reviews API route.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/04-AI%20%C2%B7%20ML%20%C2%B7%20AUTOMATION-8B5CF6?style=flat-square" alt="AI, ML, and automation" /><br />
-<small><b><code>AI · ML · AUTOMATION</code></b></small><br />
-<small>No AI inference or autonomous clinical automation runtime is declared in this repository.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/03-BACKEND%20%26%20API-14B8A6?style=flat-square" alt="Backend and API" /><br />
+<b><code>BACKEND &amp; API</code></b><br />
+Next.js server runtime and the Google reviews API route.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/04-AI%20%C2%B7%20ML%20%C2%B7%20AUTOMATION-8B5CF6?style=flat-square" alt="AI, ML, and automation" /><br />
+<b><code>AI · ML · AUTOMATION</code></b><br />
+No AI inference or autonomous clinical automation runtime is declared in this repository.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/05-DATABASE%20%26%20STORAGE-0EA5E9?style=flat-square" alt="Database and storage" /><br />
-<small><b><code>DATABASE &amp; STORAGE</code></b></small><br />
-<small>Local typed TypeScript content and Next.js cache behavior. No external runtime database is required by the documented baseline.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/06-DEVOPS%20%C2%B7%20CLOUD%20%C2%B7%20INFRA-F59E0B?style=flat-square" alt="DevOps, cloud, and infrastructure" /><br />
-<small><b><code>DEVOPS · CLOUD · INFRA</code></b></small><br />
-<small>Repository build scripts and a deployment dry-run utility. A verified hosting target is not established here.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/05-DATABASE%20%26%20STORAGE-0EA5E9?style=flat-square" alt="Database and storage" /><br />
+<b><code>DATABASE &amp; STORAGE</code></b><br />
+Local typed TypeScript content and Next.js cache behavior. No external runtime database is required by the documented baseline.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/06-DEVOPS%20%C2%B7%20CLOUD%20%C2%B7%20INFRA-F59E0B?style=flat-square" alt="DevOps, cloud, and infrastructure" /><br />
+<b><code>DEVOPS · CLOUD · INFRA</code></b><br />
+Repository build scripts and a deployment dry-run utility. A verified hosting target is not established here.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/07-TESTING%20%26%20QA-10B981?style=flat-square" alt="Testing and quality assurance" /><br />
-<small><b><code>TESTING &amp; QA</code></b></small><br />
-<small>Node test runner, data-integrity tests, route tests, Biome lint, TypeScript typecheck, Next.js build, and deploy dry-run.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/08-SECURITY%20%26%20GOVERNANCE-EB5939?style=flat-square" alt="Security and governance" /><br />
-<small><b><code>SECURITY &amp; GOVERNANCE</code></b></small><br />
-<small>Capsule-level <code>AGENTS.md</code>, <code>project.contract.json</code>, server-side environment configuration, and explicit human clinical boundaries.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/07-TESTING%20%26%20QA-10B981?style=flat-square" alt="Testing and quality assurance" /><br />
+<b><code>TESTING &amp; QA</code></b><br />
+Node test runner, data-integrity tests, route tests, Biome lint, TypeScript typecheck, Next.js build, and deploy dry-run.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/08-SECURITY%20%26%20GOVERNANCE-EB5939?style=flat-square" alt="Security and governance" /><br />
+<b><code>SECURITY &amp; GOVERNANCE</code></b><br />
+Capsule-level <code>AGENTS.md</code>, <code>project.contract.json</code>, server-side environment configuration, and explicit human clinical boundaries.</small></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/09-OBSERVABILITY-64748B?style=flat-square" alt="Observability" /><br />
-<small><b><code>OBSERVABILITY</code></b></small><br />
-<small>Server console error reporting for news-feed failures. Centralized metrics and tracing are not documented.</small>
-</td>
-<td width="50%" valign="top">
-<img src="https://img.shields.io/badge/10-INTEGRATIONS-EC4899?style=flat-square" alt="Integrations" /><br />
-<small><b><code>INTEGRATIONS</code></b></small><br />
-<small>Google Places API, optional MelindaOS public-news feed, WhatsApp URL handoff, telephone links, and official social channels.</small>
-</td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/09-OBSERVABILITY-64748B?style=flat-square" alt="Observability" /><br />
+<b><code>OBSERVABILITY</code></b><br />
+Server console error reporting for news-feed failures. Centralized metrics and tracing are not documented.</small></td>
+<td width="50%" valign="top"><small><img src="https://img.shields.io/badge/10-INTEGRATIONS-EC4899?style=flat-square" alt="Integrations" /><br />
+<b><code>INTEGRATIONS</code></b><br />
+Google Places API, optional MelindaOS public-news feed, WhatsApp URL handoff, telephone links, and official social channels.</small></td>
 </tr>
 </table>
 
