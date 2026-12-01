@@ -277,7 +277,7 @@ export function TopBarAndHeader() {
         onMouseEnter={clearCloseTimer}
       >
         {/* 1. TOP INSTITUTIONAL UTILITY BAR (Fixed 40px height, zero decorative generic icons) */}
-        <div className="bg-[#078d8f] text-white">
+        <div className="bg-[#067577] text-white">
           <nav
             aria-label="Top Navigation"
             className="siloam-container flex h-10 items-center justify-between text-[12.5px] tracking-[0.01em]"
@@ -382,7 +382,7 @@ export function TopBarAndHeader() {
 
         {/* 2. TOP PROMO RIBBON BANNER */}
         {showPromoStrip ? (
-          <div className="bg-gradient-to-r from-[#055f61] via-[#078d8f] to-[#055f61] text-white">
+          <div className="bg-gradient-to-r from-[#055f61] via-[#067577] to-[#055f61] text-white">
             <div className="siloam-container flex min-h-[46px] items-center justify-between gap-4 py-1.5">
               <Link
                 href="/nest"
@@ -730,7 +730,7 @@ export function TopBarAndHeader() {
                       </div>
                     </div>
 
-                    <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#078d8f] via-[#067577] to-[#078d8f] p-6 text-white">
+                    <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#067577] via-[#055f61] to-[#067577] p-6 text-white">
                       <div>
                         <span className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                           Terakreditasi LARS
@@ -760,7 +760,7 @@ export function TopBarAndHeader() {
                 <div key="panel-coe">
                   <div className="siloam-container py-7">
                     <div className="grid grid-cols-12 border-t border-l border-[#e2e8f0]">
-                      <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#078d8f] p-6 text-white">
+                      <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#067577] p-6 text-white">
                         <div>
                           <p className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                             01 — 08 · Pusat Unggulan
@@ -999,7 +999,7 @@ export function TopBarAndHeader() {
             target="_blank"
             rel="noreferrer noopener"
             onClick={() => setMobileOpen(false)}
-            className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#078d8f] text-xs font-[500] text-white"
+            className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#067577] text-xs font-[500] text-white"
           >
             <span>WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay})</span>
           </a>

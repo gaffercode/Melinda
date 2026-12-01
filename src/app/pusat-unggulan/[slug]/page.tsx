@@ -54,7 +54,7 @@ export default async function CoeDetailPage({
                   aria-current={isCurrent ? "page" : undefined}
                   className={`relative border-r border-b border-[#e2e8f0] px-3 py-2.5 transition-colors ${
                     isCurrent
-                      ? "bg-[#078d8f] text-white"
+                      ? "bg-[#067577] text-white"
                       : "bg-white text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#067577]"
                   }`}
                 >

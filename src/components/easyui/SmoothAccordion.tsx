@@ -84,7 +84,7 @@ export function SmoothAccordion({
               <span
                 className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors ${
                   isOpen
-                    ? "border-[#078d8f] bg-[#078d8f] text-white"
+                    ? "border-[#078d8f] bg-[#067577] text-white"
                     : "border-[#e2e8f0] bg-white text-[#64748b] group-hover:border-[#078d8f] group-hover:text-[#067577]"
                 }`}
               >

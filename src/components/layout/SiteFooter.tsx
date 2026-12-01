@@ -148,7 +148,7 @@ export function SiteFooter() {
       </div>
 
       {/* 3. FOOTER COLUMNS (#078d8f) */}
-      <footer className="bg-[var(--primary)] text-white">
+      <footer className="bg-[var(--primary-ink)] text-white">
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>

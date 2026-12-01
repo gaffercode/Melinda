@@ -228,7 +228,7 @@ export function FastReferralClient() {
               disabled={!isReady}
               className={`inline-flex h-11 items-center justify-center gap-2 rounded-lg px-6 text-[13px] font-[520] transition-colors ${
                 isReady
-                  ? "cursor-pointer bg-[#078d8f] text-white hover:bg-[#067577]"
+                  ? "cursor-pointer bg-[#067577] text-white hover:bg-[#055f61]"
                   : "cursor-not-allowed bg-[#e6f0f1] text-[#8fa3b8]"
               }`}
             >

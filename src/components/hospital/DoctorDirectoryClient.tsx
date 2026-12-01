@@ -227,7 +227,7 @@ export function DoctorDirectoryClient({
                   aria-pressed={isSelected}
                   className={`cursor-pointer rounded-full px-2.5 py-1 text-[12px] transition-colors focus-visible:outline-none ${
                     isSelected
-                      ? "bg-[#078d8f] font-[500] text-white"
+                      ? "bg-[#067577] font-[500] text-white"
                       : isEmpty
                         ? "font-[400] text-[var(--text-muted)] hover:text-[var(--primary-ink)]"
                         : isWeekend
@@ -289,7 +289,7 @@ export function DoctorDirectoryClient({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-[#078d8f] px-4 text-[12.5px] font-[500] text-white hover:bg-[#067577]"
+              className="inline-flex h-9 cursor-pointer items-center rounded-lg bg-[#067577] px-4 text-[12.5px] font-[500] text-white hover:bg-[#055f61]"
             >
               Tampilkan Semua Dokter
             </button>

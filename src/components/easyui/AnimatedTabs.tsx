@@ -140,7 +140,7 @@ export function AnimatedTabs({
                 transform: `translate3d(${indicator.left}px, 0, 0)`,
                 width: `${indicator.width}px`,
               }}
-              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#078d8f] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
+              className="pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[#067577] transition-[transform,width] duration-(--motion-standard) ease-(--motion-shift-ease)"
             />
           )
         ) : null}

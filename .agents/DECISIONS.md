@@ -60,4 +60,5 @@
 
 - **Decision** (Gaffer, with the brand sheet): Deep Teal `#078d8f`, Neon Orange `#f97316`, Soft Lavender `#e2e8f0`, Obsidian Black `#0f172a` replace the teal `#0b646b` / orange `#ee6225` family.
 - **Mapping** (agent): Deep Teal for fills, borders, icons and SVG art; `--primary-ink` `#067577` (same hue) for teal text and hover fills, because Deep Teal is 4.03:1 on white and text needs 4.5:1; `#055f61` for dark teal surfaces; Obsidian Black for titles and the patient-stories overlay; Soft Lavender for the two line tokens. The teal-tinted near-white surfaces keep their values.
-- **Known limit**: white text on Deep Teal fills is 4.03:1 and on Neon Orange 2.80:1 (was 6.89:1 and 3.28:1). It passes for large text and UI shapes, not for small text.
+- **White text on teal** (Gaffer: "Pakai #067577"): every teal fill, gradient, overlay or avatar that carries white text uses `#067577` (5.5:1) instead of Deep Teal (4.03:1); its hover goes to `#055f61`. Deep Teal stays on fills without text (indicators, bars, dots, SVG art, image placeholders).
+- **Known limit**: white text on Neon Orange is 2.80:1 (was 3.28:1 on the old orange); not decided yet.

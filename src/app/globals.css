@@ -5,7 +5,8 @@
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --default-font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Melinda brand palette: Deep Teal #078d8f, Neon Orange #f97316, Soft Lavender #e2e8f0,
-     Obsidian Black #0f172a. Deep Teal is 4.0:1 on white, so teal text uses --primary-ink. */
+     Obsidian Black #0f172a. Deep Teal is 4.0:1 against white, so teal text and any teal fill
+     that carries white text use --primary-ink (5.5:1). */
   --primary: #078d8f;
   --primary-ink: #067577;
   --primary-light: var(--primary-ink);
@@ -365,7 +366,7 @@ html:has(.portal-dialog[open]) {
 }
 
 .motion-tab-track[data-indicator-ready="false"] [data-pill][aria-selected="true"] {
-  background: var(--primary);
+  background: var(--primary-ink);
 }
 
 .motion-filter-results {

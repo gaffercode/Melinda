@@ -230,7 +230,7 @@ export function MelindaLocationAndReviews() {
                     href={HOSPITAL_INFO.mapsQueryUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#078d8f] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
+                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#067577] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
                   >
                     <span>Petunjuk Arah</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-accent-on-dark)]" />

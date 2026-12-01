@@ -379,7 +379,7 @@ export function SiloamHomepageExact({
                     />
                     <button
                       type="submit"
-                      className="absolute top-1.5 right-1.5 h-9 rounded-md bg-[#078d8f] px-3.5 text-[12.5px] font-[520] text-white transition hover:bg-[#067577]"
+                      className="absolute top-1.5 right-1.5 h-9 rounded-md bg-[#067577] px-3.5 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
                     >
                       Cari
                     </button>
@@ -591,7 +591,7 @@ export function SiloamHomepageExact({
                         onClick={() => setCoeStart(idx)}
                         className={`flex items-center gap-2 border-r border-b border-[#e2e8f0] px-3 py-2 text-left text-[11.5px] transition-colors ${
                           isPrimary
-                            ? "bg-[#078d8f] font-[520] text-white"
+                            ? "bg-[#067577] font-[520] text-white"
                             : "bg-white font-[430] text-[#525c73] hover:bg-[#f6fbfb] hover:text-[#067577]"
                         }`}
                       >
@@ -823,7 +823,7 @@ export function SiloamHomepageExact({
               )}
               target="_blank"
               rel="noreferrer noopener"
-              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#078d8f]"
+              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#067577]"
             >
               <img
                 src="/media/facilities/resepsionis.webp"
@@ -851,7 +851,7 @@ export function SiloamHomepageExact({
             <button
               type="button"
               onClick={() => openDoctorBooking()}
-              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#078d8f] text-left"
+              className="group relative h-[320px] overflow-hidden rounded-xl bg-[#067577] text-left"
             >
               <img
                 src="/media/facilities/hospital-galeri-2.webp"
@@ -862,7 +862,7 @@ export function SiloamHomepageExact({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(7,141,143,0.9) 100%)",
+                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(6,117,119,0.9) 100%)",
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
@@ -1127,7 +1127,7 @@ export function SiloamHomepageExact({
                           onClick={() => setMaternalStage(g.v)}
                           className={`h-8.5 rounded-md text-xs font-[520] transition ${
                             active
-                              ? "bg-[#078d8f] text-white"
+                              ? "bg-[#067577] text-white"
                               : "text-[#525c73] hover:text-[#067577]"
                           }`}
                         >
@@ -1159,7 +1159,7 @@ export function SiloamHomepageExact({
                             active
                               ? s.v === "Y"
                                 ? "bg-[var(--text-accent)] text-white"
-                                : "bg-[#078d8f] text-white"
+                                : "bg-[#067577] text-white"
                               : "text-[#525c73] hover:text-[#067577]"
                           }`}
                         >
@@ -1280,7 +1280,7 @@ export function SiloamHomepageExact({
                   onClick={handleCalculateMaternalScreening}
                   className={`flex h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-[13px] font-[520] transition ${
                     isCalcFormComplete
-                      ? "bg-[#078d8f] text-white hover:bg-[#055f61]"
+                      ? "bg-[#067577] text-white hover:bg-[#055f61]"
                       : "cursor-not-allowed bg-[#edf3f4] text-[#8b98a9]"
                   }`}
                 >
