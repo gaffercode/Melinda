@@ -131,7 +131,7 @@ export function CommandMenu({
       initialFocus={inputRef}
       dismissOnBackdrop
     >
-      <div className="relative z-10 w-full max-w-xl overflow-hidden border border-[#e2e8f0] bg-white shadow-[0_24px_60px_rgba(7, 141, 143,0.18)]">
+      <div className="relative z-10 w-full max-w-xl overflow-hidden border border-[#e2e8f0] bg-white shadow-[0_24px_60px_rgba(7,141,143,0.18)]">
         <div className="flex items-center gap-3 border-b border-[#e5f1f2] px-4 py-3.5">
           <MorphingIcon active={false} from="search" to="search" className="h-4 w-4 text-[#067577]" />
           <input

@@ -42,7 +42,7 @@ export function SiteFooter() {
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
               style={{
-                background: "linear-gradient(90deg, #078d8f 0%, #078d8f 60%, #f97316 100%)",
+                background: "linear-gradient(90deg, #067577 0%, #078d8f 60%, #f97316 100%)",
               }}
             />
 

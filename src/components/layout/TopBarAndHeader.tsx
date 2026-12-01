@@ -21,7 +21,7 @@ export function MelindaWordmark() {
         alt="Logo RSIA Melinda DHAI"
         className="h-8 w-8 shrink-0 object-contain"
       />
-      <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#067577] transition-colors duration-200 group-hover:text-[#067577] sm:text-[20px]">
+      <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#067577] transition-colors duration-200 group-hover:text-[#078d8f] sm:text-[20px]">
         RSIA Melinda DHAI
       </span>
     </div>
@@ -417,7 +417,7 @@ export function TopBarAndHeader() {
         <div
           className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             isScrolled || openMenu
-              ? "border-[#e1ecee] bg-white/95 shadow-[0_10px_28px_-14px_rgba(7, 141, 143,0.12)] backdrop-blur-md"
+              ? "border-[#e1ecee] bg-white/95 shadow-[0_10px_28px_-14px_rgba(7,141,143,0.12)] backdrop-blur-md"
               : "border-[#edf1f3] bg-white"
           }`}
         >
@@ -585,7 +585,7 @@ export function TopBarAndHeader() {
             <div className="flex items-center gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7, 141, 143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
+                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
               >
                 <input
                   id="inputSearchNavbar"

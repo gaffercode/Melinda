@@ -483,7 +483,7 @@ export function SiloamHomepageExact({
                   <button
                     type="button"
                     onClick={() => setStoryModalOpen(true)}
-                    className="inline-flex items-center gap-1 text-[12px] font-[520] text-[#067577] hover:text-[#067577] hover:underline"
+                    className="inline-flex items-center gap-1 text-[12px] font-[520] text-[#067577] hover:text-[#055f61] hover:underline"
                   >
                     <span>Baca selengkapnya</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -862,7 +862,7 @@ export function SiloamHomepageExact({
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(7, 141, 143,0.9) 100%)",
+                    "linear-gradient(180deg, rgba(10,10,11,0.05) 35%, rgba(7,141,143,0.9) 100%)",
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">

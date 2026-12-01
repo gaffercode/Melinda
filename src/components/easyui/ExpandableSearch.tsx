@@ -24,7 +24,7 @@ export function ExpandableSearch({
 
   return (
     <div
-      className={`relative flex items-center rounded-full border border-[#e2e8f0] bg-[#f8fcfc] transition-[border-color,background-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) hover:border-[#bdd7da] focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(7, 141, 143,0.08)] ${className}`}
+      className={`relative flex items-center rounded-full border border-[#e2e8f0] bg-[#f8fcfc] transition-[border-color,background-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) hover:border-[#bdd7da] focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(7,141,143,0.08)] ${className}`}
     >
       <span className="pointer-events-none pl-3.5 text-[var(--text-muted)]">
         <MorphingIcon active={false} from="search" to="search" className="h-3.5 w-3.5" />

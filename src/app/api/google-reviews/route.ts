@@ -23,7 +23,7 @@ function anonymizeDisplayName(rawName: string): { initials: string; label: strin
   };
 }
 
-const AVATAR_PALETTE = ["#078d8f", "#f97316", "#078d8f", "#4a556b"] as const;
+const AVATAR_PALETTE = ["#078d8f", "#f97316", "#067577", "#4a556b"] as const;
 
 export async function GET() {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
