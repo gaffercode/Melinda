@@ -411,8 +411,25 @@ Melinda/
 │   └── deploy-dry-run.mjs
 ├── src/
 │   ├── app/
-│   │   ├── api/google-reviews/
-│   │   └── [public route segments]
+│   │   ├── api/google-reviews/route.ts
+│   │   ├── berita/ and berita/[slug]/
+│   │   ├── bpjs/
+│   │   ├── cari-dokter/ and jadwal-dokter/
+│   │   ├── cerita-pasien/ and faqs/
+│   │   ├── dokter/[slug]/
+│   │   ├── hubungi-kami/
+│   │   ├── informasi-siloam/artikel/ and artikel/[slug]/
+│   │   ├── mcu/ and mcu/paket/[slug]/
+│   │   ├── mysiloam/ and nest/
+│   │   ├── pusat-unggulan/ and pusat-unggulan/[slug]/
+│   │   ├── rujukan-cepat/
+│   │   ├── rumah-sakit/ and rumah-sakit/[slug]/
+│   │   ├── tentang-kami/
+│   │   ├── page.tsx
+│   │   ├── layout.tsx
+│   │   ├── globals.css
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
 │   ├── components/
 │   │   ├── easyui/
 │   │   ├── home/
