@@ -84,13 +84,13 @@ export function FastReferralClient() {
         >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#edf4f5] pb-5">
             <div>
-              <p className="melinda-eyebrow text-[#ee6225]">Formulir Pra-Notifikasi · 1 Halaman</p>
+              <p className="melinda-eyebrow text-[var(--text-accent)]">Formulir Pra-Notifikasi · 1 Halaman</p>
               <h2 className="melinda-h2 mt-1">Data Pengirim &amp; Ringkasan Rujukan</h2>
             </div>
 
             <a
               href={HOSPITAL_INFO.admissionTelHref}
-              className="inline-flex h-9.5 items-center rounded-lg bg-[#ee6225] px-4 text-[12.5px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+              className="inline-flex h-9.5 items-center rounded-lg bg-[var(--text-accent)] px-4 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               IGD 24 Jam: {HOSPITAL_INFO.admissionPhone}
             </a>

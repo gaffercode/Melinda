@@ -12,7 +12,7 @@ export interface TimelineEntry {
 
 /**
  * EasyUI Interactive Timeline (adapted from https://easyui.site/components/interactive-timeline)
- * Orthogonal Swiss-ruled timeline rail with click/hover stage focus.
+ * Orthogonal Swiss-ruled timeline rail with keyboard and click stage focus.
  */
 export function InteractiveTimeline({
   items,
@@ -36,7 +36,7 @@ export function InteractiveTimeline({
             <button
               key={item.id}
               type="button"
-              onMouseEnter={() => setActiveId(item.id)}
+              aria-pressed={isActive}
               onFocus={() => setActiveId(item.id)}
               onClick={() => setActiveId(item.id)}
               className={`group relative border-r border-b border-[#dbe9eb] p-6 text-left transition-colors ${
@@ -45,20 +45,22 @@ export function InteractiveTimeline({
             >
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-[2px] transition-opacity duration-250 ${
+                data-stage-rail
+                className={`absolute inset-x-0 top-0 h-[2px] origin-left transition-opacity duration-(--motion-standard) ${
                   isActive ? "bg-[#ee6225] opacity-100" : "bg-[#0e7c86] opacity-0 group-hover:opacity-40"
                 }`}
               />
               <div className="flex items-center justify-between gap-2">
                 <span
+                  data-stage-marker
                   className={`text-[11px] font-[520] tabular-nums tracking-[0.12em] uppercase ${
-                    isActive ? "text-[#ee6225]" : "text-[#0e7c86]"
+                    isActive ? "text-[var(--text-accent)]" : "text-[#0e7c86]"
                   }`}
                 >
                   {item.marker}
                 </span>
                 {item.meta ? (
-                  <span className="text-[11px] font-[420] text-[#7c94ad]">{item.meta}</span>
+                  <span className="text-[11px] font-[420] text-[var(--text-muted)]">{item.meta}</span>
                 ) : null}
               </div>
               <h3 className="melinda-h3 mt-3">{item.title}</h3>
@@ -78,7 +80,7 @@ export function InteractiveTimeline({
           <button
             key={item.id}
             type="button"
-            onMouseEnter={() => setActiveId(item.id)}
+            aria-pressed={isActive}
             onFocus={() => setActiveId(item.id)}
             onClick={() => setActiveId(item.id)}
             className={`group grid w-full grid-cols-1 gap-3 border-b border-[#dbe9eb] py-5 text-left transition-colors sm:grid-cols-12 sm:items-baseline ${

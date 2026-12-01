@@ -24,7 +24,7 @@ export default async function CariDokterPage({
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Jadwal Dokter" }]}
         eyebrow="Tim Medis RSIA Melinda DHAI Kediri"
         title="Jadwal & Dokter Spesialis"
-        description="Lihat jadwal 11 dokter kami untuk poli harian, Saturday Clinic hari Sabtu, Private Clinic hari Minggu, serta IGD 24 jam di Jl. Balowerti II No. 59."
+        description="Lihat jadwal 11 dokter kami untuk poli harian, Private Clinic hari Minggu, serta IGD 24 jam di Jl. Balowerti II No. 59."
         aside={
           <div className="flex flex-col items-start gap-1 text-left lg:items-end lg:text-right">
             <span className="melinda-meta uppercase tracking-[0.06em]">
@@ -34,7 +34,7 @@ export default async function CariDokterPage({
               href={waAdmissionUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="inline-flex items-center gap-1 text-[13.5px] font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+              className="inline-flex items-center gap-1 text-[13.5px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
             >
               <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.65} />

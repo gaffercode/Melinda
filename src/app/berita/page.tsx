@@ -1,86 +1,158 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SpotlightCard } from "@/components/easyui";
+import { Breadcrumb } from "@/components/easyui";
+import { BlogBanner } from "@/components/layout/BlogBanner";
+import { ARTICLE_CATEGORIES, HEALTH_ARTICLES } from "@/data/articles";
+import type { MelindaNewsItem } from "@/data/news";
 import { getNews } from "@/lib/news";
-import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
-
-export const metadata = {
-  title: "Berita Melinda — Kabar Terbaru RSIA Melinda DHAI Kediri",
-};
+import styles from "./editorial-feed.module.css";
 
 export const revalidate = 300;
 
-export default async function BeritaIndexPage() {
-  const items = await getNews();
+export const metadata: Metadata = {
+  title: "Berita & Edukasi | RSIA Melinda DHAI Kediri",
+  description: "Kabar terbaru RSIA Melinda dan bacaan kesehatan untuk ibu, anak, dan keluarga.",
+  robots: { index: false, follow: true },
+};
+
+const editions = [
+  { key: "semua", label: "Semua", href: "/berita" },
+  { key: "berita", label: "Berita Melinda", href: "/berita?rubrik=berita" },
+  { key: "jurnal", label: "Jurnal Kesehatan", href: "/berita?rubrik=jurnal" },
+] as const;
+
+const toNewsStory = (item: MelindaNewsItem) => ({
+  href: `/berita/${item.slug}`,
+  label: "Berita Melinda",
+  title: item.title,
+  excerpt: item.excerpt,
+  image: item.image,
+  imageFit: item.imageFit,
+  objectPosition: item.objectPosition,
+  byline: `${item.publishedDate} · ${item.readMinutes} menit baca`,
+  action: item.primaryCtaHref && item.primaryCtaLabel
+    ? { href: item.primaryCtaHref, label: item.primaryCtaLabel }
+    : undefined,
+});
+
+const journal = HEALTH_ARTICLES.map((item) => ({
+  category: item.category,
+  href: `/informasi-siloam/artikel/${item.slug}`,
+  label: item.category,
+  title: item.title,
+  excerpt: item.excerpt,
+  image: item.heroImage,
+  byline: `Oleh ${item.author} · ${item.readMinutes} menit baca`,
+}));
+
+type NewsStory = ReturnType<typeof toNewsStory>;
+type FeedStory = NewsStory | (typeof journal)[number];
+
+// Keep each section's editorial order while alternating between sections.
+const interleave = (news: NewsStory[]): FeedStory[] =>
+  Array.from({ length: Math.max(news.length, journal.length) }, (_, index) =>
+    [news[index], journal[index]].filter((story) => story !== undefined),
+  ).flat();
+
+function Story({ story, featured = false }: { story: FeedStory; featured?: boolean }) {
+  return (
+    <article className={featured ? styles.featured : styles.card}>
+      <Link href={story.href} className={styles.story}>
+        {"category" in story ? (
+          <BlogBanner image={story.image} loading={featured ? "eager" : "lazy"} />
+        ) : (
+          <div className={styles.photo}>
+            <img
+              src={story.image}
+              alt=""
+              loading={featured ? "eager" : "lazy"}
+              style={{
+                objectPosition: story.objectPosition,
+                objectFit: story.imageFit,
+                backgroundColor: story.imageFit ? "white" : undefined,
+              }}
+            />
+          </div>
+        )}
+        <div className={styles.copy}>
+          <p className="melinda-eyebrow">{story.label}</p>
+          <h2 className={featured ? "melinda-h2" : "melinda-h3"}>{story.title}</h2>
+          <p className="melinda-body">{story.excerpt}</p>
+          <p className="melinda-meta">{story.byline}</p>
+        </div>
+      </Link>
+      {"action" in story && story.action ? (
+        <Link href={story.action.href} className={`${styles.action} melinda-caption`}>
+          {story.action.label}
+        </Link>
+      ) : null}
+    </article>
+  );
+}
+
+export default async function BeritaIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ rubrik?: string | string[]; topik?: string | string[] }>;
+}) {
+  const { rubrik, topik } = await searchParams;
+  // MelindaOS feed items first, then the local list (src/lib/news.ts).
+  const news = (await getNews()).map(toNewsStory);
+  const selectedTopic = ARTICLE_CATEGORIES.find((category) => category === topik);
+  const edition = selectedTopic || rubrik === "jurnal" ? "jurnal" : rubrik === "berita" ? "berita" : "semua";
+  const stories = edition === "jurnal" ? journal.filter((story) => !selectedTopic || story.category === selectedTopic)
+    : edition === "berita" ? news
+    : interleave(news);
+  const [featured, ...rest] = stories;
 
   return (
-    <div className="min-h-screen bg-white pb-20 sm:pb-24">
-      <EditorialPageHeader
-        crumbs={[{ label: "Beranda", href: "/" }, { label: "Berita Melinda" }]}
-        eyebrow="Warta RSIA Melinda"
-        title="Berita Melinda"
-        description="Kabar terbaru seputar dokter spesialis, pembaruan fasilitas, layanan Rujukan Cepat, dan inovasi RSIA Melinda DHAI Kediri."
-      />
+    <div className={styles.page}>
+      <div className={styles.container}>
+        <header>
+          <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Berita & Edukasi" }]} />
+          <div className={styles.heading}>
+            <h1 className="melinda-h1">Berita &amp; Edukasi</h1>
+            <p className="melinda-body">Kabar rumah sakit dan bacaan kesehatan keluarga.</p>
+          </div>
+        </header>
 
-      <div className="siloam-container mt-6 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
-        {items.map((news) => (
-          <SpotlightCard key={news.slug} className="border-t border-[#ddeceb] pt-5">
-            <article className="group relative flex h-full flex-col justify-between">
-              <div>
-                <Link
-                  href={`/berita/${news.slug}`}
-                  className="block overflow-hidden rounded-xl bg-[#eef7f7]"
-                >
-                  <img
-                    src={news.image}
-                    alt={news.title}
-                    style={{ objectPosition: news.objectPosition ?? "50% 40%" }}
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </Link>
+        <nav id="jurnal-kesehatan" aria-label="Rubrik" className={styles.editions}>
+          {editions.map(({ key, href, label }) => (
+            <Link key={key} href={href} className="melinda-body" aria-current={key === edition ? "page" : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
 
-                <div className="mt-4">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span className="melinda-eyebrow text-[#ee6225]">{news.badge}</span>
-                    <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
-                    <span className="melinda-meta">
-                      {news.publishedDate} · {news.readMinutes} menit baca
-                    </span>
-                  </div>
+        {edition === "jurnal" ? (
+          <nav aria-label="Topik artikel" className={styles.topics}>
+            <Link href="/berita?rubrik=jurnal" className="melinda-caption" aria-current={selectedTopic ? undefined : "page"}>
+              Semua topik
+            </Link>
+            {ARTICLE_CATEGORIES.map((category) => (
+              <Link
+                key={category}
+                className="melinda-caption"
+                href={{ pathname: "/berita", query: { rubrik: "jurnal", topik: category } }}
+                aria-current={category === selectedTopic ? "page" : undefined}
+              >
+                {category}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
 
-                  <h2 className="melinda-h2 mt-2">
-                    <Link
-                      href={`/berita/${news.slug}`}
-                      className="transition-colors group-hover:text-[#0e7c86]"
-                    >
-                      {news.title}
-                    </Link>
-                  </h2>
+        {edition !== "berita" ? (
+          <p className={`${styles.reviewStatus} melinda-meta`}>Artikel kesehatan menunggu tinjauan medis.</p>
+        ) : null}
 
-                  <p className="melinda-body mt-2.5">{news.excerpt}</p>
-                </div>
-              </div>
+        {featured ? <Story story={featured} featured /> : null}
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#edf4f5] pt-4 text-[12.5px]">
-                <Link
-                  href={`/berita/${news.slug}`}
-                  className="inline-flex items-center gap-1.5 font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
-                >
-                  <span>Baca Selengkapnya</span>
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
-                </Link>
-                {news.primaryCtaHref && news.primaryCtaLabel ? (
-                  <Link
-                    href={news.primaryCtaHref}
-                    className="font-[500] text-[#d95218] hover:underline"
-                  >
-                    {news.primaryCtaLabel}
-                  </Link>
-                ) : null}
-              </div>
-            </article>
-          </SpotlightCard>
-        ))}
+        {rest.length ? (
+          <div className={styles.grid}>
+            {rest.map((story) => <Story key={story.href} story={story} />)}
+          </div>
+        ) : null}
       </div>
     </div>
   );

@@ -14,6 +14,7 @@ export interface McuPackage {
   title: string;
   category: Exclude<McuCategory, "Semua Layanan">;
   badge?: string;
+  isInformational?: boolean;
   priceDisplay: string;
   originalPriceDisplay?: string;
   hospitalAvailability: string;
@@ -111,7 +112,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
       "Pemeriksaan bayi baru lahir oleh dokter spesialis anak",
       "Pilihan kamar VIP Tulip, Rafflesia, Kelas 1–2, hingga Kelas 3 KRIS",
       "Inisiasi Menyusu Dini (IMD) & rawat gabung ibu-bayi",
-      "Menu gizi pemulihan pasca-melahirkan Rasayana",
+      "Menu makanan rawat inap Dapur Sehat Jawa",
       "Menerima pasien umum, asuransi AdMedika & BPJS Kesehatan",
     ],
     preparationNotes: [
@@ -151,7 +152,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     category: "Skrining Genetik & USG",
     badge: "Senin – Minggu",
     priceDisplay: "Reservasi via WA Admission",
-    hospitalAvailability: "Poli Kandungan, Saturday & Private Clinic",
+    hospitalAvailability: "Poli Kandungan & Private Clinic",
     fastingRequired: false,
     durationEstimate: "30 – 45 Menit",
     testsCount: 6,
@@ -169,30 +170,6 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     preparationNotes: [
       "Tidak perlu puasa; cukup bawa Buku KIA dan hasil USG sebelumnya.",
       "Usia kehamilan 24–32 minggu biasanya paling jelas untuk melihat wajah bayi di USG 4D.",
-    ],
-  },
-  {
-    slug: "saturday-clinic-poli-obgyn-sabtu",
-    title: "Saturday Clinic — Poli Kandungan Hari Sabtu",
-    category: "Program Unggulan",
-    badge: "Akhir Pekan",
-    priceDisplay: "Sabtu 10.00 WIB – selesai",
-    hospitalAvailability: "Poli Kandungan RSIA Melinda DHAI",
-    fastingRequired: false,
-    durationEstimate: "Reservasi H-1 Dianjurkan",
-    testsCount: 4,
-    image: "/media/facilities/program-saturday-clinic.webp",
-    summary:
-      "Jadwal kontrol kehamilan, USG, dan konsultasi kandungan bersama dr. Boyong Baskoro, Sp.OG setiap Sabtu pagi—praktis bagi pasangan bekerja.",
-    includedItems: [
-      "Konsultasi langsung bersama dr. Boyong Baskoro, Sp.OG",
-      "Pemeriksaan USG kehamilan atau kandungan di ruang yang sama",
-      "Akses laboratorium penunjang bila diperlukan",
-      "Pilihan antar obat ke rumah via Hay Melinda",
-    ],
-    preparationNotes: [
-      "Konfirmasi kuota via WA Admission (+62 811-3650-101) maksimal H-1.",
-      "Cukup membawa KTP dan Buku KIA.",
     ],
   },
   {
@@ -244,27 +221,24 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     ],
   },
   {
-    slug: "program-nutrisi-rasayana",
-    title: "Rasayana — Menu Gizi Pemulihan Ibu Pasca-Melahirkan",
-    category: "Persalinan & Ibu-Anak",
-    badge: "Ahli Gizi & Koki RS",
+    slug: "dapur-sehat-jawa",
+    title: "Dapur Sehat Jawa",
+    category: "Program Unggulan",
+    isInformational: true,
     priceDisplay: "Tersedia Selama Rawat Inap",
     hospitalAvailability: "Instalasi Gizi RSIA Melinda DHAI",
     fastingRequired: false,
     durationEstimate: "Selama Masa Rawat Inap",
-    testsCount: 4,
+    testsCount: 3,
     image: "/media/facilities/program-rasayana.webp",
     summary:
-      "Menu makanan hangat berbahan segar yang dirancang ahli gizi dan koki RSIA Melinda untuk membantu pemulihan luka persalinan dan kelancaran ASI.",
+      "Menyajikan makanan rumah sakit yang sehat, bergizi, dan tetap lezat dengan cita rasa tradisional Jawa.",
     includedItems: [
-      "Penyesuaian porsi kalori menyusui dan catatan alergi ibu",
-      "Olahan bahan segar dengan rempah hangat yang ramah pencernaan",
-      "Tinggi protein untuk mempercepat pemulihan persalinan normal & sesar",
-      "Panduan pola makan sehat yang mudah diteruskan di rumah",
+      "Menyediakan menu tradisional Jawa yang dimodifikasi sesuai diet RS (rendah garam, gula, lemak).",
+      "Mengedukasi pasien dan keluarga tentang gizi berbasis pangan lokal.",
+      "Melestarikan kuliner Jawa dalam konteks kesehatan.",
     ],
-    preparationNotes: [
-      "Informasikan kepada perawat atau ahli gizi bila ibu memiliki alergi makanan tertentu.",
-    ],
+    preparationNotes: [],
   },
   {
     slug: "vaksinasi-anak-idai-dan-ibu-hamil",

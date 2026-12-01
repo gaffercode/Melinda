@@ -41,13 +41,7 @@ function groupDoctorSchedules(doctor: DoctorRecord): GroupedScheduleRow[] {
   >();
 
   for (const slot of slots) {
-    const specialTag =
-      slot.mode === "Private Clinic"
-        ? "Private"
-        : slot.statusLabel.includes("Saturday Clinic") ||
-            slot.hospitalName.includes("Saturday Clinic")
-          ? "Saturday Clinic"
-          : undefined;
+    const specialTag = slot.mode === "Private Clinic" ? "Private" : undefined;
 
     const groupKey = `${slot.hours}__${slot.mode}__${specialTag ?? ""}`;
     const existing = groups.get(groupKey);
@@ -91,9 +85,11 @@ function getStatusDotColor(doctor: DoctorRecord): string {
 export function DoctorCard({
   doctor,
   variant = "card",
+  motionOnEntry = false,
 }: {
   doctor: DoctorRecord;
   variant?: "card" | "editorial-wide" | "igd-spread";
+  motionOnEntry?: boolean;
 }) {
   const { openDoctorBooking } = usePortal();
   const scheduleRows = groupDoctorSchedules(doctor);
@@ -105,7 +101,7 @@ export function DoctorCard({
       <article className="group relative overflow-hidden border-t border-[#e8dcd5] bg-gradient-to-r from-[#fffaf7] via-white to-white px-5 py-6 transition-colors duration-300 hover:bg-[#fffcfa] sm:px-7 sm:py-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-[0.14] bg-gradient-to-r from-[#d95218] via-[#ee6225] to-[#f59e0b] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#d95218] via-[#ee6225] to-[#f59e0b] opacity-0 transition-opacity group-hover:opacity-100"
         />
 
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
@@ -116,7 +112,7 @@ export function DoctorCard({
                   src={doctor.photo}
                   alt={doctor.name}
                   loading="lazy"
-                  className="h-full w-full scale-[1.08] object-cover object-[50%_14%] transition-transform duration-500 group-hover:scale-[1.12]"
+                  className="h-full w-full scale-[1.08] object-cover object-[50%_14%]"
                 />
               </div>
             ) : null}
@@ -134,7 +130,7 @@ export function DoctorCard({
               <h3 className="melinda-h3 mt-1.5">
                 <Link
                   href={`/dokter/${doctor.slug}`}
-                  className="transition-colors group-hover:text-[#d95218]"
+                  className="transition-colors group-hover:text-[var(--text-accent)]"
                 >
                   {doctor.name}
                 </Link>
@@ -151,7 +147,7 @@ export function DoctorCard({
           <div className="flex flex-wrap items-center gap-4">
             <a
               href={`tel:${HOSPITAL_INFO.admissionPhone.replace(/[^0-9+]/g, "")}`}
-              className="text-[13px] font-[520] text-[#c2410c] transition-colors hover:text-[#ee6225]"
+              className="text-[13px] font-[520] text-[#c2410c] transition-colors hover:text-[var(--text-accent)]"
             >
               IGD {HOSPITAL_INFO.admissionPhone}
             </a>
@@ -166,7 +162,7 @@ export function DoctorCard({
 
             <MagneticButton
               onClick={() => openDoctorBooking(doctor.slug, doctor.primaryHospitalSlug)}
-              className="inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-[#ee6225] px-4 text-[12.5px] font-[500] text-white transition-colors hover:bg-[#d95218]"
+              className="inline-flex h-9 cursor-pointer items-center justify-center rounded-lg bg-[var(--text-accent)] px-4 text-[12.5px] font-[500] text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
               Buat Janji
             </MagneticButton>
@@ -180,13 +176,13 @@ export function DoctorCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col justify-between overflow-hidden border-t border-[#ddeceb] bg-white pt-5 pb-4 transition-colors duration-300 hover:bg-[#fbfefe] ${
+      className={`${motionOnEntry ? "motion-item-enter" : ""} group relative flex h-full flex-col justify-between overflow-hidden border-t border-[#ddeceb] bg-white pt-5 pb-4 transition-colors duration-(--motion-fast) hover:bg-[#fbfefe] ${
         isWide ? "px-1 sm:px-2" : "px-0.5"
       }`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] opacity-0 transition-opacity group-hover:opacity-100"
         style={{
           background: `linear-gradient(90deg, ${poliMeta.strokeHex} 0%, #ee6225 100%)`,
         }}
@@ -211,7 +207,7 @@ export function DoctorCard({
                 src={doctor.photo}
                 alt={doctor.name}
                 loading="lazy"
-                className="h-full w-full scale-[1.04] object-cover object-[50%_14%] transition-transform duration-500 ease-out group-hover:scale-[1.08]"
+                className="h-full w-full scale-[1.04] object-cover object-[50%_14%]"
               />
             </div>
           ) : null}
@@ -246,7 +242,7 @@ export function DoctorCard({
               <dt className="whitespace-nowrap font-[430] text-[#526075]">
                 <span>{row.dayLabel}</span>
                 {row.specialTag ? (
-                  <span className="font-[500] text-[#d95218]"> · {row.specialTag}</span>
+                  <span className="font-[500] text-[var(--text-accent)]"> · {row.specialTag}</span>
                 ) : null}
               </dt>
               <dd className="text-right font-[480] text-[#11393e]">{row.hoursLabel}</dd>
@@ -262,7 +258,7 @@ export function DoctorCard({
         >
           <span>Profil &amp; layanan</span>
           <ArrowRight
-            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+            className="h-3.5 w-3.5"
             strokeWidth={1.6}
             aria-hidden="true"
           />
@@ -270,7 +266,7 @@ export function DoctorCard({
 
         <MagneticButton
           onClick={() => openDoctorBooking(doctor.slug, doctor.primaryHospitalSlug)}
-          className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-[#ee6225] px-3.5 text-[12px] font-[500] text-white transition-colors hover:bg-[#d95218]"
+          className="inline-flex h-8.5 cursor-pointer items-center justify-center rounded-lg bg-[var(--text-accent)] px-3.5 text-[12px] font-[500] text-white transition-colors hover:bg-[var(--accent-hover)]"
         >
           Buat Janji
         </MagneticButton>

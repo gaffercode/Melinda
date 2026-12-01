@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Breadcrumb, InteractiveTimeline, MagneticButton } from "@/components/easyui";
+import { NestTimelineMotion } from "@/components/easyui/NestTimelineMotion";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { MCU_PACKAGES } from "@/data/mcu";
@@ -33,9 +34,9 @@ const MATERNAL_STAGES = [
     id: "stage-03",
     marker: "03",
     meta: "Pasca-Lahir",
-    title: "NICU 24 Jam, Laktasi & Rasayana",
+    title: "NICU 24 Jam, Laktasi & Dapur Sehat Jawa",
     description:
-      "Perawatan 20 box bayi dan 2 bed NICU, konseling menyusui, menu pemulihan Rasayana, serta foto bayi baru lahir.",
+      "Perawatan 20 box bayi dan 2 bed NICU, konseling menyusui, menu Dapur Sehat Jawa, serta foto bayi baru lahir.",
   },
   {
     id: "stage-04",
@@ -93,7 +94,7 @@ export default function NestMaternityPage() {
                 >
                   <span
                     className={`block text-[10px] font-[540] tabular-nums tracking-[0.12em] ${
-                      isCurrent ? "text-[#ffb088]" : "text-[#0e7c86]"
+                      isCurrent ? "text-[var(--text-accent-on-dark)]" : "text-[#0e7c86]"
                     }`}
                   >
                     {String(idx + 1).padStart(2, "0")}
@@ -112,7 +113,7 @@ export default function NestMaternityPage() {
               <div>
                 <div className="flex items-baseline justify-between gap-4 border-b border-[#dbe9eb] pb-4">
                   <p className="melinda-eyebrow">Maternal &amp; Child Care · Terakreditasi LARS</p>
-                  <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[#ee6225] sm:text-[34px]">
+                  <span className="text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[var(--text-accent)] sm:text-[34px]">
                     01
                   </span>
                 </div>
@@ -128,14 +129,14 @@ export default function NestMaternityPage() {
               <div className="mt-8 flex flex-wrap items-center gap-5 border-t border-[#dbe9eb] pt-5">
                 <MagneticButton
                   href="/cari-dokter?spesialis=Kebidanan+%26+Kandungan+(OBGYN)"
-                  className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[#ee6225] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[#d95218]"
+                  className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   <span>Jadwal Dokter OBGYN &amp; Anak</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
                 </MagneticButton>
                 <Link
                   href="/mcu/paket/persalinan-nyaman-eracs-dan-normal"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-[500] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-[500] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
                 >
                   <span>Detail Paket Persalinan</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -162,7 +163,9 @@ export default function NestMaternityPage() {
             <h2 className="melinda-h2 mt-1.5">Empat Langkah Bersama RSIA Melinda</h2>
           </div>
 
-          <InteractiveTimeline items={MATERNAL_STAGES} variant="swiss-grid" className="mt-7" />
+          <NestTimelineMotion>
+            <InteractiveTimeline items={MATERNAL_STAGES} variant="swiss-grid" className="mt-7" />
+          </NestTimelineMotion>
         </section>
 
         {/* 02 — Program Kehamilan & Persalinan */}
@@ -175,7 +178,7 @@ export default function NestMaternityPage() {
             </div>
             <Link
               href="/mcu"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
             >
               <span>Semua Layanan &amp; Paket</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -199,7 +202,7 @@ export default function NestMaternityPage() {
             </div>
             <Link
               href="/rumah-sakit"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
             >
               <span>Lihat 8 Kelas Kamar (VIP – KRIS)</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
@@ -213,7 +216,7 @@ export default function NestMaternityPage() {
                 className="group border-r border-b border-[#dbe9eb] bg-white"
               >
                 <div className="flex items-center justify-between border-b border-[#dbe9eb] px-4 py-2.5 text-[11px]">
-                  <span className="font-[540] tabular-nums tracking-[0.12em] text-[#ee6225]">
+                  <span className="font-[540] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="font-[500] text-[#0e7c86] uppercase">{room.sizeSqm}</span>
@@ -223,7 +226,7 @@ export default function NestMaternityPage() {
                     src={room.photo}
                     alt={room.name}
                     loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="p-5">
@@ -254,7 +257,7 @@ export default function NestMaternityPage() {
             </div>
             <Link
               href="/cari-dokter"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[#ee6225]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#0b646b] transition-colors hover:text-[var(--text-accent)]"
             >
               <span>Lihat 11 Dokter &amp; Jadwal</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />

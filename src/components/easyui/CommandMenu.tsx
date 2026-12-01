@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_INFO } from "@/data/hospitals";
+import { PortalDialog } from "@/components/layout/PortalDialog";
 import { MorphingIcon } from "./MorphingIcon";
 
 interface CommandEntry {
@@ -102,66 +103,49 @@ export function CommandMenu({
       .slice(0, 12);
   }, [allEntries, query]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     setQuery("");
     setActiveIndex(0);
-    const id = window.setTimeout(() => inputRef.current?.focus(), 20);
-    return () => window.clearTimeout(id);
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setActiveIndex((prev) => (filtered.length > 0 ? (prev + 1) % filtered.length : 0));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setActiveIndex((prev) =>
-          filtered.length > 0 ? (prev - 1 + filtered.length) % filtered.length : 0,
-        );
-      } else if (e.key === "Enter" && filtered[activeIndex]) {
-        e.preventDefault();
-        router.push(filtered[activeIndex].href);
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, filtered, activeIndex, onClose, router]);
-
-  if (!open) return null;
+  const handleSearchKeys = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || !filtered.length) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      setActiveIndex((previous) => (previous + delta + filtered.length) % filtered.length);
+    } else if (event.key === "Enter" && filtered[activeIndex]) {
+      event.preventDefault();
+      router.push(filtered[activeIndex].href);
+      onClose();
+    }
+  };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pencarian cepat RSIA Melinda DHAI"
-      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-20"
+    <PortalDialog
+      open={open}
+      label="Pencarian cepat RSIA Melinda DHAI"
+      placement="start"
+      onClose={onClose}
+      initialFocus={inputRef}
+      dismissOnBackdrop
     >
-      <button
-        type="button"
-        aria-label="Tutup pencarian cepat"
-        onClick={onClose}
-        className="fixed inset-0 bg-[#09292c]/45 backdrop-blur-[2px]"
-      />
       <div className="relative z-10 w-full max-w-xl overflow-hidden border border-[#d6e8e9] bg-white shadow-[0_24px_60px_rgba(11,100,107,0.18)]">
         <div className="flex items-center gap-3 border-b border-[#e5f1f2] px-4 py-3.5">
           <MorphingIcon active={false} from="search" to="search" className="h-4 w-4 text-[#0e7c86]" />
           <input
             ref={inputRef}
             type="text"
+            aria-label="Cari dokter atau layanan"
             value={query}
+            onKeyDown={handleSearchKeys}
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIndex(0);
             }}
             placeholder="Cari dokter, pusat unggulan, ERACS, kamar rawat inap..."
-            className="w-full bg-transparent text-[14px] font-[420] text-[#11393e] placeholder:text-[#94a3b8] focus:outline-none"
+            className="w-full bg-transparent text-[14px] font-[420] text-[#11393e] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
           <button
             type="button"
@@ -173,7 +157,7 @@ export function CommandMenu({
           </button>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto divide-y divide-[#eef5f6]">
+        <div className="h-[min(380px,50dvh)] overflow-y-auto divide-y divide-[#eef5f6]">
           {filtered.length === 0 ? (
             <div className="px-5 py-8 text-center">
               <p className="melinda-body">Tidak ditemukan hasil untuk &ldquo;{query}&rdquo;.</p>
@@ -216,6 +200,6 @@ export function CommandMenu({
           <span>Navigasi ↑↓ · Pilih Enter · Tutup Esc</span>
         </div>
       </div>
-    </div>
+    </PortalDialog>
   );
 }

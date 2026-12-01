@@ -31,7 +31,7 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     authorLabel: "Tn. R. & Ny. D.",
     badgeLabel: "Ulasan Terverifikasi",
     avatarBg: "#ee6225",
-    serviceTag: "USG 4D & Saturday Clinic",
+    serviceTag: "USG 4D & Poli Kandungan",
     relativeTime: "4 hari lalu",
     rating: 5,
     comment:
@@ -62,19 +62,6 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     rating: 5,
     comment:
       "Saat istri mengalami keluhan darurat malam hari, tim IGD 24 jam sigap langsung menangani tanpa berbelit. Kamar perawatan bersih, ber-AC dingin, dan seluruh staf ramah seperti keluarga sendiri.",
-  },
-  {
-    id: "rev-rasayana",
-    authorInitials: "FH",
-    authorLabel: "Ny. F. H.",
-    badgeLabel: "Keluarga Pasien • Kota Kediri",
-    avatarBg: "#0b646b",
-    serviceTag: "Rawat Inap VIP Tulip & Rasayana",
-    relativeTime: "3 minggu lalu",
-    rating: 5,
-    comment:
-      "Kamar VIP Tulip terasa hangat seperti di rumah sendiri dengan sofa bed keluarga. Sajian nutrisi nifas Rasayana enak dan sesi foto bayi sebelum pulang jadi kenangan manis untuk keluarga kami.",
-    ownerReplied: true,
   },
   {
     id: "rev-nipt",

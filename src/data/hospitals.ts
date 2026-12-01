@@ -202,10 +202,10 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     accreditation: "Terakreditasi LARS",
     bedsCount: 8,
     coeSlugs: ["obgyn-fetomaternal", "anak-perinatologi", "penyakit-dalam", "laktasi-nutrisi", "diagnostik-nipt"],
-    featuredBadge: "Tersedia Saturday Clinic",
+    featuredBadge: "Poliklinik Spesialis",
     operatingHours: "Senin–Sabtu Sesuai Jadwal | Minggu Private Clinic OBGYN",
     bpjsAccepted: true,
-    image: "/media/facilities/resepsionis.webp",
+    image: "/media/facilities/poliklinik-spesialis.webp",
     summary:
       "Layanan rawat jalan untuk ibu, anak, dan keluarga: Poli Kandungan, Poli Anak, Penyakit Dalam, Konseling Laktasi, Poli Umum, laboratorium, radiologi, dan antar obat Hay Melinda.",
     facilities: [
@@ -229,10 +229,10 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     accreditation: "Standar KRIS & LARS",
     bedsCount: 42,
     coeSlugs: ["ibu-dan-anak", "laktasi-nutrisi", "anestesi-perioperatif"],
-    featuredBadge: "ERACS, Rasayana & Newborn Photo",
+    featuredBadge: "ERACS, Dapur Sehat Jawa & Foto Bayi",
     operatingHours: "Perawatan & Rawat Gabung Ibu-Bayi 24 Jam",
     bpjsAccepted: true,
-    image: "/media/rooms/vip-tulip.webp",
+    image: "/media/facilities/paviliun-persalinan-rawat-inap.webp",
     summary:
       "Kamar pemulihan yang bersih dan tenang untuk persalinan normal, operasi sesar ERACS, maupun rawat inap anak—tersedia dari VIP Tulip hingga Kelas 3 standar KRIS BPJS.",
     facilities: [
@@ -240,7 +240,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
       "Kelas 1 Anggrek & Alamanda dengan air hangat",
       "Kelas 2 Flamboyan & Bougenville dengan tirai privasi",
       "Kelas 3 Aster berstandar KRIS BPJS Kesehatan",
-      "Menu gizi Rasayana & foto bayi baru lahir",
+      "Menu Dapur Sehat Jawa & foto bayi baru lahir",
     ],
   },
 ] as const;
@@ -253,7 +253,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     bedsLabel: "1 Bed Pasien Elektrik + Sofa Bed Keluarga",
     pricePerNight: "Konfirmasi Tarif via WA Admission",
     sizeSqm: "1 Bed Privat",
-    photo: "/media/rooms/vip-tulip.webp",
+    photo: "/media/rooms/vip-tulip-ruang.webp",
     tagline: "Kamar privat lega dengan tempat tidur elektrik dan kitchen-set keluarga.",
     highlights: [
       "1 Bed pasien elektrik privat & sofa bed penunggu",
@@ -419,7 +419,7 @@ export const HISTORY_MILESTONES: readonly HistoryMilestone[] = [
     title: "Layanan Digital, SC ERACS & Akreditasi LARS",
     items: [
       "Meraih akreditasi LARS dan merenovasi ruang perawatan agar semakin nyaman.",
-      "Menghadirkan SC ERACS, tes M-NIPT, antar obat Hay Melinda, dan menu gizi Rasayana.",
+      "Menghadirkan SC ERACS, tes M-NIPT, dan antar obat Hay Melinda.",
     ],
   },
 ] as const;
@@ -466,7 +466,12 @@ export const LEADERSHIP_TEAM: readonly LeadershipMember[] = [
   },
 ] as const;
 
-export const HOSPITAL_GALLERY_MEDIA = [
+export const HOSPITAL_GALLERY_MEDIA: readonly {
+  src: string;
+  alt: string;
+  caption: string;
+  objectPosition?: string;
+}[] = [
   {
     src: "/media/facilities/hospital-galeri-1.webp",
     alt: "Area pelayanan dan ruang perawatan RSIA Melinda DHAI Kediri",
@@ -483,9 +488,10 @@ export const HOSPITAL_GALLERY_MEDIA = [
     caption: "Ruang Tunggu Ibu & Anak",
   },
   {
-    src: "/media/rooms/vip-tulip.webp",
-    alt: "Kamar rawat inap VIP Tulip RSIA Melinda DHAI Kediri",
+    src: "/media/rooms/vip-tulip-sudut-lain.webp",
+    alt: "Sudut lain kamar rawat inap VIP Tulip RSIA Melinda DHAI Kediri",
     caption: "Kamar Rawat Inap VIP Tulip",
+    objectPosition: "50% 72%",
   },
   {
     src: "/media/facilities/hospital-galeri-4.webp",

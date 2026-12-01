@@ -27,12 +27,23 @@
   --text-body: #525c73;
   --text-body-strong: #374151;
   --text-label: #64748b;
-  --text-muted: #7c94ad;
+  --text-muted: #526275;
+  --text-accent: #a43b13;
+  --accent-hover: #7d2b10;
+  --text-accent-on-dark: #ffd1b4;
+  --focus-ring: #07565d;
+  --motion-fast: 140ms;
+  --motion-standard: 200ms;
+  --motion-panel: 260ms;
+  --motion-distance: 6px;
+  --motion-press-distance: 1px;
+  --motion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-shift-ease: cubic-bezier(0.42, 0, 0.58, 1);
+  --motion-gsap-ease: "power2.out";
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background-color: #ffffff;
     color: var(--text-body);
     font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -174,7 +185,7 @@
   border: 1px solid var(--card-line);
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(14, 124, 134, 0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .siloam-card:hover {
@@ -183,7 +194,7 @@
 }
 
 .siloam-btn-gold {
-  background-color: var(--secondary);
+  background-color: var(--text-accent);
   color: #ffffff;
   font-weight: 560;
   border-radius: 8px;
@@ -192,7 +203,7 @@
 }
 
 .siloam-btn-gold:hover {
-  background-color: var(--secondary-hover);
+  background-color: var(--accent-hover);
   box-shadow: 0 4px 14px rgba(217, 82, 24, 0.28);
 }
 
@@ -219,82 +230,257 @@
   background-color: var(--swiss-line);
 }
 
-/* ============================================================================
-   SUBTLE UI TRANSITIONS (Header mega-menu & section reveal only)
-   ============================================================================ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px white;
+}
 
-@keyframes melindaFadeUpSubtle {
-  0% {
+main,
+main [id] {
+  scroll-margin-block-start: calc(var(--site-header-height, 13rem) + 12px);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 70;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  background: var(--primary-dark);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.portal-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  color: var(--text-body);
+  background: transparent;
+  opacity: 0;
+  transform: translateY(var(--motion-distance));
+  pointer-events: none;
+  transition: opacity var(--motion-panel) var(--motion-ease),
+    transform var(--motion-panel) var(--motion-ease),
+    display var(--motion-panel) allow-discrete, overlay var(--motion-panel) allow-discrete;
+}
+
+.portal-dialog[open] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.portal-dialog-start {
+  inset-block-start: 5rem;
+  margin-block: 0 auto;
+  max-width: 36rem;
+  max-height: calc(100dvh - 6rem);
+}
+
+.portal-dialog-wide {
+  max-width: 32rem;
+}
+
+.portal-dialog::backdrop {
+  background: rgb(7 42 46 / 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-panel) var(--motion-ease),
+    display var(--motion-panel) allow-discrete, overlay var(--motion-panel) allow-discrete;
+}
+
+.portal-dialog[open]::backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.portal-dialog-start::backdrop {
+  background: rgb(9 41 44 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+@starting-style {
+  .portal-dialog[open] {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(var(--motion-distance));
   }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
 
-@keyframes melindaNavPanelFromRight {
-  0% {
+  .portal-dialog[open]::backdrop {
     opacity: 0;
-    transform: translateX(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
   }
 }
 
-@keyframes melindaNavPanelFromLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
+html:has(.portal-dialog[open]) {
+  overflow: hidden;
 }
 
-@keyframes melindaNavPanelFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
+@keyframes melinda-panel-in {
+  from {
+    opacity: 0.92;
+    transform: translateY(var(--motion-distance));
   }
 }
 
-.melinda-nav-panel-enter-neutral {
-  animation: melindaNavPanelFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.melinda-result-update {
+  animation: melinda-panel-in var(--motion-standard) var(--motion-ease);
 }
 
-.melinda-nav-panel-enter-right {
-  animation: melindaNavPanelFromRight 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes melinda-item-in {
+  from {
+    opacity: 0.9;
+  }
 }
 
-.melinda-nav-panel-enter-left {
-  animation: melindaNavPanelFromLeft 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.motion-item-enter {
+  animation: melinda-item-in var(--motion-standard) var(--motion-ease);
 }
 
-.melinda-partner-reveal {
+.motion-nav-panel {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--motion-distance)));
+  pointer-events: none;
+  transition: opacity var(--motion-panel) var(--motion-ease),
+    transform var(--motion-panel) var(--motion-ease);
+}
+
+.motion-nav-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.motion-tab-track[data-indicator-ready="false"] [data-pill][aria-selected="true"] {
+  background: var(--primary);
+}
+
+.motion-filter-results {
+  min-block-size: clamp(19rem, 43dvh, 24rem);
+}
+
+.motion-magnetic > :is(a, button) {
+  transition-property: translate, color, background-color, border-color, box-shadow;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+
+.motion-magnetic > :is(a, button):active,
+:is(.siloam-btn-gold, .siloam-btn-primary, .patient-hero-link, .patient-copy):active {
+  translate: 0 var(--motion-press-distance);
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+.patient-alert {
+  margin-block-start: 1.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--page-background-1);
+  border: 1px solid var(--card-line);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: 0.625rem;
+}
+
+.patient-inline-action {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  min-height: 24px;
+}
+
+.patient-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--card-line);
+  border-radius: 0.5rem;
+  color: var(--primary);
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.patient-copy:hover {
+  background: var(--page-background-2);
+}
+
+.patient-hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--card-line);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--primary-dark);
+  font-weight: 560;
+  transition: background-color var(--motion-fast) var(--motion-ease);
+}
+
+.patient-hero-link:hover {
+  background: var(--light-blue-1);
+}
+
+.patient-copy-icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+
+.patient-copy-icon[data-visible="false"] {
   opacity: 0;
 }
 
-.melinda-partner-reveal.is-visible {
-  animation: melindaFadeUpSubtle 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.reading-progress {
+  position: fixed;
+  z-index: 41;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--light-blue-10);
+  border-radius: 999px;
+}
+
+.reading-progress > div {
+  height: 100%;
+  transform-origin: left center;
+  border-radius: inherit;
+  background: var(--primary);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.oximeter-light {
+  opacity: 0.7;
+  transition: opacity var(--motion-standard) var(--motion-ease);
+}
+
+.oximeter-control[data-highlighted="true"] .oximeter-light {
+  opacity: 1;
+  stroke-width: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .melinda-partner-reveal,
-  .melinda-partner-reveal.is-visible,
-  .melinda-nav-panel-enter-neutral,
-  .melinda-nav-panel-enter-right,
-  .melinda-nav-panel-enter-left {
-    opacity: 1;
-    transform: none;
-    animation: none;
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+    --motion-panel: 0ms;
+    --motion-distance: 0px;
+    --motion-press-distance: 0px;
+  }
+
+  *, *::before, *::after, *::backdrop {
+    animation-duration: 0s;
+    scroll-behavior: auto;
+    transition-duration: 0s;
   }
 }

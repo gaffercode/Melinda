@@ -37,7 +37,7 @@ export function Stepper({
               }`}
             />
             <div className="flex items-baseline gap-2">
-              <span className="text-[11px] font-[540] tabular-nums tracking-[0.08em] text-[#ee6225]">
+              <span className="text-[11px] font-[540] tabular-nums tracking-[0.08em] text-[var(--text-accent)]">
                 {item.step}
               </span>
               <span className="text-[13px] font-[480] text-[#11393e]">{item.title}</span>

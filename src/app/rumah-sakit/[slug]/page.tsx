@@ -54,19 +54,19 @@ export default async function HospitalDetailPage({
           <div className="space-y-6 lg:col-span-7">
             <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-b border-[#e5f1f2] pb-6 text-[13.5px] sm:grid-cols-2">
               <div>
-                <dt className="melinda-eyebrow text-[#7c94ad]">Alamat</dt>
+                <dt className="melinda-eyebrow text-[var(--text-muted)]">Alamat</dt>
                 <dd className="mt-1 font-[450] text-[#11393e]">{hospital.address}</dd>
               </div>
               <div>
-                <dt className="melinda-eyebrow text-[#7c94ad]">Jam Operasional</dt>
+                <dt className="melinda-eyebrow text-[var(--text-muted)]">Jam Operasional</dt>
                 <dd className="mt-1 font-[450] text-[#11393e]">{hospital.operatingHours}</dd>
               </div>
               <div>
-                <dt className="melinda-eyebrow text-[#7c94ad]">IGD 24 Jam</dt>
-                <dd className="mt-1 font-[520] text-[#d95218]">{hospital.emergencyPhone}</dd>
+                <dt className="melinda-eyebrow text-[var(--text-muted)]">IGD 24 Jam</dt>
+                <dd className="mt-1 font-[520] text-[var(--text-accent)]">{hospital.emergencyPhone}</dd>
               </div>
               <div>
-                <dt className="melinda-eyebrow text-[#7c94ad]">Admission</dt>
+                <dt className="melinda-eyebrow text-[var(--text-muted)]">Admission</dt>
                 <dd className="mt-1 font-[500] text-[#0b646b]">{hospital.generalPhone}</dd>
               </div>
             </dl>

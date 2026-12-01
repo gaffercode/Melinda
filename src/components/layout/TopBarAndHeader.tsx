@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
@@ -13,19 +13,13 @@ import { usePortal } from "./PortalProvider";
 type MegaMenuKey = "layanan" | "coe" | "info";
 type NavItemKey = "dokter" | "layanan" | "igd" | "coe" | "kamar" | "info";
 
-const MENU_ORDER: Record<MegaMenuKey, number> = {
-  layanan: 0,
-  coe: 1,
-  info: 2,
-};
-
 export function MelindaWordmark() {
   return (
     <div id="logo" className="group flex items-center gap-2.5 select-none">
       <img
         src="/media/brand/logo-melinda.webp"
         alt="Logo RSIA Melinda DHAI"
-        className="h-8 w-8 shrink-0 object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+        className="h-8 w-8 shrink-0 object-contain"
       />
       <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#0b646b] transition-colors duration-200 group-hover:text-[#0e7c86] sm:text-[20px]">
         RSIA Melinda DHAI
@@ -36,12 +30,12 @@ export function MelindaWordmark() {
 
 export function TopBarAndHeader() {
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
   const router = useRouter();
   const { locale, setLocale, setLoginOpen, setCareModalOpen } = usePortal();
 
   const [openMenu, setOpenMenu] = useState<MegaMenuKey | null>(null);
   const [renderedMenu, setRenderedMenu] = useState<MegaMenuKey | null>(null);
-  const [slideDir, setSlideDir] = useState<"neutral" | "left" | "right">("neutral");
   const [hoveredNav, setHoveredNav] = useState<NavItemKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -49,6 +43,7 @@ export function TopBarAndHeader() {
   const [showPromoStrip, setShowPromoStrip] = useState(true);
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   const navContainerRef = useRef<HTMLDivElement | null>(null);
   const navItemRefs = useRef<Partial<Record<NavItemKey, HTMLElement | null>>>({});
@@ -77,10 +72,9 @@ export function TopBarAndHeader() {
   });
   const wasBeamVisibleRef = useRef(false);
 
-  const panelInnerRef = useRef<HTMLDivElement | null>(null);
-  const [panelHeight, setPanelHeight] = useState<number>(0);
+  const megaPanelRef = useRef<HTMLDivElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const unmountTimerRef = useRef<number | null>(null);
 
   const isEn = locale === "en";
   const waAdmissionUrl = buildWhatsAppUrl(
@@ -123,6 +117,7 @@ export function TopBarAndHeader() {
 
   const scheduleCloseMenu = useCallback(() => {
     clearCloseTimer();
+    if (megaPanelRef.current?.contains(document.activeElement)) return;
     closeTimerRef.current = window.setTimeout(() => {
       setOpenMenu(null);
       setHoveredNav(null);
@@ -132,20 +127,9 @@ export function TopBarAndHeader() {
   const activateMegaMenu = useCallback(
     (nextKey: MegaMenuKey) => {
       clearCloseTimer();
-      if (unmountTimerRef.current !== null) {
-        window.clearTimeout(unmountTimerRef.current);
-        unmountTimerRef.current = null;
-      }
       setHoveredNav(nextKey);
       setRenderedMenu(nextKey);
-      setOpenMenu((prev) => {
-        if (!prev) {
-          setSlideDir("neutral");
-        } else if (prev !== nextKey) {
-          setSlideDir(MENU_ORDER[nextKey] > MENU_ORDER[prev] ? "right" : "left");
-        }
-        return nextKey;
-      });
+      setOpenMenu(nextKey);
     },
     [clearCloseTimer],
   );
@@ -159,20 +143,23 @@ export function TopBarAndHeader() {
     [clearCloseTimer],
   );
 
-  useEffect(() => {
-    if (openMenu) {
-      setRenderedMenu(openMenu);
-      return;
-    }
-    unmountTimerRef.current = window.setTimeout(() => {
-      setRenderedMenu(null);
-    }, 230);
-    return () => {
-      if (unmountTimerRef.current !== null) {
-        window.clearTimeout(unmountTimerRef.current);
-      }
+  useEffect(() => clearCloseTimer, [clearCloseTimer]);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
     };
-  }, [openMenu]);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--site-header-height");
+    };
+  }, []);
 
   const syncNavIndicators = useCallback(() => {
     const pillTargetKey = hoveredNav ?? openMenu;
@@ -220,20 +207,6 @@ export function TopBarAndHeader() {
   }, [syncNavIndicators]);
 
   useEffect(() => {
-    const el = panelInnerRef.current;
-    if (!renderedMenu || !el) return;
-    setPanelHeight(el.offsetHeight);
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => {
-      if (panelInnerRef.current) {
-        setPanelHeight(panelInnerRef.current.offsetHeight);
-      }
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [renderedMenu]);
-
-  useEffect(() => {
     let rafId = 0;
     const onScroll = () => {
       if (rafId) return;
@@ -253,7 +226,15 @@ export function TopBarAndHeader() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.defaultPrevented) return;
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
+        if (mobileOpen) {
+          setMobileOpen(false);
+          mobileTriggerRef.current?.focus({ preventScroll: true });
+        }
+        if (openMenu && megaPanelRef.current?.contains(document.activeElement)) {
+          navItemRefs.current[openMenu]?.focus({ preventScroll: true });
+        }
         closeMegaMenuNow();
       } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -263,7 +244,15 @@ export function TopBarAndHeader() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeMegaMenuNow]);
+  }, [closeMegaMenuNow, mobileOpen, openMenu]);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    closeMegaMenuNow();
+    setMobileOpen(false);
+    setCommandOpen(false);
+  }, [pathname, closeMegaMenuNow]);
 
   const handleNavSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -275,19 +264,13 @@ export function TopBarAndHeader() {
     setNavSearch("");
   };
 
-  const panelEnterClass =
-    slideDir === "right"
-      ? "melinda-nav-panel-enter-right"
-      : slideDir === "left"
-        ? "melinda-nav-panel-enter-left"
-        : "melinda-nav-panel-enter-neutral";
-
   const navItemBaseClass =
     "relative z-10 inline-flex h-full items-center px-3.5 whitespace-nowrap text-[13.5px] font-[420] tracking-[0.012em] transition-colors duration-200 xl:px-4";
 
   return (
     <>
       <header
+        ref={headerRef}
         id="navbar"
         className="sticky top-0 z-50 w-full"
         onMouseLeave={scheduleCloseMenu}
@@ -299,7 +282,7 @@ export function TopBarAndHeader() {
             aria-label="Top Navigation"
             className="siloam-container flex h-10 items-center justify-between text-[12.5px] tracking-[0.01em]"
           >
-            <div className="hidden items-center gap-7 md:flex">
+            <div className="hidden items-center gap-7 lg:flex">
               <Link
                 href="/"
                 className={`transition-colors duration-200 ${
@@ -321,18 +304,18 @@ export function TopBarAndHeader() {
                 {isEn ? "About & Leadership" : "Profil & Manajemen"}
               </Link>
               <Link
-                href="/informasi-siloam/artikel"
+                href="/berita"
                 className={`transition-colors duration-200 ${
-                  pathname.startsWith("/informasi-siloam")
+                  pathname.startsWith("/berita") || pathname.startsWith("/informasi-siloam")
                     ? "font-[500] text-white"
                     : "font-[380] text-white/80 hover:text-white"
                 }`}
               >
-                {isEn ? "Maternal Healthpedia" : "Edukasi Kesehatan"}
+                {isEn ? "News & Health Education" : "Berita & Edukasi"}
               </Link>
             </div>
 
-            <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end md:gap-5">
+            <div className="flex w-full items-center justify-between gap-2 lg:w-auto lg:justify-end lg:gap-5">
               <a
                 href={waAdmissionUrl}
                 target="_blank"
@@ -379,7 +362,7 @@ export function TopBarAndHeader() {
               <button
                 type="button"
                 onClick={() => setLoginOpen(true)}
-                className="hidden items-center gap-1.5 text-[12px] font-[480] text-[#ffb088] transition hover:text-white sm:inline-flex"
+                className="hidden items-center gap-1.5 text-[12px] font-[480] text-[var(--text-accent-on-dark)] transition hover:text-white sm:inline-flex"
               >
                 <span>{isEn ? "Online Admission" : "Daftar Online"}</span>
               </button>
@@ -405,15 +388,15 @@ export function TopBarAndHeader() {
                 href="/nest"
                 className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-[13px]"
               >
-                <span className="font-serif text-[15px] italic font-medium tracking-[0.01em] text-[#ffb088] sm:text-base">
+                <span className="font-serif text-[15px] italic font-medium tracking-[0.01em] text-[var(--text-accent-on-dark)] sm:text-base">
                   Persalinan Nyaman SC ERACS
                 </span>
                 <span className="font-[390] tracking-[0.008em] text-white/95">
-                  &amp; Saturday Clinic OBGYN di Jl. Balowerti II No. 59 Kota Kediri
+                  di Jl. Balowerti II No. 59 Kota Kediri
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-[500] text-[#0b646b]">
                   <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
-                  <span className="rounded-full bg-[#ee6225] px-1.5 py-0.2 text-[9.5px] font-[600] tracking-wider text-white">
+                  <span className="rounded-full bg-[var(--text-accent)] px-1.5 py-0.2 text-[9.5px] font-[600] tracking-wider text-white">
                     LARS
                   </span>
                 </span>
@@ -461,8 +444,8 @@ export function TopBarAndHeader() {
                   transform: `translate3d(${pillState.left}px, -50%, 0)`,
                   opacity: pillState.visible ? 1 : 0,
                   transition: pillState.animateGlide
-                    ? "transform 250ms cubic-bezier(0.22, 1, 0.36, 1), width 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease"
-                    : "opacity 160ms ease",
+                    ? "transform var(--motion-standard) var(--motion-shift-ease), width var(--motion-standard) var(--motion-shift-ease), opacity var(--motion-fast) var(--motion-ease)"
+                    : "opacity var(--motion-fast) var(--motion-ease)",
                 }}
                 className="pointer-events-none absolute top-1/2 left-0 h-8.5 rounded-full bg-[#f1f8f8]"
               />
@@ -474,8 +457,8 @@ export function TopBarAndHeader() {
                   transform: `translate3d(${beamState.left}px, 0, 0)`,
                   opacity: beamState.visible ? 1 : 0,
                   transition: beamState.animateGlide
-                    ? "transform 250ms cubic-bezier(0.22, 1, 0.36, 1), width 250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease"
-                    : "opacity 160ms ease",
+                    ? "transform var(--motion-standard) var(--motion-shift-ease), width var(--motion-standard) var(--motion-shift-ease), opacity var(--motion-fast) var(--motion-ease)"
+                    : "opacity var(--motion-fast) var(--motion-ease)",
                 }}
                 className="pointer-events-none absolute bottom-0 left-0 h-[1.75px] rounded-full bg-gradient-to-r from-[#0e7c86] via-[#ee6225] to-[#ff9b6a]"
               />
@@ -514,8 +497,8 @@ export function TopBarAndHeader() {
                 <span>{isEn ? "Health Services" : "Layanan Kesehatan"}</span>
                 <ChevronDown
                   strokeWidth={1.6}
-                  className={`h-3.5 w-3.5 shrink-0 text-[#ee6225]/85 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    openMenu === "layanan" ? "rotate-180 text-[#ee6225]" : ""
+                  className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
+                    openMenu === "layanan" ? "rotate-180 text-[var(--text-accent)]" : ""
                   }`}
                 />
               </button>
@@ -551,8 +534,8 @@ export function TopBarAndHeader() {
                 <span>{isEn ? "Centers of Excellence" : "Pusat Unggulan"}</span>
                 <ChevronDown
                   strokeWidth={1.6}
-                  className={`h-3.5 w-3.5 shrink-0 text-[#ee6225]/85 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    openMenu === "coe" ? "rotate-180 text-[#ee6225]" : ""
+                  className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
+                    openMenu === "coe" ? "rotate-180 text-[var(--text-accent)]" : ""
                   }`}
                 />
               </button>
@@ -591,8 +574,8 @@ export function TopBarAndHeader() {
                 <span>{isEn ? "Information" : "Informasi"}</span>
                 <ChevronDown
                   strokeWidth={1.6}
-                  className={`h-3.5 w-3.5 shrink-0 text-[#ee6225]/85 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    openMenu === "info" ? "rotate-180 text-[#ee6225]" : ""
+                  className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
+                    openMenu === "info" ? "rotate-180 text-[var(--text-accent)]" : ""
                   }`}
                 />
               </button>
@@ -602,7 +585,7 @@ export function TopBarAndHeader() {
             <div className="flex items-center gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[width,background-color,border-color,box-shadow] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:w-56 focus-within:border-[#0e7c86] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(14,124,134,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52 xl:focus-within:w-60"
+                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#0e7c86] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(14,124,134,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
               >
                 <input
                   id="inputSearchNavbar"
@@ -617,7 +600,7 @@ export function TopBarAndHeader() {
                   type="button"
                   onClick={() => setCommandOpen(true)}
                   aria-label="Buka pencarian cepat (Ctrl+K)"
-                  className="ml-1 shrink-0 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[#7c94ad] transition hover:border-[#0e7c86] hover:text-[#0b646b]"
+                  className="ml-1 shrink-0 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[var(--text-muted)] transition hover:border-[#0e7c86] hover:text-[#0b646b]"
                 >
                   ⌘K
                 </button>
@@ -625,7 +608,10 @@ export function TopBarAndHeader() {
 
               <button
                 type="button"
+                ref={mobileTriggerRef}
                 aria-label={mobileOpen ? "Tutup Menu" : "Buka Menu"}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d6e8e9] text-[#0b646b] transition hover:bg-[#eef7f7] lg:hidden"
               >
@@ -635,23 +621,21 @@ export function TopBarAndHeader() {
           </nav>
 
           {/* EasyUI ScrollProgressNav — 120fps Reading Hairline */}
-          <ScrollProgressNav className="absolute right-0 bottom-0 left-0" />
+          {!pathname.startsWith("/informasi-siloam/artikel/") ? (
+            <ScrollProgressNav className="absolute right-0 bottom-0 left-0" />
+          ) : null}
 
           {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY */}
           <div
+            ref={megaPanelRef}
+            data-open={Boolean(openMenu)}
             aria-hidden={!openMenu}
-            style={{
-              height: panelHeight > 0 ? `${panelHeight}px` : undefined,
-            }}
-            className={`absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-[height,opacity,transform] duration-220 ease-[cubic-bezier(0.22,1,0.36,1)] lg:block ${
-              openMenu
-                ? "pointer-events-auto translate-y-0 opacity-100"
-                : "pointer-events-none -translate-y-1.5 opacity-0"
-            }`}
+            inert={!openMenu}
+            className="motion-nav-panel absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:block"
           >
-            <div ref={panelInnerRef}>
+            <div>
               {renderedMenu === "layanan" ? (
-                <div key="panel-layanan" className={panelEnterClass}>
+                <div key="panel-layanan">
                   <div className="siloam-container grid grid-cols-12 gap-8 py-7">
                     <div className="col-span-3 border-r border-[#edf3f4] pr-6">
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -686,7 +670,7 @@ export function TopBarAndHeader() {
                               <span>{item.label}</span>
                               <ArrowRight
                                 strokeWidth={1.6}
-                                className="h-3.5 w-3.5 -translate-x-1 text-[#ee6225] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                                className="h-3.5 w-3.5 text-[var(--text-accent)] opacity-0 transition-opacity group-hover:opacity-100"
                               />
                             </Link>
                           </li>
@@ -718,12 +702,8 @@ export function TopBarAndHeader() {
                             href: "/mcu/paket/baby-newborn-photography",
                           },
                           {
-                            label: "Nutrisi Ibu Rasayana",
-                            href: "/mcu/paket/program-nutrisi-rasayana",
-                          },
-                          {
-                            label: "Saturday Clinic OBGYN",
-                            href: "/mcu/paket/saturday-clinic-poli-obgyn-sabtu",
+                            label: "Dapur Sehat Jawa",
+                            href: "/mcu/paket/dapur-sehat-jawa",
                           },
                           {
                             label: "Imunisasi Anak & Ibu Hamil",
@@ -752,7 +732,7 @@ export function TopBarAndHeader() {
 
                     <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#0b646b] via-[#0c6c74] to-[#0e7c86] p-6 text-white">
                       <div>
-                        <span className="melinda-eyebrow text-[#ffb088]">
+                        <span className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                           Terakreditasi LARS
                         </span>
                         <h4 className="melinda-h3 mt-2 text-white">
@@ -765,7 +745,7 @@ export function TopBarAndHeader() {
                       <Link
                         href="/mcu"
                         onClick={closeMegaMenuNow}
-                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-[500] text-[#0b646b] transition hover:bg-[#fff3ec] hover:text-[#d95218]"
+                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-[500] text-[#0b646b] transition hover:bg-[#fff3ec] hover:text-[var(--text-accent)]"
                       >
                         <span>Lihat Semua Layanan</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
@@ -777,12 +757,12 @@ export function TopBarAndHeader() {
 
               {/* PUSAT UNGGULAN MEGA-MENU — SWISS STYLE GRID LINES & ZERO GENERIC ICONS */}
               {renderedMenu === "coe" ? (
-                <div key="panel-coe" className={panelEnterClass}>
+                <div key="panel-coe">
                   <div className="siloam-container py-7">
                     <div className="grid grid-cols-12 border-t border-l border-[#dbe9eb]">
                       <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#dbe9eb] bg-[#0b646b] p-6 text-white">
                         <div>
-                          <p className="melinda-eyebrow text-[#ffb088]">
+                          <p className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                             01 — 08 · Pusat Unggulan
                           </p>
                           <h4 className="melinda-h3 mt-2 text-white">
@@ -817,7 +797,7 @@ export function TopBarAndHeader() {
                               className="absolute inset-x-0 top-0 h-[2px] bg-[#ee6225] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                             />
                             <div>
-                              <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#0e7c86] transition-colors group-hover:text-[#ee6225]">
+                              <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#0e7c86] transition-colors group-hover:text-[var(--text-accent)]">
                                 {String(idx + 1).padStart(2, "0")}
                               </span>
                               <p className="mt-1.5 text-[13.5px] font-[480] leading-[1.32] text-[#11393e] transition-colors group-hover:text-[#0b646b]">
@@ -836,7 +816,7 @@ export function TopBarAndHeader() {
               ) : null}
 
               {renderedMenu === "info" ? (
-                <div key="panel-info" className={panelEnterClass}>
+                <div key="panel-info">
                   <div className="siloam-container grid grid-cols-4 gap-7 py-7">
                     <div>
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -870,19 +850,10 @@ export function TopBarAndHeader() {
                           <Link
                             href="/berita"
                             onClick={closeMegaMenuNow}
-                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[#d95218] transition hover:bg-[#fff5ef]"
+                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[var(--text-accent)] transition hover:bg-[#fff5ef]"
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-[#ee6225]" />
-                            <span>Berita Melinda Terbaru</span>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link
-                            href="/informasi-siloam/artikel"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#0b646b]"
-                          >
-                            Blog Edukasi Ibu &amp; Anak
+                            <span>Berita Melinda &amp; Jurnal Kesehatan</span>
                           </Link>
                         </li>
                         <li>
@@ -967,11 +938,10 @@ export function TopBarAndHeader() {
 
         {/* MOBILE DRAWER */}
         <div
-          className={`absolute top-full right-0 left-0 z-50 border-b border-[#d6e8e9] bg-white px-4 py-4 shadow-lg transition-[opacity,transform] duration-200 lg:hidden ${
-            mobileOpen
-              ? "pointer-events-auto translate-y-0 opacity-100"
-              : "pointer-events-none -translate-y-2 opacity-0"
-          }`}
+          id="mobile-navigation"
+          inert={!mobileOpen}
+          data-open={mobileOpen}
+          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#d6e8e9] bg-white px-4 py-4 shadow-lg lg:hidden"
         >
           <form
             onSubmit={handleNavSearch}
@@ -985,7 +955,7 @@ export function TopBarAndHeader() {
               aria-label="Cari dokter atau layanan RSIA Melinda"
               className="w-full bg-transparent text-sm focus:outline-none"
             />
-            <button type="submit" aria-label="Cari" className="text-[#ee6225]">
+            <button type="submit" aria-label="Cari" className="text-[var(--text-accent)]">
               <MorphingIcon active={false} from="search" to="search" className="h-4 w-4" />
             </button>
           </form>
@@ -997,7 +967,7 @@ export function TopBarAndHeader() {
               { label: "Pusat Layanan Unggulan", href: "/pusat-unggulan" },
               { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
               { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
-              { label: "Artikel Kesehatan Ibu & Anak", href: "/informasi-siloam/artikel" },
+              { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
               { label: "Sambutan Direktur & Kisah Keluarga", href: "/cerita-pasien" },
               { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
               { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
@@ -1043,7 +1013,7 @@ export function TopBarAndHeader() {
       <div
         aria-hidden="true"
         onClick={closeMegaMenuNow}
-        className={`fixed inset-0 z-40 hidden bg-slate-950/10 transition-opacity duration-200 lg:block ${
+        className={`fixed inset-0 z-40 hidden bg-slate-950/10 transition-opacity duration-(--motion-panel) lg:block ${
           openMenu ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
