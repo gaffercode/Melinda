@@ -1,4 +1,5 @@
 import { ArchiveTimeline, type ArchiveEntry } from "@/components/about/ArchiveTimeline";
+import { OrgChartMotion } from "@/components/about/OrgChartMotion";
 import { AnimatedNumber } from "@/components/easyui";
 import {
   HISTORY_MILESTONES,
@@ -163,6 +164,13 @@ export default function TentangKamiPage() {
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <p className="melinda-eyebrow">Manajemen &amp; Komite Medik</p>
           <h2 className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+
+          <div className="mt-7">
+            <OrgChartMotion
+              src="/media/about/struktur-organisasi.mp4"
+              label="Animasi struktur organisasi: Direktur Utama, dua Wakil Direktur, dan empat Kepala Bagian. Nama dan jabatan tercantum di daftar di bawah."
+            />
+          </div>
 
           <div className="mt-7">
             <ArchiveTimeline id="arsip-manajemen" title="Perjalanan Waktu Manajemen" entries={MANAGEMENT_MILESTONES} />
