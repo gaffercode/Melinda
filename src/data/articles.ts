@@ -1320,7 +1320,7 @@ export const PATIENT_STORIES: readonly PatientStory[] = [
   {
     slug: "sambutan-direktur-utama-rsia-melinda-dhai",
     patientName: "dr. Ferdi Iskandar, S.H., M.Kn., C.L.M., CMCD",
-    ageLabel: "Direktur Utama RSIA Melinda DHAI Kediri (2016–sekarang)",
+    ageLabel: "Direktur Utama RSIA Melinda DHAI Kediri (2020–sekarang)",
     city: "Kota Kediri",
     coeSlug: "ibu-dan-anak",
     coeLabel: "Sambutan Direktur Utama",

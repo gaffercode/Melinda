@@ -1,4 +1,5 @@
-/* /tentang-kami — Swiss editorial layout. Colours come from the tokens in globals.css only. */
+/* /tentang-kami — layout and colour only. Type comes from the site's .melinda-* classes in globals.css
+   (Gaffer, 2026-12-01: titles and body text follow the same rules on every page). */
 
 /* ---------- Hero ---------- */
 
@@ -6,7 +7,7 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: max(34rem, calc(100svh - var(--site-header-height, 179px)));
+  min-height: 24rem;
   overflow: hidden;
   border-bottom: 1px solid var(--swiss-line);
   background-color: #ffffff;
@@ -14,7 +15,7 @@
 
 @media (min-width: 1024px) {
   .hero {
-    min-height: max(38rem, calc(100svh - var(--site-header-height, 150px)));
+    min-height: 28rem;
   }
 }
 
@@ -37,46 +38,24 @@
   opacity: 1;
 }
 
+/* Same rhythm as EditorialPageHeader: pt-6 pb-8, sm:pt-9 sm:pb-10. */
 .heroInner {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-top: 1.5rem;
-  /* Leaves room for the site's floating "Chat Admission" button, which sits bottom-right. */
-  padding-bottom: 4.5rem;
+  padding-block: 1.5rem 2rem;
 }
 
-.heroTitle {
-  margin-top: clamp(1.5rem, 5svh, 4.5rem);
-  max-width: 15ch;
-  font-size: clamp(2.625rem, min(7.4vw, 10.5svh), 6.5rem);
-  font-weight: 340;
-  line-height: 1;
-  letter-spacing: -0.048em;
-  color: var(--text-title);
+@media (min-width: 640px) {
+  .heroInner {
+    padding-block: 2.25rem 2.5rem;
+  }
 }
 
-.line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-}
-
-.line > span {
-  display: block;
-  animation: lineIn 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) both;
-  animation-delay: calc(var(--line, 0) * 90ms + 120ms);
-}
-
-.heroLead {
-  margin-top: clamp(1rem, 3svh, 1.75rem);
-  max-width: 34rem;
-  font-size: 1rem;
-  line-height: 1.65;
-  margin-bottom: clamp(1.5rem, 4svh, 3rem);
-  color: var(--text-body-strong);
-  animation: fadeIn 0.8s ease 0.5s both;
+/* No entrance animation: the h1 is the page's largest paint and must never wait on a timeline. */
+.heroText {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
 }
 
 .heroFoot {
@@ -86,17 +65,13 @@
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--swiss-line);
-  animation: fadeIn 0.8s ease 0.65s both;
 }
 
 @media (min-width: 768px) {
-  .heroInner {
-    padding-bottom: 1.25rem;
-  }
-
   .heroFoot {
     grid-template-columns: auto repeat(3, minmax(0, 1fr));
     align-items: end;
+    /* Keeps the facts clear of the site's floating "Chat Admission" button, which sits bottom-right. */
     padding-right: 11rem;
   }
 }
@@ -111,26 +86,10 @@
   }
 }
 
-.fact dt {
-  font-size: 0.75rem;
-  color: var(--text-body-strong);
-}
-
-.fact dd {
-  margin-top: 0.125rem;
-  font-size: 0.875rem;
-  font-weight: 480;
-  line-height: 1.45;
-  color: var(--text-title);
-}
-
 .scrollCue {
   display: none;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--primary-ink);
 }
 
 @media (min-width: 768px) {
@@ -157,16 +116,6 @@
   animation: cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-@keyframes lineIn {
-  from { transform: translateY(105%); }
-  to { transform: none; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
 @keyframes cue {
   from { transform: translateY(-100%); }
   to { transform: translateY(300%); }
@@ -174,85 +123,39 @@
 
 /* ---------- Chapters ---------- */
 
+/* 32 px / 40 px either side of the hairline: 64 px / 80 px between sections, the site's space-y-16 rhythm. */
 .chapter {
-  padding-block: clamp(4rem, 9vw, 7.5rem);
+  padding-block: 2rem;
   border-top: 1px solid var(--swiss-line);
 }
 
-.chapter:first-child,
-.hero + .chapter {
+@media (min-width: 640px) {
+  .chapter {
+    padding-block: 2.5rem;
+  }
+}
+
+.chapter:first-child {
   border-top: 0;
 }
 
-.grid {
+.split {
   display: grid;
-  gap: 1.5rem;
+  gap: 2.5rem;
 }
 
 @media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 2rem;
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 4rem;
   }
-
-  .label {
-    grid-column: 1 / span 3;
-  }
-
-  .body {
-    grid-column: 4 / span 9;
-  }
-
-  .sticky {
-    position: sticky;
-    top: calc(var(--site-header-height, 150px) + 2rem);
-    align-self: start;
-  }
-}
-
-.label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--primary-ink);
-}
-
-.title {
-  font-size: clamp(1.875rem, 3.6vw, 3rem);
-  font-weight: 360;
-  line-height: 1.1;
-  letter-spacing: -0.038em;
-  color: var(--text-title);
-}
-
-/* ---------- Philosophy ---------- */
-
-.statement {
-  max-width: 26ch;
-  font-size: clamp(1.75rem, 4vw, 3.5rem);
-  font-weight: 340;
-  line-height: 1.14;
-  letter-spacing: -0.038em;
-  color: var(--text-title);
-}
-
-.attribution {
-  margin-top: 2rem;
-  font-size: 0.875rem;
-  color: var(--text-label);
-}
-
-.attribution strong {
-  display: block;
-  font-weight: 500;
-  color: var(--text-title);
 }
 
 /* ---------- Welcome + history pair ---------- */
 
 .pair {
   display: grid;
-  gap: 4rem;
+  gap: 2rem;
 }
 
 @media (min-width: 1024px) {
@@ -271,19 +174,21 @@
   }
 }
 
-@media (max-width: 1023px) {
-  .pairCol + .pairCol {
-    padding-top: 4rem;
-    border-top: 1px solid var(--swiss-line);
+/* Sejarah runs far longer than the letter; the letter stays in view beside it where the screen is tall enough
+   to show it whole (704 px of content + the 150 px header). */
+@media (min-width: 1024px) and (min-height: 56rem) {
+  .pairCol:first-child {
+    position: sticky;
+    top: calc(var(--site-header-height, 150px) + 1.5rem);
+    align-self: start;
   }
 }
 
-.pairTitle {
-  font-size: clamp(1.625rem, 2.6vw, 2.375rem);
-  font-weight: 360;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  color: var(--text-title);
+@media (max-width: 1023px) {
+  .pairCol + .pairCol {
+    padding-top: 2rem;
+    border-top: 1px solid var(--swiss-line);
+  }
 }
 
 .signatory {
@@ -291,7 +196,6 @@
   grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: end;
   gap: 1.25rem;
-  margin-top: 2rem;
 }
 
 .portraitFrame {
@@ -300,36 +204,17 @@
   background-color: var(--light-blue-1);
 }
 
-.letterBody {
-  max-width: 62ch;
-  margin-top: 1.5rem;
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--text-body);
-}
-
-.letterBody > p + p {
-  margin-top: 1rem;
-}
-
-.letterBody > p:first-child {
-  font-size: 1.25rem;
-  line-height: 1.5;
-  letter-spacing: -0.015em;
-  color: var(--text-title);
-}
-
 /* ---------- History timeline ---------- */
 
 .timeline {
   position: relative;
-  margin-top: 2.5rem;
 }
 
+/* The track and the dots line up with the centre of the period line (.melinda-eyebrow, 11 px × 1.4). */
 .track {
   position: absolute;
-  top: 0.75rem;
-  bottom: 0.75rem;
+  top: 0.48rem;
+  bottom: 0;
   left: 0;
   width: 1px;
   background-color: var(--swiss-line);
@@ -344,9 +229,7 @@
 
 .milestone {
   position: relative;
-  display: grid;
-  gap: 0.75rem 2.5rem;
-  padding: 0 0 3rem 2rem;
+  padding: 0 0 2rem 1.75rem;
 }
 
 .milestone:last-child {
@@ -356,7 +239,7 @@
 .milestone::before {
   content: "";
   position: absolute;
-  top: 0.55rem;
+  top: 0.2rem;
   left: -4px;
   width: 9px;
   height: 9px;
@@ -371,64 +254,149 @@
   background-color: var(--primary-ink);
 }
 
-.period {
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
-  font-weight: 320;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-title);
+/* ---------- Story from 2011: sideways when pinned, a vertical timeline otherwise ---------- */
+
+/* Same rhythm as .chapter: a hairline with 32 px / 40 px either side. */
+.journey {
+  overflow-x: clip;
+  padding-block: 2rem;
+  border-top: 1px solid var(--swiss-line);
 }
 
-.milestoneTitle {
-  font-size: 1.125rem;
-  font-weight: 480;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--text-title);
+@media (min-width: 640px) {
+  .journey {
+    padding-block: 2.5rem;
+  }
 }
 
-.milestoneList {
+.journeyTrack {
+  position: relative;
+}
+
+.journeyLine {
+  position: absolute;
+  top: 0.48rem;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background-color: var(--swiss-line);
+}
+
+.journeyProgress {
+  position: absolute;
+  inset: 0;
+  background-color: var(--primary-ink);
+  transform-origin: left top;
+}
+
+/* data-mode="horizontal" is set by AboutChoreography only from 1024 px with motion allowed, and removed on revert. */
+.journey[data-mode="horizontal"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100svh - var(--site-header-height, 150px));
+  background-color: #ffffff;
+}
+
+.journey[data-mode="horizontal"] .journeyTrack {
+  width: max-content;
+}
+
+.journey[data-mode="horizontal"] .journeyLine {
+  top: 0.25rem;
+  right: 0;
+  bottom: auto;
+  width: auto;
+  height: 1px;
+}
+
+.journey[data-mode="horizontal"] .panels {
+  display: flex;
+  gap: 4rem;
+}
+
+.journey[data-mode="horizontal"] .milestone {
+  width: 28rem;
+  max-height: calc(100svh - var(--site-header-height, 150px) - 12rem);
+  padding: 1.5rem 0.5rem 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.journey[data-mode="horizontal"] .milestone::before {
+  top: 0;
+  left: 0;
+}
+
+.journey[data-mode="horizontal"] .mottoPanel {
+  width: 34rem;
+}
+
+.leaders {
   display: grid;
-  gap: 0.375rem;
-  margin-top: 0.625rem;
-  max-width: 58ch;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--text-body);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-block: 1px solid var(--swiss-line);
+}
+
+/* "Baca selengkapnya" keeps each chapter to one paragraph until the reader opens it. */
+.more > summary {
+  display: inline-block;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more[open] .moreOpen,
+.more:not([open]) .moreClose {
+  display: none;
 }
 
 /* ---------- Vision & mission ---------- */
 
-.vision {
-  max-width: 30ch;
-  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
-  font-weight: 360;
-  line-height: 1.22;
-  letter-spacing: -0.03em;
-  color: var(--text-title);
-}
-
 .missions {
-  margin-top: 3rem;
   border-bottom: 1px solid var(--swiss-line);
 }
 
 .missions li {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  padding-block: 1.25rem;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 0.875rem;
   border-top: 1px solid var(--swiss-line);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--text-body-strong);
 }
 
-.missionIndex {
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.95;
-  color: var(--text-accent);
+/* ---------- Service philosophy & promise ---------- */
+
+.values {
+  display: grid;
+  border-bottom: 1px solid var(--swiss-line);
+}
+
+@media (min-width: 768px) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+.values li {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--swiss-line);
+}
+
+.promises {
+  border-bottom: 1px solid var(--swiss-line);
+}
+
+.promises li {
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--swiss-line);
 }
 
 /* ---------- Metrics ---------- */
@@ -451,12 +419,18 @@
 }
 
 .metric {
-  padding: clamp(1.75rem, 4vw, 3rem) 1rem clamp(1.75rem, 4vw, 3rem) 0;
+  padding: 1.5rem 1rem 1.5rem 0;
+}
+
+@media (min-width: 640px) {
+  .metric {
+    padding-block: 2rem;
+  }
 }
 
 .metric + .metric {
   border-left: 1px solid var(--swiss-line);
-  padding-left: clamp(1rem, 2.5vw, 2rem);
+  padding-left: 1.25rem;
 }
 
 @media (max-width: 1023px) {
@@ -470,48 +444,16 @@
   }
 }
 
-.metricValue {
-  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-  color: var(--primary-ink);
-}
-
 .metricValue [data-count-value] {
   display: inline-block;
 }
 
-.metricLabel {
-  margin-top: 0.875rem;
-  max-width: 22ch;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--text-body);
-}
-
-/* ---------- Leadership ---------- */
-
-.memberName {
-  font-size: 1rem;
-  font-weight: 480;
-  line-height: 1.4;
-  letter-spacing: -0.012em;
-  color: var(--text-title);
-}
-
-.subTitle {
-  font-size: 1.25rem;
-  font-weight: 450;
-  letter-spacing: -0.02em;
-  color: var(--text-title);
-}
+/* ---------- Management ---------- */
 
 .records li {
   display: grid;
   gap: 0.25rem 2rem;
-  padding-block: 1.25rem;
+  padding-block: 1rem;
   border-top: 1px solid var(--swiss-line);
 }
 
@@ -521,63 +463,33 @@
   }
 }
 
-.recordPeriod {
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-label);
-}
-
-.recordLink {
-  display: inline-block;
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--primary-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* ---------- Closing ---------- */
 
 .closing {
-  padding-block: clamp(4rem, 9vw, 7rem);
+  padding-block: 3rem;
   background-color: var(--primary-dark);
   color: #ffffff;
 }
 
-.closingTitle {
-  max-width: 18ch;
-  font-size: clamp(2rem, 4.4vw, 3.75rem);
-  font-weight: 340;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-}
-
-.closingText {
-  margin-top: 1.25rem;
-  max-width: 44ch;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: rgb(255 255 255 / 0.86);
+@media (min-width: 640px) {
+  .closing {
+    padding-block: 3.5rem;
+  }
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 2.5rem;
 }
 
 .action {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
+  min-height: 2.75rem;
   padding-inline: 1.25rem;
   border: 1px solid rgb(255 255 255 / 0.5);
   border-radius: 2px;
-  font-size: 0.9375rem;
-  font-weight: 500;
   color: #ffffff;
   transition: background-color var(--motion-standard) var(--motion-ease), border-color var(--motion-standard) var(--motion-ease);
 }
@@ -603,9 +515,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .line > span,
-  .heroLead,
-  .heroFoot,
   .cueTrack::after {
     animation: none;
   }

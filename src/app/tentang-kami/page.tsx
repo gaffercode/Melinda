@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { AboutChoreography } from "@/components/about/AboutChoreography";
 import { AboutHeroCanvas } from "@/components/about/AboutHeroCanvas";
 import styles from "@/components/about/AboutPage.module.css";
@@ -8,9 +7,11 @@ import { Breadcrumb } from "@/components/easyui";
 import {
   buildWhatsAppUrl,
   GOVERNANCE_CHART,
-  HISTORY_MILESTONES,
   HOSPITAL_INFO,
-  LEADERSHIP_TEAM,
+  MELINDA_STORY,
+  SERVICE_PHILOSOPHY,
+  SERVICE_PROMISE,
+  type StoryBlock,
 } from "@/data/hospitals";
 import { getMelindaNewsBySlug } from "@/data/news";
 
@@ -23,14 +24,20 @@ const governanceNews = getMelindaNewsBySlug("rsia-melinda-dan-sentra-ai-membangu
 const directorStart = HOSPITAL_INFO.director.tenure.split("–")[0];
 
 const GOVERNANCE_RECORDS = [
+  // Gaffer, 2026-12-01: a yayasan from 2001, a PT from 1 June 2007.
   {
     period: HOSPITAL_INFO.foundedDateDisplay,
-    title: "Pendirian Badan Hukum",
-    text: `RSIA Melinda Kediri berdiri di bawah ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}).`,
+    title: "Berdiri di Bawah Yayasan",
+    text: "RSIA Melinda Kediri mulai melayani di bawah naungan yayasan.",
+  },
+  {
+    period: "1 Juni 2007",
+    title: "Menjadi Perseroan Terbatas",
+    text: `Pengelolaan rumah sakit beralih ke ${HOSPITAL_INFO.legalEntity}.`,
   },
   {
     period: directorStart,
-    title: "Awal Masa Jabatan Direktur Utama",
+    title: "Masa Jabatan Direktur Utama Saat Ini",
     text: `${HOSPITAL_INFO.director.name} menjabat sebagai Direktur Utama sejak ${directorStart}.`,
   },
   ...(governanceNews
@@ -43,10 +50,13 @@ const GOVERNANCE_RECORDS = [
     : []),
 ];
 
-const HERO_LINES = ["Melayani ibu,", "bayi baru lahir,", "dan keluarga", "sejak 2001."];
+const PHILOSOPHY_WORDS = SERVICE_PHILOSOPHY.statement.split(" ").map((word, position) => ({ word, id: `${position}:${word}` }));
 
-const PHILOSOPHY = LEADERSHIP_TEAM.find((member) => member.name === HOSPITAL_INFO.director.name);
-const PHILOSOPHY_WORDS = (PHILOSOPHY?.quote ?? "").split(" ").map((word, position) => ({ word, id: `${position}:${word}` }));
+// "The Story of Melinda" runs down beside the letter until 2005–2010; from 2011–2015 to the motto it scrolls
+// sideways on wide screens (Gaffer, 2026-12-01), then the page goes down again.
+const STORY_SPLIT = 2;
+const STORY_VERTICAL = [MELINDA_STORY.prolog, ...MELINDA_STORY.chapters.slice(0, STORY_SPLIT)];
+const STORY_SIDEWAYS = [...MELINDA_STORY.chapters.slice(STORY_SPLIT), MELINDA_STORY.epilog];
 
 const METRICS = [
   { value: 25, suffix: "+", label: `Tahun melayani sejak ${HOSPITAL_INFO.foundedDateDisplay}` },
@@ -55,6 +65,37 @@ const METRICS = [
   { value: 11, suffix: "", label: "Dokter spesialis & dokter umum aktif" },
 ];
 
+function StoryText({ block }: { block: StoryBlock }) {
+  if (block.kind === "h") {
+    return <h4 className="melinda-body pt-2 font-semibold text-[var(--text-title)]">{block.text}</h4>;
+  }
+  if (block.kind === "strong") {
+    return <p className="melinda-body font-medium text-[var(--text-title)]">{block.text}</p>;
+  }
+  return <p className="melinda-body">{block.text}</p>;
+}
+
+/** A chapter's first block, with the rest behind "Baca selengkapnya". */
+function ChapterBody({ blocks }: { blocks: readonly StoryBlock[] }) {
+  const [opening, ...rest] = blocks;
+  return (
+    <>
+      {opening ? <div className="mt-2"><StoryText block={opening} /></div> : null}
+      {rest.length > 0 ? (
+        <details className={`mt-2 ${styles.more}`}>
+          <summary className="melinda-body cursor-pointer font-medium text-[var(--primary-ink)]">
+            <span className={styles.moreOpen}>Baca selengkapnya</span>
+            <span className={styles.moreClose}>Tutup</span>
+          </summary>
+          <div className="mt-3 max-w-[62ch] space-y-3">
+            {rest.map((block) => <StoryText key={block.text} block={block} />)}
+          </div>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
 export default function TentangKamiPage() {
   return (
     <div className="bg-white">
@@ -62,35 +103,33 @@ export default function TentangKamiPage() {
         <AboutHeroCanvas />
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
-          <h1 id="tentang-judul" className={styles.heroTitle}>
-            <span className="sr-only">Tentang {HOSPITAL_INFO.brandName}: </span>
-            {HERO_LINES.map((line, index) => (
-              <span key={line} className={styles.line} style={{ "--line": index } as CSSProperties}>
-                <span>{line} </span>
-              </span>
-            ))}
-          </h1>
-          <p className={styles.heroLead}>
-            {HOSPITAL_INFO.brandName} adalah rumah sakit khusus ibu dan anak di {HOSPITAL_INFO.city},
-            dikelola {HOSPITAL_INFO.legalEntity}.
-          </p>
+          <div className={`mt-5 ${styles.heroText}`}>
+            <p className="melinda-eyebrow">Tentang {HOSPITAL_INFO.brandName}</p>
+            <h1 id="tentang-judul" className="melinda-h1 mt-2">
+              Melayani ibu, anak, dan keluarga sejak 2001.
+            </h1>
+            <p className="melinda-lead mt-3">
+              {HOSPITAL_INFO.brandName} adalah rumah sakit khusus ibu dan anak di {HOSPITAL_INFO.city},
+              dikelola {HOSPITAL_INFO.legalEntity}.
+            </p>
+          </div>
           <div className={styles.heroFoot}>
-            <a href="#filosofi" className={styles.scrollCue}>
+            <a href="#sambutan" className={`melinda-caption font-medium text-[var(--primary-ink)] ${styles.scrollCue}`}>
               <span aria-hidden="true" className={styles.cueTrack} />
               Gulir ke cerita kami
             </a>
             <dl className="contents">
               <div className={styles.fact}>
-                <dt>Berdiri</dt>
-                <dd>{HOSPITAL_INFO.foundedDateDisplay}</dd>
+                <dt className="melinda-caption">Berdiri</dt>
+                <dd className="melinda-body mt-0.5 font-medium text-[var(--text-title)]">{HOSPITAL_INFO.foundedDateDisplay}</dd>
               </div>
               <div className={styles.fact}>
-                <dt>Akreditasi</dt>
-                <dd>{HOSPITAL_INFO.accreditation}</dd>
+                <dt className="melinda-caption">Akreditasi</dt>
+                <dd className="melinda-body mt-0.5 font-medium text-[var(--text-title)]">{HOSPITAL_INFO.accreditation}</dd>
               </div>
               <div className={styles.fact}>
-                <dt>Alamat</dt>
-                <dd>{HOSPITAL_INFO.address}</dd>
+                <dt className="melinda-caption">Alamat</dt>
+                <dd className="melinda-body mt-0.5 font-medium text-[var(--text-title)]">{HOSPITAL_INFO.address}</dd>
               </div>
             </dl>
           </div>
@@ -98,38 +137,15 @@ export default function TentangKamiPage() {
       </section>
 
       <AboutChoreography>
-        {PHILOSOPHY?.quote ? (
-          <section id="filosofi" className={styles.chapter} aria-label="Filosofi pelayanan">
-            <div className={`siloam-container ${styles.grid}`}>
-              <p className={styles.label}>Filosofi pelayanan</p>
-              <figure className={styles.body}>
-                <blockquote className={styles.statement} data-scrub-words>
-                  <p>
-                    <span className="sr-only">{PHILOSOPHY.quote}</span>
-                    <span aria-hidden="true">
-                      {PHILOSOPHY_WORDS.map(({ word, id }) => (
-                        <span key={id} data-word>{word} </span>
-                      ))}
-                    </span>
-                  </p>
-                </blockquote>
-                <figcaption className={styles.attribution}>
-                  <strong>{PHILOSOPHY.name}</strong>
-                  {PHILOSOPHY.title}
-                </figcaption>
-              </figure>
-            </div>
-          </section>
-        ) : null}
 
-        {/* Sambutan (left) and Sejarah (right) share one row (Gaffer, 2026-12-01); they stack on phones. */}
+        {/* Sambutan (left) and Sejarah (right) share one row (Gaffer, 2026-12-01); they stack below 1024 px. */}
         <div className={styles.chapter}>
           <div className={`siloam-container ${styles.pair}`}>
             {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
-              <p className={styles.label}>Dari pimpinan</p>
-              <h2 id="sambutan-judul" className={`${styles.pairTitle} mt-3`}>Sambutan Direktur Utama</h2>
-              <div className={styles.signatory}>
+              <p className="melinda-eyebrow">Dari pimpinan</p>
+              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur Utama</h2>
+              <div className={`mt-6 ${styles.signatory}`}>
                 <div className={styles.portraitFrame}>
                   <img
                     src={HOSPITAL_INFO.director.photo}
@@ -144,12 +160,12 @@ export default function TentangKamiPage() {
                   <p className="melinda-caption mt-1">{HOSPITAL_INFO.director.role}</p>
                 </div>
               </div>
-              <div className={styles.letterBody}>
+              <div className="mt-6 max-w-[62ch] space-y-3">
                 {HOSPITAL_INFO.director.welcomeParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+                  <p key={paragraph} className="melinda-body">{paragraph}</p>
                 ))}
               </div>
-              <div className="mt-8 border-t border-[var(--swiss-line)] pt-6">
+              <div className="mt-6 border-t border-[var(--swiss-line)] pt-6">
                 <p className="melinda-body text-[var(--text-title)]">{HOSPITAL_INFO.director.welcomeSignoff}</p>
                 <img
                   src={HOSPITAL_INFO.director.signature}
@@ -163,23 +179,32 @@ export default function TentangKamiPage() {
               </div>
             </section>
 
+            {/* "The Story of Melinda" (Gaffer, 2026-12-01), verbatim from MELINDA_STORY. */}
             <section id="sejarah" className={styles.pairCol} aria-labelledby="sejarah-judul">
-              <p className={styles.label}>Kronologi institusi</p>
-              <h2 id="sejarah-judul" className={`${styles.pairTitle} mt-3`}>Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
-              <div className={styles.timeline} data-timeline>
+              <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
+              <h2 id="sejarah-judul" className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
+              <p className="melinda-lead mt-3">{MELINDA_STORY.subtitle}</p>
+              <p className="melinda-caption mt-1">{MELINDA_STORY.scope}</p>
+
+              <dl className={`mt-6 ${styles.leaders}`}>
+                {MELINDA_STORY.leaders.map((leader) => (
+                  <div key={leader.period}>
+                    <dt className="melinda-caption tabular-nums">{leader.period}</dt>
+                    <dd className="melinda-body font-medium text-[var(--text-title)]">{leader.name}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className={`mt-8 ${styles.timeline}`} data-timeline>
                 <span aria-hidden="true" className={styles.track}>
                   <span className={styles.progress} data-timeline-progress />
                 </span>
                 <ol>
-                  {HISTORY_MILESTONES.map((milestone) => (
-                    <li key={milestone.period} className={styles.milestone} data-milestone>
-                      <p className={styles.period}>{milestone.period}</p>
-                      <div>
-                        <h3 className={styles.milestoneTitle}>{milestone.title}</h3>
-                        <ul className={styles.milestoneList}>
-                          {milestone.items.map((item) => <li key={item}>{item}</li>)}
-                        </ul>
-                      </div>
+                  {STORY_VERTICAL.map((chapter) => (
+                    <li key={chapter.period} className={styles.milestone} data-milestone>
+                      <p className="melinda-eyebrow tabular-nums">{chapter.period}</p>
+                      <h3 className="melinda-h3 mt-1">{chapter.title}</h3>
+                      <ChapterBody blocks={chapter.blocks} />
                     </li>
                   ))}
                 </ol>
@@ -188,25 +213,111 @@ export default function TentangKamiPage() {
           </div>
         </div>
 
-        <section id="visi-misi" className={styles.chapter} aria-labelledby="visi-judul">
-          <div className={`siloam-container ${styles.grid}`}>
-            <div className={`${styles.label} ${styles.sticky}`}>
-              <p>Arah pelayanan</p>
-              <h2 id="visi-judul" className={`${styles.title} mt-3`}>Visi &amp; Misi</h2>
-            </div>
-            <div className={styles.body}>
-              <p className={styles.label}>Visi</p>
-              <p className={`${styles.vision} mt-3`}>{HOSPITAL_INFO.vision}</p>
-              <p className={`${styles.label} mt-12`}>Misi</p>
-              <ol className={`${styles.missions} mt-4`}>
-                {HOSPITAL_INFO.missions.map((mission, index) => (
-                  <li key={mission}>
-                    <span className={styles.missionIndex}>{String(index + 1).padStart(2, "0")}</span>
-                    <span>{mission}</span>
+        {/* 2011–2015 → Epilog → motto: pinned and scrolled sideways from 1024 px (AboutChoreography); a plain
+            vertical timeline below that and with reduced motion. */}
+        <section className={styles.journey} aria-labelledby="perjalanan-judul" data-journey>
+          <div className="siloam-container">
+            <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
+            <h2 id="perjalanan-judul" className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2011 – Sekarang)</h2>
+          </div>
+          <div className="siloam-container mt-8" data-journey-frame>
+            <div className={styles.journeyTrack} data-journey-track>
+              <span aria-hidden="true" className={styles.journeyLine}>
+                <span className={styles.journeyProgress} data-journey-progress />
+              </span>
+              <ol className={styles.panels}>
+                {STORY_SIDEWAYS.map((chapter) => (
+                  <li key={chapter.period} className={styles.milestone} data-panel>
+                    <p className="melinda-eyebrow tabular-nums">{chapter.period}</p>
+                    <h3 className="melinda-h3 mt-1">{chapter.title}</h3>
+                    {"subtitle" in chapter ? <p className="melinda-caption mt-0.5" lang="en">{chapter.subtitle}</p> : null}
+                    <ChapterBody blocks={chapter.blocks} />
                   </li>
                 ))}
+                <li className={`${styles.milestone} ${styles.mottoPanel}`} data-panel>
+                  <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
+                  <p className="melinda-h2 mt-2">{MELINDA_STORY.motto}</p>
+                  <p className="melinda-lead mt-2 italic">{MELINDA_STORY.mottoId}</p>
+                </li>
               </ol>
             </div>
+          </div>
+        </section>
+
+        <section id="visi-misi" className={styles.chapter} aria-labelledby="visi-judul">
+          <div className="siloam-container">
+            <p className="melinda-eyebrow">Arah pelayanan</p>
+            <h2 id="visi-judul" className="melinda-h2 mt-1.5">Visi &amp; Misi</h2>
+            <div className={`mt-6 ${styles.split}`}>
+              <div>
+                <h3 className="melinda-h3">Visi</h3>
+                <p className="melinda-lead mt-2">{HOSPITAL_INFO.vision}</p>
+              </div>
+              <div>
+                <h3 className="melinda-h3">Misi</h3>
+                <p className="melinda-body mt-2">{HOSPITAL_INFO.missionIntro}</p>
+                <ol className={`mt-4 ${styles.missions}`}>
+                  {HOSPITAL_INFO.missions.map((mission, index) => (
+                    <li key={mission}>
+                      <span className="melinda-caption tabular-nums text-[var(--text-accent)]">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="melinda-body">{mission}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="filosofi" className={styles.chapter} aria-labelledby="filosofi-judul">
+          <div className="siloam-container">
+            <p className="melinda-eyebrow">Filosofi pelayanan</p>
+            <h2 id="filosofi-judul" className="melinda-h2 mt-1.5 max-w-3xl" data-scrub-words>
+              <span className="sr-only">{SERVICE_PHILOSOPHY.statement}</span>
+              <span aria-hidden="true">
+                {PHILOSOPHY_WORDS.map(({ word, id }) => (
+                  <span key={id} data-word>{word} </span>
+                ))}
+              </span>
+            </h2>
+            <div className={`mt-6 ${styles.split}`}>
+              <div className="max-w-[62ch] space-y-3">
+                {SERVICE_PHILOSOPHY.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="melinda-body">{paragraph}</p>
+                ))}
+              </div>
+              <div>
+                <p className="melinda-body font-medium text-[var(--text-title)]">{SERVICE_PHILOSOPHY.valuesIntro}</p>
+                <ul className={`mt-4 ${styles.values}`}>
+                  {SERVICE_PHILOSOPHY.values.map((value) => (
+                    <li key={value.name}>
+                      <h3 className="melinda-h3" lang="en">{value.name}</h3>
+                      <p className="melinda-caption mt-0.5">{value.meaning}</p>
+                      <div className="mt-2 space-y-2">
+                        {value.text.map((paragraph) => (
+                          <p key={paragraph} className="melinda-body">{paragraph}</p>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="janji" className={styles.chapter} aria-labelledby="janji-judul">
+          <div className={`siloam-container ${styles.split}`}>
+            <div>
+              <p className="melinda-eyebrow">Pedoman perilaku</p>
+              <h2 id="janji-judul" className="melinda-h2 mt-1.5">{SERVICE_PROMISE.title}</h2>
+              <p className="melinda-lead mt-3">{SERVICE_PROMISE.intro}</p>
+            </div>
+            <ul className={styles.promises}>
+              {SERVICE_PROMISE.items.map((item) => (
+                <li key={item} className="melinda-body">{item}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -214,46 +325,47 @@ export default function TentangKamiPage() {
           <div className={`siloam-container ${styles.metricGrid}`}>
             {METRICS.map((metric) => (
               <div key={metric.label} className={styles.metric} data-count={metric.value}>
-                <p className={styles.metricValue}>
+                <p className={`text-[28px] font-[380] leading-none tabular-nums tracking-[-0.04em] text-[var(--primary-ink)] sm:text-[34px] ${styles.metricValue}`}>
                   <span data-count-value style={{ minWidth: `${String(metric.value).length}ch` }}>
                     {metric.value}
                   </span>
                   {metric.suffix}
                 </p>
-                <p className={styles.metricLabel}>{metric.label}</p>
+                <p className="melinda-caption mt-2 max-w-[22ch]">{metric.label}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section id="manajemen" className={styles.chapter} aria-labelledby="manajemen-judul">
-          <div className={`siloam-container ${styles.grid}`}>
-            <p className={styles.label}>Manajemen &amp; Komite Medik</p>
-            <h2 id="manajemen-judul" className={`${styles.body} ${styles.title}`}>Dewan Komisaris, Direksi &amp; Komite Medik</h2>
-          </div>
+          <div className="siloam-container">
+            <p className="melinda-eyebrow">Manajemen &amp; Komite Medik</p>
+            <h2 id="manajemen-judul" className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
 
-          <div className="siloam-container mt-10">
-            <OrgChart root={GOVERNANCE_CHART} caption="Dewan Komisaris, Direksi & Komite Medik RSIA Melinda DHAI Kediri" />
-          </div>
-
-          <div className="siloam-container mt-16">
-            <h3 className={styles.subTitle}>Struktur organisasi</h3>
             <div className="mt-6">
+              <OrgChart root={GOVERNANCE_CHART} caption="Dewan Komisaris, Direksi & Komite Medik RSIA Melinda DHAI Kediri" />
+            </div>
+
+            <h3 className="melinda-h3 mt-10">Struktur organisasi</h3>
+            <div className="mt-4">
               <OrgChart />
             </div>
-          </div>
 
-          <div className={`siloam-container ${styles.grid} mt-16`}>
-            <h3 className={`${styles.label} ${styles.subTitle}`}>Perjalanan manajemen</h3>
-            <ol className={`${styles.body} ${styles.records}`}>
+            <h3 className="melinda-h3 mt-10">Perjalanan manajemen</h3>
+            <ol className={`mt-4 ${styles.records}`}>
               {GOVERNANCE_RECORDS.map((record) => (
                 <li key={record.title}>
-                  <p className={styles.recordPeriod}>{record.period}</p>
+                  <p className="melinda-caption tabular-nums">{record.period}</p>
                   <div>
-                    <p className={styles.memberName}>{record.title}</p>
+                    <p className="melinda-h3">{record.title}</p>
                     <p className="melinda-body mt-1 max-w-[62ch]">{record.text}</p>
                     {"source" in record && record.source ? (
-                      <Link href={record.source.href} className={styles.recordLink}>{record.source.label}</Link>
+                      <Link
+                        href={record.source.href}
+                        className="melinda-body mt-2 inline-block font-medium text-[var(--primary-ink)] underline underline-offset-[3px]"
+                      >
+                        {record.source.label}
+                      </Link>
                     ) : null}
                   </div>
                 </li>
@@ -265,14 +377,14 @@ export default function TentangKamiPage() {
 
       <section className={styles.closing} aria-labelledby="kunjungan-judul">
         <div className="siloam-container">
-          <h2 id="kunjungan-judul" className={styles.closingTitle}>Rencanakan kunjungan Anda.</h2>
-          <p className={styles.closingText}>
+          <h2 id="kunjungan-judul" className="melinda-h2 text-white">Rencanakan kunjungan Anda.</h2>
+          <p className="melinda-lead mt-3 max-w-[44ch] text-white/85">
             {HOSPITAL_INFO.address}. Pendaftaran: {HOSPITAL_INFO.admissionPhone}.
           </p>
-          <div className={styles.actions}>
-            <Link href="/jadwal-dokter" className={`${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>
-            <Link href="/hubungi-kami" className={styles.action}>Hubungi kami</Link>
-            <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className={styles.action}>
+          <div className={`mt-6 ${styles.actions}`}>
+            <Link href="/jadwal-dokter" className={`text-[13px] font-medium ${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>
+            <Link href="/hubungi-kami" className={`text-[13px] font-medium ${styles.action}`}>Hubungi kami</Link>
+            <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className={`text-[13px] font-medium ${styles.action}`}>
               WhatsApp {HOSPITAL_INFO.whatsappDisplay}
             </a>
           </div>
