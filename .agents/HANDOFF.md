@@ -1,8 +1,14 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-01 (Claude Code, `main`, route rename live on production; domain cutover pending)
+Last updated: 2026-12-01 (Claude Code, `main`, domains attached on Vercel; DNS change pending)
 
 ## Current state
+- **2026-12-01, cutover (G5) started; DNS NOT changed yet (supersedes the bullets below where they differ).**
+  - Gaffer's "Ya, tambahkan": `melinda.co.id` and `www.melinda.co.id` (307 redirect to the apex; the agent chose 307 over Vercel's permanent default until the cutover is verified) are attached to Vercel project `melinda` (`vercel api POST /v10/projects/…/domains`). Both came back `verified: true` with no ownership challenge and show `misconfigured: true`, as expected while DNS points at Hostinger.
+  - Vercel asks for: apex `A` `216.150.1.1` and `216.150.16.1` (second choice `76.76.21.21`); `www` `CNAME` `f16d5c764cc1ab92.vercel-dns-016.com.` (second choice `cname.vercel-dns.com.`).
+  - After attaching: `https://melinda.co.id/` still answers 200 from Hostinger (`Server: hcdn`, `platform: hostinger`), `https://melinda-six.vercel.app/` 200, and the zone read back from the Hostinger API is identical to the snapshot (apex `ALIAS`, `www` `CNAME`, `MX`).
+  - Hostinger API `dns_records_validate` (validates only, changes nothing) accepted the two proposed record sets (apex `A` ×2 and `www` `CNAME`, TTL 300, `overwrite: true`). It does not answer two things: whether the apex `ALIAS` must be deleted before or after the `A` records are added, and whether the builder site or Hosting CDN writes the old records back.
+  - Next, on Gaffer's word only: the DNS change itself (apex `ALIAS` → the two `A` records, `www` `CNAME` → the Vercel value), then Task 6 step 9 (verify) and step 10 (rollback from the snapshot if a check fails). Rollback values: apex `ALIAS` `melinda.co.id.cdn.hstgr.net.` and `www` `CNAME` `www.melinda.co.id.cdn.hstgr.net.`, both TTL 300; undoing the Vercel side is removing the two domains from the project.
 - **2026-12-01, route names (G2a decided; supersedes the bullets below where they differ).**
   - Gaffer's "Diganti", then his choice of names: `/mysiloam` → `/daftar-online`, `/informasi-siloam/artikel` → `/jurnal-kesehatan`, `/informasi-siloam/artikel/[slug]` → `/jurnal-kesehatan/[slug]`.
   - Gaffer's "Ya, merge": `feat/melindasite-route-names` merged into monorepo `main` as `9e3313f4` (local, unpushed); lease `TASK-20261201-MELINDASITE-ROUTE-NAMES` walked VERIFYING, REVIEW, MERGED and closed. Published and deployed later the same day (see the release bullets below).
@@ -33,7 +39,7 @@ Last updated: 2026-12-01 (Claude Code, `main`, route rename live on production; 
     - Records the table lacks, all to stay unchanged: `cdds` and `api.cdds` `A` `31.97.105.85`, `staff` `A` `72.60.78.188`, `h1`/`h2`/`h3` `CNAME` `connect.hostinger.com`, `autodiscover`/`autoconfig` `CNAME`, four DKIM records, `openai-business-claim` `TXT`. The apex has no SPF `TXT` and there is no `_dmarc` record.
     - The Hostinger site on the domain is a Website Builder site (`website_type: builder`) with Hosting CDN enabled. Not verified, and the open cutover risk: whether the apex and `www` records can be edited, and stay edited, while the CDN and the builder site remain connected to the domain.
   - `D:\DEV\Monorepo.backup` did not exist before this snapshot, so the backup `melindasite-untracked-2026-11-30` named further down is not at that path.
-  - Not done, needs Gaffer's word: the cutover (G5: add `melinda.co.id` and `www.melinda.co.id` to the Vercel project, then the two record changes). `melinda.co.id` is not attached to the Vercel project yet.
+  - Not done, needs Gaffer's word: the cutover (G5: add `melinda.co.id` and `www.melinda.co.id` to the Vercel project, then the two record changes). `melinda.co.id` was attached to the Vercel project later the same day (top bullet).
 - **2026-12-01, design release (supersedes everything below where it differs).**
   - Gaffer's "Ya, merge dan publish": `feat/melindasite-design-merge` merged into monorepo `main` as `3d926ea1`; lease `TASK-20261201-MELINDASITE-DESIGN-MERGE` walked VERIFYING, REVIEW, MERGED and closed.
   - README edits made directly on `gaffercode/Melinda` (PRs #1–#4 and the direct pushes `2c539796`, `6b9026e2`) were copied back verbatim: `2f25088d`, `0559a4e5`, `9bda3520`.
