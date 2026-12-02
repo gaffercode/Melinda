@@ -177,7 +177,7 @@ test("the Director's welcome is Gaffer's text: greeting, four paragraphs, closin
   assert.match(data, /"Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya\. Perjalanan ini/);
   assert.match(data, /welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri\."/);
   assert.match(data, /welcomeSignoff: "Salam hormat,"/);
-  assert.match(data, /welcomeSignatureTitle: "Direktur RSIA Melinda DHAI Kediri"/);
+  assert.match(data, /welcomeSignatureTitle: "Direktur Utama RSIA Melinda DHAI Kediri"/);
   for (const file of ["src/app/tentang-kami/page.tsx", "src/app/cerita-pasien/page.tsx", "src/components/home/SiloamHomepageExact.tsx"]) {
     assert.match(read(file), /director\.welcomeClosing/, `${file} shows the closing line`);
   }

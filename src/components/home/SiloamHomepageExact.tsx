@@ -1,7 +1,7 @@
 "use client";
 
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -16,7 +16,9 @@ import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { ARTICLE_CATEGORIES, HEALTH_ARTICLES } from "@/data/articles";
 import type { MelindaNewsItem } from "@/data/news";
+import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
+import { useHomeHeroMotion } from "@/components/home/useHomeHeroMotion";
 import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
 import { BlogBanner } from "@/components/layout/BlogBanner";
 import { usePortal } from "@/components/layout/PortalProvider";
@@ -145,6 +147,8 @@ export function SiloamHomepageExact({
 }) {
   const router = useRouter();
   const { setLoginOpen, openDoctorBooking } = usePortal();
+  const heroRef = useRef<HTMLElement | null>(null);
+  useHomeHeroMotion(heroRef);
 
   const [selectedTab, setSelectedTab] = useState<HeroTab>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
@@ -289,36 +293,14 @@ export function SiloamHomepageExact({
           SECTION 1: HERO (#homepage, Tall Panoramic Showcase + Lowered Cards & 6 Swiss Tiles)
          ===================================================================== */}
       <section
+        ref={heroRef}
         id="homepage"
         className="relative flex flex-col justify-end overflow-hidden bg-[#f4f1ec] lg:min-h-[860px]"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[78%] overflow-hidden sm:h-[82%]">
-          <img
-            src="/media/hero/maternity-hero.webp"
-            alt="Selamat Datang di RSIA Melinda DHAI Kediri"
-            width={1536}
-            height={1024}
-            fetchPriority="high"
-            className="h-full w-full object-cover object-[48%_88%] contrast-[1.03] saturate-[1.04]"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(15,23,42,0.06) 0%, rgba(244,241,236,0) 18%, rgba(244,241,236,0.04) 54%, rgba(244,241,236,0.82) 82%, #f4f1ec 100%)",
-            }}
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-[52%]"
-            style={{
-              background:
-                "radial-gradient(ellipse 52% 85% at 18% 78%, rgba(244,241,236,0.86) 0%, rgba(244,241,236,0.38) 58%, rgba(244,241,236,0) 100%)",
-            }}
-          />
-        </div>
+        <HomeHeroMedia />
 
         <div className="siloam-container relative z-10 pt-40 pb-10 sm:pt-64 lg:pt-[325px] lg:pb-12">
-          <div className="max-w-xl">
+          <div className="max-w-xl" data-hero-reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/88 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.06)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
               <span>RSIA Melinda DHAI Kediri</span>
@@ -329,14 +311,14 @@ export function SiloamHomepageExact({
               standar klinis terbaik.
             </h1>
           </div>
-          <nav aria-label="Akses cepat rumah sakit" className="mt-4 flex flex-wrap gap-2">
+          <nav aria-label="Akses cepat rumah sakit" className="mt-4 flex flex-wrap gap-2" data-hero-reveal>
             <Link className="patient-hero-link" href="/cari-dokter">Cari dokter</Link>
             <Link className="patient-hero-link" href="/pusat-unggulan">Layanan</Link>
             <Link className="patient-hero-link" href="/hubungi-kami">Kontak &amp; IGD</Link>
           </nav>
 
           {/* Aligned 2-Column Hero Cards Row */}
-          <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
             {/* Left Column: White Search Box with EasyUI AnimatedTabs */}
             <div className="lg:col-span-6">
               <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:p-6">
@@ -494,7 +476,7 @@ export function SiloamHomepageExact({
           </div>
 
           {/* 6 ARCHITECTURAL SHORTCUT TILES (Zero generic icons — clean Swiss numbering 01–06) */}
-          <div className="mt-9 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
+          <div data-hero-reveal className="mt-9 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
             {HERO_SHORTCUT_TILES.map((tile) => (
               <Link
                 key={tile.label}

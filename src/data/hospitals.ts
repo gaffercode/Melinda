@@ -125,7 +125,7 @@ export const HOSPITAL_INFO = {
     ],
     welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri.",
     welcomeSignoff: "Salam hormat,",
-    welcomeSignatureTitle: "Direktur RSIA Melinda DHAI Kediri",
+    welcomeSignatureTitle: "Direktur Utama RSIA Melinda DHAI Kediri",
   },
   bedSummary: {
     totalBeds: 42,
