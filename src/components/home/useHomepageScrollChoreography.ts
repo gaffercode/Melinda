@@ -260,12 +260,19 @@ export function useHomepageScrollChoreography({
             if (partnerLogos.length > 0) {
               stageTl.to(
                 partnerLogos,
-                { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: calmEase, force3D: true },
-                4.75,
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.55,
+                  stagger: { amount: 0.28, from: "start" },
+                  ease: calmEase,
+                  force3D: true,
+                },
+                4.65,
               );
             }
             // Brief reading breath before unpinning directly into #siloamCoes
-            stageTl.to({}, { duration: 0.55 });
+            stageTl.to({}, { duration: 0.75 });
 
             stageTriggerRef.current = stageTl.scrollTrigger ?? null;
           } else if (counterBar) {
@@ -297,8 +304,8 @@ export function useHomepageScrollChoreography({
                 {
                   opacity: 1,
                   y: 0,
-                  duration: 0.46,
-                  stagger: 0.04,
+                  duration: 0.42,
+                  stagger: { amount: 0.28, from: "start" },
                   ease: calmEase,
                   clearProps: "transform,opacity,visibility",
                 },

@@ -7,12 +7,16 @@ import { CENTERS_OF_EXCELLENCE, getCoeBySlug } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { OximeterFigure } from "@/components/hospital/OximeterFigure";
+import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { getClinicalGuideByCoeSlug } from "@/data/unit-guides";
 
 export function generateStaticParams() {
   return CENTERS_OF_EXCELLENCE.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: {
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const coe = getCoeBySlug((await params).slug);
@@ -37,6 +41,7 @@ export default async function CoeDetailPage({
 
   const directSpecialists = DOCTORS.filter((d) => d.coeSlug === coe.slug);
   const specialists = directSpecialists.length > 0 ? directSpecialists : DOCTORS.slice(0, 3);
+  const clinicalGuide = getClinicalGuideByCoeSlug(coe.slug);
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
@@ -116,7 +121,7 @@ export default async function CoeDetailPage({
               <img
                 src={coe.heroImage}
                 alt={coe.name}
-                className="aspect-[16/10] w-full object-cover lg:h-[360px] lg:aspect-auto"
+                className="aspect-[16/10] w-full object-cover object-top lg:h-full lg:min-h-[360px] lg:aspect-auto"
               />
             </div>
           </div>
@@ -158,6 +163,8 @@ export default async function CoeDetailPage({
         </section>
 
         {coe.slug === "anak-perinatologi" ? <OximeterFigure /> : null}
+
+        {clinicalGuide ? <ClinicalUnitGuide guide={clinicalGuide} /> : null}
 
         {/* Clinicians Roster */}
         <section>

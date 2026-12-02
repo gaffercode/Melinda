@@ -21,7 +21,10 @@ import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
 import { useHomeHeroMotion } from "@/components/home/useHomeHeroMotion";
 import { useHomepageScrollChoreography } from "@/components/home/useHomepageScrollChoreography";
-import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
+import {
+  PRIMARY_BPJS_PARTNER,
+  SECONDARY_PARTNER_LOGOS,
+} from "@/components/home/PartnerLogos";
 import { BlogBanner } from "@/components/layout/BlogBanner";
 import { usePortal } from "@/components/layout/PortalProvider";
 import { PortalDialog } from "@/components/layout/PortalDialog";
@@ -314,15 +317,15 @@ export function SiloamHomepageExact({
             data-hero-foreground
             className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10"
           >
-          <div className="max-w-xl" data-hero-reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
+          <div className="max-w-3xl" data-hero-reveal>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[12px] font-[500] tracking-[0.07em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.1)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
               <span>RSIA Melinda DHAI Kediri</span>
             </p>
-            <h1 className="melinda-h1 mt-3 font-[560] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
-              Rumah Sakit Ibu dan Anak
+            <h1 className="melinda-h1 mt-3 text-[clamp(1.5rem,2.15vw,2.15rem)] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_18px_rgba(15,23,42,0.28)]">
+              Kami merawat ibu, anak dan keluarga
               <br />
-              di Kediri
+              dengan hangat dan standar klinis yang tinggi.
             </h1>
             <p className="melinda-body mt-2 max-w-sm text-[#0f172a] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
               Periksa kehamilan, rencanakan persalinan, atau cari dokter anak. Cek jadwal dan konfirmasi kunjungan sebelum datang.
@@ -409,7 +412,7 @@ export function SiloamHomepageExact({
                             : SMART_PLACEHOLDERS[placeholderIdx]
                       }
                       aria-label="Cari dokter, poliklinik, atau layanan RSIA Melinda DHAI"
-                      className="h-12 w-full rounded-lg border border-[#e3e8f0] bg-[#f7fafb] px-4 pr-20 text-[14px] text-[#0f172a] placeholder:text-[#7c808e] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-12 w-full rounded-lg border border-[#e3e8f0] bg-[#f7fafb] px-4 pr-20 text-base text-[#0f172a] placeholder:text-[#7c808e] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-[14px]"
                     />
                     <button
                       type="submit"
@@ -572,24 +575,24 @@ export function SiloamHomepageExact({
             data-stage-content
             className="siloam-container relative z-10 flex h-full flex-col justify-center will-change-transform"
           >
-            <div data-stage-editorial className="mb-8 hidden">
+            <div data-stage-editorial className="mb-5 hidden">
               <div className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
                 <p className="melinda-eyebrow text-[#067577]">
                   RSIA Melinda DHAI Kediri · Sejak 2001
                 </p>
               </div>
-              <h2 className="melinda-h2 mt-2.5 max-w-3xl text-[#0f172a]">
+              <h2 className="melinda-h2 mt-2 max-w-3xl text-[#0f172a]">
                 <span className="melinda-mask">
-                  <span>Merawat ibu, bayi, dan keluarga</span>
+                  <span>Kami merawat ibu, anak dan keluarga</span>
                 </span>
                 <span className="melinda-mask">
-                  <span>dengan kehangatan dan standar klinis terbaik.</span>
+                  <span>dengan hangat dan standar klinis yang tinggi.</span>
                 </span>
               </h2>
               <div
                 data-stage-stats
-                className="mt-6 grid grid-cols-2 gap-4 border-y border-[#e2e8f0] py-4 sm:grid-cols-4"
+                className="mt-4 grid grid-cols-2 gap-4 border-y border-[#e2e8f0] py-3 sm:grid-cols-4"
               >
                 <div>
                   <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
@@ -635,17 +638,52 @@ export function SiloamHomepageExact({
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 text-[#4e5b6b]">
-              {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, homeClass }) => (
+            {/* Featured Primary Partner: BPJS Kesehatan */}
+            <Link
+              data-home-partner-logo
+              href="/bpjs"
+              title="Mitra Utama Kami — BPJS Kesehatan"
+              aria-label="Mitra Utama Kami BPJS Kesehatan"
+              className="group mt-3.5 flex flex-col items-start justify-between gap-3 border border-[#cce4e5] bg-[#f7fafb] px-4 py-3.5 transition-colors duration-150 hover:border-[#078d8f] hover:bg-[#eff8f8] sm:flex-row sm:items-center sm:px-6 sm:py-4"
+            >
+              <div>
+                <p className="text-[10.5px] font-[560] tracking-[0.12em] text-[#067577] uppercase">
+                  Mitra Utama Kami
+                </p>
+                <p className="mt-0.5 text-[16px] font-[520] tracking-[-0.015em] text-[#0f172a] sm:text-[18px]">
+                  BPJS Kesehatan
+                </p>
+                <p className="mt-0.5 text-[12px] text-[#525c73]">
+                  Melayani peserta JKN · Rawat jalan rujukan, persalinan, IGD 24 jam &amp; kamar standar KRIS
+                </p>
+              </div>
+              <img
+                src={PRIMARY_BPJS_PARTNER.src}
+                alt={PRIMARY_BPJS_PARTNER.name}
+                loading="eager"
+                decoding="async"
+                className="h-[34px] w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-[44px]"
+              />
+            </Link>
+
+            {/* 24 Major Insurance, TPA, Lab, PMI & Banking Partners (Symmetric 6x4 Matrix) */}
+            <div className="grid grid-cols-2 border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-6">
+              {SECONDARY_PARTNER_LOGOS.map(({ slug, name, src, homeClass }) => (
                 <Link
-                  key={name}
+                  key={slug}
                   data-home-partner-logo
                   href="/bpjs"
                   title={name}
                   aria-label={`Mitra Penjaminan ${name}`}
-                  className="inline-flex items-center text-[#4e5b6b] transition duration-150 hover:text-[#067577]"
+                  className="group flex h-[46px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-2.5 py-2 transition-colors duration-150 hover:bg-[#f7fafb] sm:h-[48px]"
                 >
-                  <Logo className={homeClass} />
+                  <img
+                    src={src}
+                    alt={name}
+                    loading="eager"
+                    decoding="async"
+                    className={`${homeClass} h-auto w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]`}
+                  />
                 </Link>
               ))}
             </div>
@@ -1444,7 +1482,7 @@ export function SiloamHomepageExact({
                       value={weight}
                       onChange={(e) => setWeight(e.target.value)}
                       placeholder="58"
-                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-base font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                     />
                     <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
                       kg
@@ -1465,7 +1503,7 @@ export function SiloamHomepageExact({
                       value={height}
                       onChange={(e) => setHeight(e.target.value)}
                       placeholder="160"
-                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-base font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                     />
                     <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
                       cm
@@ -1481,7 +1519,7 @@ export function SiloamHomepageExact({
                     id="calc-bp"
                     value={systolicBp}
                     onChange={(e) => setSystolicBp(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-xs font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-base font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                   >
                     <option value="">Pilih Rentang</option>
                     <option value="<120">&lt; 120 mmHg (Normal)</option>
