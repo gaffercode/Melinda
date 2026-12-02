@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -7,10 +7,31 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 
-test("Wave A: src/lib/seo.ts defines default OG image on disk and complete canonical/OG/Twitter metadata builder", () => {
+test("Wave A: src/lib/seo.ts defines WhatsApp-safe JPEG OG image (<300 KB), multi-platform favicons, and complete canonical/OG/Twitter metadata builder", () => {
   const seoSrc = read("src/lib/seo.ts");
-  assert.ok(seoSrc.includes('DEFAULT_OG_IMAGE = "/media/brand/og-melinda.webp"'));
-  assert.ok(existsSync(join(ROOT, "public/media/brand/og-melinda.webp")), "OG image must exist on disk");
+  assert.ok(seoSrc.includes('DEFAULT_OG_IMAGE = "/media/brand/og-melinda.jpg"'));
+  const ogJpgPath = join(ROOT, "public/media/brand/og-melinda.jpg");
+  assert.ok(existsSync(ogJpgPath), "WhatsApp-safe og-melinda.jpg must exist on disk");
+  assert.ok(statSync(ogJpgPath).size < 300_000, "og-melinda.jpg must stay under WhatsApp 300 KB limit");
+  assert.ok(seoSrc.includes('type: "image/jpeg"'), "Default OG image must declare image/jpeg type");
+  assert.ok(seoSrc.includes('.endsWith(".webp")'), "WebP detail images must fall back to WhatsApp-safe JPEG OG image");
+
+  for (const asset of [
+    "public/favicon.ico",
+    "public/site.webmanifest",
+    "public/media/brand/favicon-32.png",
+    "public/media/brand/favicon-192.png",
+    "public/media/brand/favicon-512.png",
+    "public/media/brand/apple-touch-icon.png",
+  ]) {
+    assert.ok(existsSync(join(ROOT, asset)), `${asset} must exist on disk`);
+  }
+
+  const layoutSrc = read("src/app/layout.tsx");
+  assert.ok(layoutSrc.includes('"/favicon.ico"'), "layout.tsx must declare /favicon.ico");
+  assert.ok(layoutSrc.includes("/media/brand/apple-touch-icon.png"), "layout.tsx must declare apple-touch-icon.png");
+  assert.ok(layoutSrc.includes('manifest: "/site.webmanifest"'), "layout.tsx must declare site.webmanifest");
+
   for (const token of [
     "alternates:",
     "canonical:",
