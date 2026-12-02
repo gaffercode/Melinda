@@ -170,7 +170,7 @@ export function HomeHeroMedia() {
     <>
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(210px,30vh,248px)] overflow-hidden sm:inset-0 sm:h-full"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(240px,34svh,290px)] overflow-hidden sm:inset-0 sm:h-full"
       >
         <div data-hero-parallax className="absolute inset-x-0 -top-[4%] -bottom-[4%]">
           <div data-hero-settle className="absolute inset-0 [transform:scale(1.02)] motion-reduce:[transform:none]">
