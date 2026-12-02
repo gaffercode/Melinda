@@ -69,10 +69,13 @@ test("Header places promo strip above sticky navbar for zero-jitter scroll heigh
   assert.match(header, /motion-reduce:transition-none/);
 });
 
-test("Homepage hero includes a scroll indicator cue to #counter-bar that fades on scroll under motion", () => {
+test("Homepage hero includes a scroll indicator cue to #counter-bar above the fold that fades on scroll under motion", () => {
   const home = read("src/components/home/SiloamHomepageExact.tsx");
   const motion = read("src/components/home/useHomeHeroMotion.ts");
-  assert.match(home, /data-hero-scroll-cue/);
+  const cueIdx = home.indexOf("data-hero-scroll-cue");
+  const cardsIdx = home.indexOf("Aligned 2-Column Hero Cards Row");
+  assert.ok(cueIdx !== -1, "scroll cue must exist");
+  assert.ok(cardsIdx !== -1 && cueIdx < cardsIdx, "scroll cue must sit above the hero cards row so it is visible above the fold at y=0");
   assert.match(home, /href="#counter-bar"/);
   assert.match(home, /Gulir ke layanan/);
   assert.match(home, /Scroll to services/);
@@ -107,8 +110,14 @@ test("Homepage hero provides WebVTT captions (ID/EN) and an accessible mute/unmu
     /Mute welcome video/,
     /data-hero-caption/,
     /aria-live="polite"/,
+    /aria-atomic="true"/,
     /cuechange/,
   ]) {
     assert.match(media, pattern);
   }
+  assert.doesNotMatch(
+    media,
+    /\{!muted && activeCaption \?\s*\(\s*<div[\s\S]*?data-hero-caption/,
+    "aria-live caption container must stay mounted in the DOM so screen readers announce Cue 1 reliably",
+  );
 });

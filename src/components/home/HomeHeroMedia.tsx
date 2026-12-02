@@ -269,18 +269,19 @@ export function HomeHeroMedia() {
         </button>
       </div>
 
-      {!muted && activeCaption ? (
-        <div
-          data-hero-caption
-          role="status"
-          aria-live="polite"
-          className="pointer-events-none absolute top-18 right-4 left-4 z-20 flex justify-end sm:top-20 sm:right-6 sm:left-auto"
-        >
+      <div
+        data-hero-caption
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="pointer-events-none absolute top-18 right-4 left-4 z-20 flex justify-end sm:top-20 sm:right-6 sm:left-auto"
+      >
+        {!muted && activeCaption ? (
           <p className="max-w-md rounded-lg bg-[#0f172a]/85 px-3.5 py-2 text-right text-[12.5px] leading-snug text-white shadow-md backdrop-blur-xs">
             {activeCaption}
           </p>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </>
   );
 }
