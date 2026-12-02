@@ -171,6 +171,7 @@ export function useHomepageScrollChoreography({
 
           if (isWide && heroStage && counterBar && stageBg && stageContent) {
             heroStage.dataset.stageMode = "pinned";
+            counterBar.style.pointerEvents = "none";
             // Pure 4x4 GPU transform matrix only (ZERO layout reflow, ZERO clip-path mask rasterization)
             gsap.set(stageBg, {
               yPercent: 102,
@@ -198,6 +199,11 @@ export function useHomepageScrollChoreography({
                 refreshPriority: 3,
                 onUpdate: (self) => {
                   scrollTelemetry.stageProgress = self.progress;
+                  const sheetInteractive = self.progress > 0.35;
+                  const nextSheetPointer = sheetInteractive ? "auto" : "none";
+                  if (counterBar.style.pointerEvents !== nextSheetPointer) {
+                    counterBar.style.pointerEvents = nextSheetPointer;
+                  }
                   if (heroForeground) {
                     const disablePointer = self.progress > 0.22;
                     const nextVal = disablePointer ? "none" : "";
@@ -743,6 +749,7 @@ export function useHomepageScrollChoreography({
             scrollTelemetry.stageProgress = 0;
             stageTriggerRef.current = null;
             if (heroStage) delete heroStage.dataset.stageMode;
+            if (counterBar) counterBar.style.pointerEvents = "";
             if (heroForeground) {
               heroForeground.style.pointerEvents = "";
               gsap.set(heroForeground, { clearProps: "transform,opacity,visibility" });

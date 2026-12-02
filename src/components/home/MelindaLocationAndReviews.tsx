@@ -139,7 +139,7 @@ export function MelindaLocationAndReviews() {
     <section id="melindaLocationReviews" className="border-t border-[#e7eff0] bg-white py-16">
       <div className="siloam-container">
         <div className="max-w-2xl">
-          <p className="melinda-eyebrow">Lokasi &amp; Ulasan Pasien</p>
+          <p className="melinda-eyebrow text-[var(--text-accent)]">Lokasi &amp; Ulasan Pasien</p>
           <h2 className="melinda-h2 mt-1.5">
             <span className="melinda-mask">
               <span>Alamat, Rute &amp; Ulasan Google RSIA Melinda</span>
@@ -235,10 +235,10 @@ export function MelindaLocationAndReviews() {
                     href={HOSPITAL_INFO.mapsQueryUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#067577] px-4 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
+                    className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--text-accent)] px-4 text-[12.5px] font-[540] text-white shadow-[0_2px_10px_rgba(206,62,11,0.24)] transition hover:bg-[var(--accent-hover)]"
                   >
                     <span>Petunjuk Arah</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-accent-on-dark)]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-white" />
                   </a>
                 </div>
               </div>
