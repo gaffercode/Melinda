@@ -343,12 +343,12 @@ export function SiteFooter() {
         <div className="bg-[var(--primary-dark)]">
           <div className="siloam-container flex flex-col items-center justify-between gap-2 py-4 text-[12px] text-white/90 sm:flex-row">
             <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
-            <div className="flex items-center gap-4 font-[500]">
-              <Link href="/faqs" className="inline-block py-1.5 hover:underline">
+            <div className="flex items-center gap-4 font-[500] sm:mr-44">
+              <Link href="/faqs" className="inline-flex min-h-[28px] items-center px-2 py-1.5 hover:underline">
                 Syarat &amp; Ketentuan
               </Link>
-              <span className="text-white/50">|</span>
-              <Link href="/kebijakan-privasi" className="inline-block py-1.5 hover:underline">
+              <span aria-hidden="true" className="text-white/50">|</span>
+              <Link href="/kebijakan-privasi" className="inline-flex min-h-[28px] items-center px-2 py-1.5 hover:underline">
                 Kebijakan Privasi
               </Link>
             </div>

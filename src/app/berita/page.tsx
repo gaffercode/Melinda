@@ -152,10 +152,6 @@ export default async function BeritaIndexPage({
           </nav>
         ) : null}
 
-        {edition !== "berita" ? (
-          <p className={`${styles.reviewStatus} melinda-meta`}>Artikel kesehatan menunggu tinjauan medis.</p>
-        ) : null}
-
         {featured ? <Story story={featured} featured /> : null}
 
         {rest.length ? (

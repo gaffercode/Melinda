@@ -64,7 +64,7 @@ test("Wave A: sitemap.ts excludes noindex, redirecting, and duplicate canonical 
   const sitemapSrc = read("src/app/sitemap.ts");
   assert.equal(sitemapSrc.includes('"/jadwal-dokter"'), false, "Non-canonical /jadwal-dokter must not be in sitemap");
   assert.equal(sitemapSrc.includes('"/jurnal-kesehatan"'), false, "Redirecting /jurnal-kesehatan must not be in sitemap");
-  assert.equal(sitemapSrc.includes("/jurnal-kesehatan/${"), false, "Noindex /jurnal-kesehatan/[slug] drafts must not be in sitemap");
+  assert.ok(sitemapSrc.includes("/jurnal-kesehatan/${"), "Published /jurnal-kesehatan/[slug] articles must be included in sitemap");
   assert.ok(sitemapSrc.includes("ibu-dan-anak"), "sitemap.ts must explicitly filter duplicate ibu-dan-anak COE slug");
   assert.ok(sitemapSrc.includes("lastModified"), "sitemap.ts must emit lastModified");
 

@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ArticleProgress } from "@/components/easeui/ArticleProgress";
 import { BlogBanner } from "@/components/layout/BlogBanner";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticleBySlug, HEALTH_ARTICLES, type HealthArticle } from "@/data/articles";
+import { buildBreadcrumbSchema, buildMedicalWebPageSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 import styles from "../article-editorial.module.css";
 
@@ -22,15 +24,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = getArticleBySlug((await params).slug);
   if (!article) return {};
 
-  const title = `${article.title} | Jurnal Kesehatan RSIA Melinda`;
   return buildPageMetadata({
     path: `/jurnal-kesehatan/${article.slug}`,
-    title,
+    title: article.seoTitle,
     description: article.excerpt,
     image: article.heroImage,
     type: "article",
     authors: [{ name: article.author }],
-    robots: { index: false, follow: false },
   });
 }
 
@@ -66,6 +66,29 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Jurnal Kesehatan", href: articleIndex },
+          { label: article.category, href: `/berita?rubrik=jurnal&topik=${encodeURIComponent(article.category)}#jurnal-kesehatan` },
+          { label: article.title },
+        ])}
+      />
+      <JsonLd
+        data={buildMedicalWebPageSchema({
+          path: `/jurnal-kesehatan/${article.slug}`,
+          name: article.title,
+          description: article.answerFirstSummary,
+          authorName: article.author,
+          datePublished: article.publishedAtIso,
+          dateModified: article.lastReviewedIso,
+          lastReviewed: article.lastReviewedIso,
+          reviewedByName: article.reviewedBy,
+          reviewedByRole: "Direktur Utama RSIA Melinda DHAI Kediri",
+          citations: article.editorialSources?.map((source) => source.href),
+          image: article.heroImage,
+        })}
+      />
       <article id={readingId}>
         <ArticleProgress articleId={readingId} />
         <EditorialPageHeader
@@ -89,7 +112,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </div>
             <div className={styles.byline}>
               <p className="melinda-meta">Oleh {article.author} · {article.readMinutes} menit baca</p>
-              <p className="melinda-meta text-[var(--text-accent)]">Pratinjau editorial · Menunggu tinjauan medis</p>
+              <p className="melinda-meta text-[var(--primary-ink)]">Ditinjau secara medis oleh {article.reviewedBy} · Diperbarui 3 Desember 2026</p>
             </div>
           </div>
           {toc.length ? (
@@ -107,6 +130,10 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             </aside>
           ) : null}
           <div className={styles.readingColumn}>
+            <section className={`${styles.answerSummary} melinda-body`} aria-label="Ringkasan singkat">
+              <p className="melinda-eyebrow">Ringkasan singkat</p>
+              <p>{article.answerFirstSummary}</p>
+            </section>
             {article.editorialNote ? (
               <aside className={`${styles.editorialNote} melinda-body`} aria-label="Catatan editorial">
                 <p className="melinda-eyebrow">Catatan editorial</p>
