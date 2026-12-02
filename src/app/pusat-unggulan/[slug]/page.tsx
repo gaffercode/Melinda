@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -9,6 +10,17 @@ import { OximeterFigure } from "@/components/hospital/OximeterFigure";
 
 export function generateStaticParams() {
   return CENTERS_OF_EXCELLENCE.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const coe = getCoeBySlug((await params).slug);
+  if (!coe) return {};
+  return {
+    title: `${coe.name} | RSIA Melinda Kediri`,
+    description: coe.summary,
+  };
 }
 
 export default async function CoeDetailPage({
@@ -152,7 +164,7 @@ export default async function CoeDetailPage({
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#e2e8f0] pt-6">
             <div>
               <p className="melinda-eyebrow">Tim Medis · Unit {unitNum}</p>
-              <h2 className="melinda-h2 mt-1">Dokter {coe.shortName}</h2>
+              <h2 className="melinda-h2 mt-1">{directSpecialists.length > 0 ? `Tim Layanan ${coe.shortName}` : "Dokter RSIA Melinda"}</h2>
             </div>
             <Link
               href={`/cari-dokter?coe=${coe.slug}`}

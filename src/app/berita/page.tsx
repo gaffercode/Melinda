@@ -11,7 +11,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Berita & Edukasi | RSIA Melinda DHAI Kediri",
-  description: "Kabar terbaru RSIA Melinda dan bacaan kesehatan untuk ibu, anak, dan keluarga.",
+  description: "Baca kabar layanan dan kegiatan RSIA Melinda DHAI Kediri, serta artikel edukasi tentang kehamilan, persalinan, anak, dan kesehatan keluarga.",
   robots: { index: false, follow: true },
 };
 
@@ -112,7 +112,7 @@ export default async function BeritaIndexPage({
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Berita & Edukasi" }]} />
           <div className={styles.heading}>
             <h1 className="melinda-h1">Berita &amp; Edukasi</h1>
-            <p className="melinda-body">Kabar rumah sakit dan bacaan kesehatan keluarga.</p>
+            <p className="melinda-body">Pilih Berita Melinda untuk kabar layanan rumah sakit. Buka Jurnal Kesehatan untuk membaca topik kehamilan, persalinan, tumbuh kembang anak, dan pemeriksaan kesehatan.</p>
           </div>
         </header>
 

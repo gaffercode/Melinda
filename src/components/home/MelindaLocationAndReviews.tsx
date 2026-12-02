@@ -141,13 +141,18 @@ export function MelindaLocationAndReviews() {
         <div className="max-w-2xl">
           <p className="melinda-eyebrow">Lokasi &amp; Ulasan Pasien</p>
           <h2 className="melinda-h2 mt-1.5">
-            Peta Lokasi RSIA Melinda DHAI &amp; Ulasan Google
+            <span className="melinda-mask">
+              <span>Alamat, Rute &amp; Ulasan Google RSIA Melinda</span>
+            </span>
           </h2>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* LEFT COLUMN (6/12): BORDERLESS SEAMLESS GREY MAP */}
-          <div className="relative flex min-h-[455px] flex-col justify-between overflow-hidden rounded-2xl bg-white lg:col-span-6">
+          <div
+            data-location-map
+            className="relative flex min-h-[455px] flex-col justify-between overflow-hidden rounded-2xl bg-white lg:col-span-6"
+          >
             <KediriGreyMapCanvas zoom={mapZoom} />
 
             <div
@@ -242,6 +247,7 @@ export function MelindaLocationAndReviews() {
 
           {/* RIGHT COLUMN (6/12): LIVE GOOGLE REVIEWS WITH EASYUI ANIMATED NUMBER & MORPHING ICON */}
           <div
+            data-reviews-panel
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             className="flex flex-col justify-between rounded-2xl border border-[#ebf2f3] bg-[#fafdfd] p-5 sm:p-6 lg:col-span-6"
@@ -295,7 +301,7 @@ export function MelindaLocationAndReviews() {
                     <AnimatedNumber
                       value={ratingScore}
                       decimals={1}
-                      className="text-[40px] font-[520] leading-none tracking-tight text-[#0f172a] sm:text-[44px]"
+                      className="text-[40px] font-[520] tabular-nums leading-none tracking-tight text-[#0f172a] sm:text-[44px]"
                     />
                     <span className="whitespace-nowrap text-xs font-[500] text-[var(--text-muted)]">
                       / 5.0
@@ -313,14 +319,17 @@ export function MelindaLocationAndReviews() {
                 <div className="flex flex-col gap-1 sm:min-w-[148px]">
                   {RATING_BREAKDOWN.map((row) => (
                     <div key={row.stars} className="flex items-center gap-2 text-[10.5px]">
-                      <span className="w-5 font-[520] text-[#64748b]">{row.stars}★</span>
+                      <span className="w-5 font-[520] tabular-nums text-[#64748b]">{row.stars}★</span>
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#eef2f6]">
                         <div
+                          data-rating-bar
                           style={{ width: `${row.pct}%` }}
-                          className="h-full rounded-full bg-[#fbbc04]"
+                          className="h-full origin-left rounded-full bg-[#fbbc04] will-change-transform"
                         />
                       </div>
-                      <span className="w-7 text-right font-[450] text-[var(--text-muted)]">{row.pct}%</span>
+                      <span className="w-7 text-right font-[450] tabular-nums text-[var(--text-muted)]">
+                        {row.pct}%
+                      </span>
                     </div>
                   ))}
                 </div>

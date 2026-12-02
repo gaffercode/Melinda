@@ -5,32 +5,33 @@ import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Pendaftaran Online & Layanan Antar Obat Hay Melinda — RSIA Melinda DHAI Kediri",
+  title: "Daftar Online & Antar Obat Hay Melinda | RSIA Melinda Kediri",
+  description: "Pilih dokter dan hari praktik, lalu konfirmasi pendaftaran RSIA Melinda Kediri melalui WhatsApp. Tanyakan juga layanan antar obat Hay Melinda.",
 };
 
 const DIGITAL_PILLARS = [
   {
     num: "01",
     title: "Pendaftaran Poliklinik",
-    desc: "Pilih jadwal 11 dokter RSIA Melinda DHAI secara online sebelum berangkat ke rumah sakit.",
+    desc: "Buka jadwal dokter, pilih poli dan waktu praktik, lalu ajukan janji kunjungan.",
     status: "Tersedia di Website",
   },
   {
     num: "02",
-    title: "WhatsApp Admission",
-    desc: `Cek jam praktik dokter dan manfaat polis asuransi di ${HOSPITAL_INFO.whatsappDisplay}.`,
-    status: "Respons Harian",
+    title: "WhatsApp Pendaftaran",
+    desc: `Konfirmasi jadwal, antrean, dan alur pembayaran lewat ${HOSPITAL_INFO.whatsappDisplay}.`,
+    status: "Konfirmasi Kunjungan",
   },
   {
     num: "03",
     title: "Antar Obat Hay Melinda",
-    desc: "Obat resep diperiksa apoteker lalu dikirim tersegel langsung ke rumah agar ibu tidak perlu antre.",
-    status: "8 Depo Farmasi RS",
+    desc: "Tanyakan ketersediaan, area, dan biaya pengantaran obat resep sebelum pulang.",
+    status: "Atur Pengantaran",
   },
   {
     num: "04",
     title: "IGD & Ambulance 24 Jam",
-    desc: `Penanganan darurat ibu hamil, bayi, anak, dan umum setiap saat di ${HOSPITAL_INFO.admissionPhone}.`,
+    desc: `Untuk kondisi gawat darurat atau koordinasi ambulans, telepon ${HOSPITAL_INFO.admissionPhone}.`,
     status: "Buka 24 Jam",
   },
 ] as const;
@@ -46,7 +47,7 @@ export default function LayananDigitalMelindaPage() {
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Pendaftaran Online & Hay Melinda" }]}
         eyebrow="Akses Pasien & Antar Obat"
         title="Pendaftaran Online & Hay Melinda"
-        description="Memudahkan ibu hamil, ibu menyusui, dan keluarga di Kediri untuk atur jadwal periksa serta terima obat di rumah tanpa antre."
+        description="Untuk daftar berobat, pilih dokter dan hari praktik, lalu hubungi pendaftaran untuk konfirmasi. Jika membutuhkan obat resep dikirim ke rumah, tanyakan layanan Hay Melinda kepada petugas."
       />
 
       <div className="siloam-container mt-6 space-y-16">
@@ -65,9 +66,9 @@ export default function LayananDigitalMelindaPage() {
 
         <section className="flex flex-col justify-between gap-6 border-t border-[#e5f1f2] pt-8 sm:flex-row sm:items-center">
           <div>
-            <h2 className="melinda-h2">Siap Rencanakan Kunjungan ke RSIA Melinda DHAI?</h2>
+            <h2 className="melinda-h2">Pilih jadwal dan konfirmasi kunjungan</h2>
             <p className="melinda-body mt-1">
-              Jl. Balowerti II No. 59, Kota Kediri · Pilih dokter spesialis atau hubungi WA Admission.
+              Gunakan jadwal untuk memilih waktu praktik. Hubungi petugas jika perlu cek ketersediaan antrean.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4">
@@ -83,7 +84,7 @@ export default function LayananDigitalMelindaPage() {
               external
               className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--text-accent)] px-5 text-[12.5px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
             >
-              <span>Chat WA Admission</span>
+              <span>Chat WhatsApp Pendaftaran</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />
             </MagneticButton>
           </div>

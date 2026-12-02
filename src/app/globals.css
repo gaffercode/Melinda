@@ -21,8 +21,8 @@
   --red-emergency: #ff5c5d;
   --error: #e30000;
   --success: #4bb43a;
-  --page-background-1: #f6fbfb;
-  --page-background-2: #eef7f7;
+  --page-background-1: #f7fafb;
+  --page-background-2: #f0f6f8;
   --light-blue-1: #eef7f7;
   --light-blue-10: #e6f5f6;
   --card-line: #e2e8f0;
@@ -109,6 +109,7 @@
     font-weight: 450;
     line-height: 1.15;
     letter-spacing: -0.026em;
+    text-wrap: balance;
     color: var(--text-title);
   }
 
@@ -117,6 +118,7 @@
     font-weight: 460;
     line-height: 1.24;
     letter-spacing: -0.022em;
+    text-wrap: balance;
     color: var(--text-title);
   }
 
@@ -133,6 +135,7 @@
     font-weight: 390;
     line-height: 1.68;
     letter-spacing: -0.006em;
+    text-wrap: pretty;
     color: var(--text-body);
   }
 
@@ -141,6 +144,7 @@
     font-weight: 400;
     line-height: 1.7;
     letter-spacing: -0.006em;
+    text-wrap: pretty;
     color: var(--text-body);
   }
 
@@ -165,7 +169,7 @@
 
 .siloam-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
@@ -181,22 +185,9 @@
 
 @media (min-width: 1024px) {
   .siloam-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 3.75rem;
+    padding-right: 3.75rem;
   }
-}
-
-.siloam-card {
-  background-color: #ffffff;
-  border: 1px solid var(--card-line);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(7, 141, 143, 0.06);
-  transition: box-shadow 180ms ease, border-color 180ms ease;
-}
-
-.siloam-card:hover {
-  border-color: #9fd3d6;
-  box-shadow: 0 8px 24px rgba(7, 141, 143, 0.09);
 }
 
 .siloam-btn-gold {
@@ -225,10 +216,6 @@
   background-color: var(--primary-light);
 }
 
-.siloam-mysiloam-banner {
-  background: linear-gradient(135deg, #e7f5f6 0%, #f5fbfb 58%, #fff7ed 100%);
-}
-
 /* Crisp static Swiss architectural hairline (zero heartbeat / beam oscillation) */
 .melinda-editorial-rule {
   height: 1px;
@@ -236,10 +223,161 @@
   background-color: var(--swiss-line);
 }
 
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+/* Belooussoff-inspired editorial primitives: double-label roll hover & line mask reveal */
+.melinda-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.45em;
+  line-height: 1.45em;
+  vertical-align: middle;
+}
+
+.melinda-roll-in {
+  display: flex;
+  flex-direction: column;
+  transition: transform 450ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.melinda-roll-in > span {
+  display: block;
+  height: 1.45em;
+  line-height: 1.45em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .melinda-roll:hover .melinda-roll-in,
+  a:hover .melinda-roll-in,
+  button:hover .melinda-roll-in {
+    transform: translateY(-50%);
+  }
+}
+
+.melinda-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.melinda-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Belooussoff-style opening pinned stage: fixed hero photo + Three.js backdrop behind rising UI sheet */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  [data-hero-stage][data-stage-mode="pinned"] {
+    position: relative;
+    height: calc(100svh - var(--site-header-height, 104px));
+    min-height: 680px;
+    max-height: 920px;
+    overflow: hidden;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] #homepage {
+    position: absolute;
+    inset: 0;
+    min-height: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] [data-stage-sheet] {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    border-bottom: 0;
+    background: transparent;
+    padding-top: clamp(5rem, 16vh, 9.5rem);
+    padding-bottom: 2.5rem;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] [data-stage-bg] {
+    box-shadow: 0 -20px 56px rgba(15, 23, 42, 0.16);
+    transform-origin: 50% 100%;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] [data-stage-content] {
+    max-width: min(1040px, 70vw);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] [data-stage-editorial] {
+    display: block;
+  }
+}
+
+/* Desktop curtain-reveal footer: upper page curtain lifts smoothly over fixed teal <footer> */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html[data-footer-curtain="active"] main#main-content {
+    position: relative;
+    z-index: 2;
+    background-color: #ffffff;
+  }
+
+  html[data-footer-curtain="active"] [data-footer-upper] {
+    position: relative;
+    z-index: 2;
+    background-color: #ffffff;
+    margin-bottom: var(--site-footer-height, 0px);
+    box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.24);
+  }
+
+  html[data-footer-curtain="active"] [data-curtain-footer] {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+  }
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   box-shadow: 0 0 0 2px white;
+}
+
+/* Smooth focus & cursor hover motion for all inputs, selects, and textareas across every page */
+:where(input, select, textarea) {
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3.5px rgba(7, 141, 143, 0.16), 0 4px 14px -6px rgba(7, 141, 143, 0.22);
+}
+
+/* Composite rounded search pills: soft animated ring on outer shell, zero square cut-across on inner input */
+.melinda-field-shell {
+  transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.melinda-field-shell:focus-within {
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(7, 141, 143, 0.14), 0 8px 22px -10px rgba(7, 141, 143, 0.24);
+  transform: translateY(-0.5px);
+}
+
+.melinda-field-shell[data-flat="true"]:focus-within {
+  box-shadow: inset 0 -2px 0 0 var(--primary);
+  transform: none;
+}
+
+.melinda-field-shell :where(input, select, textarea):focus-visible {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 main,
@@ -351,18 +489,54 @@ html:has(.portal-dialog[open]) {
   animation: melinda-item-in var(--motion-standard) var(--motion-ease);
 }
 
+.motion-nav-mega {
+  pointer-events: none;
+  will-change: height, opacity, transform;
+}
+
+.motion-nav-mega[data-open="true"] {
+  pointer-events: auto;
+}
+
 .motion-nav-panel {
   opacity: 0;
-  transform: translateY(calc(-1 * var(--motion-distance)));
+  transform: translate3d(0, -10px, 0);
+  clip-path: inset(0 0 22% 0);
   pointer-events: none;
-  transition: opacity var(--motion-panel) var(--motion-ease),
-    transform var(--motion-panel) var(--motion-ease);
+  will-change: transform, opacity, clip-path;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .motion-nav-panel[data-open="true"] {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0% 0);
   pointer-events: auto;
+}
+
+@starting-style {
+  .motion-nav-panel[data-open="true"] {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    clip-path: inset(0 0 22% 0);
+  }
+}
+
+@keyframes melinda-mega-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.melinda-mega-content {
+  animation: melinda-mega-fade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .motion-tab-track[data-indicator-ready="false"] [data-pill][aria-selected="true"] {
@@ -514,5 +688,13 @@ html:has(.portal-dialog[open]) {
     animation-duration: 0s;
     scroll-behavior: auto;
     transition-duration: 0s;
+  }
+
+  .melinda-mask > span {
+    transform: none;
+  }
+
+  .melinda-roll-in {
+    transform: none;
   }
 }

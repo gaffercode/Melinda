@@ -1,19 +1,20 @@
-import { PATIENT_STORIES } from "@/data/articles";
+import { CARE_COMMITMENTS } from "@/data/articles";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Sambutan Direktur Utama & Kisah Keluarga — RSIA Melinda DHAI Kediri",
+  title: "Sambutan Direktur & Pelayanan Keluarga | RSIA Melinda Kediri",
+  description: "Baca sambutan Direktur Utama dan kenali komitmen pelayanan serta pendampingan ibu dan anak di RSIA Melinda DHAI Kediri.",
 };
 
 export default function CeritaPasienPage() {
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
       <EditorialPageHeader
-        crumbs={[{ label: "Beranda", href: "/" }, { label: "Sambutan & Kisah Keluarga" }]}
+        crumbs={[{ label: "Beranda", href: "/" }, { label: "Sambutan & Pelayanan Keluarga" }]}
         eyebrow="Joyful Service, Familial Commitment · Sejak 2001"
-        title="Sambutan Direktur Utama & Kisah Keluarga"
-        description={`Sambutan resmi pimpinan dan kisah keluarga yang mempercayakan layanan ibu dan anak di ${HOSPITAL_INFO.brandName}.`}
+        title="Sambutan Direktur Utama & Pelayanan Keluarga"
+        description={`Baca sambutan Direktur Utama ${HOSPITAL_INFO.brandName} dan kenali peran Komite Medik serta layanan yang mendampingi keluarga dari kehamilan hingga menyusui.`}
       />
 
       <div className="siloam-container mt-6 space-y-16 sm:space-y-20">
@@ -67,11 +68,11 @@ export default function CeritaPasienPage() {
 
         <section>
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-          <p className="melinda-eyebrow">Kisah Keluarga Kediri</p>
-          <h2 className="melinda-h2 mt-1.5">Pengalaman Bersama RSIA Melinda DHAI</h2>
+          <p className="melinda-eyebrow">Pelayanan Ibu &amp; Anak</p>
+          <h2 className="melinda-h2 mt-1.5">Komitmen Pelayanan untuk Keluarga</h2>
 
           <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-3">
-            {PATIENT_STORIES.map((story) => (
+            {CARE_COMMITMENTS.map((story) => (
               <article
                 key={story.slug}
                 className="flex flex-col justify-between border-t border-[#ddeceb] pt-5"
@@ -79,16 +80,13 @@ export default function CeritaPasienPage() {
                 <div>
                   <span className="melinda-eyebrow">{story.coeLabel}</span>
                   <h3 className="melinda-h3 mt-2">{story.headline}</h3>
-                  <blockquote className="melinda-body mt-3 italic">
-                    &ldquo;{story.quote}&rdquo;
-                  </blockquote>
                   <p className="melinda-caption mt-3">{story.summary}</p>
                 </div>
 
                 <div className="mt-6 border-t border-[#edf4f5] pt-4 text-[12px]">
-                  <p className="font-[520] text-[#0f172a]">{story.patientName}</p>
+                  <p className="font-[520] text-[#0f172a]">{story.attribution}</p>
                   <p className="melinda-meta mt-0.5">
-                    {story.ageLabel} · {story.doctorName}
+                    {story.role}
                   </p>
                 </div>
               </article>

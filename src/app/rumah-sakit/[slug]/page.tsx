@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   HOSPITAL_BRANCHES,
@@ -10,6 +11,17 @@ import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export function generateStaticParams() {
   return HOSPITAL_BRANCHES.map((h) => ({ slug: h.slug }));
+}
+
+export async function generateMetadata({ params }: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const hospital = getHospitalBySlug((await params).slug);
+  if (!hospital) return {};
+  return {
+    title: `${hospital.name} | RSIA Melinda Kediri`,
+    description: hospital.summary,
+  };
 }
 
 export default async function HospitalDetailPage({
@@ -87,7 +99,7 @@ export default async function HospitalDetailPage({
 
         <section>
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-          <h2 className="melinda-h2">Dokter Terkait</h2>
+          <h2 className="melinda-h2">{directDoctors.length > 0 ? "Dokter dan Jadwal Praktik" : "Dokter RSIA Melinda"}</h2>
           <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             {branchDoctors.map((doc) => (
               <DoctorCard key={doc.slug} doctor={doc} />
@@ -97,7 +109,7 @@ export default async function HospitalDetailPage({
 
         <section>
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
-          <h2 className="melinda-h2">Kelas Kamar Rawat Inap (VIP – KRIS)</h2>
+          <h2 className="melinda-h2">Pilihan Kamar Rawat Inap</h2>
           <div className="mt-6 grid grid-cols-1 gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {INPATIENT_ROOM_CLASSES.map((room) => (
               <div key={room.id} className="border-t border-[#ddeceb] pt-4">

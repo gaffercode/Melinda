@@ -4,7 +4,8 @@ import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 
 export const metadata = {
-  title: "Rujukan Cepat 1 Halaman (Bidan, Puskesmas & Faskes Mitra) — RSIA Melinda DHAI Kediri",
+  title: "Rujukan Cepat Bidan & Faskes | RSIA Melinda Kediri",
+  description: "Bidan, klinik, dan puskesmas dapat mengisi lembar Rujukan Cepat RSIA Melinda Kediri sebelum pasien tiba. Lihat tautan dan kontak tim IGD.",
 };
 
 export default function RujukanCepatPage() {
@@ -14,7 +15,7 @@ export default function RujukanCepatPage() {
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Program Rujukan Cepat" }]}
         eyebrow="Bidan, Puskesmas & Klinik Mitra · Tanpa Login"
         title="Rujukan Cepat dalam Satu Halaman"
-        description={`Kirim info rujukan ibu hamil, bayi/NICU, atau poli spesialis langsung ke tim IGD ${HOSPITAL_INFO.brandName} tanpa perlu membuat akun.`}
+        description={`Bidan, klinik, dan puskesmas dapat memberi kabar ke tim ${HOSPITAL_INFO.brandName} sebelum pasien tiba. Buka lembar rujukan untuk mengisi informasi ibu hamil, bayi, atau pasien yang memerlukan layanan spesialis.`}
         aside={
           <img
             src="/media/brand/logo-rujukan-cepat.png"
@@ -28,7 +29,7 @@ export default function RujukanCepatPage() {
         <section className="flex flex-wrap items-center justify-between gap-5 rounded-xl border border-[#cde2e4] bg-[#f6fbfb] p-5 sm:p-6">
           <div>
             <h2 className="melinda-h2">Lembar Rujukan Pasien</h2>
-            <p className="melinda-body mt-1">Langsung diterima sistem rumah sakit, bisa dicetak sebagai PDF.</p>
+            <p className="melinda-body mt-1">Isi lembar rujukan tanpa akun dan cetak salinannya sebagai PDF bila diperlukan.</p>
           </div>
           <a
             href={HOSPITAL_INFO.referralSheetUrl}
@@ -41,7 +42,7 @@ export default function RujukanCepatPage() {
           </a>
         </section>
 
-        <p className="melinda-caption mt-10">Atau kabari IGD lewat WhatsApp:</p>
+        <p className="melinda-caption mt-10">Gunakan formulir berikut jika tim perujuk perlu memberi kabar melalui WhatsApp.</p>
         <div className="mt-3">
           <FastReferralClient />
         </div>

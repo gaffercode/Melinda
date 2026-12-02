@@ -3,7 +3,8 @@ import { HospitalDirectoryClient } from "@/components/hospital/HospitalDirectory
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Profil Fasilitas & Kamar Rawat Inap (VIP – KRIS) — RSIA Melinda DHAI Kediri",
+  title: "Fasilitas & Kamar Rawat Inap | RSIA Melinda Kediri",
+  description: "Lihat fasilitas poliklinik, IGD, NICU, ruang bersalin, serta foto dan pilihan kamar rawat inap RSIA Melinda DHAI Kediri.",
 };
 
 export default async function RumahSakitPage({
@@ -28,8 +29,8 @@ export default async function RumahSakitPage({
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Profil RS & Kamar Rawat Inap" }]}
         eyebrow="Jl. Balowerti II No. 59 · Terakreditasi LARS"
-        title="Fasilitas & 42 Tempat Tidur Rawat Inap"
-        description="IGD & Ambulance 24 jam (0354-691016), Kamar VIP Tulip dan Rafflesia, Kelas 1–2, Kelas 3 standar KRIS BPJS, 20 box bayi, dan 2 bed NICU dalam satu lokasi."
+        title="Fasilitas Rumah Sakit & Kamar Rawat Inap"
+        description="Kenali lokasi poliklinik, IGD, NICU, ruang bersalin, serta pilihan kamar rawat inap dari VIP hingga kelas 3 di RSIA Melinda DHAI Kediri. Lihat fasilitas tiap kamar dan tanyakan ketersediaannya kepada petugas pendaftaran."
       />
 
       <div className="siloam-container mt-4">

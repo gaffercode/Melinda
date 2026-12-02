@@ -26,17 +26,12 @@ export interface HealthArticle {
   editorialSources?: { label: string; href: string }[];
 }
 
-export interface PatientStory {
+export interface CareCommitment {
   slug: string;
-  patientName: string;
-  ageLabel: string;
-  city: string;
-  coeSlug: string;
+  attribution: string;
+  role: string;
   coeLabel: string;
-  hospitalName: string;
-  doctorName: string;
   headline: string;
-  quote: string;
   summary: string;
 }
 
@@ -56,7 +51,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 5,
     heroImage: "/media/blog/melinda-kehamilan.webp",
     author: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
-    excerpt: "Kenali perubahan gerak janin, perdarahan, rembesan cairan, dan keluhan lain yang perlu segera diperiksa menjelang persalinan.",
+    excerpt: "Artikel ini membahas perubahan gerak janin, perdarahan, dan rembesan cairan menjelang persalinan, serta alasan keluhan tersebut perlu diperiksa.",
     editorialNote: "Bila gerak janin berkurang, berhenti, atau berubah dari pola biasanya, segera hubungi layanan bersalin atau IGD. Jangan menunggu hitungan gerak tertentu.",
     editorialSources: [
       {
@@ -258,7 +253,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 6,
     heroImage: "/media/blog/melinda-demam-anak.webp",
     author: "dr. Hidayati Utami Dewi, Sp.A",
-    excerpt: "Panduan mengamati kondisi anak saat demam, menjaga asupan cairan, dan mengenali tanda yang perlu diperiksa di IGD.",
+    excerpt: "Bacaan untuk orang tua tentang cara mengamati kondisi anak saat demam, asupan cairan, dan tanda yang perlu diperiksakan.",
     editorialNote: "Bayi di bawah 3 bulan dengan suhu 38 °C atau lebih perlu segera diperiksa. NICE tidak menganjurkan menyeka tubuh dengan air hangat sebagai pengobatan demam.",
     editorialSources: [
       {
@@ -486,7 +481,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 5,
     heroImage: "/media/blog/melinda-pasca-caesar.webp",
     author: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
-    excerpt: "Membedakan mitos dari fakta saat merawat luka dan kembali beraktivitas setelah persalinan caesar.",
+    excerpt: "Pelajari topik yang dapat dibahas dengan dokter sebelum pulang, mulai dari perawatan luka hingga kembali beraktivitas setelah operasi sesar.",
     editorialNote: "Waktu kembali beraktivitas berbeda pada tiap ibu. Ikuti arahan tim perawatan, terutama untuk mengemudi, mengangkat beban, dan berolahraga.",
     editorialSources: [
       {
@@ -693,7 +688,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 6,
     heroImage: "/media/blog/melinda-medical-check-up.webp",
     author: "dr. Ferdi Iskandar",
-    excerpt: "Mengenal pemeriksaan kesehatan di usia 30-an dan bagaimana riwayat serta faktor risiko membantu menentukan prioritas.",
+    excerpt: "Pahami bagaimana riwayat keluarga, kebiasaan, dan faktor risiko memengaruhi pilihan medical check-up yang dapat dibahas dengan dokter pada usia 30-an.",
     editorialNote: "Pemeriksaan ditentukan bersama dokter berdasarkan usia, riwayat, dan faktor risiko. Rentang HbA1c untuk prediabetes adalah 5,7–6,4%. Perubahan gaya hidup dapat menurunkan risiko diabetes tipe 2, dengan hasil yang berbeda pada tiap orang.",
     editorialSources: [
       {
@@ -904,7 +899,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 6,
     heroImage: "/media/blog/melinda-asam-lambung.webp",
     author: "dr. Al Imroatus Sholihah, Sp.PD",
-    excerpt: "Mengenali kebiasaan makan dan pola tidur yang dapat berkaitan dengan keluhan refluks, serta kapan perlu diperiksa.",
+    excerpt: "Kenali hubungan pola makan dan waktu tidur dengan keluhan refluks, serta informasi yang dapat dicatat sebelum berkonsultasi.",
     editorialNote: "Pemicu refluks dapat berbeda pada setiap orang. Hindari membatasi cairan sebagai aturan umum. Nyeri dada baru atau berat perlu segera dinilai karena bisa memiliki penyebab selain refluks.",
     editorialSources: [
       {
@@ -1085,7 +1080,7 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
     readMinutes: 6,
     heroImage: "/media/blog/melinda-resistensi-insulin.webp",
     author: "dr. Al Imroatus Sholihah, Sp.PD",
-    excerpt: "Mengenal resistensi insulin, faktor risikonya, dan pemeriksaan yang dapat didiskusikan bersama dokter.",
+    excerpt: "Pelajari apa itu resistensi insulin, faktor yang dapat meningkatkan risikonya, dan topik pemeriksaan yang bisa dibicarakan dengan dokter.",
     editorialNote: "Resistensi insulin sering tidak bergejala. Rasa lemas atau kantuk saja tidak cukup untuk menegakkan diagnosis. Pemeriksaan resistensi insulin umumnya digunakan untuk riset.",
     editorialSources: [
       {
@@ -1316,50 +1311,24 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   }
 ];
 
-export const PATIENT_STORIES: readonly PatientStory[] = [
-  {
-    slug: "sambutan-direktur-utama-rsia-melinda-dhai",
-    patientName: "dr. Ferdi Iskandar, S.H., M.Kn",
-    ageLabel: "Direktur Utama RSIA Melinda DHAI Kediri (2020–sekarang)",
-    city: "Kota Kediri",
-    coeSlug: "ibu-dan-anak",
-    coeLabel: "Sambutan Direktur Utama",
-    hospitalName: "RSIA Melinda DHAI Kediri",
-    doctorName: "Manajemen & Tim Medis Terakreditasi LARS",
-    headline: "Selamat datang di situs resmi RSIA Melinda DHAI Kediri.",
-    quote:
-      "Sejak tahun 2001, RSIA Melinda DHAI Kediri telah menjadi bagian dari perjalanan kesehatan ibu, anak, dan keluarga di Kediri dan sekitarnya.",
-    summary: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri.",
-  },
+export const CARE_COMMITMENTS: readonly CareCommitment[] = [
   {
     slug: "komitmen-komite-medik-keselamatan-ibu-anak",
-    patientName: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
-    ageLabel: "Komisaris & Ketua Komite Medik RSIA Melinda DHAI",
-    city: "Kota Kediri",
-    coeSlug: "obgyn-fetomaternal",
+    attribution: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    role: "Komisaris & Ketua Komite Medik RSIA Melinda DHAI",
     coeLabel: "Komite Medik",
-    hospitalName: "RSIA Melinda DHAI Kediri",
-    doctorName: "11 Dokter & Klinisi RSIA Melinda",
-    headline: "Satu Tim untuk Keselamatan dan Kenyamanan Keluarga Pasien",
-    quote:
-      "Komisaris dan Manajemen bergerak sebagai satu tim untuk menciptakan pelayanan berkelanjutan bagi seluruh keluarga pasien.",
+    headline: "Peran Komite Medik dalam Pelayanan Ibu dan Anak",
     summary:
-      "Seluruh layanan kebidanan, anak, anestesi ERACS, penyakit dalam, dan IGD 24 jam dijalankan sesuai standar keselamatan akreditasi LARS.",
+      "Komite Medik berperan dalam menjaga mutu dan keselamatan pelayanan. Tim kebidanan, anak, anestesi, penyakit dalam, dan IGD menangani kebutuhan pasien sesuai bidang masing-masing.",
   },
   {
     slug: "pendampingan-menyeluruh-kehamilan-hingga-laktasi",
-    patientName: "Keluarga Ibu & Buah Hati Kediri Raya",
-    ageLabel: "Pendampingan Kehamilan, Persalinan & Menyusui",
-    city: "Kediri Raya",
-    coeSlug: "laktasi-nutrisi",
+    attribution: "Tim Pelayanan Ibu dan Anak",
+    role: "Pendampingan Kehamilan, Persalinan & Menyusui",
     coeLabel: "Keluarga Melinda",
-    hospitalName: "RSIA Melinda DHAI Kediri",
-    doctorName: "Tim Dokter, Bidan & Konselor Laktasi",
-    headline: "Ditemani Sejak Kontrol Pertama Hingga Pulang Bersama Buah Hati",
-    quote:
-      "Pasien rawat inap dapat menikmati menu Dapur Sehat Jawa. Layanan antar obat Hay Melinda membantu pasien beristirahat di rumah.",
+    headline: "Pendampingan Kehamilan hingga Menyusui",
     summary:
-      "Kami mendampingi ayah, ibu, dan buah hati secara hangat dari masa kehamilan, persalinan, menyusui, hingga tumbuh kembang anak.",
+      "Keluarga dapat memulai dari Poli Kandungan, merencanakan persalinan, dan melanjutkan pendampingan melalui konseling laktasi atau Poli Anak.",
   },
 ] as const;
 
@@ -1388,23 +1357,23 @@ export const INSURANCE_PARTNERS: readonly string[] = [
 export const HOSPITAL_FAQS = [
   {
     q: "Bagaimana cara mendaftar poliklinik dan cek jadwal dokter di RSIA Melinda DHAI Kediri?",
-    a: "Pilih dokter di halaman Jadwal Dokter lalu klik tombol Buat Janji, atau hubungi WhatsApp Admission resmi di +62 811-3650-101 untuk memastikan jam praktik hari tersebut.",
+    a: "Buka Jadwal Dokter, pilih dokter dan waktu praktik, lalu gunakan tombol Buat Janji. Konfirmasi jadwal dan antrean melalui WhatsApp pendaftaran di +62 811-3650-101.",
   },
   {
-    q: "Nomor apa yang dihubungi saat kondisi darurat kehamilan, anak, atau butuh ambulance?",
-    a: "Hubungi langsung IGD 24 Jam RSIA Melinda DHAI Kediri di 0354-691016 atau datang ke Jl. Balowerti II No. 59, Kota Kediri. Tim IGD, kamar bersalin, NICU, dan ambulance buka 24 jam setiap hari.",
+    q: "Nomor apa yang dihubungi untuk IGD atau ambulans?",
+    a: "Hubungi IGD 24 jam atau koordinasikan ambulans di 0354-691016. Alamat IGD RSIA Melinda adalah Jl. Balowerti II No. 59, Kota Kediri.",
   },
   {
     q: "Apakah RSIA Melinda DHAI melayani BPJS Kesehatan dan asuransi AdMedika?",
-    a: "Ya. Kami melayani peserta BPJS Kesehatan sesuai alur rujukan (atau langsung ke IGD tanpa rujukan untuk kondisi gawat darurat) dengan kamar standar KRIS, serta berbagai asuransi rekanan AdMedika.",
+    a: "Ya. Untuk rawat jalan, siapkan rujukan sesuai alur JKN. Untuk gawat darurat, peserta JKN dapat langsung ke IGD. Tanyakan manfaat polis kepada petugas jika menggunakan AdMedika atau asuransi lain.",
   },
   {
     q: "Bagaimana cara cek jaminan polis asuransi AdMedika sebelum berobat?",
-    a: "Kirim pesan ke WhatsApp Admission (+62 811-3650-101) sebelum datang dengan menyertakan nama pasien, NIK, foto kartu asuransi, jenis layanan (rawat jalan atau rawat inap), serta tanggal rencana berkunjung.",
+    a: "Hubungi WhatsApp pendaftaran di +62 811-3650-101 sebelum datang. Tanyakan manfaat rawat jalan atau rawat inap, dokumen yang diperlukan, dan cara menyerahkannya.",
   },
   {
     q: "Apa saja layanan persalinan dan ibu-anak yang tersedia di RSIA Melinda DHAI?",
-    a: "Tersedia persalinan normal 24 jam dan operasi sesar ERACS, pilihan kamar VIP hingga Kelas 3 KRIS, ruang bayi & NICU, konseling menyusui, menu Dapur Sehat Jawa, foto bayi baru lahir, tes M-NIPT, dan antar obat Hay Melinda.",
+    a: "RSIA Melinda menyediakan kamar bersalin 24 jam, pilihan persalinan normal atau sesar dengan pendekatan ERACS, perawatan bayi dan NICU, serta konseling menyusui. Lihat panduan persalinan dan pilihan kamar sebelum berkunjung.",
   },
 ] as const;
 
