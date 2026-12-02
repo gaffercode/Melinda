@@ -19,6 +19,10 @@ export async function generateMetadata({ params }: {
   return {
     title: `${pkg.title} | RSIA Melinda Kediri`,
     description: pkg.summary,
+    alternates:
+      pkg.slug === "baby-newborn-photography"
+        ? { canonical: `/mcu/paket/${pkg.slug}` }
+        : undefined,
   };
 }
 

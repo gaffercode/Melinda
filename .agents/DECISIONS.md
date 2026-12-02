@@ -214,3 +214,7 @@
 - Use the home page for the hospital and its visit options. Keep the services hub for choosing a unit, NEST for planning maternity care, the doctor directory for finding a time, and online registration for requesting and confirming a visit. Give each detail its own search title and description derived from its public data.
 - Keep `/cari-dokter` as the canonical schedule URL because the main booking paths link to it. Continue serving `/jadwal-dokter` for existing links. Preserve the journal's source manuscripts and review settings while editing descriptions. Present management and care-team commitments as institutional statements.
 - Base public service copy on the Melinda catalogue, the Ministry of Health hospital profile and the BPJS Kesehatan guide to Mobile JKN hospital queues. Search Console impressions, click baselines, verified search volumes and People Also Ask data were unavailable. Preserve the visual and motion baseline at `b4e569b3` in the editorial worktree.
+
+## 2026-12-03 — Canonicals for two migrated pages
+
+- Declare the final URLs as self-referencing canonicals on About and Newborn Photography to reinforce the signals from their permanent redirects. Scope the package declaration to the Newborn Photography slug.
