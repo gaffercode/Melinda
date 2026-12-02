@@ -169,18 +169,16 @@ export function useHomepageScrollChoreography({
 
           if (isWide && heroStage && counterBar) {
             heroStage.dataset.stageMode = "pinned";
+            // 100% GPU-composited clip-path + transform (ZERO per-frame width/height layout reflow)
             gsap.set(counterBar, {
-              xPercent: -50,
-              yPercent: 112,
-              width: "78%",
-              height: "76%",
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
+              yPercent: 100,
+              clipPath: "inset(20% 11% 0% 11% round 24px 24px 0px 0px)",
+              force3D: true,
             });
-            if (stageMasks.length > 0) gsap.set(stageMasks, { yPercent: 115 });
-            if (stageStats) gsap.set(stageStats, { opacity: 0, y: 14 });
-            if (partnerHead) gsap.set(partnerHead, { opacity: 0, y: 12 });
-            if (partnerLogos.length > 0) gsap.set(partnerLogos, { opacity: 0, y: 14 });
+            if (stageMasks.length > 0) gsap.set(stageMasks, { yPercent: 115, force3D: true });
+            if (stageStats) gsap.set(stageStats, { opacity: 0, y: 14, force3D: true });
+            if (partnerHead) gsap.set(partnerHead, { opacity: 0, y: 12, force3D: true });
+            if (partnerLogos.length > 0) gsap.set(partnerLogos, { opacity: 0, y: 14, force3D: true });
 
             const stageTl = gsap.timeline({
               scrollTrigger: {
@@ -196,7 +194,11 @@ export function useHomepageScrollChoreography({
                 onUpdate: (self) => {
                   scrollTelemetry.stageProgress = self.progress;
                   if (heroForeground) {
-                    heroForeground.style.pointerEvents = self.progress > 0.22 ? "none" : "";
+                    const disablePointer = self.progress > 0.22;
+                    const nextVal = disablePointer ? "none" : "";
+                    if (heroForeground.style.pointerEvents !== nextVal) {
+                      heroForeground.style.pointerEvents = nextVal;
+                    }
                   }
                 },
               },
@@ -204,53 +206,50 @@ export function useHomepageScrollChoreography({
             });
 
             if (heroScrollCue) {
-              stageTl.to(heroScrollCue, { autoAlpha: 0, y: 6, duration: 0.6 }, 0);
+              stageTl.to(heroScrollCue, { autoAlpha: 0, y: 6, duration: 0.6, force3D: true }, 0);
             }
             if (heroForeground) {
               stageTl.to(
                 heroForeground,
-                { yPercent: -16, autoAlpha: 0, duration: 1.8, ease: "power1.inOut" },
+                { yPercent: -16, autoAlpha: 0, duration: 1.8, ease: "power1.inOut", force3D: true },
                 0.08,
               );
             }
             if (heroBgParallax) {
               // Photo stays locked in place while breathing subtly like a cinema lens
-              stageTl.to(heroBgParallax, { scale: 1.035, duration: 4.5, ease: "none" }, 0);
+              stageTl.to(heroBgParallax, { scale: 1.035, duration: 4.5, ease: "none", force3D: true }, 0);
             }
 
-            // P1: Crisp white architectural sheet rises at 78% width over the FIXED inpatient photo
-            stageTl.to(counterBar, { yPercent: 0, duration: 2.6, ease: "power1.out" }, 1.0);
+            // P1: Crisp white architectural sheet rises at 78% visual width over the FIXED inpatient photo
+            stageTl.to(counterBar, { yPercent: 0, duration: 2.6, ease: "power1.out", force3D: true }, 1.0);
             if (stageMasks.length > 0) {
               stageTl.to(
                 stageMasks,
-                { yPercent: 0, duration: 1.15, stagger: 0.22, ease },
+                { yPercent: 0, duration: 1.15, stagger: 0.22, ease, force3D: true },
                 2.0,
               );
             }
 
-            // P2: Sheet expands smoothly outward from 78% -> 100% full width & full height
+            // P2: GPU clip-path expands smoothly 78% -> 100% full-bleed with zero text reflow
             stageTl.to(
               counterBar,
               {
-                width: "100%",
-                height: "100%",
-                borderTopLeftRadius: 0,
-                borderTopRightRadius: 0,
+                clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
                 duration: 2.0,
                 ease: "power1.inOut",
               },
               3.5,
             );
             if (stageStats) {
-              stageTl.to(stageStats, { opacity: 1, y: 0, duration: 0.8, ease: calmEase }, 4.2);
+              stageTl.to(stageStats, { opacity: 1, y: 0, duration: 0.8, ease: calmEase, force3D: true }, 4.2);
             }
             if (partnerHead) {
-              stageTl.to(partnerHead, { opacity: 1, y: 0, duration: 0.65, ease: calmEase }, 4.55);
+              stageTl.to(partnerHead, { opacity: 1, y: 0, duration: 0.65, ease: calmEase, force3D: true }, 4.55);
             }
             if (partnerLogos.length > 0) {
               stageTl.to(
                 partnerLogos,
-                { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: calmEase },
+                { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: calmEase, force3D: true },
                 4.75,
               );
             }
@@ -344,11 +343,16 @@ export function useHomepageScrollChoreography({
               });
             }
 
+            let lastSyncedIdx = -1;
+            const setProgressScale = coeProgress
+              ? gsap.quickSetter(coeProgress, "scaleX")
+              : null;
+
             const syncCoeIndicators = (activeIdx: number, progress: number) => {
               activeCoeIdxRef.current = activeIdx;
-              if (coeProgress) {
-                gsap.set(coeProgress, { scaleX: progress });
-              }
+              setProgressScale?.(progress);
+              if (activeIdx === lastSyncedIdx) return;
+              lastSyncedIdx = activeIdx;
               if (coeCounter) {
                 coeCounter.textContent = `${String(activeIdx + 1).padStart(2, "0")} / ${String(coeCount).padStart(2, "0")}`;
               }
@@ -360,44 +364,62 @@ export function useHomepageScrollChoreography({
             if (isWide && coeViewport && coeTrack && coeTiles.length > 0) {
               coeSection.dataset.showcaseMode = "horizontal";
 
-              const dist = () => Math.max(0, coeTrack.scrollWidth - coeViewport.clientWidth + 40);
+              const tileScaleSetters = coeTiles.map((tile) => {
+                gsap.set(tile, { transformOrigin: "50% 100%", force3D: true });
+                return gsap.quickSetter(tile, "scale");
+              });
+              const tileImgSetters = coeTiles.map((tile) => {
+                const img = tile.querySelector<HTMLElement>("[data-coe-img]");
+                if (img) gsap.set(img, { force3D: true });
+                return img ? gsap.quickSetter(img, "x", "px") : null;
+              });
+
+              let cachedVw = window.innerWidth || 1440;
+              let cachedHalfVw = cachedVw / 2;
+              let cachedDist = 0;
+              let tileBaseCenters: number[] = [];
+
+              const measureCoeGeometry = () => {
+                cachedVw = window.innerWidth || 1440;
+                cachedHalfVw = cachedVw / 2;
+                cachedDist = Math.max(0, coeTrack.scrollWidth - coeViewport.clientWidth + 40);
+                const viewportLeft = coeViewport.getBoundingClientRect().left;
+                tileBaseCenters = coeTiles.map(
+                  (tile) => viewportLeft + tile.offsetLeft + tile.offsetWidth / 2,
+                );
+              };
+              measureCoeGeometry();
 
               const horizontalTween = gsap.to(coeTrack, {
-                x: () => -dist(),
+                x: () => -cachedDist,
                 ease: "none",
+                force3D: true,
                 scrollTrigger: {
                   id: "home-coe-horizontal",
                   trigger: coeSection,
                   pin: coeSection,
                   pinSpacing: true,
                   start: () => `top top+=${getHeaderHeight()}`,
-                  end: () => `+=${Math.max(480, dist())}`,
+                  end: () => `+=${Math.max(480, cachedDist)}`,
                   scrub: galleryScrub,
                   invalidateOnRefresh: true,
                   anticipatePin: 1,
                   refreshPriority: 2,
+                  onRefreshInit: measureCoeGeometry,
                   onUpdate: (self) => {
-                    const vw = window.innerWidth;
+                    const trackX = -cachedDist * self.progress;
                     let closestIdx = 0;
                     let closestDist = Number.POSITIVE_INFINITY;
 
                     for (let i = 0; i < coeTiles.length; i += 1) {
-                      const tile = coeTiles[i];
-                      const r = tile.getBoundingClientRect();
-                      const c = (r.left + r.width / 2 - vw / 2) / vw; // -0.5 .. 0.5
+                      const c = (tileBaseCenters[i] + trackX - cachedHalfVw) / cachedVw;
                       const absC = Math.abs(c);
                       if (absC < closestDist) {
                         closestDist = absC;
                         closestIdx = i;
                       }
-                      gsap.set(tile, {
-                        scale: 1 - Math.min(focalMaxDrop, absC * focalSlope),
-                        transformOrigin: "50% 100%",
-                      });
-                      const img = tile.querySelector<HTMLElement>("[data-coe-img]");
-                      if (img) {
-                        gsap.set(img, { x: c * innerParallaxPx });
-                      }
+                      tileScaleSetters[i](1 - Math.min(focalMaxDrop, absC * focalSlope));
+                      tileImgSetters[i]?.(c * innerParallaxPx);
                     }
 
                     syncCoeIndicators(closestIdx, self.progress);
@@ -429,7 +451,7 @@ export function useHomepageScrollChoreography({
                   trigger: directorSection,
                   start: "top bottom",
                   end: "top top",
-                  scrub: true,
+                  scrub: 0.4,
                 },
               },
             );
@@ -576,11 +598,12 @@ export function useHomepageScrollChoreography({
                 {
                   yPercent: 0,
                   ease: "none",
+                  force3D: true,
                   scrollTrigger: {
                     trigger: photo.parentElement ?? appointmentSection,
                     start: "top bottom",
                     end: "top top",
-                    scrub: true,
+                    scrub: 0.35,
                     invalidateOnRefresh: true,
                   },
                 },
@@ -707,9 +730,7 @@ export function useHomepageScrollChoreography({
             if (heroBgParallax) gsap.set(heroBgParallax, { clearProps: "transform" });
             if (heroScrollCue) gsap.set(heroScrollCue, { clearProps: "transform,opacity,visibility" });
             if (counterBar) {
-              gsap.set(counterBar, {
-                clearProps: "transform,width,height,borderTopLeftRadius,borderTopRightRadius",
-              });
+              gsap.set(counterBar, { clearProps: "transform,clipPath" });
             }
             for (const node of [...stageMasks, stageStats, partnerHead, ...partnerLogos]) {
               if (node) gsap.set(node, { clearProps: "transform,opacity,visibility" });

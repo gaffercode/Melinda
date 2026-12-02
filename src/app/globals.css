@@ -190,19 +190,6 @@
   }
 }
 
-.siloam-card {
-  background-color: #ffffff;
-  border: 1px solid var(--card-line);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(7, 141, 143, 0.06);
-  transition: box-shadow 180ms ease, border-color 180ms ease;
-}
-
-.siloam-card:hover {
-  border-color: #9fd3d6;
-  box-shadow: 0 8px 24px rgba(7, 141, 143, 0.09);
-}
-
 .siloam-btn-gold {
   background-color: var(--text-accent);
   color: #ffffff;
@@ -227,10 +214,6 @@
 
 .siloam-btn-primary:hover {
   background-color: var(--primary-light);
-}
-
-.siloam-mysiloam-banner {
-  background: linear-gradient(135deg, #e7f5f6 0%, #f5fbfb 58%, #fff7ed 100%);
 }
 
 /* Crisp static Swiss architectural hairline (zero heartbeat / beam oscillation) */
@@ -301,19 +284,20 @@
 
   [data-hero-stage][data-stage-mode="pinned"] [data-stage-sheet] {
     position: absolute;
-    left: 50%;
-    bottom: 0;
+    inset: 0;
     z-index: 30;
-    width: 78%;
-    height: 76%;
-    border-top-left-radius: 1.5rem;
-    border-top-right-radius: 1.5rem;
-    border: 1px solid #e2e8f0;
+    width: 100%;
+    height: 100%;
     border-bottom: 0;
-    box-shadow: 0 -24px 64px rgba(15, 23, 42, 0.22);
-    padding-top: 2.5rem;
+    padding-top: clamp(5rem, 16vh, 9.5rem);
     padding-bottom: 2.5rem;
-    will-change: transform, width, height, border-radius;
+    will-change: transform, clip-path;
+  }
+
+  [data-hero-stage][data-stage-mode="pinned"] [data-stage-sheet] > .siloam-container {
+    max-width: min(1040px, 70vw);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 
   [data-hero-stage][data-stage-mode="pinned"] [data-stage-editorial] {

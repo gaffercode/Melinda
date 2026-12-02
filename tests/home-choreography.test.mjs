@@ -55,6 +55,9 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.match(hook, /invalidateOnRefresh: true/);
   assert.match(hook, /focalMaxDrop/);
   assert.match(hook, /innerParallaxPx/);
+  assert.match(hook, /clipPath:/);
+  assert.match(hook, /gsap\.quickSetter/);
+  assert.doesNotMatch(hook, /tile\.getBoundingClientRect\(\)/, "horizontal track must use cached geometry + quickSetter with zero per-frame layout thrashing");
   assert.match(hook, /delete coeSection\.dataset\.showcaseMode/);
   assert.match(hook, /document\.fonts\?\.ready\.then/);
   assert.match(hook, /window\.addEventListener\("load"/);
@@ -158,4 +161,5 @@ test("Typography and editorial motion tokens enforce balanced headings, pretty w
   assert.match(css, /cubic-bezier\(0\.76,\s*0,\s*0\.24,\s*1\)/);
   assert.match(css, /\.melinda-mask\s*\{/);
   assert.match(css, /data-footer-curtain="active"/);
+  assert.doesNotMatch(css, /\.siloam-card\s*\{|\.siloam-mysiloam-banner\s*\{/, "dead legacy CSS classes must stay removed");
 });

@@ -54,9 +54,18 @@ test("Homepage hero motion is scoped, honours reduced motion and never hides ser
   }
 });
 
-test("Unused anatomy helper stays deleted while MIT license remains", () => {
+test("Unused anatomy helper and retired hero video assets stay deleted while MIT license remains", () => {
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/iso-kit.ts")), false, "vendor/anatomy/iso-kit.ts must be removed");
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/LICENSE")), true, "vendor/anatomy/LICENSE must remain for OximeterFigure");
+  for (const dead of [
+    "public/media/hero/welcome.mp4",
+    "public/media/hero/welcome.webm",
+    "public/media/hero/welcome-poster.webp",
+    "public/media/hero/welcome-id.vtt",
+    "public/media/hero/welcome-en.vtt",
+  ]) {
+    assert.equal(existsSync(join(ROOT, dead)), false, `${dead} must stay removed`);
+  }
 });
 
 test("Header places promo strip above sticky navbar for zero-jitter scroll height and preserves utility bar", () => {
