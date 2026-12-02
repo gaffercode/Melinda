@@ -521,7 +521,7 @@ export function SiloamHomepageExact({
          ===================================================================== */}
       <section
         id="counter-bar"
-        className="border-y border-[#e2e8f0] bg-[#f7fafb] py-7 sm:py-8"
+        className="border-b border-[#e2e8f0] bg-white py-7 sm:py-8"
       >
         <div className="siloam-container">
           <div className="flex flex-wrap items-center justify-between gap-3">
