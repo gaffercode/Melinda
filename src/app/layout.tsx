@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { PortalProvider } from "@/components/layout/PortalProvider";
+import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="id" className={inter.variable}>
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <PortalProvider>
+          <SmoothScrollProvider />
           <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
           <TopBarAndHeader />
           <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
