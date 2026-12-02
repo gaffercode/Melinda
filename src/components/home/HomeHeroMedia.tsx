@@ -2,32 +2,66 @@
 
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
+import { Volume2, VolumeX } from "lucide-react";
 import { HomeHeroCanvas } from "@/components/home/HomeHeroCanvas";
 import { usePortal } from "@/components/layout/PortalProvider";
 
 export const HERO_VIDEO = {
   src: "/media/hero/welcome.mp4",
   poster: "/media/hero/welcome-poster.webp",
+  captions: {
+    id: "/media/hero/welcome-id.vtt",
+    en: "/media/hero/welcome-en.vtt",
+  },
 } as const;
 
 type Connection = { saveData?: boolean; effectiveType?: string };
 
+function readActiveCueText(track: TextTrack): string {
+  const cues = track.activeCues;
+  if (!cues || cues.length === 0) return "";
+  const lines: string[] = [];
+  for (let i = 0; i < cues.length; i += 1) {
+    const cue = cues[i];
+    if (cue && "text" in cue && typeof cue.text === "string" && cue.text.trim()) {
+      lines.push(cue.text.trim());
+    }
+  }
+  return lines.join(" ");
+}
+
 /**
- * Background of the homepage hero: the welcome video (muted, inline, looping) with its first frame
- * as poster, the Three.js light layer and the two scrims that keep the copy readable. The video
- * plays only when motion is allowed and the visitor is not saving data, pauses off screen, and
- * always has a pause/play button (WCAG 2.2.2: moving content longer than five seconds).
+ * Background of the homepage hero: the welcome video (muted by default, inline, looping) with its
+ * first frame as poster, the Three.js light layer, the scrims that keep copy readable, and
+ * synchronized WebVTT captions when the visitor turns sound on. Playback starts from JS only when
+ * motion is allowed and the visitor is not saving data, pauses off screen, and always exposes
+ * pause/play (WCAG 2.2.2) and sound/mute controls.
  */
 export function HomeHeroMedia() {
   preload(HERO_VIDEO.poster, { as: "image", fetchPriority: "high" });
   const video = useRef<HTMLVideoElement | null>(null);
   const userPaused = useRef(false);
+  const userMuted = useRef(true);
   const [playing, setPlaying] = useState(false);
-  const isEn = usePortal().locale === "en";
+  const [muted, setMuted] = useState(true);
+  const [activeCaption, setActiveCaption] = useState("");
+  const { locale } = usePortal();
+  const isEn = locale === "en";
   const copy = isEn
-    ? { pause: ["Pause", "Pause welcome video"], play: ["Play", "Play welcome video"] }
-    : { pause: ["Jeda", "Jeda video sambutan"], play: ["Putar", "Putar video sambutan"] };
+    ? {
+        pause: ["Pause", "Pause welcome video"],
+        play: ["Play", "Play welcome video"],
+        unmute: ["Sound", "Unmute welcome video"],
+        mute: ["Mute", "Mute welcome video"],
+      }
+    : {
+        pause: ["Jeda", "Jeda video sambutan"],
+        play: ["Putar", "Putar video sambutan"],
+        unmute: ["Suara", "Nyalakan suara video sambutan"],
+        mute: ["Bisukan", "Bisukan video sambutan"],
+      };
   const [text, label] = playing ? copy.pause : copy.play;
+  const [soundText, soundLabel] = muted ? copy.unmute : copy.mute;
 
   useEffect(() => {
     const v = video.current;
@@ -43,7 +77,7 @@ export function HomeHeroMedia() {
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) v.pause();
       else if (!userPaused.current) {
-        v.muted = true;
+        v.muted = userMuted.current;
         v.preload = "auto";
         void v.play().catch(() => setPlaying(false));
       }
@@ -57,17 +91,75 @@ export function HomeHeroMedia() {
     };
   }, []);
 
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    const tracks = Array.from(v.textTracks);
+    if (muted) {
+      for (const track of tracks) {
+        track.mode = "disabled";
+      }
+      setActiveCaption("");
+      return;
+    }
+
+    let activeTrack: TextTrack | undefined;
+    for (const track of tracks) {
+      if (track.language === locale) {
+        track.mode = "hidden";
+        activeTrack = track;
+      } else {
+        track.mode = "disabled";
+      }
+    }
+
+    if (!activeTrack) {
+      setActiveCaption("");
+      return;
+    }
+
+    const syncCaption = () => {
+      setActiveCaption(readActiveCueText(activeTrack));
+    };
+    syncCaption();
+    activeTrack.addEventListener("cuechange", syncCaption);
+    return () => {
+      activeTrack.removeEventListener("cuechange", syncCaption);
+      activeTrack.mode = "disabled";
+    };
+  }, [locale, muted]);
+
   const toggle = () => {
     const v = video.current;
     if (!v) return;
     if (v.paused) {
       userPaused.current = false;
-      v.muted = true;
+      v.muted = userMuted.current;
       v.preload = "auto";
       void v.play().catch(() => setPlaying(false));
     } else {
       userPaused.current = true;
       v.pause();
+    }
+  };
+
+  const toggleMute = () => {
+    const v = video.current;
+    if (!v) return;
+    if (userMuted.current) {
+      userMuted.current = false;
+      v.muted = false;
+      setMuted(false);
+      if (v.paused) {
+        userPaused.current = false;
+        v.preload = "auto";
+        void v.play().catch(() => setPlaying(false));
+      }
+    } else {
+      userMuted.current = true;
+      v.muted = true;
+      setMuted(true);
+      setActiveCaption("");
     }
   };
 
@@ -88,10 +180,23 @@ export function HomeHeroMedia() {
               preload="none"
               disablePictureInPicture
               disableRemotePlayback
-              aria-hidden="true"
+              aria-hidden={muted}
               tabIndex={-1}
               className="h-full w-full object-cover object-[60%_30%] sm:object-[30%_30%] lg:object-[30%_24%]"
-            />
+            >
+              <track
+                kind="captions"
+                src={HERO_VIDEO.captions.id}
+                srcLang="id"
+                label="Bahasa Indonesia"
+              />
+              <track
+                kind="captions"
+                src={HERO_VIDEO.captions.en}
+                srcLang="en"
+                label="English"
+              />
+            </video>
           </div>
         </div>
         <div data-hero-canvas className="absolute inset-0">
@@ -126,26 +231,57 @@ export function HomeHeroMedia() {
         />
       </div>
 
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={label}
-        className="absolute top-4 right-4 z-20 inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-[12.5px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.08)] backdrop-blur-xs transition hover:bg-white sm:top-6 sm:right-6"
-      >
-        <span aria-hidden="true" className="inline-flex h-3 w-3 items-center justify-center">
-          {playing ? (
-            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor">
-              <rect x="2" y="1.5" width="2.6" height="9" rx="0.6" />
-              <rect x="7.4" y="1.5" width="2.6" height="9" rx="0.6" />
-            </svg>
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-6 sm:right-6">
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-pressed={!muted}
+          aria-label={soundLabel}
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-[12.5px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.08)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+        >
+          {muted ? (
+            <VolumeX className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           ) : (
-            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor">
-              <path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5Z" />
-            </svg>
+            <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           )}
-        </span>
-        <span>{text}</span>
-      </button>
+          <span>{soundText}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={toggle}
+          aria-label={label}
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-[12.5px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.08)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+        >
+          <span aria-hidden="true" className="inline-flex h-3 w-3 items-center justify-center">
+            {playing ? (
+              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor">
+                <rect x="2" y="1.5" width="2.6" height="9" rx="0.6" />
+                <rect x="7.4" y="1.5" width="2.6" height="9" rx="0.6" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 12 12" className="h-3 w-3" fill="currentColor">
+                <path d="M3 1.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5Z" />
+              </svg>
+            )}
+          </span>
+          <span>{text}</span>
+        </button>
+      </div>
+
+      <div
+        data-hero-caption
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="pointer-events-none absolute top-18 right-4 left-4 z-20 flex justify-end sm:top-20 sm:right-6 sm:left-auto"
+      >
+        {!muted && activeCaption ? (
+          <p className="max-w-md rounded-lg bg-[#0f172a]/85 px-3.5 py-2 text-right text-[12.5px] leading-snug text-white shadow-md backdrop-blur-xs">
+            {activeCaption}
+          </p>
+        ) : null}
+      </div>
     </>
   );
 }

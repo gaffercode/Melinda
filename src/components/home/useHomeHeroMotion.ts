@@ -14,6 +14,7 @@ export const HERO_MOTION = {
   reveal: { y: 18, duration: 0.7, stagger: 0.08, ease: "power3.out" },
   parallaxYPercent: 8,
   canvasFadeEnd: 0.7,
+  scrollCueFadeEnd: 0.18,
 } as const;
 
 const noopSubscribe = () => () => {};
@@ -53,6 +54,12 @@ export function useHomeHeroMotion(scope: RefObject<HTMLElement | null>) {
           autoAlpha: 0,
           ease: "none",
           scrollTrigger: { trigger: scope.current, start: "top top", end: `${HERO_MOTION.canvasFadeEnd * 100}% top`, scrub: true },
+        });
+        gsap.to("[data-hero-scroll-cue]", {
+          autoAlpha: 0,
+          y: 6,
+          ease: "none",
+          scrollTrigger: { trigger: scope.current, start: "top top", end: `${HERO_MOTION.scrollCueFadeEnd * 100}% top`, scrub: true },
         });
       });
       return () => motion.revert();

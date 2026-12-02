@@ -4,7 +4,7 @@ import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AnimatedTabs,
   MagneticButton,
@@ -146,7 +146,7 @@ export function SiloamHomepageExact({
   news: readonly MelindaNewsItem[];
 }) {
   const router = useRouter();
-  const { setLoginOpen, openDoctorBooking } = usePortal();
+  const { locale, setLoginOpen, openDoctorBooking } = usePortal();
   const heroRef = useRef<HTMLElement | null>(null);
   useHomeHeroMotion(heroRef);
 
@@ -311,11 +311,25 @@ export function SiloamHomepageExact({
               standar klinis terbaik.
             </h1>
           </div>
-          <nav aria-label="Akses cepat rumah sakit" className="mt-4 flex flex-wrap gap-2" data-hero-reveal>
-            <Link className="patient-hero-link" href="/cari-dokter">Cari dokter</Link>
-            <Link className="patient-hero-link" href="/pusat-unggulan">Layanan</Link>
-            <Link className="patient-hero-link" href="/hubungi-kami">Kontak &amp; IGD</Link>
-          </nav>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
+            <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
+              <Link className="patient-hero-link" href="/cari-dokter">Cari dokter</Link>
+              <Link className="patient-hero-link" href="/pusat-unggulan">Layanan</Link>
+              <Link className="patient-hero-link" href="/hubungi-kami">Kontak &amp; IGD</Link>
+            </nav>
+            <div data-hero-scroll-cue>
+              <a
+                href="#counter-bar"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#dce8e9] bg-white/88 px-4 py-2 text-[12px] font-[500] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.06)] backdrop-blur-xs transition hover:border-[#078d8f] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+              >
+                <span>{locale === "en" ? "Scroll to services" : "Gulir ke layanan"}</span>
+                <ChevronDown
+                  className="h-3.5 w-3.5 text-[#f97316] motion-safe:animate-bounce"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
 
           {/* Aligned 2-Column Hero Cards Row */}
           <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>

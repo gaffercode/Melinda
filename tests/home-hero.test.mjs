@@ -50,3 +50,74 @@ test("Homepage hero motion is scoped, honours reduced motion and never hides ser
     assert.doesNotMatch(read(file), /biome-ignore|eslint-disable|@ts-|markers: true/);
   }
 });
+
+test("Retired hero photo and unused anatomy helper are deleted while MIT license stays", () => {
+  assert.equal(existsSync(join(ROOT, "public/media/hero/maternity-hero.webp")), false, "maternity-hero.webp must be removed");
+  assert.equal(existsSync(join(ROOT, "vendor/anatomy/iso-kit.ts")), false, "vendor/anatomy/iso-kit.ts must be removed");
+  assert.equal(existsSync(join(ROOT, "vendor/anatomy/LICENSE")), true, "vendor/anatomy/LICENSE must remain for OximeterFigure");
+});
+
+test("Header places promo strip above sticky navbar for zero-jitter scroll height and preserves utility bar", () => {
+  const header = read("src/components/layout/TopBarAndHeader.tsx");
+  const promoIdx = header.indexOf("data-promo-strip");
+  const headerIdx = header.indexOf('id="navbar"');
+  const utilityIdx = header.indexOf('aria-label="Top Navigation"');
+  assert.ok(promoIdx !== -1, "promo strip must carry data-promo-strip");
+  assert.ok(headerIdx !== -1 && promoIdx < headerIdx, "promo strip must render before sticky #navbar");
+  assert.ok(utilityIdx > headerIdx, "Top Navigation utility bar (WA & IGD) must stay inside sticky #navbar");
+  assert.match(header, /data-scrolled=\{isScrolled \? "true" : "false"\}/);
+  assert.match(header, /motion-reduce:transition-none/);
+});
+
+test("Homepage hero includes a scroll indicator cue to #counter-bar above the fold that fades on scroll under motion", () => {
+  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const motion = read("src/components/home/useHomeHeroMotion.ts");
+  const cueIdx = home.indexOf("data-hero-scroll-cue");
+  const cardsIdx = home.indexOf("Aligned 2-Column Hero Cards Row");
+  assert.ok(cueIdx !== -1, "scroll cue must exist");
+  assert.ok(cardsIdx !== -1 && cueIdx < cardsIdx, "scroll cue must sit above the hero cards row so it is visible above the fold at y=0");
+  assert.match(home, /href="#counter-bar"/);
+  assert.match(home, /Gulir ke layanan/);
+  assert.match(home, /Scroll to services/);
+  assert.match(motion, /scrollCueFadeEnd/);
+  assert.match(motion, /\[data-hero-scroll-cue\]/);
+});
+
+test("Homepage hero provides WebVTT captions (ID/EN) and an accessible mute/unmute toggle", () => {
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  const vttIdPath = join(ROOT, "public/media/hero/welcome-id.vtt");
+  const vttEnPath = join(ROOT, "public/media/hero/welcome-en.vtt");
+  assert.ok(existsSync(vttIdPath), "welcome-id.vtt must exist");
+  assert.ok(existsSync(vttEnPath), "welcome-en.vtt must exist");
+
+  const vttId = readFileSync(vttIdPath, "utf8");
+  const vttEn = readFileSync(vttEnPath, "utf8");
+  assert.match(vttId, /^WEBVTT\r?\n/);
+  assert.match(vttId, /Selamat datang di RSIA Melinda Kediri\./);
+  assert.match(vttId, /Saya Melinda\./);
+  assert.match(vttId, /menerima Anda sebagai pasien kami\./);
+  assert.match(vttEn, /^WEBVTT\r?\n/);
+  assert.match(vttEn, /Welcome to RSIA Melinda Kediri\./);
+
+  for (const pattern of [
+    /welcome-id\.vtt/,
+    /welcome-en\.vtt/,
+    /<track[\s\S]*kind="captions"/,
+    /aria-pressed=\{!muted\}/,
+    /Nyalakan suara video sambutan/,
+    /Bisukan video sambutan/,
+    /Unmute welcome video/,
+    /Mute welcome video/,
+    /data-hero-caption/,
+    /aria-live="polite"/,
+    /aria-atomic="true"/,
+    /cuechange/,
+  ]) {
+    assert.match(media, pattern);
+  }
+  assert.doesNotMatch(
+    media,
+    /\{!muted && activeCaption \?\s*\(\s*<div[\s\S]*?data-hero-caption/,
+    "aria-live caption container must stay mounted in the DOM so screen readers announce Cue 1 reliably",
+  );
+});
