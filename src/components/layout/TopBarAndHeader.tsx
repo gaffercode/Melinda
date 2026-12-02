@@ -269,14 +269,51 @@ export function TopBarAndHeader() {
 
   return (
     <>
+      {/* 1. TOP PROMO RIBBON BANNER (Scrolls out naturally above sticky header — zero layout jump) */}
+      {showPromoStrip ? (
+        <div
+          data-promo-strip
+          className="bg-gradient-to-r from-[#055f61] via-[#067577] to-[#055f61] text-white"
+        >
+          <div className="siloam-container flex min-h-[46px] items-center justify-between gap-4 py-1.5">
+            <Link
+              href="/nest"
+              className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-[13px]"
+            >
+              <span className="font-serif text-[15px] italic font-medium tracking-[0.01em] text-[var(--text-accent-on-dark)] sm:text-base">
+                Persalinan Nyaman SC ERACS
+              </span>
+              <span className="font-[390] tracking-[0.008em] text-white/95">
+                di Jl. Balowerti II No. 59 Kota Kediri
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-[500] text-[#067577]">
+                <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
+                <span className="rounded-full bg-[var(--text-accent)] px-1.5 py-0.2 text-[9.5px] font-[600] tracking-wider text-white">
+                  LARS
+                </span>
+              </span>
+            </Link>
+            <button
+              type="button"
+              aria-label="Tutup banner informasi"
+              onClick={() => setShowPromoStrip(false)}
+              className="rounded p-1 text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              <MorphingIcon active={true} from="menu" to="close" className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       <header
         ref={headerRef}
         id="navbar"
+        data-scrolled={isScrolled ? "true" : "false"}
         className="sticky top-0 z-50 w-full"
         onMouseLeave={scheduleCloseMenu}
         onMouseEnter={clearCloseTimer}
       >
-        {/* 1. TOP INSTITUTIONAL UTILITY BAR (Fixed 40px height, zero decorative generic icons) */}
+        {/* 2. TOP INSTITUTIONAL UTILITY BAR (Fixed 40px height, zero decorative generic icons) */}
         <div className="bg-[#067577] text-white">
           <nav
             aria-label="Top Navigation"
@@ -380,44 +417,11 @@ export function TopBarAndHeader() {
           </nav>
         </div>
 
-        {/* 2. TOP PROMO RIBBON BANNER */}
-        {showPromoStrip ? (
-          <div className="bg-gradient-to-r from-[#055f61] via-[#067577] to-[#055f61] text-white">
-            <div className="siloam-container flex min-h-[46px] items-center justify-between gap-4 py-1.5">
-              <Link
-                href="/nest"
-                className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs sm:text-[13px]"
-              >
-                <span className="font-serif text-[15px] italic font-medium tracking-[0.01em] text-[var(--text-accent-on-dark)] sm:text-base">
-                  Persalinan Nyaman SC ERACS
-                </span>
-                <span className="font-[390] tracking-[0.008em] text-white/95">
-                  di Jl. Balowerti II No. 59 Kota Kediri
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-[500] text-[#067577]">
-                  <span>WA Admission {HOSPITAL_INFO.whatsappDisplay}</span>
-                  <span className="rounded-full bg-[var(--text-accent)] px-1.5 py-0.2 text-[9.5px] font-[600] tracking-wider text-white">
-                    LARS
-                  </span>
-                </span>
-              </Link>
-              <button
-                type="button"
-                aria-label="Tutup banner informasi"
-                onClick={() => setShowPromoStrip(false)}
-                className="rounded p-1 text-white/75 transition hover:bg-white/10 hover:text-white"
-              >
-                <MorphingIcon active={true} from="menu" to="close" className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </div>
-        ) : null}
-
         {/* 3. MAIN LUMINOUS / GLASSMORPHIC NAVBAR (Constant 63px height) */}
         <div
-          className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isScrolled || openMenu
-              ? "border-[#e1ecee] bg-white/95 shadow-[0_10px_28px_-14px_rgba(7,141,143,0.12)] backdrop-blur-md"
+              ? "border-[#d8e7e9] bg-white/95 shadow-[0_10px_30px_-14px_rgba(7,141,143,0.18)] backdrop-blur-md"
               : "border-[#edf1f3] bg-white"
           }`}
         >

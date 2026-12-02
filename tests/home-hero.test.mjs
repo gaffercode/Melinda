@@ -56,3 +56,15 @@ test("Retired hero photo and unused anatomy helper are deleted while MIT license
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/iso-kit.ts")), false, "vendor/anatomy/iso-kit.ts must be removed");
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/LICENSE")), true, "vendor/anatomy/LICENSE must remain for OximeterFigure");
 });
+
+test("Header places promo strip above sticky navbar for zero-jitter scroll height and preserves utility bar", () => {
+  const header = read("src/components/layout/TopBarAndHeader.tsx");
+  const promoIdx = header.indexOf("data-promo-strip");
+  const headerIdx = header.indexOf('id="navbar"');
+  const utilityIdx = header.indexOf('aria-label="Top Navigation"');
+  assert.ok(promoIdx !== -1, "promo strip must carry data-promo-strip");
+  assert.ok(headerIdx !== -1 && promoIdx < headerIdx, "promo strip must render before sticky #navbar");
+  assert.ok(utilityIdx > headerIdx, "Top Navigation utility bar (WA & IGD) must stay inside sticky #navbar");
+  assert.match(header, /data-scrolled=\{isScrolled \? "true" : "false"\}/);
+  assert.match(header, /motion-reduce:transition-none/);
+});
