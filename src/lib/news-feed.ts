@@ -161,6 +161,7 @@ export function toMelindaNewsItem(news: PublicNewsItem): MelindaNewsItem {
     slug: news.slug,
     badge: CATEGORY_BADGE[news.category],
     publishedDate: DATE_WIB.format(new Date(news.publishedAt)),
+    publishedAtIso: news.publishedAt.slice(0, 10),
     readMinutes: Math.max(1, Math.ceil(words / 200)),
     title: news.title,
     cardSubtitle: news.summary,

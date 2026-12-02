@@ -31,7 +31,7 @@ export function FloatingAndModals() {
   );
   const [patientName, setPatientName] = useState("");
   const [patientPhone, setPatientPhone] = useState("");
-  const [visitDate, setVisitDate] = useState("2026-12-02");
+  const [visitDate, setVisitDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [payerType, setPayerType] = useState<"Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan">(
     "Pribadi",
   );

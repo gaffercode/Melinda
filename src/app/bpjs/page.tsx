@@ -7,11 +7,16 @@ import {
   SECONDARY_PARTNER_LOGOS,
 } from "@/components/home/PartnerLogos";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMedicalWebPageSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/bpjs",
   title: "BPJS Kesehatan & Asuransi | RSIA Melinda Kediri",
-  description: "Cek alur rujukan BPJS Kesehatan, dokumen kunjungan, dan cara memastikan manfaat polis AdMedika atau asuransi di RSIA Melinda Kediri.",
-};
+  description:
+    "Cek alur rujukan BPJS Kesehatan, dokumen kunjungan, dan cara memastikan manfaat polis AdMedika atau asuransi di RSIA Melinda Kediri.",
+});
 
 const BPJS_STEPS = [
   {
@@ -39,6 +44,14 @@ export default function BpjsAndInsurancePage() {
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildMedicalWebPageSchema({
+          path: "/bpjs",
+          name: "BPJS Kesehatan & Mitra Asuransi RSIA Melinda DHAI Kediri",
+          description:
+            "Panduan alur rujukan FKTP BPJS Kesehatan, IGD 24 jam tanpa rujukan, kamar KRIS BPJS, dan 24 mitra asuransi serta AdMedika di RSIA Melinda DHAI Kediri.",
+        })}
+      />
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "BPJS Kesehatan & Mitra Asuransi" }]}
         eyebrow="Panduan Penjaminan Pasien"
@@ -57,6 +70,22 @@ export default function BpjsAndInsurancePage() {
       />
 
       <div className="siloam-container mt-6 space-y-16">
+        <section aria-label="Ringkasan Penjaminan BPJS Kesehatan">
+          <div className="max-w-3xl border-l-2 border-[#067577] bg-[#f7fafb] px-5 py-4">
+            <p className="melinda-eyebrow text-[#067577]">Jawaban Singkat</p>
+            <h2 className="melinda-h3 mt-1">
+              Apakah RSIA Melinda DHAI Kediri menerima BPJS Kesehatan?
+            </h2>
+            <p className="melinda-body mt-1.5">
+              Ya. {HOSPITAL_INFO.brandName} adalah fasilitas kesehatan rujukan tingkat lanjut (FKRTL)
+              mitra resmi BPJS Kesehatan di Kota Kediri yang melayani poli spesialis dengan rujukan
+              FKTP, gawat darurat IGD 24 jam tanpa surat rujukan di {HOSPITAL_INFO.admissionPhone},
+              persalinan, NICU, serta kamar rawat inap Kelas 3 standar KRIS bersama 24 mitra asuransi
+              dan jaringan AdMedika.
+            </p>
+          </div>
+        </section>
+
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="melinda-eyebrow">Mitra Utama &amp; +159 Asuransi Swasta</p>

@@ -8,7 +8,10 @@ import { DOCTORS } from "@/data/doctors";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { OximeterFigure } from "@/components/hospital/OximeterFigure";
 import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getClinicalGuideByCoeSlug } from "@/data/unit-guides";
+import { buildBreadcrumbSchema, buildMedicalWebPageSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return CENTERS_OF_EXCELLENCE.map((c) => ({ slug: c.slug }));
@@ -21,10 +24,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const coe = getCoeBySlug((await params).slug);
   if (!coe) return {};
-  return {
-    title: `${coe.name} | RSIA Melinda Kediri`,
+  const shortTitle = `${coe.shortName} | RSIA Melinda Kediri`;
+  const title = coe.name.length <= 38 ? `${coe.name} | RSIA Melinda Kediri` : shortTitle;
+  return buildPageMetadata({
+    path: `/pusat-unggulan/${coe.slug}`,
+    canonical: coe.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${coe.slug}`,
+    title,
     description: coe.summary,
-  };
+    image: coe.heroImage,
+  });
 }
 
 export default async function CoeDetailPage({
@@ -45,6 +53,24 @@ export default async function CoeDetailPage({
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Pusat Layanan Unggulan", href: "/pusat-unggulan" },
+          { label: coe.shortName },
+        ])}
+      />
+      <JsonLd
+        data={buildMedicalWebPageSchema({
+          path: coe.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${coe.slug}`,
+          name: `${coe.name} — RSIA Melinda DHAI Kediri`,
+          description: coe.summary,
+          image: coe.heroImage,
+          reviewedByName: clinicalGuide?.reviewedBy,
+          lastReviewed: clinicalGuide?.lastReviewedIso,
+          citations: clinicalGuide?.references.map((r) => `${r.organization}: ${r.title} (${r.year})`),
+        })}
+      />
       {/* SWISS STYLE TOP BAR & UNIT RAIL (01 Persalinan & ERACS -> 06 Anestesi & KIC + 07–08) */}
       <header className="bg-white pt-6 pb-8 sm:pt-8 sm:pb-10">
         <div className="siloam-container">

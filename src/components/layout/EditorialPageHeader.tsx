@@ -1,5 +1,7 @@
 import type React from "react";
 import { Breadcrumb, type EasyBreadcrumbItem } from "@/components/easyui";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
 
 export type EditorialCrumb = EasyBreadcrumbItem;
 
@@ -22,6 +24,7 @@ export function EditorialPageHeader({
 }) {
   return (
     <header className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${whiteBackground ? "bg-white" : "bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white"}`}>
+      <JsonLd data={buildBreadcrumbSchema(crumbs)} />
       <div className="siloam-container relative z-10">
         <Breadcrumb items={crumbs} />
 

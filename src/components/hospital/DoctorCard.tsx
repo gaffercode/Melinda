@@ -86,10 +86,12 @@ export function DoctorCard({
   doctor,
   variant = "card",
   motionOnEntry = false,
+  priority = false,
 }: {
   doctor: DoctorRecord;
   variant?: "card" | "editorial-wide" | "igd-spread";
   motionOnEntry?: boolean;
+  priority?: boolean;
 }) {
   const { openDoctorBooking } = usePortal();
   const scheduleRows = groupDoctorSchedules(doctor);
@@ -206,7 +208,10 @@ export function DoctorCard({
               <img
                 src={doctor.photo}
                 alt={doctor.name}
-                loading="lazy"
+                width={70}
+                height={86}
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
                 className="h-full w-full scale-[1.04] object-cover object-[50%_14%]"
               />
             </div>

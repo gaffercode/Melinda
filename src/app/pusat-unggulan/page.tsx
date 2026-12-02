@@ -3,11 +3,14 @@ import { ArrowRight } from "lucide-react";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { PusatUnggulanShowcase } from "@/components/hospital/PusatUnggulanShowcase";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/pusat-unggulan",
   title: "Layanan Ibu, Anak & Keluarga | RSIA Melinda Kediri",
-  description: "Lihat layanan kandungan, persalinan, poli anak, NICU, laktasi, penyakit dalam, pemeriksaan penunjang, dan IGD 24 jam di RSIA Melinda Kediri.",
-};
+  description:
+    "Lihat layanan kandungan, persalinan, poli anak, NICU, laktasi, penyakit dalam, pemeriksaan penunjang, dan IGD 24 jam di RSIA Melinda Kediri.",
+});
 
 export default function PusatUnggulanPage() {
   return (

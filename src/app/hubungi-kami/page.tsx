@@ -4,11 +4,14 @@ import { HOSPITAL_FAQS } from "@/data/articles";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { CopyButton } from "@/components/easeui/CopyButton";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/hubungi-kami",
   title: "Alamat, WhatsApp & IGD 24 Jam | RSIA Melinda Kediri",
-  description: "Cari alamat RSIA Melinda DHAI di Jl. Balowerti II No. 59, Kota Kediri. Hubungi IGD 24 jam di 0354-691016 atau WhatsApp pendaftaran.",
-};
+  description:
+    "Cari alamat RSIA Melinda DHAI di Jl. Balowerti II No. 59, Kota Kediri. Hubungi IGD 24 jam di 0354-691016 atau WhatsApp pendaftaran.",
+});
 
 export default function HubungiKamiPage() {
   const waUrl = buildWhatsAppUrl(

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { HOSPITAL_INFO } from "@/data/hospitals";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildHospitalAndWebsiteGraph } from "@/lib/schema";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
@@ -23,6 +26,30 @@ export const metadata: Metadata = {
   icons: {
     icon: "/media/brand/favicon-192.png",
   },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: HOSPITAL_INFO.brandName,
+    url: HOSPITAL_INFO.websiteUrl,
+    title: "RSIA Melinda DHAI Kediri | Rumah Sakit Ibu dan Anak",
+    description:
+      "RSIA Melinda DHAI Kediri melayani kehamilan, persalinan, dan kesehatan anak. Cek jadwal dokter, daftar kunjungan, atau hubungi IGD 24 jam.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "RSIA Melinda DHAI Kediri - Rumah Sakit Ibu dan Anak",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RSIA Melinda DHAI Kediri | Rumah Sakit Ibu dan Anak",
+    description:
+      "RSIA Melinda DHAI Kediri melayani kehamilan, persalinan, dan kesehatan anak. Cek jadwal dokter, daftar kunjungan, atau hubungi IGD 24 jam.",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export default function RootLayout({
@@ -33,6 +60,7 @@ export default function RootLayout({
   return (
     <html lang="id" className={plusJakartaSans.variable}>
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
+        <JsonLd data={buildHospitalAndWebsiteGraph()} />
         <PortalProvider>
           <SmoothScrollProvider />
           <a className="skip-link" href="#main-content">Lewati ke konten utama</a>

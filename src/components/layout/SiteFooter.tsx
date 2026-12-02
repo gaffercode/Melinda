@@ -244,63 +244,70 @@ export function SiteFooter() {
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>
-              <h4 className="text-[13.5px] font-[540] text-white">Tentang RSIA Melinda</h4>
+              <h2 className="text-[13.5px] font-[540] text-white">Tentang RSIA Melinda</h2>
               <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
-              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
-                <li><Link href="/tentang-kami" className="hover:underline">Profil &amp; Visi Misi</Link></li>
-                <li><Link href="/tentang-kami#sejarah" className="hover:underline">Sejarah Sejak 2001</Link></li>
-                <li><Link href="/tentang-kami#manajemen" className="hover:underline">Direksi &amp; Komite Medik</Link></li>
-                <li><Link href="/rumah-sakit" className="hover:underline">Fasilitas &amp; Kamar VIP–KRIS</Link></li>
-                <li><Link href="/mcu/paket/melinda-voyage-outreach" className="hover:underline">Melinda Voyage</Link></li>
+              <ul className="mt-4 space-y-1.5 text-[12.5px] font-[390] text-white/95">
+                <li><Link href="/tentang-kami" className="inline-block py-1 hover:underline">Profil &amp; Visi Misi</Link></li>
+                <li><Link href="/tentang-kami#sejarah" className="inline-block py-1 hover:underline">Sejarah Sejak 2001</Link></li>
+                <li><Link href="/tentang-kami#manajemen" className="inline-block py-1 hover:underline">Direksi &amp; Komite Medik</Link></li>
+                <li><Link href="/rumah-sakit" className="inline-block py-1 hover:underline">Fasilitas &amp; Kamar VIP–KRIS</Link></li>
+                <li><Link href="/mcu/paket/melinda-voyage-outreach" className="inline-block py-1 hover:underline">Melinda Voyage</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-[13.5px] font-[540] text-white">Untuk Pasien &amp; Ibu</h4>
+              <h2 className="text-[13.5px] font-[540] text-white">Untuk Pasien &amp; Ibu</h2>
               <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
-              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
-                <li><Link href="/cari-dokter" className="hover:underline">Jadwal 11 Dokter</Link></li>
-                <li><Link href="/nest" className="hover:underline">Persalinan Nyaman &amp; ERACS</Link></li>
-                <li><Link href="/pusat-unggulan" className="hover:underline">Pusat Layanan Unggulan</Link></li>
-                <li><Link href="/daftar-online" className="hover:underline">Antar Obat Hay Melinda</Link></li>
-                <li><Link href="/faqs" className="hover:underline">Pertanyaan Umum (FAQ)</Link></li>
+              <ul className="mt-4 space-y-1.5 text-[12.5px] font-[390] text-white/95">
+                <li><Link href="/cari-dokter" className="inline-block py-1 hover:underline">Jadwal 11 Dokter</Link></li>
+                <li><Link href="/nest" className="inline-block py-1 hover:underline">Persalinan Nyaman &amp; ERACS</Link></li>
+                <li><Link href="/pusat-unggulan" className="inline-block py-1 hover:underline">Pusat Layanan Unggulan</Link></li>
+                <li><Link href="/daftar-online" className="inline-block py-1 hover:underline">Antar Obat Hay Melinda</Link></li>
+                <li><Link href="/faqs" className="inline-block py-1 hover:underline">Pertanyaan Umum (FAQ)</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-[13.5px] font-[540] text-white">Penjaminan &amp; Program</h4>
+              <h2 className="text-[13.5px] font-[540] text-white">Penjaminan &amp; Program</h2>
               <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
-              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
-                <li><Link href="/bpjs" className="hover:underline">BPJS Kesehatan &amp; KRIS</Link></li>
-                <li><Link href="/bpjs" className="hover:underline">Mitra Asuransi AdMedika</Link></li>
-                <li><Link href="/mcu/paket/skrining-genetik-m-nipt-hpv" className="hover:underline">Skrining M-NIPT &amp; HPV DNA</Link></li>
-                <li><Link href="/mcu/paket/baby-newborn-photography" className="hover:underline">Baby Newborn Photography</Link></li>
-                <li><Link href="/mcu/paket/dapur-sehat-jawa" className="hover:underline">Dapur Sehat Jawa</Link></li>
+              <ul className="mt-4 space-y-1.5 text-[12.5px] font-[390] text-white/95">
+                <li><Link href="/bpjs" className="inline-block py-1 hover:underline">BPJS Kesehatan &amp; KRIS</Link></li>
+                <li><Link href="/bpjs" className="inline-block py-1 hover:underline">Mitra Asuransi AdMedika</Link></li>
+                <li><Link href="/mcu/paket/skrining-genetik-m-nipt-hpv" className="inline-block py-1 hover:underline">Skrining M-NIPT &amp; HPV DNA</Link></li>
+                <li><Link href="/mcu/paket/baby-newborn-photography" className="inline-block py-1 hover:underline">Baby Newborn Photography</Link></li>
+                <li><Link href="/mcu/paket/dapur-sehat-jawa" className="inline-block py-1 hover:underline">Dapur Sehat Jawa</Link></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-[13.5px] font-[540] text-white">Edukasi &amp; Jejaring</h4>
+              <h2 className="text-[13.5px] font-[540] text-white">Edukasi &amp; Jejaring</h2>
               <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
-              <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
-                <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
-                <li><Link href="/berita" className="hover:underline">Berita &amp; Edukasi</Link></li>
-                <li><Link href="/tentang-kami#sambutan" className="hover:underline">Sambutan Direktur Utama</Link></li>
-                <li><Link href="/hubungi-kami" className="hover:underline">Kontak IGD &amp; Admission</Link></li>
+              <ul className="mt-4 space-y-1.5 text-[12.5px] font-[390] text-white/95">
+                <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="inline-block py-1 hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
+                <li><Link href="/berita" className="inline-block py-1 hover:underline">Berita &amp; Edukasi</Link></li>
+                <li><Link href="/tentang-kami#sambutan" className="inline-block py-1 hover:underline">Sambutan Direktur Utama</Link></li>
+                <li><Link href="/hubungi-kami" className="inline-block py-1 hover:underline">Kontak IGD &amp; Admission</Link></li>
+                <li><Link href="/kebijakan-privasi" className="inline-block py-1 hover:underline">Kebijakan Privasi</Link></li>
               </ul>
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h4 className="text-[13.5px] font-[540] text-white">Hubungi RSIA Melinda DHAI</h4>
+              <h2 className="text-[13.5px] font-[540] text-white">Hubungi RSIA Melinda DHAI</h2>
               <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
-              <p className="mt-3 text-[12.5px] font-[390] leading-[1.6] text-white/90">
+              <p className="mt-3 text-[12.5px] font-[390] leading-[1.6] text-white/95">
                 {HOSPITAL_INFO.address}
               </p>
-              <p className="mt-2 text-[12.5px] font-[540] text-[var(--text-accent-on-dark)]">
+              <p className="mt-2 text-[12.5px] font-[540] text-[#fff2e2]">
                 IGD 24 Jam: {HOSPITAL_INFO.admissionPhone}
               </p>
               <p className="mt-0.5 text-[12.5px] font-[480] text-white">
                 WA: {HOSPITAL_INFO.whatsappDisplay}
+              </p>
+              <p className="mt-0.5 text-[12.5px] font-[440] text-white/95">
+                Email:{" "}
+                <a href={`mailto:${HOSPITAL_INFO.email}`} className="underline decoration-white/40 underline-offset-2 hover:text-white">
+                  {HOSPITAL_INFO.email}
+                </a>
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] font-[460] text-white/90">
                 <a
@@ -336,12 +343,12 @@ export function SiteFooter() {
         <div className="bg-[var(--primary-dark)]">
           <div className="siloam-container flex flex-col items-center justify-between gap-2 py-4 text-[12px] text-white/90 sm:flex-row">
             <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
-            <div className="flex items-center gap-3 font-[500]">
-              <Link href="/faqs" className="hover:underline">
+            <div className="flex items-center gap-4 font-[500]">
+              <Link href="/faqs" className="inline-block py-1.5 hover:underline">
                 Syarat &amp; Ketentuan
               </Link>
               <span className="text-white/50">|</span>
-              <Link href="/faqs" className="hover:underline">
+              <Link href="/kebijakan-privasi" className="inline-block py-1.5 hover:underline">
                 Kebijakan Privasi
               </Link>
             </div>

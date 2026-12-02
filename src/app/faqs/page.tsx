@@ -2,11 +2,14 @@ import { SmoothAccordion } from "@/components/easyui";
 import { HOSPITAL_FAQS } from "@/data/articles";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/faqs",
   title: "FAQ Pendaftaran, BPJS & Kontak | RSIA Melinda Kediri",
-  description: "Cara cek jadwal dan daftar berobat, alur BPJS dan asuransi, nomor IGD, serta informasi privasi di RSIA Melinda DHAI Kediri.",
-};
+  description:
+    "Cara cek jadwal dan daftar berobat, alur BPJS dan asuransi, nomor IGD, serta informasi privasi di RSIA Melinda DHAI Kediri.",
+});
 
 export default function FaqsPage() {
   const accordionItems = HOSPITAL_FAQS.map((item, idx) => ({
