@@ -192,3 +192,10 @@ export const MAJOR_PARTNER_LOGOS: readonly PartnerLogoEntry[] = [
 ];
 
 export const OFFICIAL_PARTNER_LOGOS = MAJOR_PARTNER_LOGOS;
+
+export const PRIMARY_BPJS_PARTNER: PartnerLogoEntry =
+  MAJOR_PARTNER_LOGOS.find((p) => p.slug === "bpjs-kesehatan") ?? MAJOR_PARTNER_LOGOS[0];
+
+export const SECONDARY_PARTNER_LOGOS: readonly PartnerLogoEntry[] = MAJOR_PARTNER_LOGOS.filter(
+  (p) => p.slug !== "bpjs-kesehatan",
+);

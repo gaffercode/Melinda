@@ -2,7 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "@/components/easyui";
 import { ADMEDIKA_PARTNERS } from "@/data/articles";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
-import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
+import {
+  PRIMARY_BPJS_PARTNER,
+  SECONDARY_PARTNER_LOGOS,
+} from "@/components/home/PartnerLogos";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
@@ -55,17 +58,40 @@ export default function BpjsAndInsurancePage() {
       <div className="siloam-container mt-6 space-y-16">
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="melinda-eyebrow">25 Mitra Utama &amp; +159 Asuransi Swasta</p>
+            <p className="melinda-eyebrow">Mitra Utama &amp; +159 Asuransi Swasta</p>
             <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
-              Asuransi · TPA · Lab Klinik · PMI · Perbankan
+              BPJS Kesehatan · Asuransi · TPA · Lab Klinik · PMI · Perbankan
             </span>
           </div>
-          <div className="mt-5 grid grid-cols-2 border-t border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-5">
-            {OFFICIAL_PARTNER_LOGOS.map(({ slug, name, src, bpjsClass }) => (
+
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 border border-[#cce4e5] bg-[#f7fafb] px-5 py-5 sm:flex-row sm:items-center sm:px-7 sm:py-6">
+            <div>
+              <p className="text-[11px] font-[560] tracking-[0.12em] text-[#067577] uppercase">
+                Mitra Utama Kami
+              </p>
+              <h2 className="mt-1 text-[20px] font-[520] tracking-[-0.02em] text-[#0f172a] sm:text-[24px]">
+                BPJS Kesehatan
+              </h2>
+              <p className="melinda-body mt-1 max-w-xl">
+                RSIA Melinda DHAI Kediri bermitra utama dengan BPJS Kesehatan (JKN) untuk layanan
+                poli spesialis, persalinan, IGD 24 jam, dan rawat inap standar KRIS.
+              </p>
+            </div>
+            <img
+              src={PRIMARY_BPJS_PARTNER.src}
+              alt={PRIMARY_BPJS_PARTNER.name}
+              loading="eager"
+              decoding="async"
+              className="h-[44px] w-auto shrink-0 object-contain sm:h-[54px]"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-6">
+            {SECONDARY_PARTNER_LOGOS.map(({ slug, name, src, bpjsClass }) => (
               <div
                 key={slug}
                 title={name}
-                className="flex h-[74px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-4 py-3 transition-colors duration-150 hover:bg-[#f7fafb]"
+                className="flex h-[70px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-3.5 py-3 transition-colors duration-150 hover:bg-[#f7fafb]"
               >
                 <img
                   src={src}

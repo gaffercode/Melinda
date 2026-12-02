@@ -21,7 +21,10 @@ import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
 import { useHomeHeroMotion } from "@/components/home/useHomeHeroMotion";
 import { useHomepageScrollChoreography } from "@/components/home/useHomepageScrollChoreography";
-import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
+import {
+  PRIMARY_BPJS_PARTNER,
+  SECONDARY_PARTNER_LOGOS,
+} from "@/components/home/PartnerLogos";
 import { BlogBanner } from "@/components/layout/BlogBanner";
 import { usePortal } from "@/components/layout/PortalProvider";
 import { PortalDialog } from "@/components/layout/PortalDialog";
@@ -632,15 +635,44 @@ export function SiloamHomepageExact({
               </Link>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 border-t border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-5">
-              {OFFICIAL_PARTNER_LOGOS.map(({ slug, name, src, homeClass }) => (
+            {/* Featured Primary Partner: BPJS Kesehatan */}
+            <Link
+              data-home-partner-logo
+              href="/bpjs"
+              title="Mitra Utama Kami — BPJS Kesehatan"
+              aria-label="Mitra Utama Kami BPJS Kesehatan"
+              className="group mt-3.5 flex flex-col items-start justify-between gap-3 border border-[#cce4e5] bg-[#f7fafb] px-4 py-3.5 transition-colors duration-150 hover:border-[#078d8f] hover:bg-[#eff8f8] sm:flex-row sm:items-center sm:px-6 sm:py-4"
+            >
+              <div>
+                <p className="text-[10.5px] font-[560] tracking-[0.12em] text-[#067577] uppercase">
+                  Mitra Utama Kami
+                </p>
+                <p className="mt-0.5 text-[16px] font-[520] tracking-[-0.015em] text-[#0f172a] sm:text-[18px]">
+                  BPJS Kesehatan
+                </p>
+                <p className="mt-0.5 text-[12px] text-[#525c73]">
+                  Melayani peserta JKN · Rawat jalan rujukan, persalinan, IGD 24 jam &amp; kamar standar KRIS
+                </p>
+              </div>
+              <img
+                src={PRIMARY_BPJS_PARTNER.src}
+                alt={PRIMARY_BPJS_PARTNER.name}
+                loading="eager"
+                decoding="async"
+                className="h-[34px] w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-[44px]"
+              />
+            </Link>
+
+            {/* 24 Major Insurance, TPA, Lab, PMI & Banking Partners (Symmetric 6x4 Matrix) */}
+            <div className="grid grid-cols-2 border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-6">
+              {SECONDARY_PARTNER_LOGOS.map(({ slug, name, src, homeClass }) => (
                 <Link
                   key={slug}
                   data-home-partner-logo
                   href="/bpjs"
                   title={name}
                   aria-label={`Mitra Penjaminan ${name}`}
-                  className="group flex h-[50px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-3 py-2 transition-colors duration-150 hover:bg-[#f7fafb] sm:h-[54px]"
+                  className="group flex h-[46px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-2.5 py-2 transition-colors duration-150 hover:bg-[#f7fafb] sm:h-[48px]"
                 >
                   <img
                     src={src}
