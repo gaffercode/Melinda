@@ -16,7 +16,9 @@ import {
 import { getMelindaNewsBySlug } from "@/data/news";
 
 export const metadata = {
-  title: "Tentang Kami, Sejarah & Manajemen — RSIA Melinda DHAI Kediri",
+  title: "Tentang RSIA Melinda DHAI Kediri | Sejarah & Manajemen",
+  description: "Kenali sejarah RSIA Melinda DHAI Kediri sejak 2001, sambutan Direktur Utama, visi dan misi, serta struktur manajemen dan Komite Medik.",
+  alternates: { canonical: "/tentang-kami" },
 };
 
 // The current director's own terms, read from the leaders list (Gaffer, 2026-12-01).
@@ -115,8 +117,8 @@ export default function TentangKamiPage() {
               Melayani ibu, anak, dan keluarga sejak 2001.
             </h1>
             <p className="melinda-lead mt-3">
-              {HOSPITAL_INFO.brandName} adalah rumah sakit khusus ibu dan anak di {HOSPITAL_INFO.city},
-              dikelola {HOSPITAL_INFO.legalEntity}.
+              {HOSPITAL_INFO.brandName} adalah rumah sakit khusus ibu dan anak di {HOSPITAL_INFO.city}.
+              Kenali sejarah rumah sakit, arah pelayanan, serta tim yang mengelolanya.
             </p>
           </div>
           <div className={styles.heroFoot}>
@@ -205,7 +207,7 @@ export default function TentangKamiPage() {
             {/* "The Story of Melinda" (Gaffer, 2026-12-01), verbatim from MELINDA_STORY. */}
             <section id="sejarah" className={styles.pairCol} aria-labelledby="sejarah-judul">
               <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
-              <h2 id="sejarah-judul" className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2001 – Sekarang)</h2>
+              <h2 id="sejarah-judul" className="melinda-h2 mt-1.5">Awal Berdirinya RSIA Melinda DHAI</h2>
               <p className="melinda-lead mt-3">{MELINDA_STORY.subtitle}</p>
               <p className="melinda-caption mt-1">{MELINDA_STORY.scope}</p>
 
@@ -241,7 +243,7 @@ export default function TentangKamiPage() {
         <section className={styles.journey} aria-labelledby="perjalanan-judul" data-journey>
           <div className="siloam-container">
             <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
-            <h2 id="perjalanan-judul" className="melinda-h2 mt-1.5">Sejarah RSIA Melinda DHAI (2011 – Sekarang)</h2>
+            <h2 id="perjalanan-judul" className="melinda-h2 mt-1.5">Perkembangan RSIA Melinda sejak 2011</h2>
           </div>
           <div className="siloam-container mt-8" data-journey-frame>
             <div className={styles.journeyTrack} data-journey-track>
@@ -400,9 +402,10 @@ export default function TentangKamiPage() {
 
       <section className={styles.closing} aria-labelledby="kunjungan-judul">
         <div className="siloam-container">
-          <h2 id="kunjungan-judul" className="melinda-h2 text-white">Rencanakan kunjungan Anda.</h2>
+          <h2 id="kunjungan-judul" className="melinda-h2 text-white">Jadwal dan kontak rumah sakit</h2>
           <p className="melinda-lead mt-3 max-w-[44ch] text-white/85">
-            {HOSPITAL_INFO.address}. Pendaftaran: {HOSPITAL_INFO.admissionPhone}.
+            Lihat jadwal praktik sebelum datang ke {HOSPITAL_INFO.address}.
+            Untuk konfirmasi, hubungi pendaftaran di {HOSPITAL_INFO.admissionPhone}.
           </p>
           <div className={`mt-6 ${styles.actions}`}>
             <Link href="/jadwal-dokter" className={`text-[13px] font-medium ${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>

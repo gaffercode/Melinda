@@ -5,7 +5,8 @@ import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { PusatUnggulanShowcase } from "@/components/hospital/PusatUnggulanShowcase";
 
 export const metadata = {
-  title: "Pusat Layanan Unggulan Ibu, Anak & Keluarga — RSIA Melinda DHAI Kediri",
+  title: "Layanan Ibu, Anak & Keluarga | RSIA Melinda Kediri",
+  description: "Lihat layanan kandungan, persalinan, poli anak, NICU, laktasi, penyakit dalam, pemeriksaan penunjang, dan IGD 24 jam di RSIA Melinda Kediri.",
 };
 
 export default function PusatUnggulanPage() {
@@ -15,7 +16,7 @@ export default function PusatUnggulanPage() {
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Pusat Layanan Unggulan" }]}
         eyebrow="01 — 08 · Pusat Layanan Unggulan"
         title="Pusat Layanan Unggulan"
-        description="Delapan layanan utama yang saling terhubung: mulai dari persalinan ERACS, poli kandungan dan anak, penyakit dalam, konseling laktasi, anestesi, hingga IGD 24 jam."
+        description="Untuk pemeriksaan kehamilan, mulai dari Poli Kandungan. Lihat juga layanan persalinan, Poli Anak dan NICU, konseling menyusui, penyakit dalam, anestesi, pemeriksaan penunjang, serta IGD 24 jam."
         aside={
           <Link
             href="/cari-dokter"

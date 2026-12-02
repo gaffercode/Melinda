@@ -6,7 +6,8 @@ import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { CopyButton } from "@/components/easeui/CopyButton";
 
 export const metadata = {
-  title: "Hubungi Kami & IGD 24 Jam (0354-691016) — RSIA Melinda DHAI Kediri",
+  title: "Alamat, WhatsApp & IGD 24 Jam | RSIA Melinda Kediri",
+  description: "Cari alamat RSIA Melinda DHAI di Jl. Balowerti II No. 59, Kota Kediri. Hubungi IGD 24 jam di 0354-691016 atau WhatsApp pendaftaran.",
 };
 
 export default function HubungiKamiPage() {
@@ -26,7 +27,7 @@ export default function HubungiKamiPage() {
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Hubungi Kami" }]}
         eyebrow="Kontak Resmi & IGD 24 Jam"
         title={`Hubungi ${HOSPITAL_INFO.brandName}`}
-        description={HOSPITAL_INFO.address}
+        description={`RSIA Melinda berada di ${HOSPITAL_INFO.address}. Untuk kondisi gawat darurat, hubungi IGD 24 jam. Untuk jadwal, pendaftaran, dan asuransi, hubungi WhatsApp resmi rumah sakit.`}
       />
 
       <div className="siloam-container mt-6 space-y-16">
@@ -36,12 +37,12 @@ export default function HubungiKamiPage() {
               href={HOSPITAL_INFO.admissionTelHref}
               className="group block h-full p-6 transition-colors hover:bg-[#fffaf7]"
             >
-              <p className="melinda-eyebrow text-[var(--text-accent)]">01 · IGD &amp; Ambulance 24 Jam</p>
+              <p className="melinda-eyebrow text-[var(--text-accent)]">Telepon IGD &amp; Ambulans 24 Jam</p>
               <p className="mt-3 text-[24px] font-[460] tracking-[-0.02em] text-[#0f172a] transition-colors group-hover:text-[var(--text-accent)]">
                 {HOSPITAL_INFO.admissionPhone}
               </p>
               <p className="melinda-caption mt-2">
-                Layanan darurat kehamilan, bayi, anak, dan umum setiap hari 24 jam.
+                Hubungi petugas IGD untuk bantuan darurat atau koordinasi ambulans.
               </p>
             </a>
           </SpotlightCard>
@@ -53,13 +54,13 @@ export default function HubungiKamiPage() {
               rel="noreferrer noopener"
               className="group block h-full p-6 transition-colors hover:bg-[#f7fbfb]"
             >
-              <p className="melinda-eyebrow">02 · WhatsApp Admission Resmi</p>
+              <p className="melinda-eyebrow">WhatsApp Pendaftaran</p>
               <p className="mt-3 inline-flex items-center gap-1.5 text-[21px] font-[460] tracking-[-0.02em] text-[#0f172a] transition-colors group-hover:text-[#067577]">
                 <span>{HOSPITAL_INFO.whatsappDisplay}</span>
                 <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.6} />
               </p>
               <p className="melinda-caption mt-2">
-                Cek jadwal 11 dokter, manfaat polis AdMedika, dan antar obat Hay Melinda.
+                Tanyakan jadwal dokter, alur pendaftaran, manfaat polis, atau pengantaran obat Hay Melinda.
               </p>
             </a>
           </SpotlightCard>
@@ -71,7 +72,7 @@ export default function HubungiKamiPage() {
               rel="noreferrer noopener"
               className="group block h-full p-6 transition-colors hover:bg-[#f7fbfb]"
             >
-              <p className="melinda-eyebrow">03 · Alamat &amp; Rute</p>
+              <p className="melinda-eyebrow">Alamat &amp; Rute</p>
               <p className="mt-3 inline-flex items-center gap-1.5 text-[18px] font-[480] leading-[1.35] text-[#0f172a] transition-colors group-hover:text-[#067577]">
                 <span>Jl. Balowerti II No. 59, Kediri</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.6} />

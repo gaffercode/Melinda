@@ -3,7 +3,8 @@ import { McuCatalogClient } from "@/components/hospital/McuCatalogClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Medical Check-Up (MCU), Persalinan, M-NIPT & Program Unggulan — RSIA Melinda DHAI Kediri",
+  title: "Medical Check-Up & Program Kesehatan | RSIA Melinda Kediri",
+  description: "Bandingkan paket medical check-up RSIA Melinda Kediri. Lihat isi paket, persiapan pemeriksaan, serta program persalinan, USG, dan imunisasi.",
 };
 
 export default async function McuPage({
@@ -19,7 +20,7 @@ export default async function McuPage({
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Program & Layanan Kesehatan" }]}
         eyebrow="Melinda PrimeCare MCU & Program Pilihan"
         title="Medical Check-Up, Persalinan & Program Kesehatan"
-        description="Temukan paket PrimeCare MCU bersama dokter penyakit dalam, persalinan SC ERACS, USG 4D, tes darah M-NIPT, imunisasi anak, hingga antar obat Hay Melinda."
+        description="Bandingkan isi paket medical check-up dan persiapan pemeriksaannya. Katalog RSIA Melinda juga memuat informasi layanan persalinan, USG, skrining kehamilan, imunisasi, dan pengantaran obat."
       />
 
       <div className="siloam-container mt-4">

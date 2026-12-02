@@ -17,9 +17,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(HOSPITAL_INFO.websiteUrl),
-  title: "RSIA Melinda DHAI Kediri — Rumah Sakit Ibu & Anak Terakreditasi LARS",
+  title: "RSIA Melinda DHAI Kediri | Rumah Sakit Ibu dan Anak",
   description:
-    "RSIA Melinda DHAI Kediri (Jl. Balowerti II No. 59 Kota Kediri). Layanan OBGYN & USG 4D, Persalinan Nyaman SC ERACS, NICU & Anak, Laktasi, M-NIPT, Hay Melinda, dan IGD 24 Jam (0354-691016).",
+    "RSIA Melinda DHAI Kediri melayani kehamilan, persalinan, dan kesehatan anak. Cek jadwal dokter, daftar kunjungan, atau hubungi IGD 24 jam.",
   icons: {
     icon: "/media/brand/favicon-192.png",
   },

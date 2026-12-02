@@ -12,9 +12,9 @@ import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
 import { UNIT_CLINICAL_GUIDES } from "@/data/unit-guides";
 
 export const metadata = {
-  title: "Persalinan Nyaman, SC ERACS & Ibu-Anak — RSIA Melinda DHAI Kediri",
+  title: "NEST: Panduan Persalinan & Perawatan Bayi | RSIA Melinda",
   description:
-    "Layanan persalinan normal 24 jam dan operasi sesar metode ERACS berbasis pedoman ERAS Society & SOAP di RSIA Melinda DHAI Kediri bersama tim dokter Sp.OG, Sp.An-KIC, Sp.A, dan konselor laktasi.",
+    "Rencanakan kehamilan, persalinan normal 24 jam atau sesar metode ERACS, rawat inap, perawatan bayi NICU, dan konsultasi menyusui di RSIA Melinda Kediri.",
 };
 
 const MATERNAL_STAGES = [
@@ -123,7 +123,7 @@ export default function NestMaternityPage() {
                 </div>
 
                 <h1 className="melinda-h1 mt-5">
-                  Persalinan Nyaman SC ERACS &amp; Pendampingan Ibu-Anak
+                  Panduan Persalinan &amp; Perawatan Bayi
                 </h1>
                 <p className="melinda-lead mt-4">
                   Pendampingan klinis menyeluruh mulai dari kontrol kehamilan dan USG 4D, persalinan normal 24 jam maupun operasi sesar metode ERACS berbasis bukti, perawatan bayi di ruang NICU 24 jam, hingga konseling menyusui di ruang rawat inap keluarga.
@@ -135,7 +135,7 @@ export default function NestMaternityPage() {
                   href="/cari-dokter?spesialis=Kebidanan+%26+Kandungan+(OBGYN)"
                   className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
                 >
-                  <span>Jadwal Dokter OBGYN &amp; Anak</span>
+                  <span>Jadwal Dokter Kandungan</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
                 </MagneticButton>
                 <Link
@@ -164,7 +164,7 @@ export default function NestMaternityPage() {
         <section aria-label="Empat tahapan pendampingan ibu dan bayi">
           <div className="max-w-xl">
             <p className="melinda-eyebrow">Tahapan Pendampingan</p>
-            <h2 className="melinda-h2 mt-1.5">Empat Langkah Bersama RSIA Melinda</h2>
+            <h2 className="melinda-h2 mt-1.5">Dari Kontrol Kehamilan hingga Poli Anak</h2>
           </div>
 
           <NestTimelineMotion>
@@ -181,7 +181,7 @@ export default function NestMaternityPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="melinda-eyebrow">Program Pilihan</p>
-              <h2 className="melinda-h2 mt-1">Program Kehamilan, Persalinan &amp; Ibu-Anak</h2>
+              <h2 className="melinda-h2 mt-1">Pemeriksaan Kehamilan &amp; Paket Persalinan</h2>
             </div>
             <Link
               href="/mcu"
@@ -205,13 +205,13 @@ export default function NestMaternityPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="melinda-eyebrow">Ruang Pemulihan</p>
-              <h2 className="melinda-h2 mt-1">Pilihan Kamar Rawat Inap Keluarga</h2>
+              <h2 className="melinda-h2 mt-1">Pilihan Kamar Setelah Persalinan</h2>
             </div>
             <Link
               href="/rumah-sakit"
               className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
             >
-              <span>Lihat 8 Kelas Kamar (VIP – KRIS)</span>
+              <span>Lihat Fasilitas dan Kelas Kamar</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
             </Link>
           </div>
@@ -257,7 +257,7 @@ export default function NestMaternityPage() {
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="melinda-eyebrow">Tim Dokter</p>
+              <p className="melinda-eyebrow">Tim Pendamping</p>
               <h2 className="melinda-h2 mt-1">
                 Dokter Kandungan, Anak, Anestesi ERACS &amp; Konselor Laktasi
               </h2>
@@ -266,7 +266,7 @@ export default function NestMaternityPage() {
               href="/cari-dokter"
               className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
             >
-              <span>Lihat 11 Dokter &amp; Jadwal</span>
+              <span>Lihat Semua Jadwal Dokter</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
             </Link>
           </div>

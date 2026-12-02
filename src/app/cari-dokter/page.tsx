@@ -5,7 +5,9 @@ import { DoctorDirectoryClient } from "@/components/hospital/DoctorDirectoryClie
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Jadwal & Cari Dokter Spesialis — RSIA Melinda DHAI Kediri",
+  title: "Jadwal Dokter RSIA Melinda DHAI Kediri",
+  description: "Cek jadwal dokter kandungan, anak, penyakit dalam, dan poli lain di RSIA Melinda Kediri. Cari berdasarkan nama atau hari dan konfirmasi kunjungan.",
+  alternates: { canonical: "/cari-dokter" },
 };
 
 export default async function CariDokterPage({
@@ -23,8 +25,8 @@ export default async function CariDokterPage({
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Jadwal Dokter" }]}
         eyebrow="Tim Medis RSIA Melinda DHAI Kediri"
-        title="Jadwal & Dokter Spesialis"
-        description="Lihat jadwal 11 dokter kami untuk poli harian, Private Clinic hari Minggu, serta IGD 24 jam di Jl. Balowerti II No. 59."
+        title="Jadwal Dokter RSIA Melinda"
+        description="Cari dokter berdasarkan nama, poli, atau hari praktik. Lihat jadwal dokter kandungan, anak, penyakit dalam, dan poli lain di RSIA Melinda DHAI Kediri. Hubungi pendaftaran untuk memastikan jadwal dan antrean sebelum berangkat."
         aside={
           <div className="flex flex-col items-start gap-1 text-left lg:items-end lg:text-right">
             <span className="melinda-meta uppercase tracking-[0.06em]">

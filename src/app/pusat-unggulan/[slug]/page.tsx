@@ -22,8 +22,8 @@ export async function generateMetadata({
   const coe = getCoeBySlug((await params).slug);
   if (!coe) return {};
   return {
-    title: `${coe.name} — RSIA Melinda DHAI Kediri`,
-    description: coe.description,
+    title: `${coe.name} | RSIA Melinda Kediri`,
+    description: coe.summary,
   };
 }
 
@@ -171,7 +171,7 @@ export default async function CoeDetailPage({
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#e2e8f0] pt-6">
             <div>
               <p className="melinda-eyebrow">Tim Medis · Unit {unitNum}</p>
-              <h2 className="melinda-h2 mt-1">Dokter {coe.shortName}</h2>
+              <h2 className="melinda-h2 mt-1">{directSpecialists.length > 0 ? `Tim Layanan ${coe.shortName}` : "Dokter RSIA Melinda"}</h2>
             </div>
             <Link
               href={`/cari-dokter?coe=${coe.slug}`}

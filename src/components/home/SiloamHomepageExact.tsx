@@ -44,8 +44,8 @@ const COE_SHOWCASE_SLIDES = [
   {
     index: "01",
     eyebrow: "Persalinan & ERACS",
-    title: "Persalinan Nyaman & SC ERACS 24 Jam",
-    desc: "Persalinan normal maupun operasi sesar ERACS bersama dokter kandungan dan dokter anestesi agar ibu pulih lebih cepat.",
+    title: "Persalinan Normal & Sesar ERACS",
+    desc: "Diskusikan pilihan persalinan dengan dokter kandungan. Kamar bersalin RSIA Melinda buka 24 jam.",
     image: "/media/facilities/coe-persalinan-konsultasi.webp",
     objectPosition: "55% 46%",
     href: "/nest",
@@ -54,7 +54,7 @@ const COE_SHOWCASE_SLIDES = [
     index: "02",
     eyebrow: "OBGYN & USG 4D",
     title: "Kebidanan, Kandungan & USG 4D",
-    desc: "Kontrol kehamilan rutin, USG 2D/3D/4D, dan konsultasi kesehatan wanita.",
+    desc: "Cek jadwal Poli Kandungan untuk kontrol kehamilan, USG, program hamil, dan konsultasi kontrasepsi.",
     image: "/media/facilities/coe-obgyn-usg4d.webp",
     objectPosition: "22% 45%",
     href: "/pusat-unggulan/obgyn-fetomaternal",
@@ -63,7 +63,7 @@ const COE_SHOWCASE_SLIDES = [
     index: "03",
     eyebrow: "Anak & NICU",
     title: "Kesehatan Anak, Tumbuh Kembang & NICU",
-    desc: "Perawatan bayi baru lahir, ruang NICU 24 jam, fototerapi bayi kuning, kontrol tumbuh kembang, dan imunisasi IDAI.",
+    desc: "Kunjungi Poli Anak untuk imunisasi atau pemantauan tumbuh kembang. Kenali juga layanan bayi baru lahir dan NICU.",
     image: "/media/facilities/coe-anak-perinatologi.webp",
     objectPosition: "48% 45%",
     href: "/pusat-unggulan/anak-perinatologi",
@@ -72,7 +72,7 @@ const COE_SHOWCASE_SLIDES = [
     index: "04",
     eyebrow: "Penyakit Dalam & MCU",
     title: "Spesialis Penyakit Dalam & PrimeCare MCU",
-    desc: "Pemeriksaan kesehatan dewasa, rekam jantung EKG, perawatan diabetes dan hipertensi bersama dr. Al Imroatus, Sp.PD.",
+    desc: "Konsultasikan kesehatan dewasa atau lihat pemeriksaan dalam paket PrimeCare MCU.",
     image: "/media/facilities/coe-mcu-penyakit-dalam-v2.webp",
     objectPosition: "50% 18%",
     href: "/pusat-unggulan/penyakit-dalam",
@@ -81,7 +81,7 @@ const COE_SHOWCASE_SLIDES = [
     index: "05",
     eyebrow: "Laktasi & Dapur Sehat Jawa",
     title: "Konseling Menyusui & Dapur Sehat Jawa",
-    desc: "Pendampingan pelekatan menyusui bersama konselor laktasi serta makanan rumah sakit bercita rasa tradisional Jawa.",
+    desc: "Tanyakan bantuan untuk posisi menyusui, pelekatan bayi, dan pengelolaan ASI perah.",
     image: "/media/facilities/coe-konseling-laktasi.webp",
     objectPosition: "50% 24%",
     href: "/pusat-unggulan/laktasi-nutrisi",
@@ -90,7 +90,7 @@ const COE_SHOWCASE_SLIDES = [
     index: "06",
     eyebrow: "Anestesi & KIC",
     title: "Anestesi ERACS & Perawatan Intensif",
-    desc: "Pembiusan dosis terukur oleh dokter spesialis anestesi konsultan intensif agar nyeri lebih ringan dan minim mual.",
+    desc: "Kenali peran dokter anestesi sebelum operasi, selama tindakan, dan dalam pengendalian nyeri setelah operasi.",
     image: "/media/facilities/coe-anestesi-perawatan.webp",
     objectPosition: "50% 42%",
     href: "/pusat-unggulan/anestesi-perioperatif",
@@ -102,7 +102,7 @@ const MELINDA_EDITORIAL_STATEMENTS = [
     num: "01",
     title: "Kontrol Kehamilan & Persalinan SC ERACS",
     statement:
-      "Pemeriksaan kehamilan dengan USG 4D, kamar bersalin buka 24 jam, serta operasi sesar ERACS agar ibu pulih lebih nyaman.",
+      "Mulai dari kontrol di Poli Kandungan dan bicarakan rencana persalinan dengan dokter. Lihat pilihan kamar untuk pemulihan.",
     linkLabel: "Layanan Persalinan & OBGYN",
     href: "/nest",
   },
@@ -110,7 +110,7 @@ const MELINDA_EDITORIAL_STATEMENTS = [
     num: "02",
     title: "Ruang NICU 24 Jam, Poli Anak & Laktasi",
     statement:
-      "Perawatan bayi baru lahir, 2 bed NICU, imunisasi anak lengkap sesuai jadwal IDAI, dan pendampingan menyusui dari hari pertama.",
+      "Lihat layanan perawatan bayi baru lahir, konsultasi menyusui, imunisasi, dan pemantauan tumbuh kembang anak.",
     linkLabel: "Kesehatan Anak & Laktasi",
     href: "/pusat-unggulan/anak-perinatologi",
   },
@@ -118,16 +118,16 @@ const MELINDA_EDITORIAL_STATEMENTS = [
     num: "03",
     title: "PrimeCare MCU & Penyakit Dalam",
     statement:
-      "Cek kesehatan dewasa, rekam jantung EKG, laboratorium dan radiologi 24 jam bersama dr. Al Imroatus Sholihah, Sp.PD.",
+      "Lihat pemeriksaan yang tercakup dalam paket dan persiapan yang bisa dikonfirmasi sebelum berkunjung.",
     linkLabel: "PrimeCare MCU Sp.PD",
     href: "/mcu/paket/mcu-primecare-penyakit-dalam",
   },
   {
     num: "04",
-    title: "Antar Obat Hay Melinda & 160+ Mitra Asuransi",
+    title: "BPJS Kesehatan & Asuransi",
     statement:
-      "Pengantaran obat resep langsung ke rumah tanpa antre, pilihan kamar VIP hingga Kelas 3 KRIS, menerima BPJS Kesehatan dan AdMedika.",
-    linkLabel: "Partner Asuransi & BPJS",
+      "Ketahui alur rujukan JKN dan tanyakan manfaat polis asuransi sebelum datang ke rumah sakit.",
+    linkLabel: "Lihat Panduan BPJS & Asuransi",
     href: "/bpjs",
   },
 ] as const;
@@ -327,6 +327,9 @@ export function SiloamHomepageExact({
               <br />
               dengan hangat dan standar klinis yang tinggi.
             </h1>
+            <p className="melinda-body mt-2 max-w-sm text-[#0f172a] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
+              Periksa kehamilan, rencanakan persalinan, atau cari dokter anak. Cek jadwal dan konfirmasi kunjungan sebelum datang.
+            </p>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
             <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
@@ -718,7 +721,7 @@ export function SiloamHomepageExact({
                 </span>
               </h2>
               <p className="melinda-body mt-2">
-                Mulai dari persalinan ERACS, poli kandungan &amp; anak, penyakit dalam, konseling laktasi, hingga pembiusan anestesi.
+                Pilih unit untuk melihat cakupan layanan, pemeriksaan yang tersedia, dan jadwal tim yang bertugas.
               </p>
             </div>
 
@@ -866,11 +869,11 @@ export function SiloamHomepageExact({
             <p className="melinda-eyebrow">Layanan Medis Terpadu</p>
             <h2 className="melinda-h2 mt-2">
               <span className="melinda-mask">
-                <span>Solusi Kesehatan Ibu, Anak &amp; Keluarga</span>
+                <span>Panduan Memilih Layanan</span>
               </span>
             </h2>
             <p className="melinda-body mt-3">
-              Empat layanan utama dalam satu lokasi di Jl. Balowerti II No. 59 Kota Kediri agar keluarga mendapat perawatan yang nyaman dan terarah.
+              Temukan langkah berikutnya untuk rencana persalinan, pemeriksaan anak, medical check-up, atau kunjungan dengan jaminan kesehatan.
             </p>
             <Link
               href="/mcu"
@@ -878,8 +881,8 @@ export function SiloamHomepageExact({
             >
               <span className="melinda-roll">
                 <span className="melinda-roll-in">
-                  <span>Lihat Semua Layanan</span>
-                  <span aria-hidden="true">Lihat Semua Layanan</span>
+                  <span>Lihat Katalog Program</span>
+                  <span aria-hidden="true">Lihat Katalog Program</span>
                 </span>
               </span>
               <ArrowRight className="h-4 w-4 text-[var(--text-accent)]" />
@@ -1038,11 +1041,11 @@ export function SiloamHomepageExact({
             <p className="melinda-eyebrow">Pendaftaran &amp; Konfirmasi</p>
             <h2 className="melinda-h2 mt-2">
               <span className="melinda-mask">
-                <span>Rencanakan kunjungan lebih tenang</span>
+                <span>Cara Daftar Kunjungan Poliklinik</span>
               </span>
             </h2>
             <p className="melinda-body mt-2.5">
-              Cek jam praktik dokter lewat WhatsApp Admission resmi atau isi pra-pendaftaran online sebelum datang ke rumah sakit.
+              Pilih dokter dan tanggal kunjungan melalui pendaftaran online. Hubungi petugas melalui WhatsApp untuk memastikan jadwal atau menanyakan jaminan.
             </p>
           </div>
 
@@ -1095,7 +1098,7 @@ export function SiloamHomepageExact({
               <img
                 data-appointment-photo
                 src="/media/facilities/hospital-galeri-2.webp"
-                alt="Pendaftaran Poliklinik Online RSIA Melinda DHAI"
+                alt=""
                 decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
               />
@@ -1130,7 +1133,7 @@ export function SiloamHomepageExact({
         <div className="siloam-container">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="melinda-eyebrow text-[var(--text-accent)]">Warta RSIA Melinda</p>
+              <p className="melinda-eyebrow text-[var(--text-accent)]">Kabar Rumah Sakit</p>
               <h2 className="melinda-h2 mt-1.5">
                 <span className="melinda-mask">
                   <span>Berita Melinda</span>
@@ -1217,7 +1220,7 @@ export function SiloamHomepageExact({
       >
         <div className="siloam-container text-center">
           <h2 id="accreditation-network-title" className="melinda-caption font-semibold">
-            Akreditasi, Penjaminan &amp; Jejaring
+            Akreditasi dan Mitra RSIA Melinda
           </h2>
           <ul className="mx-auto mt-5 grid max-w-[20.5rem] grid-cols-2 gap-x-5 gap-y-3 md:max-w-[66rem] md:grid-cols-5">
             <li data-accred-item className="flex h-24 min-w-0 flex-col items-center justify-center gap-1 sm:h-28">
@@ -1562,11 +1565,11 @@ export function SiloamHomepageExact({
             <p className="melinda-eyebrow text-[#fdf8f0]/90">Kalkulator Ibu &amp; Anak</p>
             <h2 className="melinda-h2 mt-2 text-[#fdf8f0]">
               <span className="melinda-mask">
-                <span>Panduan Kehamilan &amp; Skrining Mandiri</span>
+                <span>Panduan Edukasi Kehamilan</span>
               </span>
             </h2>
             <p className="melinda-body mt-2.5 text-[#fdf8f0]/90">
-              Ketahui jadwal pemeriksaan penting di setiap trimester: tes darah M-NIPT, USG 4D, vaksin Tdap, hingga pemantauan berat badan ibu.
+              Gunakan ringkasan trimester untuk menyiapkan pertanyaan saat kontrol, termasuk waktu pemeriksaan dan persiapan persalinan.
             </p>
 
             <div className="mt-6 divide-y divide-white/20 border-y border-white/20">
@@ -1575,17 +1578,17 @@ export function SiloamHomepageExact({
                   {
                     step: "01",
                     window: "Trimester 1 · Minggu 1–13",
-                    detail: "USG awal kehamilan, asam folat, dan opsi tes darah M-NIPT mulai minggu ke-10.",
+                    detail: "Diskusikan pemeriksaan awal kehamilan dan pilihan skrining dengan dokter.",
                   },
                   {
                     step: "02",
                     window: "Trimester 2 · Minggu 14–27",
-                    detail: "Waktu ideal untuk USG 4D dan pengecekan kadar gula darah serta Hb ibu.",
+                    detail: "Tanyakan pemantauan pertumbuhan janin dan pemeriksaan yang sesuai saat kunjungan.",
                   },
                   {
                     step: "03",
                     window: "Trimester 3 · Minggu 28–40+",
-                    detail: "Vaksin Tdap ibu hamil (27–36 minggu), diskusi rencana SC ERACS, dan persiapan menyusui.",
+                    detail: "Bicarakan rencana persalinan, persiapan menyusui, dan pemeriksaan menjelang kelahiran.",
                   },
                 ] as const
               ).map((m) => (
@@ -1632,7 +1635,7 @@ export function SiloamHomepageExact({
               </span>
             </h2>
             <p className="melinda-body mt-2.5">
-              Bacaan seputar kehamilan, persalinan, kesehatan anak, dan pemeriksaan kesehatan keluarga.
+              Pilih topik kehamilan, persalinan, kesehatan anak, atau pemeriksaan kesehatan keluarga. Artikel dalam rubrik ini menunggu tinjauan medis.
             </p>
             <Link
               href="/berita?rubrik=jurnal#jurnal-kesehatan"

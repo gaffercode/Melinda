@@ -209,6 +209,12 @@
   - **Interactive Matrix & Accessibility (`src/components/hospital/PusatUnggulanShowcase.tsx`, `src/app/pusat-unggulan/page.tsx`)**: staggered GPU ScrollTrigger entrances (`force3D: true`, `once: true`, `clearProps: "transform,opacity,visibility"`), top Swiss hairline rule draws, sub-specialty glides, `.melinda-roll` links on `Jadwal Dokter`/`Detail Unit`, smooth hover/focus speed boost (`timeScale: 1 -> 1.65`), off-screen pause via `IntersectionObserver`, and full static fallback under `prefers-reduced-motion: reduce`.
   - **Verification (`tests/pusat-unggulan-motion.test.mjs` + Playwright Edge)**: `biome lint` 0 (114 files), `tsc --noEmit` 0, `node --test` **51/51 pass**, `next build` 0 (66 routes), `deploy:dry-run` 0; live Playwright verified 8/8 animated units with off-screen pause confirmed (only visible rows move), `overflowX <= 0` on desktop `1440×900` & mobile `375×812`, `movedReduced: []` with all 8 cards `opacity: 1` under reduced motion, `errors: []`, and visual screenshot sign-off across all 8 cards.
 
+## 2026-12-02 — Public-site content and search intent
+
+- Use the home page for the hospital and its visit options. Keep the services hub for choosing a unit, NEST for planning maternity care, the doctor directory for finding a time, and online registration for requesting and confirming a visit. Give each detail its own search title and description derived from its public data.
+- Keep `/cari-dokter` as the canonical schedule URL because the main booking paths link to it. Continue serving `/jadwal-dokter` for existing links. Preserve the journal's source manuscripts and review settings while editing descriptions. Present management and care-team commitments as institutional statements.
+- Base public service copy on the Melinda catalogue, the Ministry of Health hospital profile and the BPJS Kesehatan guide to Mobile JKN hospital queues. Search Console impressions, click baselines, verified search volumes and People Also Ask data were unavailable. Preserve the visual and motion baseline at `b4e569b3` in the editorial worktree.
+
 ## 2026-12-02 — Migration & Global Activation of "Chat dengan Melinda" Animated Assistant Widget
 - **Context**: Gaffer directed migrating and activating the standalone preview widget from `D:\DEV\Melinda-widget-preview\logo-motion\chat-dengan-melinda.html` and `portrait-motion/portrait.jsx` into `healthcare/melindasite` ("Integrasikan/ migrasikan ke main folder dan activate").
 - **Decision (SAFRS Tier R1 — zero new runtime dependencies)**:
@@ -219,6 +225,10 @@
     - Uses native `<dialog id="melinda-chat">` (`showModal()`, Escape/backdrop close, focus return), internal Next.js `<Link>` routing for all 8 hospital topics + IGD 24 Jam (`0354-691016`), Indonesian keyword matcher in the compose bar, and zero-PII-storage `"Minta dihubungi"` follow-up form handing off directly to `buildWhatsAppUrl(...)`.
     - Strictly honors `prefers-reduced-motion: reduce` (disables launcher bounce, dialog entrance, and animated SVG overlay while preserving the static Melinda portrait).
   - **Verification (`tests/melinda-chat-widget.test.mjs` + Playwright Edge)**: `biome lint` 0 (118 files), `tsc --noEmit` 0, `node --test` **52/52 pass**, `next build` 0 (66 routes), `deploy:dry-run` 0; live Playwright verified portrait frame advance (`6 -> 29`) & live blink (`data-blink: 1`), topic & keyword chat navigation (`/jadwal-dokter`, `/rumah-sakit`), WhatsApp handoff generation, Escape close & focus restore, `overflowX: -15` (desktop) / `0` (mobile), `reducedMotion` static fallback, `errors: []`, and visual sign-off across 5 desktop/mobile screenshots.
+
+## 2026-12-03 — Canonicals for two migrated pages
+
+- Declare the final URLs as self-referencing canonicals on About and Newborn Photography to reinforce the signals from their permanent redirects. Scope the package declaration to the Newborn Photography slug.
 
 ## 2026-12-03 — 25 Major Official Partner Logos Under "Partner Penjaminan & Asuransi"
 - **Context**: Gaffer requested adding all 25 major official partners working with RSIA Melinda DHAI Kediri (`BRI Life`, `InHealth`, `AdMedika`, `CAR Life`, `Owlexa`, `Garda Medika`, `DocDoc`, `MedLink`, `HealthMetrix`, `Tirta Medical Centre`, `BCA Life`, `BNI Life`, `FWD`, `Jamkrindo`, `Prudential`, `Reliance`, `Fullerton`, `BPJS Kesehatan`, `Sam Husada`, `Sima`, `Ultra Medika`, `PMI`, `BRI`, `BCA`, `Bank Jatim`) under "Partner Penjaminan & Asuransi" with authentic high-quality official logos.

@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="melinda-eyebrow">Error 404</p>
       <h1 className="melinda-h1 mt-2">Halaman Tidak Ditemukan</h1>
       <p className="melinda-body mt-3 max-w-md">
-        Maaf, halaman yang dituju tidak tersedia atau telah dipindahkan. Silakan kembali ke beranda atau lihat jadwal dokter kami.
+        Coba kembali ke beranda untuk mencari layanan RSIA Melinda, atau buka jadwal dokter untuk merencanakan kunjungan.
       </p>
       <div className="mt-6 flex items-center gap-3">
         <Link href="/" className="siloam-btn-primary px-5 py-2.5 text-[13px]">
