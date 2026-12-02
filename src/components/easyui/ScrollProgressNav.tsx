@@ -1,47 +1,81 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /**
- * EasyUI Scroll Progress Nav (adapted from https://easyui.site/components/scroll-progress-nav)
- * 120fps GPU-composited scroll progress hairline anchored to the navbar or article container.
+ * EasyUI Scroll Progress Nav — upgraded to GSAP ScrollTrigger.
+ * Drives `scaleX` directly on the GPU compositor with zero React re-renders per scroll frame.
  */
 export function ScrollProgressNav({ className = "" }: { className?: string }) {
-  const [progress, setProgress] = useState(0);
+  const pathname = usePathname();
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
-    let rafId = 0;
-    const update = () => {
-      rafId = 0;
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      setProgress(maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0);
-    };
+  useGSAP(
+    () => {
+      const bar = barRef.current;
+      if (!bar) return;
 
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
+      const motion = gsap.matchMedia();
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.set(bar, { scaleX: 0, opacity: 0 });
+        gsap.to(bar, {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: {
+            start: 0,
+            end: "max",
+            scrub: 0.15,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              bar.style.opacity = self.progress > 0.008 ? "1" : "0";
+            },
+          },
+        });
+      });
+
+      motion.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(bar, { scaleX: 0, opacity: 0 });
+        ScrollTrigger.create({
+          start: 0,
+          end: "max",
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            bar.style.transform = `scaleX(${self.progress})`;
+            bar.style.opacity = self.progress > 0.008 ? "1" : "0";
+          },
+        });
+      });
+
+      const refreshId = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => {
+        window.cancelAnimationFrame(refreshId);
+        motion.revert();
+      };
+    },
+    { scope: trackRef, dependencies: [pathname], revertOnUpdate: true },
+  );
 
   return (
     <div
+      ref={trackRef}
+      data-scroll-progress-nav
       aria-hidden="true"
       className={`pointer-events-none h-[2px] w-full overflow-hidden bg-transparent ${className}`}
     >
       <div
-        className="h-full origin-left transition-[opacity] duration-200 will-change-transform"
+        ref={barRef}
+        data-scroll-progress-bar
+        className="h-full origin-left opacity-0 transition-opacity duration-200 will-change-transform motion-reduce:transition-none"
         style={{
-          transform: `scaleX(${progress})`,
-          opacity: progress > 0.008 ? 1 : 0,
+          transform: "scaleX(0)",
           background: "linear-gradient(90deg, #067577 0%, #078d8f 62%, #f97316 100%)",
         }}
       />

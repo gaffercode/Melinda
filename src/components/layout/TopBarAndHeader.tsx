@@ -4,18 +4,38 @@ import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { CommandMenu, MorphingIcon, ScrollProgressNav } from "@/components/easyui";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { usePortal } from "./PortalProvider";
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
 type MegaMenuKey = "layanan" | "coe" | "info";
 type NavItemKey = "dokter" | "layanan" | "igd" | "coe" | "kamar" | "info";
 
+function RollLabel({ text }: { text: string }) {
+  return (
+    <span className="melinda-roll">
+      <span className="melinda-roll-in">
+        <span>{text}</span>
+        <span aria-hidden="true">{text}</span>
+      </span>
+    </span>
+  );
+}
+
 export function MelindaWordmark() {
   return (
-    <div id="logo" className="group flex items-center gap-2.5 select-none">
+    <div
+      id="logo"
+      data-header-wordmark
+      className="group flex origin-left items-center gap-2.5 select-none will-change-transform"
+    >
       <img
         src="/media/brand/logo-melinda.webp"
         alt="Logo RSIA Melinda DHAI"
@@ -73,6 +93,7 @@ export function TopBarAndHeader() {
   const wasBeamVisibleRef = useRef(false);
 
   const megaPanelRef = useRef<HTMLDivElement>(null);
+  const megaInnerRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -206,23 +227,77 @@ export function TopBarAndHeader() {
     return () => window.removeEventListener("resize", syncNavIndicators);
   }, [syncNavIndicators]);
 
-  useEffect(() => {
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        setIsScrolled((prev) => (prev ? y > 8 : y > 20));
-        rafId = 0;
+  useGSAP(
+    () => {
+      const header = headerRef.current;
+      if (!header) return;
+
+      const wordmark = header.querySelector<HTMLElement>("[data-header-wordmark]");
+      const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+      const applyScrolled = (scrolled: boolean, immediate = false) => {
+        setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+        if (!wordmark) return;
+        if (!allowMotion || immediate) {
+          gsap.set(wordmark, { scale: scrolled && allowMotion ? 0.98 : 1, force3D: true });
+          return;
+        }
+        gsap.to(wordmark, {
+          scale: scrolled ? 0.98 : 1,
+          duration: 0.36,
+          ease: "power2.out",
+          force3D: true,
+          overwrite: "auto",
+        });
+      };
+
+      applyScrolled((window.scrollY || 0) > 48, true);
+
+      ScrollTrigger.create({
+        start: 48,
+        end: "max",
+        onEnter: () => applyScrolled(true),
+        onLeaveBack: () => applyScrolled(false),
       });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
+    },
+    { scope: headerRef },
+  );
+
+  useLayoutEffect(() => {
+    const panel = megaPanelRef.current;
+    const inner = megaInnerRef.current;
+    if (!panel || !inner) return;
+    const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+    if (openMenu) {
+      const nextHeight = inner.scrollHeight;
+      if (!allowMotion) {
+        gsap.set(panel, { height: nextHeight, opacity: 1, y: 0 });
+        return;
+      }
+      gsap.to(panel, {
+        height: nextHeight,
+        opacity: 1,
+        y: 0,
+        duration: 0.34,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    } else {
+      if (!allowMotion) {
+        gsap.set(panel, { height: 0, opacity: 0, y: 0 });
+        return;
+      }
+      gsap.to(panel, {
+        height: 0,
+        opacity: 0,
+        y: -4,
+        duration: 0.24,
+        ease: "power2.inOut",
+        overwrite: "auto",
+      });
+    }
+  }, [openMenu]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -309,7 +384,7 @@ export function TopBarAndHeader() {
         ref={headerRef}
         id="navbar"
         data-scrolled={isScrolled ? "true" : "false"}
-        className="sticky top-0 z-50 w-full"
+        className="sticky top-0 z-50 w-full will-change-transform [transform:translate3d(0,0,0)]"
         onMouseLeave={scheduleCloseMenu}
         onMouseEnter={clearCloseTimer}
       >
@@ -417,12 +492,12 @@ export function TopBarAndHeader() {
           </nav>
         </div>
 
-        {/* 3. MAIN LUMINOUS / GLASSMORPHIC NAVBAR (Constant 63px height) */}
+        {/* 3. MAIN LUMINOUS NAVBAR (Constant 63px height, solid white — zero per-frame backdrop-blur GPU readback) */}
         <div
-          className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`relative border-b bg-white transition-[box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isScrolled || openMenu
-              ? "border-[#d8e7e9] bg-white/95 shadow-[0_10px_30px_-14px_rgba(7,141,143,0.18)] backdrop-blur-md"
-              : "border-[#edf1f3] bg-white"
+              ? "border-[#d8e7e9] shadow-[0_10px_28px_-14px_rgba(7,141,143,0.18)]"
+              : "border-[#edf1f3]"
           }`}
         >
           <nav
@@ -479,7 +554,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Find a Doctor" : "Jadwal Dokter"}
+                <RollLabel text={isEn ? "Find a Doctor" : "Jadwal Dokter"} />
               </Link>
 
               <button
@@ -498,7 +573,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Health Services" : "Layanan Kesehatan"}</span>
+                <RollLabel text={isEn ? "Health Services" : "Layanan Kesehatan"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -518,7 +593,7 @@ export function TopBarAndHeader() {
                   hoveredNav === "igd" ? "text-[#067577]" : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Admission & Emergency" : "Konsultasi & IGD"}
+                <RollLabel text={isEn ? "Admission & Emergency" : "Konsultasi & IGD"} />
               </button>
 
               <button
@@ -535,7 +610,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Centers of Excellence" : "Pusat Unggulan"}</span>
+                <RollLabel text={isEn ? "Centers of Excellence" : "Pusat Unggulan"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -556,7 +631,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Rooms & Facilities" : "Kamar & Fasilitas"}
+                <RollLabel text={isEn ? "Rooms & Facilities" : "Kamar & Fasilitas"} />
               </Link>
 
               <button
@@ -575,7 +650,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Information" : "Informasi"}</span>
+                <RollLabel text={isEn ? "Information" : "Informasi"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -591,7 +666,7 @@ export function TopBarAndHeader() {
             <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e5edef] bg-[#f8fbfb] transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
+                className="melinda-field-shell group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e2e8f0] bg-[#f7fafb] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
               >
                 <input
                   id="inputSearchNavbar"
@@ -634,17 +709,18 @@ export function TopBarAndHeader() {
             <ScrollProgressNav className="absolute right-0 bottom-0 left-0" />
           ) : null}
 
-          {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY */}
+          {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY (GSAP height-morphed, zero 1-frame snap) */}
           <div
             ref={megaPanelRef}
             data-open={Boolean(openMenu)}
             aria-hidden={!openMenu}
             inert={!openMenu}
-            className="motion-nav-panel absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:block"
+            style={{ height: 0, opacity: 0 }}
+            className="motion-nav-mega absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] xl:block"
           >
-            <div>
+            <div ref={megaInnerRef}>
               {renderedMenu === "layanan" ? (
-                <div key="panel-layanan">
+                <div key="panel-layanan" className="melinda-mega-content">
                   <div className="siloam-container grid grid-cols-12 gap-8 py-7">
                     <div className="col-span-3 border-r border-[#edf3f4] pr-6">
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -766,7 +842,7 @@ export function TopBarAndHeader() {
 
               {/* PUSAT UNGGULAN MEGA-MENU — SWISS STYLE GRID LINES & ZERO GENERIC ICONS */}
               {renderedMenu === "coe" ? (
-                <div key="panel-coe">
+                <div key="panel-coe" className="melinda-mega-content">
                   <div className="siloam-container py-7">
                     <div className="grid grid-cols-12 border-t border-l border-[#e2e8f0]">
                       <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#067577] p-6 text-white">
@@ -825,7 +901,7 @@ export function TopBarAndHeader() {
               ) : null}
 
               {renderedMenu === "info" ? (
-                <div key="panel-info">
+                <div key="panel-info" className="melinda-mega-content">
                   <div className="siloam-container grid grid-cols-4 gap-7 py-7">
                     <div>
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -871,7 +947,7 @@ export function TopBarAndHeader() {
                             onClick={closeMegaMenuNow}
                             className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
-                            Sambutan Direktur Utama &amp; Kisah Keluarga
+                            Sambutan Direktur Utama &amp; Pelayanan Keluarga
                           </Link>
                         </li>
                       </ul>
@@ -954,7 +1030,7 @@ export function TopBarAndHeader() {
         >
           <form
             onSubmit={handleNavSearch}
-            className="mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
+            className="melinda-field-shell mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
           >
             <input
               type="text"
@@ -977,7 +1053,7 @@ export function TopBarAndHeader() {
               { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
               { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
               { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
-              { label: "Sambutan Direktur Utama & Kisah Keluarga", href: "/cerita-pasien" },
+              { label: "Sambutan Direktur Utama & Pelayanan Keluarga", href: "/cerita-pasien" },
               { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
               { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
               { label: "Hubungi Kami & FAQ", href: "/hubungi-kami" },

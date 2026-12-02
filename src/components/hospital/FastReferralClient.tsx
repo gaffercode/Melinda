@@ -17,17 +17,17 @@ const REFERRAL_STEPS = [
   {
     step: "01",
     title: "Tanpa Login",
-    description: "Bidan dan dokter bisa langsung mengisi data tanpa repot membuat akun.",
+    description: "Bidan dan dokter dapat mengisi pemberitahuan rujukan tanpa membuat akun.",
   },
   {
     step: "02",
-    title: "Ruang Disiapkan Awal",
-    description: "Tim IGD, Kamar Bersalin, OK ERACS, dan NICU bersiap sebelum pasien tiba.",
+    title: "Koordinasi Sebelum Tiba",
+    description: "Cantumkan unit tujuan dan hubungi petugas untuk mengonfirmasi penerimaan rujukan.",
   },
   {
     step: "03",
-    title: "Ambulance 24 Jam",
-    description: "Tersedia jemputan ambulance untuk wilayah Kota dan Kabupaten Kediri.",
+    title: "Koordinasi Ambulans",
+    description: "Hubungi tim IGD untuk memastikan ketersediaan ambulans dan area penjemputan.",
   },
 ] as const;
 

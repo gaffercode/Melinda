@@ -10,7 +10,8 @@ import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { McuPackageCard } from "@/components/hospital/McuPackageCard";
 
 export const metadata = {
-  title: "Persalinan Nyaman, SC ERACS & Ibu-Anak — RSIA Melinda DHAI Kediri",
+  title: "NEST: Panduan Persalinan & Perawatan Bayi | RSIA Melinda",
+  description: "Rencanakan kehamilan, persalinan normal atau sesar ERACS, rawat inap, perawatan bayi, dan konsultasi menyusui di RSIA Melinda Kediri.",
 };
 
 const MATERNAL_STAGES = [
@@ -20,7 +21,7 @@ const MATERNAL_STAGES = [
     meta: "Kehamilan",
     title: "Kontrol Kehamilan, USG 4D & M-NIPT",
     description:
-      "Pemantauan rutin pertumbuhan bayi dengan USG 4D serta tes darah skrining kromosom M-NIPT mulai usia hamil 10 minggu.",
+      "Jadwalkan kontrol di Poli Kandungan dan diskusikan jenis USG serta pilihan skrining kehamilan dengan dokter.",
   },
   {
     id: "stage-02",
@@ -28,7 +29,7 @@ const MATERNAL_STAGES = [
     meta: "Persalinan",
     title: "Persalinan Normal & SC ERACS",
     description:
-      "Kamar bersalin buka 24 jam dan operasi sesar ERACS bersama dokter kandungan serta dokter anestesi agar ibu pulih lebih cepat.",
+      "Kamar bersalin buka 24 jam. Saat kontrol, bicarakan pilihan persalinan normal atau sesar dengan pendekatan ERACS bersama dokter kandungan.",
   },
   {
     id: "stage-03",
@@ -36,7 +37,7 @@ const MATERNAL_STAGES = [
     meta: "Pasca-Lahir",
     title: "NICU 24 Jam, Laktasi & Dapur Sehat Jawa",
     description:
-      "Perawatan 20 box bayi dan 2 bed NICU, konseling menyusui, menu Dapur Sehat Jawa, serta foto bayi baru lahir.",
+      "Kenali pilihan kamar pemulihan, perawatan bayi baru lahir, fasilitas NICU, dan dukungan menyusui sebelum pulang.",
   },
   {
     id: "stage-04",
@@ -44,7 +45,7 @@ const MATERNAL_STAGES = [
     meta: "Tumbuh Kembang",
     title: "Imunisasi IDAI & Poli Anak",
     description:
-      "Pemantauan berat badan, tumbuh kembang, panduan MPASI, dan jadwal vaksinasi anak lengkap bersama dokter spesialis anak.",
+      "Lanjutkan pemantauan tumbuh kembang di Poli Anak. Tanyakan jadwal imunisasi serta konsultasi makan dan gizi anak.",
   },
 ] as const;
 
@@ -119,10 +120,10 @@ export default function NestMaternityPage() {
                 </div>
 
                 <h1 className="melinda-h1 mt-5">
-                  Persalinan Nyaman SC ERACS &amp; Pendampingan Ibu-Anak
+                  Panduan Persalinan &amp; Perawatan Bayi
                 </h1>
                 <p className="melinda-lead mt-4">
-                  Pendampingan lengkap mulai dari kontrol USG 4D, persalinan normal 24 jam atau operasi sesar ERACS, perawatan bayi di ruang NICU, hingga konseling menyusui.
+                  NEST membantu keluarga merencanakan kunjungan dari kontrol kehamilan hingga setelah bayi lahir. Cari dokter kandungan, pelajari pilihan persalinan normal dan sesar dengan pendekatan ERACS, lihat kamar rawat inap, dan temukan dukungan menyusui.
                 </p>
               </div>
 
@@ -131,7 +132,7 @@ export default function NestMaternityPage() {
                   href="/cari-dokter?spesialis=Kebidanan+%26+Kandungan+(OBGYN)"
                   className="inline-flex h-10.5 items-center gap-2 rounded-lg bg-[var(--text-accent)] px-5 text-[13px] font-[520] text-white transition-colors hover:bg-[var(--accent-hover)]"
                 >
-                  <span>Jadwal Dokter OBGYN &amp; Anak</span>
+                  <span>Jadwal Dokter Kandungan</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.65} />
                 </MagneticButton>
                 <Link
@@ -160,7 +161,7 @@ export default function NestMaternityPage() {
         <section aria-label="Empat tahapan pendampingan ibu dan bayi">
           <div className="max-w-xl">
             <p className="melinda-eyebrow">Tahapan Pendampingan</p>
-            <h2 className="melinda-h2 mt-1.5">Empat Langkah Bersama RSIA Melinda</h2>
+            <h2 className="melinda-h2 mt-1.5">Dari Kontrol Kehamilan hingga Poli Anak</h2>
           </div>
 
           <NestTimelineMotion>
@@ -174,7 +175,7 @@ export default function NestMaternityPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="melinda-eyebrow">Program Pilihan</p>
-              <h2 className="melinda-h2 mt-1">Program Kehamilan, Persalinan &amp; Ibu-Anak</h2>
+              <h2 className="melinda-h2 mt-1">Pemeriksaan Kehamilan &amp; Paket Persalinan</h2>
             </div>
             <Link
               href="/mcu"
@@ -198,13 +199,13 @@ export default function NestMaternityPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="melinda-eyebrow">Ruang Pemulihan</p>
-              <h2 className="melinda-h2 mt-1">Pilihan Kamar Rawat Inap Keluarga</h2>
+              <h2 className="melinda-h2 mt-1">Pilihan Kamar Setelah Persalinan</h2>
             </div>
             <Link
               href="/rumah-sakit"
               className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
             >
-              <span>Lihat 8 Kelas Kamar (VIP – KRIS)</span>
+              <span>Lihat Fasilitas dan Kelas Kamar</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
             </Link>
           </div>
@@ -250,7 +251,7 @@ export default function NestMaternityPage() {
           <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="melinda-eyebrow">Tim Dokter</p>
+              <p className="melinda-eyebrow">Tim Pendamping</p>
               <h2 className="melinda-h2 mt-1">
                 Dokter Kandungan, Anak, Anestesi ERACS &amp; Konselor Laktasi
               </h2>
@@ -259,7 +260,7 @@ export default function NestMaternityPage() {
               href="/cari-dokter"
               className="inline-flex items-center gap-1.5 text-[12.5px] font-[520] text-[#067577] transition-colors hover:text-[var(--text-accent)]"
             >
-              <span>Lihat 11 Dokter &amp; Jadwal</span>
+              <span>Lihat Semua Jadwal Dokter</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.65} />
             </Link>
           </div>

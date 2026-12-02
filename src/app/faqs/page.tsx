@@ -4,7 +4,8 @@ import { HOSPITAL_INFO } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "FAQ, Syarat Ketentuan & Kebijakan Privasi — RSIA Melinda DHAI Kediri",
+  title: "FAQ Pendaftaran, BPJS & Kontak | RSIA Melinda Kediri",
+  description: "Cara cek jadwal dan daftar berobat, alur BPJS dan asuransi, nomor IGD, serta informasi privasi di RSIA Melinda DHAI Kediri.",
 };
 
 export default function FaqsPage() {
@@ -19,8 +20,8 @@ export default function FaqsPage() {
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "FAQ & Ketentuan Layanan" }]}
         eyebrow="Panduan Pasien & Kebijakan Privasi"
-        title="Pertanyaan Umum & Privasi Pasien"
-        description={`Jawaban singkat seputar pendaftaran, BPJS Kesehatan, asuransi AdMedika, dan kerahasiaan data pasien di ${HOSPITAL_INFO.brandName}.`}
+        title="Pertanyaan Umum Pasien dan Keluarga"
+        description={`Temukan cara cek jadwal dokter, konfirmasi kunjungan, menggunakan BPJS Kesehatan atau asuransi, serta menghubungi IGD ${HOSPITAL_INFO.brandName}.`}
       />
 
       <div className="siloam-container mt-6 space-y-12">
@@ -31,7 +32,7 @@ export default function FaqsPage() {
           <p className="melinda-body mt-2">
             Seluruh artikel dan kalkulator kehamilan di situs {HOSPITAL_INFO.brandName} (
             {HOSPITAL_INFO.legalEntity}) bersifat edukasi umum, bukan pengganti pemeriksaan dokter.
-            Nomor kontak pendaftaran hanya digunakan oleh tim Admission resmi untuk konfirmasi jadwal.
+            Hubungi nomor resmi rumah sakit untuk menanyakan kebutuhan verifikasi dan cara menyerahkan dokumen dengan aman.
           </p>
         </section>
       </div>

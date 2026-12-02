@@ -50,7 +50,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 8,
     image: "/media/facilities/coe-mcu-penyakit-dalam-v2.webp",
     summary:
-      "Pemeriksaan kesehatan menyeluruh untuk mendeteksi dini gula darah, kolesterol, tekanan darah, jantung, hati, dan ginjal bersama dr. Al Imroatus Sholihah, Sp.PD.",
+      "PrimeCare MCU adalah paket pemeriksaan kesehatan dewasa bersama dokter spesialis penyakit dalam. Lihat pemeriksaan yang tercakup, ketentuan paket, dan persiapan sebelum datang.",
     includedItems: [
       "Pemeriksaan fisik & konsultasi hasil bersama dr. Al Imroatus Sholihah, Sp.PD",
       "Rekam jantung (EKG) & foto rontgen dada",
@@ -79,7 +79,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 6,
     image: "/media/facilities/mcu-maternal-safe-couple.webp",
     summary:
-      "Cek kesehatan pasangan sebelum program hamil serta pendampingan ibu dengan riwayat darah tinggi, diabetes, anemia, atau tiroid.",
+      "Paket ini membantu pasangan menyiapkan konsultasi sebelum hamil. Diskusikan riwayat kesehatan, seperti tekanan darah tinggi, diabetes, anemia, atau gangguan tiroid, dengan dokter.",
     includedItems: [
       "Konsultasi bersama dr. Al Imroatus Sholihah, Sp.PD",
       "Cek darah lengkap, status anemia, golongan darah & Rhesus",
@@ -105,7 +105,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 7,
     image: "/media/facilities/eracs.webp",
     summary:
-      "Persalinan normal 24 jam maupun operasi sesar metode ERACS bersama dokter kandungan, dokter anestesi, dan dokter anak agar ibu lebih nyaman dan cepat pulih.",
+      "Lihat informasi persalinan normal dan sesar dengan pendekatan ERACS di RSIA Melinda. Tanyakan kepada dokter mengenai pilihan yang sesuai, biaya, dan persiapan sebelum masuk rumah sakit.",
     includedItems: [
       "Persalinan oleh dokter spesialis kandungan & bidan",
       "Pembiusan metode ERACS bersama dr. Hanifah Ratih, Sp.An-KIC",
@@ -133,7 +133,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 5,
     image: "/media/facilities/mcu-skrining-m-nipt-hpv.webp",
     summary:
-      "Deteksi dini risiko kelainan kromosom janin (Down, Edwards, Patau) cukup lewat sampel darah lengan ibu mulai usia hamil 10 minggu, aman tanpa menyentuh kantung ketuban.",
+      "M-NIPT adalah skrining berbasis sampel darah ibu untuk menilai kemungkinan kelainan kromosom tertentu pada janin. Untuk skrining kesehatan serviks, tersedia informasi tes HPV DNA. Diskusikan pilihan pemeriksaan dengan dokter.",
     includedItems: [
       "Konsultasi dan cek usia kehamilan lewat USG bersama dokter kandungan",
       "Pengambilan sampel darah lengan ibu yang aman bagi janin",
@@ -158,7 +158,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 6,
     image: "/media/facilities/usg-4d.webp",
     summary:
-      "Pemeriksaan USG untuk melihat pertumbuhan, detak jantung, wajah 4D, aliran darah plasenta, dan jumlah cairan ketuban secara jelas.",
+      "RSIA Melinda menyediakan USG 2D, 3D, dan 4D serta pemeriksaan fetomaternal. Tanyakan kepada dokter jenis pemeriksaan yang sesuai dan konfirmasi jadwal sebelum datang.",
     includedItems: [
       "Cek ukuran janin, detak jantung & perkiraan berat badan bayi",
       "Skrining kelengkapan organ janin",
@@ -184,7 +184,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 4,
     image: "/media/archive/hay-melinda-fix-awv9vjlbx0h907kw.webp",
     summary:
-      "Seusai periksa, ibu dan anak bisa langsung pulang beristirahat. Obat resep diperiksa apoteker dan diantar tersegel langsung ke rumah.",
+      "Hay Melinda mengantar obat resep pasien RSIA Melinda ke rumah. Hubungi petugas untuk menanyakan area layanan, biaya, dan perkiraan waktu pengiriman.",
     includedItems: [
       "Pengecekan ganda ketepatan obat dan dosis oleh apoteker",
       "Kemasan tersegel rapi untuk obat sirup, puyer & vitamin",
@@ -198,7 +198,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
   },
   {
     slug: "baby-newborn-photography",
-    title: "Baby Newborn Photography — Foto Bayi Steril di RS",
+    title: "Foto Bayi Baru Lahir di Rumah Sakit",
     category: "Persalinan & Ibu-Anak",
     badge: "Usia 5–14 Hari",
     priceDisplay: "Reservasi via WA Admission",
@@ -208,7 +208,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 4,
     image: "/media/facilities/program-baby-newborn.webp",
     summary:
-      "Abadikan momen hari-hari pertama si kecil di lingkungan rumah sakit yang hangat, bersih, dan menggunakan properti kain lembut steril.",
+      "Layanan foto bayi baru lahir tersedia di rumah sakit. Keluarga dapat menanyakan jadwal sesi, pilihan foto, dan apakah sesi dapat diatur selama masa rawat inap.",
     includedItems: [
       "Pilihan 3 tema: Classic Pure, Themed Sets, atau Family Bonding",
       "Seluruh kain dan aksesori dicuci detergen khusus bayi & disterilkan",
@@ -232,7 +232,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 3,
     image: "/media/facilities/program-rasayana.webp",
     summary:
-      "Menyajikan makanan rumah sakit yang sehat, bergizi, dan tetap lezat dengan cita rasa tradisional Jawa.",
+      "Dapur Sehat Jawa menyajikan menu rawat inap bercita rasa Jawa. Lihat cara program menyesuaikan menu dengan diet rumah sakit dan mengenalkan pangan lokal kepada keluarga.",
     includedItems: [
       "Menyediakan menu tradisional Jawa yang dimodifikasi sesuai diet RS (rendah garam, gula, lemak).",
       "Mengedukasi pasien dan keluarga tentang gizi berbasis pangan lokal.",
@@ -252,7 +252,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 6,
     image: "/media/facilities/mcu-imunisasi-anak-vaksin-hamil.webp",
     summary:
-      "Imunisasi bayi dan anak lengkap sesuai jadwal IDAI, ditambah vaksin Tdap dan Influenza bagi ibu hamil untuk melindungi bayi sejak lahir.",
+      "Lihat pilihan imunisasi untuk bayi dan anak serta informasi vaksinasi ibu hamil. Tunjukkan catatan imunisasi saat konsultasi agar dokter dapat meninjau kebutuhan dan jadwalnya.",
     includedItems: [
       "Pemeriksaan kesehatan anak sebelum vaksinasi",
       "Vaksin dasar anak: HB0, BCG, Polio, Pentabio/Hexaxim, PCV, Rotavirus, MR",
@@ -278,7 +278,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 6,
     image: "/media/facilities/hospital-galeri-4.webp",
     summary:
-      "Pemeriksaan darah, urine, rekam jantung EKG, dan foto rontgen dewasa maupun bayi (Babygram) yang melayani 24 jam setiap hari.",
+      "Laboratorium, layanan EKG, dan radiologi RSIA Melinda mencakup pemeriksaan sampel darah dan urine serta foto rontgen. Konfirmasi jenis pemeriksaan dan persiapannya kepada petugas.",
     includedItems: [
       "Cek darah lengkap, golongan darah & pemeriksaan anemia ibu hamil",
       "Cek gula darah puasa, 2 jam setelah makan & HbA1c",
@@ -304,7 +304,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 4,
     image: "/media/facilities/mcu-melinda-voyage-usg.webp",
     summary:
-      "Program kunjungan dokter kandungan RSIA Melinda membawa alat USG portabel ke puskesmas dan komunitas agar ibu hamil di pelosok mendapat deteksi dini.",
+      "Melinda Voyage membawa layanan USG portabel ke puskesmas dan komunitas di Kediri Raya. Mitra dapat menghubungi RSIA Melinda untuk menanyakan kunjungan dan jadwal kegiatan.",
     includedItems: [
       "Pemeriksaan USG langsung oleh dokter spesialis kandungan",
       "Deteksi dini posisi janin, plasenta & pertumbuhan bayi",
@@ -327,7 +327,7 @@ export const MCU_PACKAGES: readonly McuPackage[] = [
     testsCount: 4,
     image: "/media/facilities/program-pelatihan-usg.webp",
     summary:
-      "Kelas praktik USG kehamilan dasar bagi dokter umum dan bidan dengan 70% latihan langsung di bawah bimbingan dokter spesialis kandungan RSIA Melinda.",
+      "Pelatihan USG Dasar ditujukan untuk dokter umum dan bidan. Peserta mempelajari pemeriksaan USG kehamilan dengan bimbingan dokter spesialis kandungan RSIA Melinda.",
     includedItems: [
       "Pengenalan mesin USG dan teknik dasar penggunaan probe",
       "70% praktik langsung pada simulator dan pasien model",
