@@ -1,5 +1,5 @@
-// Single Source of Truth (SSOT) for comprehensive, evidence-based Indonesian clinical guides
-// covering the 5 flagship clinical service pages of RSIA Melinda DHAI Kediri.
+// Single Source of Truth (SSOT) for comprehensive, evidence-based Indonesian clinical and service guides
+// covering the flagship clinical units and hospital programs of RSIA Melinda DHAI Kediri.
 // All content is strictly educational and non-diagnostic per SAFRS R3 boundaries.
 
 export type UnitGuideKey =
@@ -7,7 +7,12 @@ export type UnitGuideKey =
   | "obgyn-usg4d"
   | "nicu-anak"
   | "penyakit-dalam"
-  | "konseling-laktasi";
+  | "konseling-laktasi"
+  | "hay-melinda-antar-obat"
+  | "baby-newborn-photography"
+  | "dapur-sehat-jawa"
+  | "vaksinasi-anak-hamil"
+  | "lab-radiologi-24jam";
 
 export interface UnitGuidePillar {
   code: string;
@@ -48,11 +53,17 @@ export interface ClinicalUnitGuideData {
   clinicalPillars: readonly UnitGuidePillar[];
   referenceTable: UnitGuideTable;
   whenToConsultTitle: string;
+  routineEyebrow?: string;
+  routineHeading?: string;
   routineIndications: readonly string[];
+  urgentEyebrow?: string;
+  urgentHeading?: string;
   urgentRedFlags: readonly string[];
+  preparationEyebrow?: string;
   preparationTitle: string;
   preparationSteps: readonly string[];
   faqs: readonly UnitGuideFaq[];
+  referencesEyebrow?: string;
   references: readonly UnitGuideReference[];
   educationalNotice: string;
 }
@@ -899,6 +910,935 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     educationalNotice:
       "Informasi laktasi dan nutrisi pada halaman ini bersifat edukatif untuk mendampingi keluarga. Keluhan mastitis dengan demam tinggi atau tanda kurang asupan pada bayi tetap memerlukan pemeriksaan langsung oleh dokter di RSIA Melinda DHAI Kediri atau IGD 24 Jam (0354-691016).",
   },
+
+  "hay-melinda-antar-obat": {
+    key: "hay-melinda-antar-obat",
+    eyebrow: "Layanan Farmasi Klinik & Pengantaran Obat",
+    title: "Standar Keamanan Resep dan Pengantaran Obat Hay Melinda",
+    overviewParagraphs: [
+      "Setelah selesai berkonsultasi di poliklinik, ibu hamil, ibu pascapersalinan, maupun anak yang sedang kurang sehat sering kali membutuhkan waktu istirahat segera tanpa harus menunggu antrean racikan obat di apotek. Melalui Hay Melinda, Instalasi Farmasi RSIA Melinda DHAI Kediri menyiapkan resep dokter dan mengantarkannya langsung ke alamat pasien di area jangkauan Kota serta Kabupaten Kediri.",
+      "Seluruh rangkaian pelayanan resep tetap mengikuti Permenkes No. 72 Tahun 2016 tentang Standar Pelayanan Kefarmasian di Rumah Sakit. Sebelum paket disegel, apoteker melakukan pengkajian resep administratif, farmasetis, dan klinis guna memeriksa kesesuaian dosis, aturan pakai, duplikasi terapi, serta potensi interaksi atau alergi obat.",
+      "Setiap obat dikemas rapi dalam wadah tersegel bersama etiket lengkap dan informasi batas waktu pemakaian setelah kemasan dibuka (beyond-use date). Pasien maupun keluarga tetap memperoleh layanan Pelayanan Informasi Obat (PIO) secara langsung dari apoteker melalui WhatsApp resmi rumah sakit kapan pun muncul pertanyaan mengenai jadwal minum obat atau cara penyimpanannya.",
+    ],
+    clinicalPillarsEyebrow: "Alur Farmasi Terstandar",
+    clinicalPillarsTitle: "Empat Tahap Pelayanan Antar Obat Hay Melinda",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Pendaftaran di Kasir & Farmasi",
+        title: "Pengajuan Layanan Tanpa Antre Lama",
+        summary:
+          "Begitu pemeriksaan dokter selesai, pasien dapat langsung meminta pengiriman Hay Melinda di loket kasir atau farmasi lalu segera pulang beristirahat.",
+        points: [
+          "Petugas mencatat alamat lengkap, patokan lokasi, nama penerima, dan nomor WhatsApp aktif yang mudah dihubungi kurir.",
+          "Apoteker mengonfirmasi kesesuaian resep, status penjaminan (Umum, BPJS Kesehatan, atau Asuransi), serta informasi tarif pengantaran sesuai jarak area.",
+          "Pasien dengan resep obat darurat yang harus segera diminum di tempat tetap diprioritaskan pada penyerahan langsung di ruang tunggu.",
+          "Tersedia pilihan pengantaran untuk obat rawat jalan, obat pulang rawat inap pascapersalinan, maupun obat kontrol rutin.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Telaah Resep & Penyiapan",
+        title: "Verifikasi Ganda oleh Apoteker RSIA Melinda",
+        summary:
+          "Ketepatan jenis obat dan dosis menjadi prioritas utama, terutama pada resep racikan puyer anak serta obat ibu hamil dan menyusui.",
+        points: [
+          "Pengkajian resep mencakup kecocokan nama pasien, usia, berat badan anak, indikasi klinis, dan riwayat alergi obat yang tercatat di rekam medis.",
+          "Racikan puyer anak dan rekonstitusi sirup kering dilakukan di ruang peracikan bersih sesuai standar kefarmasian rumah sakit.",
+          "Pengecekan ganda dilakukan oleh dua petugas berbeda sebelum obat dimasukkan ke dalam kantong pengiriman.",
+          "Etiket dicetak jelas dengan nama pasien, dosis, frekuensi minum (sebelum atau sesudah makan), serta keterangan penyimpanan khusus.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Pengemasan & Pengantaran",
+        title: "Kemasan Tersegel dan Perlindungan Stabilitas Obat",
+        summary:
+          "Obat dikemas agar tetap utuh, kering, terlindung dari panas berlebih, dan terjaga kerahasiaan identitas pasien selama perjalanan.",
+        points: [
+          "Paket ditutup segel pengaman untuk memastikan kemasan tidak terbuka selama proses pengantaran oleh kurir.",
+          "Botol sirup kaca dan sediaan cair dilapisi pelindung benturan agar tidak bocor atau pecah di jalan.",
+          "Sediaan yang memerlukan pengendalian suhu khusus dikirim menggunakan kemasan terisolasi sesuai sifat stabilitas produk.",
+          "Kurir menghubungi penerima sebelum tiba dan menyerahkan paket secara langsung kepada pasien atau anggota keluarga yang ditunjuk.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Pelayanan Informasi Obat (PIO)",
+        title: "Pendampingan Apoteker Melalui WhatsApp",
+        summary:
+          "Penyerahan obat di rumah tetap disertai penjelasan lengkap agar terapi berjalan efektif dan risiko kesalahan pemakaian dapat dicegah.",
+        points: [
+          "Pasien dapat menanyakan cara melarutkan sirup kering, jadwal minum antibiotik hingga tuntas, atau aturan jeda antarobat melalui WhatsApp farmasi.",
+          "Apoteker menjelaskan cara penyimpanan yang benar di rumah, termasuk obat yang cukup disimpan di suhu ruang kering dan obat yang wajib masuk lemari pendingin.",
+          "Tersedia edukasi khusus bagi ibu menyusui dan ibu hamil mengenai keamanan obat yang diresepkan dokter.",
+          "Keluarga diingatkan untuk segera melapor jika muncul keluhan tidak biasa setelah mengonsumsi obat.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Panduan Stabilitas & Penggunaan Obat",
+      title: "Ringkasan Penanganan Sediaan Obat pada Layanan Hay Melinda",
+      caption:
+        "Mengacu pada Permenkes No. 72/2016 dan prinsip stabilitas sediaan farmasi. Ikuti selalu petunjuk etiket khusus yang tertera pada masing-masing kemasan obat.",
+      headers: ["Jenis Sediaan", "Pengemasan & Pengantaran", "Panduan Simpan & Pakai di Rumah"],
+      rows: [
+        [
+          "Tablet & Kapsul Oral",
+          "Kemasan blister atau strip utuh di dalam kantong tersegel kedap lembap.",
+          "Simpan di tempat kering bersuhu ruang (< 25 derajat Celsius), jauh dari sinar matahari langsung dan jangkauan anak.",
+        ],
+        [
+          "Sirup Kering (Antibiotik Anak)",
+          "Dikirim dalam botol bersegel beserta sendok atau spuit takar sesuai dosis dokter.",
+          "Setelah dicampur air matang sesuai tanda batas, kocok sebelum diminum dan perhatikan batas pakai 7 hingga 14 hari sesuai etiket.",
+        ],
+        [
+          "Puyer Racikan Anak",
+          "Dikemas dalam kertas perkamen atau klip higienis sesuai jumlah dosis yang diresepkan.",
+          "Simpan di wadah tertutup rapat dan kering; habiskan sesuai lama terapi dan jangan gunakan kembali untuk sakit berbeda.",
+        ],
+        [
+          "Sediaan Suhu Dingin (Insulin / Supositoria)",
+          "Menggunakan kantong berinsulasi suhu dingin dengan penanda khusus dari apoteker.",
+          "Segera pindahkan ke rak pintu kulkas bersuhu 2 hingga 8 derajat Celsius (bukan freezer) begitu paket diterima.",
+        ],
+        [
+          "Vitamin & Suplemen Ibu Hamil / Nifas",
+          "Dipisahkan etiketnya dari obat keluhan akut agar jadwal konsumsi tidak tertukar.",
+          "Beri jeda konsumsi zat besi dan kalsium sesuai arahan dokter atau apoteker agar penyerapan berlangsung optimal.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Panduan Pemesanan, Kewaspadaan Efek Obat, dan Penerimaan Paket",
+    routineEyebrow: "Kapan Memilih Hay Melinda",
+    routineHeading: "Situasi yang Tepat Memakai Layanan Antar Obat",
+    routineIndications: [
+      "Ibu hamil, ibu pascapersalinan, atau orang tua yang membawa bayi dan anak sakit agar dapat segera pulang beristirahat.",
+      "Resep racikan puyer anak atau obat poli spesialis dengan jumlah item cukup banyak yang membutuhkan waktu penyiapan.",
+      "Pengiriman obat pulang rawat inap ketika keluarga masih mengurus kepulangan ibu dan bayi dari kamar perawatan.",
+      "Kontrol rutin penyakit dalam (diabetes, hipertensi, tiroid) yang memerlukan ketepatan verifikasi obat berulang.",
+    ],
+    urgentEyebrow: "Kewaspadaan Keamanan Obat",
+    urgentHeading: "Tanda Reaksi Obat (Segera ke IGD 24 Jam)",
+    urgentRedFlags: [
+      "Muncul ruam merah meluas, gatal hebat, biduran, atau bengkak pada bibir, kelopak mata, dan wajah setelah minum obat.",
+      "Sesak napas, suara mengi, tenggorokan terasa tercekik, atau pusing berat seperti hendak pingsan.",
+      "Muntah terus-menerus, diare berat disertai lemas, atau demam anak tidak turun meski sudah mendapat penurun panas sesuai dosis.",
+      "Dugaan salah minum dosis berlebih pada anak atau tertelan obat bukan peruntukannya: bawa kemasan obat ke IGD 24 Jam.",
+    ],
+    preparationEyebrow: "Langkah Pemesanan",
+    preparationTitle: "Cara Menggunakan Layanan Hay Melinda",
+    preparationSteps: [
+      "Sampaikan kepada petugas kasir atau loket Instalasi Farmasi bahwa obat resep akan dikirim melalui Hay Melinda.",
+      "Verifikasi alamat pengiriman, patokan rumah, nama penerima, dan nomor WhatsApp aktif bersama petugas.",
+      "Konfirmasi riwayat alergi obat serta kondisi kehamilan atau menyusui agar tercatat pada telaah apoteker.",
+      "Periksa keutuhan segel, nama pasien pada etiket, dan kelengkapan jumlah obat saat paket diterima di rumah.",
+      "Hubungi WhatsApp resmi RSIA Melinda apabila membutuhkan penjelasan tambahan cara pakai obat dari apoteker.",
+    ],
+    faqs: [
+      {
+        id: "hm-1",
+        category: "Area & Biaya",
+        question: "Wilayah mana saja yang dijangkau layanan antar obat Hay Melinda?",
+        answer:
+          "Hay Melinda melayani pengantaran untuk wilayah Kota Kediri dan area jangkauan Kabupaten Kediri. Karena jarak dan waktu tempuh tiap kecamatan berbeda, petugas farmasi atau Admission akan mengonfirmasi ketersediaan kurir, perkiraan waktu tiba, serta rincian biaya pengantaran sebelum pesanan diproses.",
+      },
+      {
+        id: "hm-2",
+        category: "Keamanan Resep",
+        question: "Apakah semua jenis obat resep dapat diantar melalui Hay Melinda?",
+        answer:
+          "Sebagian besar obat rawat jalan, racikan anak, dan obat pulang rawat inap dapat diantar melalui Hay Melinda. Namun, untuk obat golongan tertentu yang menurut regulasi memerlukan penyerahan langsung atau pemantauan ketat di rumah sakit, apoteker akan memberi tahu pasien sejak awal di loket farmasi.",
+      },
+      {
+        id: "hm-3",
+        category: "Edukasi Obat",
+        question: "Bagaimana jika saya masih bingung cara minum atau takaran obat setelah sampai di rumah?",
+        answer:
+          "Setiap obat sudah dilengkapi etiket aturan pakai tertulis yang jelas. Jika masih ada keraguan mengenai takaran mililiter sirup, jeda antarobat, atau cara penyimpanan, keluarga dapat langsung mengirim foto etiket ke WhatsApp resmi RSIA Melinda untuk mendapatkan penjelasan Pelayanan Informasi Obat (PIO) dari apoteker.",
+      },
+      {
+        id: "hm-4",
+        category: "Penerimaan Paket",
+        question: "Apakah paket Hay Melinda boleh diterima oleh anggota keluarga lain di rumah?",
+        answer:
+          "Boleh, selama nama penerima cadangan dan nomor telepon aktif sudah diinformasikan saat pendaftaran layanan di farmasi. Saat paket tiba, penerima diminta mencocokkan nama pasien di kemasan dan memastikan segel dalam keadaan utuh.",
+      },
+      {
+        id: "hm-5",
+        category: "Penjaminan",
+        question: "Apakah pasien BPJS Kesehatan dan asuransi AdMedika bisa memakai Hay Melinda?",
+        answer:
+          "Pasien umum, peserta BPJS Kesehatan, maupun pemegang asuransi rekanan dapat menanyakan penggunaan layanan antar obat ini di loket farmasi setelah verifikasi resep selesai. Ketentuan biaya pengiriman mengikuti kebijakan layanan pengantaran yang berlaku dan akan disampaikan secara transparan oleh petugas.",
+      },
+    ],
+    referencesEyebrow: "Acuan Standar Pelayanan Kefarmasian",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Peraturan Menteri Kesehatan No. 72 Tahun 2016 tentang Standar Pelayanan Kefarmasian di Rumah Sakit",
+        year: "2016",
+      },
+      {
+        organization: "Badan Pengawas Obat dan Makanan (BPOM RI)",
+        title: "Pedoman Teknis Pengelolaan, Penyimpanan, dan Distribusi Obat yang Baik bagi Fasilitas Pelayanan Kefarmasian",
+        year: "2020/2024",
+      },
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Pedoman Pelayanan Informasi Obat (PIO) dan Konseling Kefarmasian di Rumah Sakit",
+        year: "2019",
+      },
+    ],
+    educationalNotice:
+      "Informasi layanan Hay Melinda pada halaman ini bersifat edukatif dan tidak menggantikan instruksi dokter maupun konsultasi langsung dengan apoteker. Apabila muncul reaksi alergi obat atau keluhan gawat darurat, segera hubungi IGD 24 Jam RSIA Melinda DHAI Kediri di 0354-691016.",
+  },
+
+  "baby-newborn-photography": {
+    key: "baby-newborn-photography",
+    eyebrow: "Dokumentasi Neonatal Aman di Lingkungan Rumah Sakit",
+    title: "Standar Kebersihan, Kenyamanan, dan Keamanan Foto Bayi Baru Lahir",
+    overviewParagraphs: [
+      "Hari-hari pertama setelah kelahiran berlalu sangat cepat, sementara orang tua baru sering kali masih ragu membawa bayi berusia kurang dari dua minggu keluar rumah menuju studio foto umum. Layanan Foto Bayi Baru Lahir di RSIA Melinda DHAI Kediri dirancang agar keluarga dapat mengabadikan momen tersebut langsung di dalam lingkungan rumah sakit yang terkendali kebersihannya.",
+      "Rentang usia 5 hingga 14 hari menjadi waktu paling ideal untuk pemotretan neonatal. Pada fase ini, bayi baru lahir cenderung lebih sering tidur pulas, refleks kejut masih lembut, dan tubuh bayi mudah diposisikan secara alami tanpa merasa terganggu. Sesi bahkan dapat dikoordinasikan saat ibu masih menjalani perawatan pascapersalinan ataupun dijadwalkan kembali bersama kunjungan kontrol bayi pertama.",
+      "Keselamatan dan kenyamanan bayi selalu ditempatkan di atas estetika foto. Seluruh kain bedong, selimut, dan properti dicuci memakai detergen khusus kulit bayi yang lembut lalu disterilkan sebelum dipakai, suhu ruangan dijaga hangat agar bayi tidak kedinginan, dan setiap jeda menyusui atau mengganti popok diberi waktu selonggar mungkin mengikuti ritme bayi.",
+    ],
+    clinicalPillarsEyebrow: "Standar Ramah Bayi",
+    clinicalPillarsTitle: "Empat Pilar Keamanan Foto Bayi Baru Lahir di RSIA Melinda",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Pencegahan Infeksi (PPI)",
+        title: "Higiene Properti dan Ruang Terkendali",
+        summary:
+          "Bayi baru lahir memiliki daya tahan tubuh yang masih berkembang sehingga kebersihan lingkungan, kain, dan tangan petugas menjadi syarat mutlak.",
+        points: [
+          "Seluruh kain bedong, alas foto, topi rajut, dan properti dicuci dengan detergen lembut bebas pewangi keras lalu disterilkan di antara setiap sesi.",
+          "Petugas melakukan kebersihan tangan standar rumah sakit sebelum menyentuh perlengkapan maupun membantu menata posisi bayi.",
+          "Ruang sesi dibatasi hanya untuk orang tua, bayi, dan tim fotografer agar paparan keramaian tetap minimal.",
+          "Peralatan pencahayaan memakai cahaya lembut tanpa kilatan tajam langsung ke mata bayi.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Termoregulasi & Pose Fisiologis",
+        title: "Ruangan Hangat dan Posisi Alami Tanpa Paksaan",
+        summary:
+          "Bayi baru lahir mudah kehilangan panas tubuh apabila terlalu lama berada di ruangan dingin, sehingga kestabilan suhu dan kenyamanan sendi selalu dijaga.",
+        points: [
+          "Suhu ruang pemotretan diatur hangat dan bebas embusan angin pendingin langsung ke tubuh bayi.",
+          "Pose bayi mengikuti lekuk fisiologis alami (seperti posisi tidur telentang, dibedong hangat, atau dalam pelukan orang tua) tanpa menopang kepala atau leher secara berisiko.",
+          "Tidak menggunakan pose ekstrem yang memaksa sendi atau menghalangi jalan napas bayi.",
+          "Orang tua dapat mendampingi tepat di sisi bayi sepanjang sesi berlangsung.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Ritme Bayi & Jeda Menyusui",
+        title: "Alur Santai Mengikuti Waktu Tidur Bayi",
+        summary:
+          "Sesi tidak diburu waktu kaku; jadwal disusun menyesuaikan pola menyusu, tidur, dan kenyamanan bayi baru lahir.",
+        points: [
+          "Tersedia jeda menyusui, menyendawakan bayi, dan mengganti popok kapan pun bayi mulai gelisah atau lapar.",
+          "Durasi rata-rata 60 hingga 90 menit sudah memperhitungkan waktu penenangan bayi secara perlahan.",
+          "Untuk ibu pascaoperasi SC ERACS, posisi duduk saat sesi Family Bonding diatur agar tetap nyaman bagi luka operasi.",
+          "Apabila pada hari sesi bayi sedang rewel berat atau kurang fit, penjadwalan ulang dapat dibahas bersama tim Admission.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Tiga Pilihan Konsep & Hasil Digital",
+        title: "Classic Pure, Themed Sets, dan Family Bonding",
+        summary:
+          "Keluarga bebas memilih gaya dokumentasi yang paling sesuai selera dengan hasil penyuntingan warna natural yang tak lekang waktu.",
+        points: [
+          "Classic Pure: latar bersih minimalis berwarna netral yang menonjolkan ekspresi alami wajah, jari, dan detail mungil bayi.",
+          "Themed Sets: pilihan properti lembut bernuansa hangat yang telah melalui proses pencucian dan sterilisasi khusus bayi.",
+          "Family Bonding: potret kebersamaan bayi dalam dekapan ibu, ayah, maupun kakak di lingkungan yang tenang.",
+          "Seluruh file digital pilihan melalui proses penyuntingan warna kulit lembut alami dan diserahkan dalam resolusi siap cetak.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Pilihan Konsep & Panduan Sesi",
+      title: "Ringkasan Tema Pemotretan dan Kesiapan Bayi Baru Lahir",
+      caption:
+        "Jadwal dan ketersediaan slot sesi dikonfirmasi melalui WhatsApp Admission RSIA Melinda DHAI Kediri. Pelaksanaan sesi tetap mengutamakan kondisi klinis bayi yang stabil.",
+      headers: ["Aspek / Konsep", "Rentang & Kondisi Ideal", "Fokus Pelaksanaan"],
+      rows: [
+        [
+          "Classic Pure",
+          "Usia 5 hingga 14 hari, bayi stabil dan kenyang.",
+          "Kain bedong polos bernuansa putih, krem, atau sage lembut dengan fokus detail ekspresi alami bayi.",
+        ],
+        [
+          "Themed Sets",
+          "Usia 5 hingga 14 hari saat fase tidur pulas.",
+          "Penataan keranjang empuk atau properti tematik steril dengan posisi bayi aman dan ditopang penuh.",
+        ],
+        [
+          "Family Bonding",
+          "Saat rawat inap stabil atau kontrol minggu 1 hingga 2.",
+          "Potret penuh kehangatan bersama ibu, ayah, dan saudara kandung dengan busana senada yang nyaman.",
+        ],
+        [
+          "Sesi Selama Rawat Inap",
+          "Bayi sehat rawat gabung (bukan dalam observasi NICU).",
+          "Dikoordinasikan sebelum kepulangan ibu dan bayi setelah dokter anak memastikan kondisi bayi stabil.",
+        ],
+        [
+          "Standar Higiene & Suhu",
+          "Wajib diterapkan pada setiap sesi.",
+          "Linen dicuci detergen khusus bayi, sterilisasi properti antar-sesi, ruang hangat, dan cahaya non-silau.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Panduan Penjadwalan, Kondisi Penundaan Sesi, dan Persiapan Keluarga",
+    routineEyebrow: "Waktu Terbaik Reservasi",
+    routineHeading: "Kapan Menjadwalkan Foto Bayi Baru Lahir",
+    routineIndications: [
+      "Sejak usia kehamilan trimester ketiga agar tim Admission dapat mencatat perkiraan tanggal persalinan (HPL).",
+      "Saat ibu sedang menjalani rawat inap persalinan di RSIA Melinda dan ingin mengatur sesi sebelum pulang ke rumah.",
+      "Bersamaan dengan jadwal kontrol bayi pertama (usia 5 hingga 14 hari) di Poliklinik Anak agar keluarga tidak perlu bolak-balik.",
+      "Ketika keluarga menginginkan sesi foto bayi di ruang yang bersih, hangat, dan berada di lingkungan rumah sakit.",
+    ],
+    urgentEyebrow: "Batas Keamanan Klinis Bayi",
+    urgentHeading: "Kondisi yang Menunda Sesi / Perlu Periksa Dokter",
+    urgentRedFlags: [
+      "Bayi tampak kuning meluas hingga dada, perut, atau telapak kaki (perlu evaluasi kadar bilirubin oleh dokter anak terlebih dahulu).",
+      "Suhu tubuh bayi tidak stabil (demam >= 38 derajat Celsius atau kaki dan tangan teraba sangat dingin < 36,5 derajat Celsius).",
+      "Napas bayi tampak cepat, ada tarikan dinding dada, merintih, atau warna bibir tampak kebiruan: segera bawa ke IGD 24 Jam.",
+      "Bayi sangat lemas, sulit dibangunkan untuk menyusu, atau tali pusat tampak merah bengkak dan berbau.",
+    ],
+    preparationEyebrow: "Persiapan Orang Tua",
+    preparationTitle: "Checklist Sebelum Sesi Foto Bayi",
+    preparationSteps: [
+      "Konfirmasi jadwal sesi dan pilihan konsep (Classic Pure, Themed Sets, atau Family Bonding) melalui WhatsApp Admission.",
+      "Susui bayi secara cukup sekitar 20 hingga 30 menit sebelum sesi dimulai agar bayi kenyang dan mudah tertidur tenang.",
+      "Kenakan baju berkancing depan yang mudah dilepas pada bayi agar bayi tidak terbangun saat berganti kain bedong.",
+      "Bawa popok cadangan, tisu basah lembut atau kapas air hangat, serta selimut kesayangan bila dibutuhkan.",
+      "Untuk sesi Family Bonding, pilih pakaian ibu dan ayah bernuansa netral lembut (putih, krem, abu muda, atau pastel).",
+    ],
+    faqs: [
+      {
+        id: "bnp-1",
+        category: "Waktu Sesi",
+        question: "Mengapa usia 5 hingga 14 hari paling disarankan untuk foto bayi baru lahir?",
+        answer:
+          "Pada usia 5 hingga 14 hari, bayi baru lahir masih banyak menghabiskan waktu untuk tidur nyenyak dan masih terbiasa dengan posisi meringkuk lembut seperti di dalam rahim. Setelah usia tiga minggu, bayi biasanya lebih sering terjaga dan lebih sensitif ketika dipindahkan posisinya, meskipun sesi foto santai tetap bisa dilakukan.",
+      },
+      {
+        id: "bnp-2",
+        category: "Keamanan & Kebersihan",
+        question: "Apakah kain bedong dan properti foto aman untuk kulit sensitif bayi baru lahir?",
+        answer:
+          "Ya. Seluruh kain, selimut, dan properti yang bersentuhan dengan bayi dicuci memakai detergen khusus bayi tanpa pewangi tajam lalu disterilkan setiap selesai sesi. Petugas juga menerapkan kebersihan tangan sesuai protokol rumah sakit.",
+      },
+      {
+        id: "bnp-3",
+        category: "Penjadwalan Rawat Inap",
+        question: "Apakah sesi foto bisa dilakukan sebelum ibu dan bayi pulang dari ruang rawat inap?",
+        answer:
+          "Bisa dikoordinasikan bersama tim Admission dan perawat ruangan selama dokter spesialis anak menyatakan kondisi bayi sehat, stabil, serta tidak sedang memerlukan fototerapi atau observasi ruang NICU.",
+      },
+      {
+        id: "bnp-4",
+        category: "Pencahayaan",
+        question: "Apakah lampu pemotretan aman untuk mata bayi baru lahir?",
+        answer:
+          "Pencahayaan yang digunakan adalah cahaya lembut terdifusi yang diarahkan secara tidak langsung sehingga tidak menyilaukan mata bayi. Sesi juga dapat memanfaatkan cahaya alami ruangan yang hangat.",
+      },
+      {
+        id: "bnp-5",
+        category: "Jadwal Ulang",
+        question: "Bagaimana jika tanggal persalinan maju atau mundur dari perkiraan reservasi awal?",
+        answer:
+          "Tim Admission RSIA Melinda memahami bahwa hari persalinan tidak selalu tepat pada tanggal HPL. Reservasi yang dibuat sejak trimester ketiga bersifat fleksibel dan tanggal sesi akan disesuaikan kembali begitu bayi lahir dalam kondisi stabil.",
+      },
+    ],
+    referencesEyebrow: "Acuan Keselamatan & Kebersihan Neonatal",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Peraturan Menteri Kesehatan No. 27 Tahun 2017 tentang Pedoman Pencegahan dan Pengendalian Infeksi (PPI) di Fasilitas Pelayanan Kesehatan",
+        year: "2017",
+      },
+      {
+        organization: "American Academy of Pediatrics (AAP)",
+        title: "Safe Sleep and Safe Handling Practices for Newborn Infants",
+        year: "2022/2024",
+      },
+      {
+        organization: "World Health Organization (WHO)",
+        title: "Thermal Protection of the Newborn: A Practical Guide",
+        year: "2023",
+      },
+    ],
+    educationalNotice:
+      "Informasi layanan Foto Bayi Baru Lahir pada halaman ini bersifat edukatif mengenai persiapan dan keamanan sesi. Jika bayi menunjukkan tanda demam, kuning meluas, sesak napas, atau malas menyusu, tunda sesi dan segera periksakan ke dokter anak atau IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
+  },
+
+  "dapur-sehat-jawa": {
+    key: "dapur-sehat-jawa",
+    eyebrow: "Program Gizi Klinik & Kuliner Pemulihan Rawat Inap",
+    title: "Dapur Sehat Jawa: Gizi Berbasis Pangan Lokal Sesuai Diet Rumah Sakit",
+    overviewParagraphs: [
+      "Makanan rumah sakit kerap dianggap hambar sehingga pasien, terutama ibu setelah melahirkan dan anak yang sedang dirawat, kehilangan nafsu makan justru ketika tubuh membutuhkan asupan energi dan protein tinggi untuk pulih. Dapur Sehat Jawa hadir dari Instalasi Gizi RSIA Melinda DHAI Kediri untuk menjembatani cita rasa masakan tradisional Jawa yang akrab di lidah dengan ketepatan diet klinis modern.",
+      "Seluruh siklus menu disusun dan diawasi oleh ahli gizi rumah sakit mengacu pada Permenkes No. 78 Tahun 2013 tentang Pedoman Pelayanan Gizi Rumah Sakit (PGRS) serta Angka Kecukupan Gizi (AKG) Permenkes No. 28 Tahun 2019. Bumbu rempah alami Nusantara dimanfaatkan secara cermat untuk menjaga aroma dan kelezatan tanpa mengandalkan garam, gula, lemak jenuh, atau penyedap sintetis berlebih.",
+      "Khusus bagi ibu nifas dan menyusui, menu dirancang untuk membantu mencukupi tambahan sekitar 330 kkal energi, 20 gram protein, serta cairan harian yang diperlukan dalam enam bulan pertama laktasi. Bagi pasien dengan kondisi medis tertentu seperti hipertensi kehamilan, diabetes gestasional, atau pascaoperasi SC ERACS, susunan porsi dan tekstur disesuaikan langsung berdasarkan resep diet dokter dan hasil pengkajian ahli gizi.",
+    ],
+    clinicalPillarsEyebrow: "Standar Instalasi Gizi RSIA Melinda",
+    clinicalPillarsTitle: "Empat Pilar Pelayanan Gizi Dapur Sehat Jawa",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Pengkajian & Resep Diet Klinis",
+        title: "Menu Personal Sesuai Kondisi Medis Pasien",
+        summary:
+          "Setiap pasien rawat inap menjalani skrining status gizi dan verifikasi riwayat alergi agar hidangan yang disajikan benar-benar aman sekaligus tepat sasaran.",
+        points: [
+          "Penyesuaian diet khusus untuk ibu pascapersalinan normal, pascaoperasi SC ERACS (makan bertahap lunak ke biasa), diabetes gestasional, hipertensi/preeklampsia, dan anemia.",
+          "Pencatatan ketat riwayat alergi bahan makanan (seperti telur, ikan laut, kacang, atau produk susu) sebelum menu diproduksi.",
+          "Pengaturan tekstur khusus bagi pasien anak atau pasien dengan keluhan pencernaan dan mual muntah.",
+          "Koordinasi langsung antara dokter penanggung jawab pelayanan (DPJP), perawat ruangan, dan ahli gizi klinik.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Modifikasi Kuliner Jawa Sehat",
+        title: "Kaya Rempah Alami, Terukur Garam, Gula & Lemak",
+        summary:
+          "Masakan tradisional Jawa yang hangat diolah ulang menggunakan teknik kukus, rebus, panggang, dan tumis ringan sehingga tetap lezat namun ramah bagi pemulihan.",
+        points: [
+          "Pemanfaatan rempah segar seperti kunyit, jahe, serai, daun salam, dan kencur untuk meningkatkan selera makan secara alami.",
+          "Pembatasan natrium, gula tambahan, dan minyak jenuh mengikuti standar diet rumah sakit tanpa menghilangkan karakter rasa lokal.",
+          "Kombinasi sumber protein hewani dan nabati berkualitas (ikan, ayam tanpa kulit, telur, tempe, tahu) guna mempercepat penyembuhan luka jahitan dan jaringan.",
+          "Penyajian sayuran lokal kaya serat, folat, dan zat besi serta buah segar untuk mencegah sembelit pascapersalinan.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Keamanan Pangan & Suhu Saji",
+        title: "Higiene Dapur Rumah Sakit dari Bahan hingga Nampan",
+        summary:
+          "Pengolahan dan distribusi makanan mengikuti prosedur sanitasi ketat PGRS untuk mencegah kontaminasi silang selama perawatan.",
+        points: [
+          "Pemilihan bahan pangan segar harian dengan pemisahan penyimpanan bahan mentah dan matang secara teratur.",
+          "Penjamah makanan menerapkan standar kebersihan diri, alat masak terpisah, serta pemeriksaan mutu rasa dan porsi sebelum distribusi.",
+          "Hidangan disajikan hangat dalam wadah tertutup bersih dengan label identitas pasien dan jenis diet yang jelas.",
+          "Pengantaran tepat waktu mengikuti jadwal makan utama dan selingan bergizi untuk menjaga kestabilan energi dan gula darah.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Edukasi Pangan Lokal Keluarga",
+        title: "Bekal Pola Makan Sehat Setelah Pulang ke Rumah",
+        summary:
+          "Pengalaman menikmati menu sehat selama rawat inap menjadi contoh nyata bagi keluarga untuk meneruskan pola makan bergizi di rumah.",
+        points: [
+          "Meluruskan mitos pantangan makanan pascamelahirkan (seperti larangan makan ikan atau telur) yang justru menghambat penyembuhan luka dan produksi ASI.",
+          "Memberikan contoh porsi seimbang berbasis bahan pangan yang mudah ditemui di pasar lokal Kediri.",
+          "Edukasi pemenuhan cairan harian ibu menyusui (+800 ml per hari pada 6 bulan pertama) serta pilihan camilan sehat.",
+          "Tersedia konsultasi gizi lanjutan bagi ibu dengan diabetes gestasional, anemia, atau masalah berat badan anak.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Acuan Diet Rawat Inap",
+      title: "Penyesuaian Gizi Dapur Sehat Jawa Berdasarkan Kondisi Pasien",
+      caption:
+        "Mengacu pada Permenkes No. 78/2013 (PGRS) dan Permenkes No. 28/2019 (AKG Indonesia). Komposisi akhir tiap pasien ditetapkan oleh DPJP dan ahli gizi RSIA Melinda.",
+      headers: ["Kelompok Pasien", "Fokus Kebutuhan Gizi", "Contoh Modifikasi Menu Lokal"],
+      rows: [
+        [
+          "Ibu Nifas & Menyusui (0 hingga 6 Bulan)",
+          "Tambahan +330 kkal energi, +20 g protein, +800 ml cairan, zat besi & kalsium.",
+          "Nasi hangat, garang asem ayam tanpa kulit, sayur bening bayam/katuk, tempe bacem rendah gula, buah segar.",
+        ],
+        [
+          "Ibu Pasca-SC ERACS (Pemulihan Dini)",
+          "Asupan bertahap lunak ke padat tinggi protein untuk regenerasi jaringan luka.",
+          "Bubur atau nasi tim lembut, sup kaldu rempah hangat, pepes ikan/telur kukus, dan camilan tinggi protein mudah cerna.",
+        ],
+        [
+          "Hipertensi Kehamilan & Preeklampsia",
+          "Diet rendah natrium terukur, tinggi kalium alami, dan rendah lemak jenuh.",
+          "Lauk kukus/panggang bumbu kuning rempah segar tanpa garam berlebih, sayur kuah bening, dan buah potong.",
+        ],
+        [
+          "Diabetes Gestasional & DM Dewasa",
+          "Indeks glikemik terkendali, serat tinggi, jadwal makan teratur tanpa gula sederhana.",
+          "Karbohidrat kompleks terukur, olahan tahu/tempe dan ikan bumbu woku ringan, sayuran hijau, camilan buah rendah gula.",
+        ],
+        [
+          "Anak Rawat Inap",
+          "Cukup energi, protein, dan cairan dalam tekstur lembut yang menggugah selera.",
+          "Sup ayam kuah bening wortel, bola daging atau ikan kukus lembut, nasi tim/lunak, dan puding buah rendah gula.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Panduan Koordinasi Gizi Rawat Inap dan Kewaspadaan Medis",
+    routineEyebrow: "Layanan Selama Rawat Inap",
+    routineHeading: "Hal yang Perlu Disampaikan ke Ahli Gizi & Perawat",
+    routineIndications: [
+      "Riwayat alergi makanan tertentu (seafood, telur, kacang, susu sapi) atau pantangan diet berbasis keyakinan keluarga.",
+      "Kondisi komorbid yang memengaruhi diet, seperti diabetes melitus, diabetes gestasional, hipertensi, gangguan ginjal, atau asam lambung.",
+      "Keluhan mual, nafsu makan menurun, atau kesulitan menelan agar tekstur dan porsi makanan dapat disesuaikan.",
+      "Kebutuhan edukasi menu laktasi pascapersalinan atau pola makan MPASI sebelum keluarga pulang dari rumah sakit.",
+    ],
+    urgentEyebrow: "Kewaspadaan Reaksi & Kondisi Gizi",
+    urgentHeading: "Tanda yang Wajib Dilaporkan ke Perawat / IGD 24 Jam",
+    urgentRedFlags: [
+      "Reaksi alergi makanan akut: gatal hebat, bentol kemerahan, bengkak bibir/wajah, atau napas terasa sesak.",
+      "Muntah berulang sehingga ibu atau anak sama sekali tidak dapat menerima makanan maupun cairan oral.",
+      "Tanda hipoglikemia pada pasien diabetes (keringat dingin, gemetar, pusing hebat, atau tampak bingung).",
+      "Pada pasien rawat jalan/pasca-pulang dengan dehidrasi berat (lemas, jarang berkemih, mulut sangat kering): segera ke IGD 24 Jam.",
+    ],
+    preparationEyebrow: "Koordinasi Rawat Inap",
+    preparationTitle: "Cara Memanfaatkan Program Dapur Sehat Jawa",
+    preparationSteps: [
+      "Program Dapur Sehat Jawa tersedia otomatis bagi pasien rawat inap RSIA Melinda DHAI Kediri sesuai kelas kamar dan resep diet dokter.",
+      "Sampaikan informasi alergi makanan, pantangan, atau riwayat diabetes dan hipertensi sejak awal proses admisi rawat inap.",
+      "Sebaiknya tidak membawa makanan dari luar yang bertentangan dengan diet klinis pasien tanpa persetujuan perawat atau ahli gizi.",
+      "Manfaatkan kunjungan edukasi ahli gizi di kamar perawatan untuk menanyakan ide pengolahan menu sehat di rumah.",
+    ],
+    faqs: [
+      {
+        id: "dsj-1",
+        category: "Ketersediaan",
+        question: "Apakah Dapur Sehat Jawa tersedia untuk semua kelas kamar rawat inap?",
+        answer:
+          "Ya, seluruh pasien rawat inap RSIA Melinda DHAI Kediri mendapatkan layanan makan dari Instalasi Gizi yang menerapkan prinsip Dapur Sehat Jawa sesuai dengan resep diet medis dan ketentuan kelas perawatan masing-masing.",
+      },
+      {
+        id: "dsj-2",
+        category: "Mitos Nifas",
+        question: "Apakah ibu pascaoperasi sesar atau persalinan normal boleh makan telur dan ikan?",
+        answer:
+          "Selama ibu tidak memiliki alergi terhadap telur atau ikan, keduanya justru sangat dianjurkan. Protein hewani mengandung asam amino esensial yang membantu mempercepat penutupan luka operasi maupun luka jalan lahir serta mendukung pemulihan stamina ibu.",
+      },
+      {
+        id: "dsj-3",
+        category: "Diet Khusus",
+        question: "Bagaimana jika pasien memiliki diabetes gestasional, darah tinggi, atau alergi makanan?",
+        answer:
+          "Ahli gizi RSIA Melinda akan menyesuaikan jenis bahan, takaran bumbu, serta perhitungan kalori dan karbohidrat pada menu pasien berdasarkan resep diet dokter dan catatan alergi di rekam medis.",
+      },
+      {
+        id: "dsj-4",
+        category: "Rasa & Bumbu",
+        question: "Apakah masakan tetap terasa enak meski garam, gula, dan lemaknya dikurangi?",
+        answer:
+          "Pengolahan menu Dapur Sehat Jawa mengandalkan kekayaan rempah alami Nusantara seperti bawang, kunyit, jahe, serai, dan daun aromatik agar hidangan tetap harum, hangat, dan menggugah selera walaupun kadar garam serta lemak jenuhnya terkendali.",
+      },
+      {
+        id: "dsj-5",
+        category: "Laktasi",
+        question: "Apakah menu Dapur Sehat Jawa membantu memenuhi kebutuhan gizi ibu menyusui?",
+        answer:
+          "Benar. Susunan menu ibu nifas dan menyusui memperhatikan tambahan energi, protein, mikronutrien, serta asupan cairan sesuai AKG Permenkes No. 28/2019, sekaligus memadukan bahan pangan lokal seperti sayuran hijau, lauk berprotein, dan kuah hangat.",
+      },
+    ],
+    referencesEyebrow: "Acuan Standar Pelayanan Gizi Rumah Sakit",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Peraturan Menteri Kesehatan No. 78 Tahun 2013 tentang Pedoman Pelayanan Gizi Rumah Sakit (PGRS)",
+        year: "2013",
+      },
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Peraturan Menteri Kesehatan No. 28 Tahun 2019 tentang Angka Kecukupan Gizi yang Dianjurkan untuk Masyarakat Indonesia",
+        year: "2019",
+      },
+      {
+        organization: "World Health Organization (WHO)",
+        title: "Postnatal Care Maternal Nutrition Recommendations & Healthy Diet Standards",
+        year: "2022/2024",
+      },
+    ],
+    educationalNotice:
+      "Informasi program Dapur Sehat Jawa pada halaman ini bersifat edukatif mengenai pelayanan gizi rawat inap RSIA Melinda DHAI Kediri. Penetapan diet medis individual tetap dilakukan oleh dokter dan ahli gizi; untuk kondisi darurat medis hubungi IGD 24 Jam (0354-691016).",
+  },
+
+  "vaksinasi-anak-hamil": {
+    key: "vaksinasi-anak-hamil",
+    eyebrow: "Imunisasi Berbasis Jadwal IDAI & Perlindungan Maternal",
+    title: "Panduan Lengkap Imunisasi Anak (0 hingga 18 Tahun) dan Vaksin Ibu Hamil",
+    overviewParagraphs: [
+      "Imunisasi merupakan salah satu investasi kesehatan paling efektif untuk melindungi bayi, anak, dan ibu hamil dari penyakit infeksi berat yang berisiko menimbulkan rawat inap maupun komplikasi jangka panjang. Di RSIA Melinda DHAI Kediri, layanan vaksinasi dilaksanakan langsung oleh dokter spesialis anak (dr. Hidayati Utami Dewi, Sp.A) untuk anak serta dokter spesialis kandungan (Sp.OG) untuk ibu hamil.",
+      "Pelayanan imunisasi anak mengacu pada Jadwal Imunisasi Anak usia 0 hingga 18 tahun rekomendasi Ikatan Dokter Anak Indonesia (IDAI), mencakup vaksin dasar sejak lahir (HB0, BCG, Polio, DPT kombinasi, PCV, Rotavirus, dan MR/MMR) hingga vaksin lanjutan dan remaja (Influenza, Varicella, Hepatitis A, Japanese Encephalitis, Tifoid, dan HPV). Bagi anak yang sempat tertinggal jadwal, dokter menyusun rencana imunisasi kejar (catch-up) tanpa perlu mengulang dosis dari awal.",
+      "Bagi ibu hamil, vaksinasi Tdap pada usia kehamilan 27 hingga 36 minggu di setiap kehamilan serta vaksin Influenza inaktif memberikan perlindungan ganda bagi ibu dan bayi. Antibodi yang terbentuk di tubuh ibu ditransfer melalui plasenta sehingga melindungi bayi baru lahir dari pertusis (batuk rejan) dan komplikasi influenza pada bulan-bulan awal sebelum bayi cukup usia menerima vaksin sendiri.",
+    ],
+    clinicalPillarsEyebrow: "Standar Keamanan Vaksinasi",
+    clinicalPillarsTitle: "Empat Pilar Layanan Imunisasi RSIA Melinda DHAI",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Penapisan Medis Pra-Vaksinasi",
+        title: "Pemeriksaan Dokter dan Verifikasi Buku KIA",
+        summary:
+          "Setiap anak maupun ibu hamil diperiksa kondisinya terlebih dahulu agar jenis vaksin, interval antar-dosis, dan kelayakan medis dipastikan akurat.",
+        points: [
+          "Pengukuran suhu tubuh, berat badan, pertumbuhan anak, serta evaluasi keluhan akut sebelum penyuntikan dilakukan.",
+          "Peninjauan riwayat vaksinasi di Buku KIA atau catatan imunisasi digital untuk menentukan jadwal tepat maupun rencana catch-up.",
+          "Skrining riwayat alergi berat (anafilaksis) terhadap komponen vaksin atau dosis sebelumnya.",
+          "Batuk pilek ringan tanpa demam tinggi umumnya bukan penghalang imunisasi, namun keputusan akhir tetap ditetapkan dokter yang memeriksa.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Rantai Dingin 2 hingga 8 Derajat Celsius",
+        title: "Jaminan Mutu & Potensi Vaksin Terpantau",
+        summary:
+          "Efektivitas vaksin sangat bergantung pada kestabilan suhu penyimpanan sejak diterima hingga sesaat sebelum diberikan.",
+        points: [
+          "Vaksin disimpan dalam lemari pendingin medis khusus bersuhu terkendali 2 hingga 8 derajat Celsius dengan pencatatan suhu harian rutin.",
+          "Verifikasi nomor batch, tanggal kedaluwarsa, serta indikator kualitas vaksin dilakukan sebelum persiapan injeksi.",
+          "Pemakaian alat suntik steril sekali pakai sesuai standar keselamatan pasien rumah sakit.",
+          "Konfirmasi stok vaksin tertentu (seperti Hexaxim, PCV, Rotavirus, JE, HPV, dan Tdap) dapat dilakukan lebih awal melalui WhatsApp Admission.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Imunisasi Anak & Vaksin Maternal",
+        title: "Cakupan Lengkap dari Bayi Baru Lahir hingga Ibu Hamil",
+        summary:
+          "Satu pusat layanan terpadu memudahkan keluarga menjaga kekebalan bayi, kakak, hingga ibu hamil dalam koordinasi dokter spesialis.",
+        points: [
+          "Vaksin dasar bayi: HB0 (< 24 jam lahir), BCG, Polio tetes/suntik (OPV/IPV), DPT kombinasi (Pentabio atau Hexaxim minim demam), PCV, Rotavirus, dan MR.",
+          "Vaksin penguat dan lanjutan: booster DPT/Polio, MMR, Influenza tahunan, Varicella (cacar air), Hepatitis A, Japanese Encephalitis (JE), Tifoid, dan HPV mulai usia 9 tahun.",
+          "Vaksin Tdap untuk ibu hamil pada minggu ke-27 hingga 36 di setiap kehamilan guna melindungi bayi baru lahir dari pertusis berat.",
+          "Vaksin Influenza inaktif bagi ibu hamil (dapat diberikan di trimester mana pun sesuai penilaian Sp.OG) untuk menekan risiko pneumonia saat hamil.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Observasi & Edukasi Pasca-Vaksinasi",
+        title: "Pemantauan KIPI dan Pencatatan Resmi",
+        summary:
+          "Setelah pemberian vaksin, pasien diobservasi singkat dan keluarga dibekali panduan jelas merawat reaksi ringan yang wajar terjadi.",
+        points: [
+          "Observasi 15 hingga 30 menit di area tunggu rumah sakit untuk memastikan tidak ada reaksi alergi segera.",
+          "Pencatatan lengkap jenis vaksin, merek, nomor batch, tanggal pemberian, dan jadwal kunjungan berikutnya di Buku KIA.",
+          "Edukasi penanganan reaksi lokal ringan seperti bengkak atau nyeri di bekas suntikan dengan kompres dingin serta penurun panas sesuai dosis berat badan bila diperlukan.",
+          "Panduan jelas membedakan reaksi ringan sementara dengan tanda Kejadian Ikutan Pasca-Imunisasi (KIPI) berat yang perlu evaluasi segera.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Ringkasan Jadwal IDAI & Maternal",
+      title: "Ikhtisar Jadwal Imunisasi Anak (IDAI) dan Vaksin Ibu Hamil",
+      caption:
+        "Disarikan dari Jadwal Imunisasi Anak IDAI terbaru serta rekomendasi vaksinasi kehamilan POGI/PAPDI. Jadwal tiap individu tetap dikonfirmasi oleh dokter Sp.A atau Sp.OG.",
+      headers: ["Kelompok Usia", "Jenis Vaksin Utama", "Manfaat Perlindungan"],
+      rows: [
+        [
+          "0 hingga 1 Bulan",
+          "HB0 (< 24 jam), Polio 0 (OPV), BCG",
+          "Mencegah infeksi Hepatitis B sejak lahir, polio, dan tuberkulosis berat pada bayi.",
+        ],
+        [
+          "2, 3, dan 4 Bulan",
+          "DPT Combo (Pentabio/Hexaxim), Polio/IPV, PCV 1 & 2, Rotavirus 1 & 2",
+          "Melindungi dari difteri, pertusis, tetanus, Hib, pneumonia pneumokokus, dan diare berat rotavirus.",
+        ],
+        [
+          "6 hingga 9 Bulan",
+          "PCV 3 / Rotavirus 3 (RV5), Influenza (mulai 6 bulan), MR 1 (9 bulan), JE",
+          "Melengkapi kekebalan paru dan saluran cerna, mencegah flu berat, campak-rubella, serta radang otak JE.",
+        ],
+        [
+          "12 hingga 18 Bulan",
+          "PCV Booster, Varicella, Hepatitis A, Booster DPT & Polio, MMR",
+          "Memperpanjang daya tahan antibodi anak balita serta melindungi dari cacar air, hepatitis A, dan gondongan.",
+        ],
+        [
+          "5 hingga 18 Tahun",
+          "Booster DPT/Polio/MMR, Tifoid, HPV (mulai usia 9 tahun), Tdap remaja",
+          "Menjaga kekebalan usia sekolah serta pencegahan primer kanker serviks melalui vaksin HPV 2 dosis.",
+        ],
+        [
+          "Ibu Hamil (Trimester 2 hingga 3)",
+          "Tdap (ideal minggu ke-27 hingga 36 tiap kehamilan) & Influenza inaktif",
+          "Mentransfer antibodi pertusis ke janin untuk melindungi bayi baru lahir dan menurunkan risiko flu berat pada ibu.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Panduan Kunjungan Imunisasi, Tanda KIPI Berat, dan Persiapan",
+    routineEyebrow: "Jadwal Kunjungan",
+    routineHeading: "Kapan Perlu Menjadwalkan Vaksinasi",
+    routineIndications: [
+      "Sesuai tonggak usia bayi dan anak pada Buku KIA mulai dari usia lahir, 2, 3, 4, 6, 9, 12, 18 bulan hingga usia sekolah.",
+      "Anak yang sempat melewatkan satu atau lebih dosis vaksin dan membutuhkan penjadwalan imunisasi kejar (catch-up) bersama dokter Sp.A.",
+      "Ibu hamil yang memasuki trimester ketiga (usia kehamilan 27 hingga 36 minggu) untuk mendapatkan vaksin Tdap.",
+      "Keluarga yang ingin melengkapi vaksin tahunan Influenza, vaksin HPV remaja, atau perlindungan tambahan sebelum masuk sekolah.",
+    ],
+    urgentEyebrow: "Kewaspadaan KIPI",
+    urgentHeading: "Tanda Bahaya Pasca-Vaksin (Segera ke IGD 24 Jam)",
+    urgentRedFlags: [
+      "Tanda reaksi alergi berat setelah vaksinasi: bengkak bibir atau wajah, ruam biduran seluruh tubuh, suara serak, atau sesak napas.",
+      "Anak mengalami kejang, tampak sangat lemas tidak responsif, atau menangis melengking terus-menerus lebih dari 3 jam.",
+      "Demam sangat tinggi (>= 39 derajat Celsius) yang tidak membaik setelah pemberian obat penurun panas sesuai anjuran dokter.",
+      "Bekas suntikan tampak makin meluas, bernanah, atau nyeri hebat beberapa hari kemudian: segera periksakan ke dokter atau IGD 24 Jam.",
+    ],
+    preparationEyebrow: "Sebelum Berangkat",
+    preparationTitle: "Persiapan Sebelum Kunjungan Vaksinasi",
+    preparationSteps: [
+      "Hubungi WhatsApp Admission (+62 811-3650-101) 1 hingga 2 hari sebelumnya untuk memastikan ketersediaan stok jenis vaksin yang diinginkan.",
+      "Bawa selalu Buku KIA atau catatan imunisasi lengkap dari kunjungan sebelumnya agar dokter dapat menghitung interval dosis.",
+      "Pastikan anak sudah makan atau menyusu cukup dan beristirahat baik sebelum berangkat ke poliklinik.",
+      "Kenakan pakaian yang nyaman dan mudah dibuka pada area paha (untuk bayi) atau lengan atas (untuk anak lebih besar dan ibu hamil).",
+      "Siapkan waktu tambahan 15 hingga 30 menit pascapenyuntikan untuk observasi keamanan di rumah sakit.",
+    ],
+    faqs: [
+      {
+        id: "vak-1",
+        category: "Jadwal Tertinggal",
+        question: "Jika jadwal imunisasi anak terlewat beberapa bulan, apakah harus diulang dari awal?",
+        answer:
+          "Tidak perlu diulang dari dosis pertama. Sesuai prinsip imunisasi IDAI, kekebalan yang sudah terbentuk dari dosis sebelumnya tetap diperhitungkan, sehingga dokter spesialis anak akan melanjutkan dosis yang tertinggal melalui jadwal imunisasi kejar (catch-up).",
+      },
+      {
+        id: "vak-2",
+        category: "Kondisi Anak",
+        question: "Apakah anak yang sedang batuk pilek ringan tetap boleh diimunisasi?",
+        answer:
+          "Pada banyak kasus, batuk pilek ringan tanpa demam tinggi dan anak tetap aktif tidak menghalangi pemberian vaksin. Namun, apabila anak demam tinggi, tampak sangat lemas, atau sedang sakit berat, dokter Sp.A akan menilai apakah imunisasi sebaiknya ditunda beberapa hari hingga pulih.",
+      },
+      {
+        id: "vak-3",
+        category: "Vaksin Kombinasi",
+        question: "Apa perbedaan vaksin DPT Pentabio dan Hexaxim (vaksin kombo)?",
+        answer:
+          "Keduanya melindungi anak dari penyakit yang sama dengan tambahan komponen polio inaktif pada vaksin heksavalen (Hexaxim) serta komponen pertusis aseluler yang umumnya menimbulkan reaksi demam lebih ringan. Dokter Sp.A akan membantu menjelaskan pilihan sesuai kebutuhan dan ketersediaan stok.",
+      },
+      {
+        id: "vak-4",
+        category: "Vaksin Ibu Hamil",
+        question: "Mengapa vaksin Tdap dianjurkan diberikan ulang pada setiap kehamilan?",
+        answer:
+          "Pemberian Tdap pada usia kehamilan 27 hingga 36 minggu memicu lonjakan antibodi anti-pertusis pada ibu tepat saat transfer antibodi lewat plasenta berada di puncaknya. Kadar antibodi ini menurun seiring waktu, sehingga pemberian pada tiap kehamilan memastikan setiap bayi baru lahir menerima perlindungan maksimal.",
+      },
+      {
+        id: "vak-5",
+        category: "Reaksi Ringan",
+        question: "Apa yang perlu dilakukan jika anak demam ringan atau area suntikan kemerahan di rumah?",
+        answer:
+          "Demam ringan atau bengkak lokal selama 1 hingga 2 hari adalah reaksi wajar tanda sistem imun sedang membentuk antibodi. Berikan ASI atau cairan lebih sering, kompres dingin area suntikan yang nyeri, kenakan pakaian tipis, dan berikan penurun panas sesuai dosis berat badan yang diresepkan dokter bila anak tampak tidak nyaman.",
+      },
+    ],
+    referencesEyebrow: "Referensi Pedoman Imunisasi",
+    references: [
+      {
+        organization: "Ikatan Dokter Anak Indonesia (IDAI)",
+        title: "Jadwal Imunisasi Anak Usia 0 hingga 18 Tahun Rekomendasi IDAI",
+        year: "2023/2024",
+      },
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Pedoman Penyelenggaraan Imunisasi Nasional dan Pengelolaan Rantai Dingin Vaksin",
+        year: "2023/2024",
+      },
+      {
+        organization: "ACOG / PAPDI / POGI",
+        title: "Maternal Immunization Guidance: Tdap (27–36 Weeks) & Inactivated Influenza Vaccine in Pregnancy",
+        year: "2024/2025",
+      },
+    ],
+    educationalNotice:
+      "Informasi jadwal dan jenis vaksin pada halaman ini bersifat edukatif. Penentuan kelayakan, jenis vaksin, dan dosis individual tetap dilakukan oleh dokter spesialis anak atau dokter kandungan RSIA Melinda DHAI Kediri; untuk reaksi alergi berat atau kondisi darurat segera hubungi IGD 24 Jam (0354-691016).",
+  },
+
+  "lab-radiologi-24jam": {
+    key: "lab-radiologi-24jam",
+    eyebrow: "Penunjang Diagnostik Siaga 24 Jam & Proteksi Radiasi",
+    title: "Standar Mutu Laboratorium Patologi Klinik, EKG, dan Radiologi 24 Jam",
+    overviewParagraphs: [
+      "Keputusan klinis yang cepat dan tepat pada pelayanan ibu hamil, bayi baru lahir, anak, maupun penyakit dalam sangat bergantung pada keandalan pemeriksaan penunjang. Instalasi Laboratorium Patologi Klinik, Rekam Jantung (EKG), dan Radiologi Diagnostik RSIA Melinda DHAI Kediri beroperasi 24 jam penuh untuk melayani pasien rawat jalan, rawat inap, kamar bersalin, NICU, hingga kasus gawat darurat IGD.",
+      "Penyelenggaraan laboratorium mengacu pada Permenkes No. 43 Tahun 2013 tentang Cara Penyelenggaraan Laboratorium Klinik yang Baik (CPLKB), mulai dari ketepatan tahap pra-analitik (persiapan puasa, identitas spesimen, penanganan sampel), kalibrasi instrumen, hingga pemantapan mutu internal dan eksternal. Ruang lingkup pemeriksaan mencakup panel hematologi, skrining anemia dan infeksi kehamilan, kimia metabolik, bilirubin neonatus, hingga urinalisis.",
+      "Pada layanan radiologi konvensional termasuk foto khusus bayi baru lahir (Babygram), setiap tindakan menerapkan prinsip keselamatan radiasi Peraturan BAPETEN No. 4 Tahun 2020 dan asas ALARA (As Low As Reasonably Achievable). Protokol dosis anak digunakan khusus untuk bayi, dan setiap pasien perempuan usia subur wajib menjalani penapisan status kehamilan serta perlindungan pelindung timbal (lead apron) apabila rontgen memang terindikasi secara medis.",
+    ],
+    clinicalPillarsEyebrow: "Standar Diagnostik Terpadu",
+    clinicalPillarsTitle: "Empat Pilar Layanan Penunjang 24 Jam RSIA Melinda",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Laboratorium Patologi Klinik 24 Jam",
+        title: "Panel Ibu Hamil, Neonatus, Anak & Metabolik Dewasa",
+        summary:
+          "Pemeriksaan darah, urine, dan feses tersedia sepanjang hari baik untuk kontrol terencana maupun evaluasi kondisi akut di IGD.",
+        points: [
+          "Panel antenatal ibu hamil: darah lengkap, hemoglobin/feritin (anemia), golongan darah dan Rhesus, gula darah, serta skrining infeksi sesuai anjuran dokter.",
+          "Panel metabolik dan penyakit dalam: gula darah puasa, gula 2 jam setelah makan (2JPP), TTGO kehamilan, HbA1c, profil lipid, fungsi hati, fungsi ginjal, dan elektrolit.",
+          "Panel pediatrik dan neonatus: pemeriksaan darah infeksi anak, bilirubin total dan direk untuk bayi kuning, serta evaluasi elektrolit pada dehidrasi.",
+          "Urinalisis lengkap (termasuk deteksi proteinuria preeklampsia dan infeksi saluran kemih) serta pemeriksaan feses rutin.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Radiologi Konvensional & Babygram",
+        title: "Pencitraan Diagnostik Berprinsip Dosis Rendah ALARA",
+        summary:
+          "Foto sinar-X dilakukan berdasarkan indikasi medis dokter dengan pengaturan eksposi khusus sesuai usia dan ukuran tubuh pasien.",
+        points: [
+          "Foto rontgen toraks (dada) untuk evaluasi infeksi paru, praoperasi, dan skrining PrimeCare Medical Check-Up.",
+          "Foto abdomen dan ekstremitas atas rujukan dokter untuk membantu menegakkan diagnosis klinis.",
+          "Pemeriksaan khusus Babygram (toraks-abdomen bayi baru lahir) dengan protokol pediatrik dosis terukur untuk mendukung tim anak dan NICU.",
+          "Penapisan wajib status kehamilan bagi pasien wanita usia subur serta penggunaan pelindung timbal (lead apron) sesuai Peraturan BAPETEN No. 4/2020.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Rekam Jantung (Elektrokardiografi / EKG)",
+        title: "Evaluasi Cepat Irama & Aktivitas Listrik Jantung",
+        summary:
+          "Pemeriksaan non-invasif tanpa radiasi dan tanpa rasa sakit yang merekam aktivitas kelistrikan jantung dalam hitungan menit.",
+        points: [
+          "Mendukung evaluasi keluhan berdebar, nyeri dada, sesak napas, atau tekanan darah tinggi bersama dokter spesialis penyakit dalam (Sp.PD).",
+          "Bagian penting dari evaluasi praoperasi (termasuk konsultasi pra-anestesi Sp.An-KIC) pada pasien dengan indikasi medis tertentu.",
+          "Termasuk dalam rangkaian paket PrimeCare MCU dewasa bersama pemeriksaan darah dan foto dada.",
+          "Dapat dilakukan tanpa puasa dan tidak menimbulkan paparan radiasi bagi ibu hamil maupun lansia.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Pengendalian Mutu & Integrasi Dokter",
+        title: "Hasil Terverifikasi untuk Keputusan Klinis Tepat",
+        summary:
+          "Nilai laboratorium dan citra radiologi selalu ditafsirkan bersama riwayat medis pasien oleh dokter yang memeriksa.",
+        points: [
+          "Verifikasi identitas ganda pasien pada setiap tabung sampel dan permintaan pemeriksaan untuk mencegah kekeliruan hasil.",
+          "Pelaporan segera nilai kritis laboratorium (seperti hemoglobin sangat rendah, hipoglikemia berat, atau bilirubin tinggi) kepada dokter jaga dan DPJP.",
+          "Alur prioritas untuk sampel IGD, Kamar Bersalin, Kamar Operasi, dan ruang NICU 24 jam.",
+          "Hasil pemeriksaan dapat langsung dibawa untuk konsultasi lanjutan di poliklinik RSIA Melinda agar tindak lanjut medis terarah.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Panduan Pra-Analitik & Keselamatan",
+      title: "Ringkasan Persiapan Pemeriksaan Laboratorium, EKG, dan Radiologi",
+      caption:
+        "Mengacu pada Permenkes No. 43/2013 (CPLKB) dan Peraturan BAPETEN No. 4/2020. Ikuti instruksi khusus dari dokter pengirim apabila ada penyesuaian obat atau puasa.",
+      headers: ["Jenis Pemeriksaan", "Ketentuan Puasa / Persiapan", "Catatan Penting"],
+      rows: [
+        [
+          "Darah Lengkap & Skrining Anemia Hamil",
+          "Tidak perlu puasa.",
+          "Bisa dilakukan kapan saja; minum air putih secukupnya agar pembuluh darah mudah diakses.",
+        ],
+        [
+          "Gula Darah Puasa (GDP) & Profil Lipid",
+          "Puasa 10 hingga 12 jam sebelum ambil darah.",
+          "Boleh minum air putih biasa; hindari kopi, teh manis, susu, rokok, dan olahraga berat selama puasa.",
+        ],
+        [
+          "Gula 2 Jam PP, TTGO & HbA1c",
+          "HbA1c tanpa puasa; 2JPP dan TTGO mengikuti jam makan atau beban glukosa.",
+          "Konfirmasi aturan obat diabetes harian bersama dokter sebelum tes gula darah dilakukan.",
+        ],
+        [
+          "Urinalisis & Feses Rutin",
+          "Tidak perlu puasa; gunakan wadah steril dari laboratorium.",
+          "Untuk urine porsi tengah (midstream), bersihkan area luar terlebih dahulu dan hindari pengambilan saat haid kecuali atas indikasi dokter.",
+        ],
+        [
+          "Rekam Jantung (EKG)",
+          "Tidak perlu puasa.",
+          "Hindari mengoleskan losion atau minyak di area dada dan pergelangan sebelum pemeriksaan; lepaskan perhiasan logam.",
+        ],
+        [
+          "Foto Rontgen & Babygram",
+          "Umumnya tidak perlu puasa (kecuali persiapan khusus abdomen atas arahan dokter).",
+          "Wajib beri tahu radiografer bila sedang atau mungkin hamil; ikuti instruksi proteksi radiasi dan pelepasan benda logam.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Panduan Kunjungan Penunjang, Tanda Darurat, dan Persiapan",
+    routineEyebrow: "Pemeriksaan Terencana",
+    routineHeading: "Kapan Perlu Melakukan Pemeriksaan Lab, EKG & Radiologi",
+    routineIndications: [
+      "Kontrol kehamilan rutin (cek Hb, golongan darah, gula darah, protein urine) sesuai jadwal kunjungan antenatal.",
+      "Pemantauan berkala penyakit metabolik (diabetes, kolesterol, fungsi ginjal, fungsi hati, dan EKG) bersama dr. Al Imroatus Sholihah, Sp.PD.",
+      "Pemeriksaan praoperasi sebelum persalinan SC ERACS atau tindakan ginekologi atas pengantar dokter Sp.OG dan Sp.An-KIC.",
+      "Evaluasi anak demam berkepanjangan, dugaan infeksi, atau bayi baru lahir yang tampak kuning atas rekomendasi dokter Sp.A.",
+    ],
+    urgentEyebrow: "Kewaspadaan Gawat Darurat",
+    urgentHeading: "Tanda Bahaya (Langsung ke IGD 24 Jam Tanpa Menunggu)",
+    urgentRedFlags: [
+      "Nyeri dada terasa menekan, menjalar ke lengan atau rahang, disertai keringat dingin atau sesak napas mendadak.",
+      "Ibu hamil dengan tekanan darah >= 140/90 mmHg disertai sakit kepala hebat, pandangan kabur, nyeri ulu hati, atau perdarahan.",
+      "Anak demam tinggi disertai kejang, ruam perdarahan kulit, muntah terus-menerus, napas cepat, atau tampak sangat lemas.",
+      "Bayi baru lahir tampak kuning sebelum usia 24 jam, kuning sampai telapak tangan/kaki, atau tampak lesu tidak mau menyusu.",
+    ],
+    preparationEyebrow: "Checklist Pasien",
+    preparationTitle: "Persiapan Sebelum Datang ke Lab & Radiologi",
+    preparationSteps: [
+      "Bawa surat pengantar dokter (bila ada), KTP/identitas pasien, Buku KIA untuk ibu hamil/anak, serta kartu BPJS atau asuransi.",
+      "Pastikan apakah pemeriksaan membutuhkan puasa 10 hingga 12 jam (gula darah puasa dan kolesterol) atau tidak perlu puasa; air putih tetap diperbolehkan.",
+      "Jangan menghentikan obat rutin (seperti obat hipertensi) tanpa arahan dokter; catat nama obat yang diminum hari itu untuk disampaikan ke petugas lab.",
+      "Informasikan segera kepada petugas radiologi apabila pasien sedang hamil atau ada kemungkinan hamil sebelum tindakan sinar-X.",
+      "Kenakan pakaian berlengan mudah digulung dan minim kancing atau aksesoris logam di area dada.",
+    ],
+    faqs: [
+      {
+        id: "lab-1",
+        category: "Persiapan Puasa",
+        question: "Saat puasa 10 hingga 12 jam untuk cek gula darah dan kolesterol, apakah boleh minum air putih?",
+        answer:
+          "Ya, minum air putih biasa justru dianjurkan agar tubuh tidak dehidrasi dan pembuluh darah vena lebih mudah diambil sampelnya. Yang tidak diperbolehkan selama jam puasa adalah makanan, minuman manis, kopi, teh, susu, maupun permen.",
+      },
+      {
+        id: "lab-2",
+        category: "Keselamatan Ibu Hamil",
+        question: "Apakah ibu hamil aman menjalani pemeriksaan rontgen dan EKG?",
+        answer:
+          "Rekam jantung (EKG) sama sekali tidak menggunakan radiasi sehingga aman dilakukan pada ibu hamil. Sementara itu, foto rontgen memakai sinar-X sehingga pada ibu hamil hanya dilakukan bila manfaat medisnya benar-benar mendesak atas pertimbangan dokter, dengan perlindungan pelindung timbal (lead apron) pada area perut sesuai Peraturan BAPETEN No. 4/2020.",
+      },
+      {
+        id: "lab-3",
+        category: "Layanan 24 Jam",
+        question: "Apakah laboratorium dan radiologi RSIA Melinda melayani pemeriksaan di malam hari atau hari libur?",
+        answer:
+          "Ya, Instalasi Laboratorium Patologi Klinik dan Radiologi RSIA Melinda DHAI Kediri siaga 24 jam setiap hari termasuk akhir pekan dan hari libur nasional, terutama untuk mendukung pasien IGD, Kamar Bersalin, rawat inap, dan NICU.",
+      },
+      {
+        id: "lab-4",
+        category: "Pemeriksaan Tanpa Pengantar",
+        question: "Bisakah saya datang untuk cek laboratorium rutin atau PrimeCare MCU tanpa membawa surat pengantar luar?",
+        answer:
+          "Bisa. Pasien dapat mendaftar pemeriksaan skrining rutin atau paket PrimeCare MCU di pendaftaran RSIA Melinda. Untuk interpretasi hasil yang akurat dan tindak lanjut medis yang tepat, kami sangat menganjurkan hasil laboratorium dikonsultasikan langsung dengan dokter.",
+      },
+      {
+        id: "lab-5",
+        category: "Radiologi Bayi",
+        question: "Apa itu pemeriksaan Babygram dan apakah aman untuk bayi baru lahir?",
+        answer:
+          "Babygram adalah foto rontgen khusus yang menampilkan area dada dan perut bayi baru lahir dalam satu bidikan sesuai indikasi dokter anak atau tim NICU. Pemeriksaan ini memakai pengaturan dosis radiasi pediatrik yang sangat rendah berdasarkan asas ALARA sehingga tetap aman bila memang diperlukan secara klinis.",
+      },
+    ],
+    referencesEyebrow: "Referensi Standar Laboratorium & Radiologi",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Peraturan Menteri Kesehatan No. 43 Tahun 2013 tentang Cara Penyelenggaraan Laboratorium Klinik yang Baik",
+        year: "2013",
+      },
+      {
+        organization: "Badan Pengawas Tenaga Nuklir (BAPETEN)",
+        title: "Peraturan BAPETEN No. 4 Tahun 2020 tentang Keselamatan Radiasi pada Penggunaan Pesawat Sinar-X dalam Radiologi Diagnostik dan Intervensional",
+        year: "2020",
+      },
+      {
+        organization: "American Heart Association / ACC",
+        title: "Recommendations for the Standardization and Interpretation of the Electrocardiogram (ECG)",
+        year: "2023/2024",
+      },
+    ],
+    educationalNotice:
+      "Informasi persiapan dan jenis pemeriksaan laboratorium, EKG, dan radiologi pada halaman ini bersifat edukatif. Pembacaan hasil serta penegakan diagnosis tetap menjadi wewenang dokter; untuk keluhan gawat darurat segera hubungi IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
+  },
 };
 
 export function getClinicalGuideByCoeSlug(slug: string): ClinicalUnitGuideData | undefined {
@@ -924,6 +1864,16 @@ export function getClinicalGuideByMcuSlug(slug: string): ClinicalUnitGuideData |
       return UNIT_CLINICAL_GUIDES["obgyn-usg4d"];
     case "persalinan-nyaman-eracs-dan-normal":
       return UNIT_CLINICAL_GUIDES["persalinan-eracs"];
+    case "hay-melinda-antar-obat":
+      return UNIT_CLINICAL_GUIDES["hay-melinda-antar-obat"];
+    case "baby-newborn-photography":
+      return UNIT_CLINICAL_GUIDES["baby-newborn-photography"];
+    case "dapur-sehat-jawa":
+      return UNIT_CLINICAL_GUIDES["dapur-sehat-jawa"];
+    case "vaksinasi-anak-idai-dan-ibu-hamil":
+      return UNIT_CLINICAL_GUIDES["vaksinasi-anak-hamil"];
+    case "laboratorium-pk-dan-radiologi-24-jam":
+      return UNIT_CLINICAL_GUIDES["lab-radiologi-24jam"];
     default:
       return undefined;
   }

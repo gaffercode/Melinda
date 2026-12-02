@@ -348,7 +348,7 @@ export function TopBarAndHeader() {
       {showPromoStrip ? (
         <div
           data-promo-strip
-          className="bg-gradient-to-r from-[#055f61] via-[#067577] to-[#055f61] text-white"
+          className="border-b-2 border-[#f97316]/85 bg-gradient-to-r from-[#055f61] via-[#067577] to-[#055f61] text-white"
         >
           <div className="siloam-container flex min-h-[46px] items-center justify-between gap-4 py-1.5">
             <Link
@@ -474,7 +474,7 @@ export function TopBarAndHeader() {
               <button
                 type="button"
                 onClick={() => setLoginOpen(true)}
-                className="hidden items-center gap-1.5 text-[12px] font-[480] text-[var(--text-accent-on-dark)] transition hover:text-white sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full bg-[var(--text-accent)] px-3 py-1 text-[11.5px] font-[540] text-white shadow-[0_1px_6px_rgba(206,62,11,0.35)] transition hover:bg-[var(--brand-red-orange)] sm:inline-flex"
               >
                 <span>{isEn ? "Online Admission" : "Daftar Online"}</span>
               </button>
@@ -539,7 +539,7 @@ export function TopBarAndHeader() {
                     ? "transform var(--motion-standard) var(--motion-shift-ease), width var(--motion-standard) var(--motion-shift-ease), opacity var(--motion-fast) var(--motion-ease)"
                     : "opacity var(--motion-fast) var(--motion-ease)",
                 }}
-                className="pointer-events-none absolute bottom-0 left-0 h-[1.75px] rounded-full bg-gradient-to-r from-[#078d8f] via-[#f97316] to-[#ff9b6a]"
+                className="pointer-events-none absolute bottom-0 left-0 h-[2.5px] rounded-full bg-gradient-to-r from-[#078d8f] via-[#f97316] to-[#ff5a1f]"
               />
 
               <Link
@@ -943,11 +943,11 @@ export function TopBarAndHeader() {
                         </li>
                         <li>
                           <Link
-                            href="/cerita-pasien"
+                            href="/tentang-kami#sambutan"
                             onClick={closeMegaMenuNow}
                             className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
-                            Sambutan Direktur Utama &amp; Pelayanan Keluarga
+                            Sambutan Direktur Utama
                           </Link>
                         </li>
                       </ul>
@@ -1053,7 +1053,7 @@ export function TopBarAndHeader() {
               { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
               { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
               { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
-              { label: "Sambutan Direktur Utama & Pelayanan Keluarga", href: "/cerita-pasien" },
+              { label: "Sambutan Direktur Utama", href: "/tentang-kami#sambutan" },
               { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
               { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
               { label: "Hubungi Kami & FAQ", href: "/hubungi-kami" },

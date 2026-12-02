@@ -56,7 +56,6 @@ test("All Siloam homepage sections & core route files are implemented", () => {
     "src/app/rumah-sakit/[slug]/page.tsx",
     "src/app/jurnal-kesehatan/page.tsx",
     "src/app/jurnal-kesehatan/[slug]/page.tsx",
-    "src/app/cerita-pasien/page.tsx",
     "src/app/bpjs/page.tsx",
     "src/app/daftar-online/page.tsx",
     "src/app/tentang-kami/page.tsx",
@@ -65,6 +64,7 @@ test("All Siloam homepage sections & core route files are implemented", () => {
   ]) {
     assert.ok(existsSync(join(ROOT, routeFile)), `Missing route page: ${routeFile}`);
   }
+  assert.equal(existsSync(join(ROOT, "src/app/cerita-pasien/page.tsx")), false, "Retired /cerita-pasien route must stay removed");
 });
 
 test("Zero parent-escaping imports inside capsule src", () => {

@@ -11,13 +11,18 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
-test("All 5 flagship service guides have comprehensive Indonesian content, clinical citations, educational disclaimers, and clean prose", () => {
+test("All 10 clinical & hospital service guides have comprehensive Indonesian content, citations, educational disclaimers, and clean prose", () => {
   const keys = [
     "persalinan-eracs",
     "obgyn-usg4d",
     "nicu-anak",
     "penyakit-dalam",
     "konseling-laktasi",
+    "hay-melinda-antar-obat",
+    "baby-newborn-photography",
+    "dapur-sehat-jawa",
+    "vaksinasi-anak-hamil",
+    "lab-radiologi-24jam",
   ];
 
   for (const key of keys) {
@@ -31,7 +36,7 @@ test("All 5 flagship service guides have comprehensive Indonesian content, clini
     assert.match(guide.educationalNotice, /edukasi|edukatif/i, `${key} must state non-diagnostic educational notice`);
     assert.match(guide.educationalNotice, /0354-691016/, `${key} must provide IGD 24 Jam hotline`);
 
-    // Humanizer-Indonesia prose check: zero em-dashes in body prose
+    // Humanizer-Indonesia prose check: zero em-dashes and zero AI antithesis cliches in body prose
     const prose = [
       ...guide.overviewParagraphs,
       ...guide.clinicalPillars.flatMap((p) => [p.summary, ...p.points]),
@@ -40,9 +45,10 @@ test("All 5 flagship service guides have comprehensive Indonesian content, clini
     ].join(" ");
     assert.equal(prose.includes("\u2014"), false, `${key} prose must not contain em-dash`);
     assert.equal(/bukan sekadar[\s\S]{0,60}melainkan/i.test(prose), false, `${key} prose must avoid AI antithesis cliche`);
+    assert.equal(/bukan berarti/i.test(prose), false, `${key} prose must avoid anticipatory denial cliche`);
   }
 
-  // Verify slug wiring for all 5 mega-menu routes
+  // Verify slug wiring for all 5 COE mega-menu routes and all 7 enriched MCU/program routes
   assert.equal(getClinicalGuideByCoeSlug("ibu-dan-anak")?.key, "persalinan-eracs");
   assert.equal(getClinicalGuideByCoeSlug("obgyn-fetomaternal")?.key, "obgyn-usg4d");
   assert.equal(getClinicalGuideByCoeSlug("anak-perinatologi")?.key, "nicu-anak");
@@ -50,6 +56,11 @@ test("All 5 flagship service guides have comprehensive Indonesian content, clini
   assert.equal(getClinicalGuideByCoeSlug("laktasi-nutrisi")?.key, "konseling-laktasi");
   assert.equal(getClinicalGuideByMcuSlug("usg-4d-dan-fetomaternal")?.key, "obgyn-usg4d");
   assert.equal(getClinicalGuideByMcuSlug("persalinan-nyaman-eracs-dan-normal")?.key, "persalinan-eracs");
+  assert.equal(getClinicalGuideByMcuSlug("hay-melinda-antar-obat")?.key, "hay-melinda-antar-obat");
+  assert.equal(getClinicalGuideByMcuSlug("baby-newborn-photography")?.key, "baby-newborn-photography");
+  assert.equal(getClinicalGuideByMcuSlug("dapur-sehat-jawa")?.key, "dapur-sehat-jawa");
+  assert.equal(getClinicalGuideByMcuSlug("vaksinasi-anak-idai-dan-ibu-hamil")?.key, "vaksinasi-anak-hamil");
+  assert.equal(getClinicalGuideByMcuSlug("laboratorium-pk-dan-radiologi-24-jam")?.key, "lab-radiologi-24jam");
 
   // Verify pages render ClinicalUnitGuide
   assert.match(read("src/app/nest/page.tsx"), /<ClinicalUnitGuide\s+guide=\{UNIT_CLINICAL_GUIDES\["persalinan-eracs"\]\}/);
