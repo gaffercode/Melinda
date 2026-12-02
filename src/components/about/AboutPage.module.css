@@ -342,6 +342,9 @@
   display: inline-block;
   list-style: none;
   text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
   text-underline-offset: 3px;
 }
 

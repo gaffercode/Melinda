@@ -43,6 +43,9 @@
 .toc a:hover {
   color: var(--primary-dark);
   text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
   text-underline-offset: .17em;
 }
 
@@ -63,7 +66,18 @@
 .disclaimer a {
   color: var(--primary-dark);
   text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
   text-underline-offset: .12em;
+}
+
+.prose {
+  max-width: 65ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-wrap: wrap;
 }
 
 .prose > * + * {

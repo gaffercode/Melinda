@@ -148,7 +148,7 @@ export function CommandMenu({
               setActiveIndex(0);
             }}
             placeholder="Cari dokter, pusat unggulan, ERACS, kamar rawat inap..."
-            className="w-full bg-transparent text-[14px] font-[420] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:outline-none"
+            className="w-full bg-transparent text-base font-[420] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[14px]"
           />
           <button
             type="button"

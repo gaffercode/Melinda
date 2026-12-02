@@ -6,12 +6,16 @@ import { MCU_PACKAGES, getMcuBySlug } from "@/data/mcu";
 import { buildWhatsAppUrl } from "@/data/hospitals";
 import { McuBookTrigger } from "@/components/hospital/McuBookTrigger";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { getClinicalGuideByMcuSlug } from "@/data/unit-guides";
 
 export function generateStaticParams() {
   return MCU_PACKAGES.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: {
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const pkg = getMcuBySlug((await params).slug);
@@ -35,6 +39,7 @@ export default async function McuDetailPage({
   if (slug === "program-nutrisi-rasayana") permanentRedirect("/mcu/paket/dapur-sehat-jawa");
   const pkg = getMcuBySlug(slug);
   if (!pkg) notFound();
+  const clinicalGuide = getClinicalGuideByMcuSlug(pkg.slug);
 
   const waUrl = buildWhatsAppUrl(
     `Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan ${pkg.isInformational ? "informasi program" : "detail dan reservasi layanan"} "${pkg.title}".`,
@@ -151,6 +156,12 @@ export default async function McuDetailPage({
           </div>
         </aside>
       </div>
+
+      {clinicalGuide ? (
+        <div className="siloam-container mt-14">
+          <ClinicalUnitGuide guide={clinicalGuide} compact />
+        </div>
+      ) : null}
     </div>
   );
 }

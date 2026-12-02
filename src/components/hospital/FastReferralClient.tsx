@@ -71,7 +71,7 @@ export function FastReferralClient() {
   };
 
   const inputClass =
-    "mt-1.5 h-10.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] px-3.5 text-[13.5px] font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none";
+    "mt-1.5 h-10.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] px-3.5 text-base font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-[13.5px]";
 
   return (
     <div className="space-y-8">
@@ -218,7 +218,7 @@ export function FastReferralClient() {
               value={clinicalSummary}
               onChange={(e) => setClinicalSummary(e.target.value)}
               placeholder="Contoh: TD 150/100 mmHg, keluhan pusing, DJJ 144x/menit, sudah terpasang infus..."
-              className="mt-1.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] p-3.5 text-[13.5px] font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-lg border border-[#e2e8f0] bg-[#f9fdfd] p-3.5 text-base font-[400] text-[#0f172a] placeholder:text-[#8fa3b8] transition-colors focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-[13.5px]"
             />
           </div>
 
