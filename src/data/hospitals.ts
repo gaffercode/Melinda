@@ -174,7 +174,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     bpjsAccepted: true,
     image: "/media/facilities/hospital-galeri-1.webp",
     summary:
-      "Rumah sakit khusus ibu dan anak yang melayani masyarakat Kediri sejak 6 Juni 2001. Tersedia 42 tempat tidur rawat inap, 20 box bayi, dan 2 bed NICU dalam satu lokasi terpadu.",
+      "RSIA Melinda DHAI Kediri melayani ibu dan anak di Jl. Balowerti II No. 59. Lihat fasilitas poliklinik, ruang persalinan dan rawat inap, serta akses IGD sebelum berkunjung.",
     facilities: [
       "IGD ibu, bayi, anak & umum 24 jam",
       "Kamar Bersalin (VK) & Kamar Operasi SC ERACS",
@@ -201,7 +201,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     bpjsAccepted: true,
     image: "/media/facilities/igd-24jam.webp",
     summary:
-      "Unit gawat darurat 24 jam yang terhubung langsung ke Kamar Bersalin, Kamar Operasi, ruang NICU, dan layanan penjemputan ambulance.",
+      "Instalasi ini mencakup layanan IGD 24 jam, koordinasi ambulans, serta akses ke kamar bersalin, kamar operasi, dan perawatan intensif bayi baru lahir.",
     facilities: [
       "Penanganan cepat tanda bahaya kehamilan & persalinan darurat",
       "2 Bed NICU dengan ventilator & fototerapi bayi kuning",
@@ -228,7 +228,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     bpjsAccepted: true,
     image: "/media/facilities/poliklinik-spesialis.webp",
     summary:
-      "Layanan rawat jalan untuk ibu, anak, dan keluarga: Poli Kandungan, Poli Anak, Penyakit Dalam, Konseling Laktasi, Poli Umum, laboratorium, radiologi, dan antar obat Hay Melinda.",
+      "Untuk kunjungan rawat jalan, lokasi ini mencakup Poli Kandungan, Anak, Penyakit Dalam, Umum, serta konseling laktasi. Pemeriksaan penunjang tersedia melalui laboratorium dan radiologi.",
     facilities: [
       "USG 4D, USG transvaginal & rekam detak jantung janin (CTG)",
       "Tes darah skrining kromosom janin M-NIPT & HPV DNA",
@@ -255,7 +255,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     bpjsAccepted: true,
     image: "/media/facilities/paviliun-persalinan-rawat-inap.webp",
     summary:
-      "Kamar pemulihan yang bersih dan tenang untuk persalinan normal, operasi sesar ERACS, maupun rawat inap anak—tersedia dari VIP Tulip hingga Kelas 3 standar KRIS BPJS.",
+      "Kenali ruang persalinan dan pilihan kamar rawat inap untuk ibu serta anak, dari VIP hingga kelas 3. Lihat fasilitas setiap kamar dan tanyakan ketersediaannya kepada pendaftaran.",
     facilities: [
       "VIP Tulip (bed elektrik & kitchen-set) dan VIP Rafflesia",
       "Kelas 1 Anggrek & Alamanda dengan air hangat",
@@ -275,7 +275,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     pricePerNight: "Konfirmasi Tarif via WA Admission",
     sizeSqm: "1 Bed Privat",
     photo: "/media/rooms/vip-tulip-ruang.webp",
-    tagline: "Kamar privat lega dengan tempat tidur elektrik dan kitchen-set keluarga.",
+    tagline: "Kamar privat dengan tempat tidur elektrik dan area dapur untuk keluarga.",
     highlights: [
       "1 Bed pasien elektrik privat & sofa bed penunggu",
       "Kitchen-set, kulkas pribadi, Smart TV & AC",
@@ -292,7 +292,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     sizeSqm: "VIP / Rawat Gabung",
     photo: "/media/rooms/vip-rafflesia.webp",
     bpjsNote: "Konfigurasi khusus BPJS 2 Bed",
-    tagline: "Ruang privat yang hangat untuk pemulihan persalinan dan rawat gabung.",
+    tagline: "Kamar privat untuk pemulihan setelah persalinan dan rawat gabung ibu-bayi.",
     highlights: [
       "1 Bed pasien privat (konfigurasi khusus BPJS 2 Bed)",
       "Sofa bed penunggu, Smart TV, AC & kulkas",
@@ -309,7 +309,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     sizeSqm: "Kelas 1",
     photo: "/media/rooms/kelas1-anggrek.webp",
     bpjsNote: "Konfigurasi BPJS 2 Bed",
-    tagline: "Kamar rawat inap tenang dengan sofa bed penunggu dan air hangat.",
+    tagline: "Kamar rawat inap dengan sofa bed untuk penunggu dan fasilitas air hangat.",
     highlights: [
       "Bed pasien nyaman (konfigurasi BPJS 2 Bed)",
       "Sofa bed penunggu, AC, Smart TV & kulkas",
@@ -326,7 +326,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     sizeSqm: "Kelas 1 (2 Bed)",
     photo: "/media/rooms/kelas1-alamanda.webp",
     bpjsNote: "Konfigurasi BPJS 2 Bed",
-    tagline: "Ruang terang dan nyaman untuk pemulihan ibu dan perawatan anak.",
+    tagline: "Kamar rawat inap untuk pemulihan ibu dan perawatan anak.",
     highlights: [
       "2 Bed pasien nyaman dengan tirai privasi",
       "Sofa bed penunggu, AC, Smart TV & kulkas",
@@ -342,7 +342,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     pricePerNight: "Menerima Umum, Asuransi & BPJS",
     sizeSqm: "Kelas 2 (3 Bed)",
     photo: "/media/rooms/kelas2-flamboyan.webp",
-    tagline: "Kamar 3 bed yang bersih dengan tirai privasi dan fasilitas lengkap.",
+    tagline: "Kamar bersama dengan tiga tempat tidur dan tirai untuk privasi.",
     highlights: [
       "3 Bed pasien dengan sekat privasi bersih",
       "Kursi penunggu tiap bed, AC & Smart TV",
@@ -358,7 +358,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     pricePerNight: "Menerima Umum, Asuransi & BPJS",
     sizeSqm: "Kelas 2 (4 Bed)",
     photo: "/media/rooms/kelas2-bougenville.webp",
-    tagline: "Ruang rawat inap bersih dan ramah anak dengan perawat jaga 24 jam.",
+    tagline: "Kamar bersama untuk rawat inap dengan layanan perawat jaga.",
     highlights: [
       "4 Bed pasien nyaman dengan sekat privasi",
       "Kursi penunggu, AC & TV",
@@ -375,7 +375,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     sizeSqm: "Standar KRIS",
     photo: "/media/rooms/kelas3-aster.webp",
     bpjsNote: "Memenuhi standar Kelas Rawat Inap Standar (KRIS) BPJS",
-    tagline: "Kamar berstandar KRIS BPJS yang bersih, ber-AC, dan diawasi perawat 24 jam.",
+    tagline: "Kamar kelas 3 ber-AC. Tanyakan ketersediaan kamar kepada petugas pendaftaran.",
     highlights: [
       "Bed pasien sesuai standar Kelas Rawat Inap Standar (KRIS) BPJS",
       "Kursi penunggu, AC & TV",
@@ -392,7 +392,7 @@ export const INPATIENT_ROOM_CLASSES: readonly InpatientRoomClass[] = [
     sizeSqm: "22 Unit Bayi",
     photo: "/media/facilities/tumbuh-kembang.webp",
     bpjsNote: "20 Box Bayi Neonatus + 2 Bed NICU Intensif",
-    tagline: "Perawatan khusus bayi baru lahir, bayi kuning, dan bayi prematur 24 jam.",
+    tagline: "Ruang perawatan bayi baru lahir, termasuk bayi prematur atau bayi yang memerlukan pemantauan.",
     highlights: [
       "20 Box & inkubator bayi baru lahir",
       "2 Bed NICU dengan alat bantu napas bayi",

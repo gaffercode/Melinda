@@ -142,7 +142,7 @@ export function MelindaLocationAndReviews() {
           <p className="melinda-eyebrow">Lokasi &amp; Ulasan Pasien</p>
           <h2 className="melinda-h2 mt-1.5">
             <span className="melinda-mask">
-              <span>Peta Lokasi RSIA Melinda DHAI &amp; Ulasan Google</span>
+              <span>Alamat, Rute &amp; Ulasan Google RSIA Melinda</span>
             </span>
           </h2>
         </div>

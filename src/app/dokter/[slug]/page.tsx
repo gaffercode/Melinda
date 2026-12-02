@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -14,6 +15,17 @@ import { PoliSilhouette, getPoliMeta } from "@/components/hospital/PoliSilhouett
 
 export function generateStaticParams() {
   return DOCTORS.map((doc) => ({ slug: doc.slug }));
+}
+
+export async function generateMetadata({ params }: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const doctor = getDoctorBySlug((await params).slug);
+  if (!doctor) return {};
+  return {
+    title: `${doctor.name} | RSIA Melinda Kediri`,
+    description: doctor.biography,
+  };
 }
 
 export default async function DoctorDetailPage({

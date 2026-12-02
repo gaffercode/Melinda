@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -13,6 +14,17 @@ export const revalidate = 300;
 // back on while the feed is down. An item published later is rendered on its first request.
 export async function generateStaticParams() {
   return (await getNews()).map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const news = await getNewsBySlug((await params).slug);
+  if (!news) return {};
+  return {
+    title: `${news.title} | RSIA Melinda Kediri`,
+    description: news.excerpt,
+  };
 }
 
 export default async function BeritaDetailPage({
@@ -36,6 +48,7 @@ export default async function BeritaDetailPage({
         ]}
         eyebrow={`Berita Melinda · ${news.badge} · ${news.publishedDate} · ${news.readMinutes} menit baca`}
         title={news.title}
+        description={news.excerpt}
       />
 
       <div className="siloam-container mt-4 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

@@ -98,7 +98,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa", "English"],
     biography:
-      "Dokter Spesialis Kandungan dan Ketua Komite Medik RSIA Melinda DHAI Kediri. Melayani kontrol kehamilan, USG 4D, kehamilan berisiko tinggi, serta persalinan normal dan operasi sesar ERACS.",
+      "Dokter spesialis kebidanan dan kandungan serta Ketua Komite Medik RSIA Melinda DHAI Kediri. Fokus praktiknya meliputi kontrol kehamilan, USG, kehamilan berisiko tinggi, dan persalinan.",
     education: [
       "Spesialis Obstetri & Ginekologi (Sp.OG) & Magister Kedokteran Klinik (M.Ked.Klin.)",
       "Ketua Komite Medik RSIA Melinda DHAI Kediri",
@@ -165,7 +165,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter spesialis kandungan RSIA Melinda DHAI Kediri yang melayani kontrol kehamilan, USG, dan konsultasi kandungan.",
+      "Dokter spesialis kebidanan dan kandungan di RSIA Melinda DHAI Kediri. Melayani pemeriksaan kehamilan, USG, dan konsultasi keluhan kandungan.",
     education: [
       "Dokter Spesialis Obstetri & Ginekologi (Sp.OG)",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -206,7 +206,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Reservasi via Admission",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Konsultan senior Spesialis Kandungan RSIA Melinda DHAI Kediri. Melayani konsultasi kasus kehamilan khusus, rujukan spesialistik, dan tindakan kandungan berdasarkan perjanjian via Admission.",
+      "Konsultan senior kebidanan dan kandungan di RSIA Melinda DHAI Kediri. Hubungi pendaftaran untuk mengatur konsultasi atau rujukan kasus kehamilan yang memerlukan penilaian spesialis.",
     education: [
       "Doktor & Konsultan Spesialis Obstetri & Ginekologi — Sp.OG (K)",
     ],
@@ -248,7 +248,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Spesialis Anak RSIA Melinda DHAI Kediri. Melayani perawatan bayi baru lahir dan ruang NICU, kontrol tumbuh kembang, konsultasi gizi serta MPASI, dan imunisasi anak sesuai jadwal IDAI.",
+      "Dokter spesialis anak di RSIA Melinda DHAI Kediri. Fokus layanannya mencakup perawatan bayi baru lahir, pemantauan tumbuh kembang, imunisasi, serta konsultasi gizi dan MPASI.",
     education: [
       "Dokter Spesialis Ilmu Kesehatan Anak (Sp.A)",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -299,7 +299,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Konfirmasi via Admission",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Spesialis Penyakit Dalam RSIA Melinda DHAI Kediri. Melayani konsultasi kesehatan dewasa, PrimeCare MCU, perawatan diabetes dan hipertensi, serta pendampingan medis bagi ibu hamil.",
+      "Dokter spesialis penyakit dalam di RSIA Melinda DHAI Kediri. Melayani konsultasi kesehatan dewasa, PrimeCare MCU, serta penanganan diabetes dan hipertensi.",
     education: [
       "Dokter Spesialis Penyakit Dalam (Sp.PD)",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -341,7 +341,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Reservasi via Admission",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Konselor Laktasi RSIA Melinda DHAI Kediri yang mendampingi ibu sejak persiapan menyusui saat hamil, melatih posisi pelekatan bayi, hingga mengatur penyimpanan ASI perah bagi ibu bekerja.",
+      "Konselor laktasi di RSIA Melinda DHAI Kediri. Mendampingi persiapan menyusui, posisi dan pelekatan bayi, serta pengelolaan ASI perah untuk ibu yang kembali bekerja.",
     education: [
       "Pelatihan Konseling Menyusui & Manajemen Laktasi",
       "Magister Manajemen (M.M.) & Sarjana Ekonomi (S.E.)",
@@ -384,7 +384,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Terintegrasi Tindakan",
     languages: ["Indonesia", "English"],
     biography:
-      "Dokter Spesialis Anestesi Konsultan Perawatan Intensif (Sp.An-KIC) RSIA Melinda DHAI Kediri. Menangani pembiusan operasi sesar ERACS yang nyaman, pengendalian nyeri, dan keselamatan kamar operasi.",
+      "Dokter spesialis anestesi dan konsultan perawatan intensif di RSIA Melinda DHAI Kediri. Mendampingi penilaian sebelum pembiusan, anestesi saat operasi, dan pengendalian nyeri setelah tindakan.",
     education: [
       "Spesialis Anestesiologi & Terapi Intensif — Konsultan Intensive Care (Sp.An-KIC)",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -426,7 +426,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Umum RSIA Melinda DHAI Kediri yang melayani pemeriksaan kesehatan harian keluarga, keluhan demam atau flu, serta konsultasi awal sebelum rujukan ke spesialis.",
+      "Dokter umum di RSIA Melinda DHAI Kediri. Melayani pemeriksaan awal untuk keluhan kesehatan keluarga dan membantu menentukan bila konsultasi spesialis diperlukan.",
     education: [
       "Dokter Umum — Profesi Dokter",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -476,7 +476,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Umum RSIA Melinda DHAI Kediri yang melayani konsultasi kesehatan keluarga setiap Rabu dan Kamis sore dengan pemeriksaan yang teliti dan komunikatif.",
+      "Dokter umum di RSIA Melinda DHAI Kediri. Melayani konsultasi dan pemeriksaan kesehatan keluarga di Poli Umum. Lihat jadwal praktik sebelum berkunjung.",
     education: [
       "Dokter Umum — Profesi Dokter",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",
@@ -526,7 +526,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Umum, Asuransi & BPJS",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Umum dan Kepala Unit Rawat Jalan RSIA Melinda DHAI Kediri. Melayani konsultasi Poliklinik Umum setiap Jumat dan Sabtu sore sekaligus memastikan kenyamanan layanan rawat jalan.",
+      "Dokter umum dan Kepala Unit Rawat Jalan RSIA Melinda DHAI Kediri. Melayani konsultasi di Poli Umum. Hubungi pendaftaran untuk mengonfirmasi jadwal praktik.",
     education: [
       "Dokter Umum — Profesi Dokter",
       "Anggota Komite Medik & Kanit Rawat Jalan RSIA Melinda DHAI",
@@ -576,7 +576,7 @@ export const DOCTORS: readonly DoctorRecord[] = [
     consultationFeeDisplay: "Layanan Gawat Darurat 24/7",
     languages: ["Indonesia", "Jawa"],
     biography:
-      "Dokter Jaga IGD 24 Jam RSIA Melinda DHAI Kediri yang menangani kondisi darurat kehamilan, bayi baru lahir, demam kejang anak, dan keluhan darurat keluarga sepanjang hari.",
+      "Dokter jaga di IGD RSIA Melinda DHAI Kediri. Melakukan pemeriksaan dan penanganan awal pasien yang datang ke instalasi gawat darurat.",
     education: [
       "Dokter Umum Terlatih Gawat Darurat Ibu, Bayi & Umum",
       "Anggota Komite Medik RSIA Melinda DHAI Kediri",

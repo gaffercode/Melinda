@@ -277,7 +277,7 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
                 <li><Link href="/berita" className="hover:underline">Berita &amp; Edukasi</Link></li>
-                <li><Link href="/cerita-pasien" className="hover:underline">Sambutan &amp; Kisah Keluarga</Link></li>
+                <li><Link href="/cerita-pasien" className="hover:underline">Sambutan &amp; Pelayanan Keluarga</Link></li>
                 <li><Link href="/hubungi-kami" className="hover:underline">Kontak IGD &amp; Admission</Link></li>
               </ul>
             </div>

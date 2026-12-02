@@ -6,25 +6,26 @@ import { OFFICIAL_PARTNER_LOGOS } from "@/components/home/PartnerLogos";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export const metadata = {
-  title: "Panduan BPJS Kesehatan (KRIS) & Mitra Asuransi AdMedika — RSIA Melinda DHAI Kediri",
+  title: "BPJS Kesehatan & Asuransi | RSIA Melinda Kediri",
+  description: "Cek alur rujukan BPJS Kesehatan, dokumen kunjungan, dan cara memastikan manfaat polis AdMedika atau asuransi di RSIA Melinda Kediri.",
 };
 
 const BPJS_STEPS = [
   {
     num: "01",
-    text: "Pastikan kartu BPJS Kesehatan (JKN) aktif, lalu bawa KTP / KIA atau kartu digital di aplikasi Mobile JKN.",
+    text: "Periksa status kepesertaan JKN dan siapkan identitas serta kartu JKN atau kartu digital di Mobile JKN.",
   },
   {
     num: "02",
-    text: "Untuk kontrol poli spesialis (OBGYN, Anak, Penyakit Dalam), sertakan surat rujukan aktif dari Puskesmas atau klinik FKTP.",
+    text: "Untuk kunjungan pertama ke poli spesialis, siapkan rujukan aktif dari fasilitas kesehatan tingkat pertama (FKTP). Tanyakan dokumen yang diperlukan untuk kunjungan kontrol.",
   },
   {
     num: "03",
-    text: "Saat kondisi darurat (perdarahan hamil, tekanan darah tinggi berat, ketuban pecah, demam kejang anak), langsung datang ke IGD 24 Jam (0354-691016) tanpa surat rujukan.",
+    text: "Untuk kondisi gawat darurat, peserta JKN bisa langsung ke IGD tanpa surat rujukan. IGD RSIA Melinda buka 24 jam di 0354-691016.",
   },
   {
     num: "04",
-    text: "Kamar Kelas 3 Aster sudah memenuhi standar KRIS BPJS Kesehatan yang bersih dan ber-AC.",
+    text: "Untuk rawat inap, tanyakan ketersediaan kamar dan alur administrasi kepada petugas pendaftaran.",
   },
 ] as const;
 
@@ -37,9 +38,9 @@ export default function BpjsAndInsurancePage() {
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "BPJS Kesehatan & Mitra Asuransi" }]}
-        eyebrow="Penjaminan Pasien · BPJS KRIS & 160+ Mitra"
+        eyebrow="Panduan Penjaminan Pasien"
         title="BPJS Kesehatan & Mitra Asuransi"
-        description={`Panduan penggunaan BPJS Kesehatan dan asuransi rekanan untuk rawat jalan, persalinan, rawat inap, serta IGD 24 jam di ${HOSPITAL_INFO.brandName}.`}
+        description={`Untuk berobat dengan BPJS Kesehatan di ${HOSPITAL_INFO.brandName}, siapkan rujukan sesuai jenis kunjungan. Jika memakai asuransi swasta, cek status rekanan dan manfaat polis sebelum datang.`}
         aside={
           <MagneticButton
             href={waLoaUrl}
@@ -54,7 +55,7 @@ export default function BpjsAndInsurancePage() {
 
       <div className="siloam-container mt-6 space-y-16">
         <section>
-          <p className="melinda-eyebrow">Partner Utama &amp; +159 Asuransi Swasta</p>
+          <p className="melinda-eyebrow">BPJS Kesehatan &amp; Mitra Penjamin</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-[#e4f0f1] py-7 text-[#4e5b6b]">
             {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, bpjsClass }, idx) => (
               <div
@@ -66,16 +67,13 @@ export default function BpjsAndInsurancePage() {
                 <Logo className={bpjsClass} />
               </div>
             ))}
-            <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
-              +159 Asuransi Swasta &amp; Korporasi Lainnya
-            </span>
           </div>
         </section>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <section className="lg:col-span-5">
             <p className="melinda-eyebrow">Peserta BPJS Kesehatan</p>
-            <h2 className="melinda-h2 mt-1.5">Alur Rawat Jalan, KRIS &amp; IGD</h2>
+            <h2 className="melinda-h2 mt-1.5">Cara Berobat dengan BPJS Kesehatan</h2>
 
             <ol className="mt-6 space-y-5">
               {BPJS_STEPS.map((step) => (
@@ -90,14 +88,19 @@ export default function BpjsAndInsurancePage() {
                 </li>
               ))}
             </ol>
+            <a
+              href="https://bpjs-kesehatan.go.id/user-manual-mobile-jkn/mobilejkn/antreanfkrtl.html"
+              className="patient-inline-action mt-4 inline-block"
+            >
+              Panduan antrean rumah sakit di Mobile JKN
+            </a>
           </section>
 
           <section className="lg:col-span-7">
             <p className="melinda-eyebrow">Asuransi &amp; Korporasi</p>
             <h2 className="melinda-h2 mt-1.5">Daftar Mitra AdMedika &amp; Asuransi</h2>
             <p className="melinda-body mt-2">
-              Melayani Rawat Inap (RI) dan Rawat Jalan (RJ) bersama BPJS Kesehatan, AdMedika,
-              Owlexa, Prudential, Mandiri Inhealth, BRI Life, dan 159+ asuransi swasta lainnya.
+              Pada daftar ini, RI berarti rawat inap dan RJ berarti rawat jalan. Manfaat yang berlaku mengikuti polis masing-masing. Hubungi pendaftaran untuk memeriksa penjaminan dan dokumen yang diperlukan.
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-x-8 sm:grid-cols-2">

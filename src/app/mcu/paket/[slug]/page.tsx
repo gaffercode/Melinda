@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -8,6 +9,17 @@ import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 
 export function generateStaticParams() {
   return MCU_PACKAGES.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const pkg = getMcuBySlug((await params).slug);
+  if (!pkg) return {};
+  return {
+    title: `${pkg.title} | RSIA Melinda Kediri`,
+    description: pkg.summary,
+  };
 }
 
 export default async function McuDetailPage({
@@ -80,7 +92,7 @@ export default async function McuDetailPage({
           {pkg.preparationNotes.length > 0 ? (
             <section className="border-t border-[#e5f1f2] pt-8">
               <p className="melinda-eyebrow">Sebelum Kunjungan</p>
-              <h2 className="melinda-h2 mt-1">Persiapan Pasien</h2>
+              <h2 className="melinda-h2 mt-1">Persiapan Sebelum Datang</h2>
               <ul className="melinda-body mt-4 space-y-2.5">
                 {pkg.preparationNotes.map((note) => (
                   <li key={note} className="flex items-start gap-2.5">
@@ -104,8 +116,8 @@ export default async function McuDetailPage({
             <p className="melinda-h3 mt-1.5">{pkg.priceDisplay}</p>
             <p className="melinda-caption mt-2">
               {pkg.isInformational
-                ? `Hubungi Admission RSIA Melinda DHAI untuk informasi ${pkg.title}.`
-                : "Hubungi Admission RSIA Melinda DHAI untuk rincian tarif terbaru, jadwal dokter, dan cek jaminan asuransi atau BPJS."}
+                ? `Hubungi pendaftaran RSIA Melinda untuk informasi ${pkg.title}.`
+                : "Konfirmasikan jadwal, tarif yang berlaku, dan penjaminan dengan petugas pendaftaran sebelum berkunjung."}
             </p>
 
             <div className="mt-6 space-y-2.5">
@@ -121,7 +133,7 @@ export default async function McuDetailPage({
                 rel="noreferrer noopener"
                 className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
               >
-                <span>{pkg.isInformational ? "Tanya Program via WA Admission" : "Tanya Tarif via WA Admission"}</span>
+                <span>{pkg.isInformational ? "Tanya Program via WhatsApp" : "Tanya Tarif via WhatsApp"}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.6} />
               </a>
             </div>

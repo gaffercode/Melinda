@@ -947,7 +947,7 @@ export function TopBarAndHeader() {
                             onClick={closeMegaMenuNow}
                             className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
-                            Sambutan Direktur Utama &amp; Kisah Keluarga
+                            Sambutan Direktur Utama &amp; Pelayanan Keluarga
                           </Link>
                         </li>
                       </ul>
@@ -1053,7 +1053,7 @@ export function TopBarAndHeader() {
               { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
               { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
               { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
-              { label: "Sambutan Direktur Utama & Kisah Keluarga", href: "/cerita-pasien" },
+              { label: "Sambutan Direktur Utama & Pelayanan Keluarga", href: "/cerita-pasien" },
               { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
               { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
               { label: "Hubungi Kami & FAQ", href: "/hubungi-kami" },
