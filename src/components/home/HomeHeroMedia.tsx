@@ -11,7 +11,7 @@ export const HERO_VIDEO = {
   webm: "/media/hero/welcome.webm",
   poster: "/media/hero/welcome-poster.webp",
   width: 1280,
-  height: 540,
+  height: 460,
   captions: {
     id: "/media/hero/welcome-id.vtt",
     en: "/media/hero/welcome-en.vtt",
@@ -170,10 +170,10 @@ export function HomeHeroMedia() {
     <>
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(220px,33vh,268px)] overflow-hidden sm:h-[clamp(350px,46vh,435px)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(175px,24vh,215px)] overflow-hidden sm:h-[clamp(260px,34vh,340px)]"
       >
-        <div data-hero-parallax className="absolute inset-x-0 -top-[8%] -bottom-[8%]">
-          <div data-hero-settle className="absolute inset-0 [transform:scale(1.05)] motion-reduce:[transform:none]">
+        <div data-hero-parallax className="absolute inset-x-0 -top-[4%] -bottom-[4%]">
+          <div data-hero-settle className="absolute inset-0 [transform:scale(1.02)] motion-reduce:[transform:none]">
             <video
               ref={video}
               poster={HERO_VIDEO.poster}
@@ -187,7 +187,7 @@ export function HomeHeroMedia() {
               disableRemotePlayback
               aria-hidden={muted}
               tabIndex={-1}
-              className="h-full w-full object-cover object-[66%_22%] sm:object-[32%_22%] lg:object-[50%_18%]"
+              className="h-full w-full object-cover object-[66%_20%] sm:object-[32%_20%] lg:object-[50%_18%]"
             >
               <source src={HERO_VIDEO.webm} type="video/webm" />
               <source src={HERO_VIDEO.src} type="video/mp4" />

@@ -295,11 +295,11 @@ export function SiloamHomepageExact({
       <section
         ref={heroRef}
         id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(580px,68vh,660px)]"
+        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(500px,58vh,580px)]"
       >
         <HomeHeroMedia />
 
-        <div className="siloam-container relative z-10 pt-[clamp(232px,34vh,276px)] pb-8 sm:pt-[clamp(108px,15vh,148px)] lg:pt-[clamp(124px,17vh,164px)] lg:pb-10">
+        <div className="siloam-container relative z-10 pt-[clamp(186px,25vh,222px)] pb-7 sm:pt-[clamp(76px,10vh,104px)] lg:pt-[clamp(86px,11vh,114px)] lg:pb-9">
           <div className="max-w-xl" data-hero-reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
