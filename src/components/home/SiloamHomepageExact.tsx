@@ -295,11 +295,12 @@ export function SiloamHomepageExact({
       <section
         ref={heroRef}
         id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(500px,58vh,580px)]"
+        className="relative bg-white"
       >
-        <HomeHeroMedia />
+        <div className="relative flex flex-col justify-end overflow-hidden lg:min-h-[clamp(520px,62vh,590px)]">
+          <HomeHeroMedia />
 
-        <div className="siloam-container relative z-10 pt-[clamp(186px,25vh,222px)] pb-7 sm:pt-[clamp(76px,10vh,104px)] lg:pt-[clamp(86px,11vh,114px)] lg:pb-9">
+          <div className="siloam-container relative z-10 pt-[clamp(220px,31vh,255px)] pb-6 sm:pt-[clamp(86px,11vh,112px)] sm:pb-8 lg:pt-[clamp(96px,12vh,122px)] lg:pb-10">
           <div className="max-w-xl" data-hero-reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
@@ -488,14 +489,17 @@ export function SiloamHomepageExact({
               </div>
             </div>
           </div>
+          </div>
+        </div>
 
-          {/* 6 ARCHITECTURAL SHORTCUT TILES (Zero generic icons — clean Swiss numbering 01–06) */}
-          <div data-hero-reveal className="mt-9 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/95 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
+        {/* 6 ARCHITECTURAL SHORTCUT TILES (Zero generic icons — clean Swiss numbering 01–06) */}
+        <div className="siloam-container bg-white py-6 lg:py-7">
+          <div data-hero-reveal className="grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white shadow-[0_6px_20px_rgba(15,23,42,0.05)] sm:grid-cols-3 lg:grid-cols-6">
             {HERO_SHORTCUT_TILES.map((tile) => (
               <Link
                 key={tile.label}
                 href={tile.href}
-                className="group relative flex flex-col justify-between gap-2.5 border-r border-b border-[#dce8e9] px-4 py-4 transition-colors hover:bg-[#f6fbfb]"
+                className="group relative flex flex-col justify-between gap-2.5 border-r border-b border-[#dce8e9] px-4 py-4 transition-colors hover:bg-[#f7fafb]"
               >
                 <span
                   aria-hidden="true"

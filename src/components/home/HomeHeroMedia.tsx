@@ -11,7 +11,7 @@ export const HERO_VIDEO = {
   webm: "/media/hero/welcome.webm",
   poster: "/media/hero/welcome-poster.webp",
   width: 1280,
-  height: 460,
+  height: 568,
   captions: {
     id: "/media/hero/welcome-id.vtt",
     en: "/media/hero/welcome-en.vtt",
@@ -170,7 +170,7 @@ export function HomeHeroMedia() {
     <>
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(175px,24vh,215px)] overflow-hidden sm:h-[clamp(260px,34vh,340px)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(210px,30vh,248px)] overflow-hidden sm:inset-0 sm:h-full"
       >
         <div data-hero-parallax className="absolute inset-x-0 -top-[4%] -bottom-[4%]">
           <div data-hero-settle className="absolute inset-0 [transform:scale(1.02)] motion-reduce:[transform:none]">
@@ -187,7 +187,7 @@ export function HomeHeroMedia() {
               disableRemotePlayback
               aria-hidden={muted}
               tabIndex={-1}
-              className="h-full w-full object-cover object-[66%_20%] sm:object-[32%_20%] lg:object-[50%_18%]"
+              className="h-full w-full object-cover object-[66%_20%] sm:object-[32%_22%] lg:object-[50%_20%]"
             >
               <source src={HERO_VIDEO.webm} type="video/webm" />
               <source src={HERO_VIDEO.src} type="video/mp4" />
@@ -209,13 +209,13 @@ export function HomeHeroMedia() {
         <div data-hero-canvas className="absolute inset-0">
           <HomeHeroCanvas />
         </div>
-        {/* Subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid) + crisp white surface blend */}
+        {/* 640 px and up: subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid), crisp bottom edge with zero white fog over speaker. */}
         <div
           data-hero-lighting-veil
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.34)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.22)) 58%, rgba(15,23,42,0.12) 78%, rgba(255,255,255,0.90) 93%, #ffffff 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.26)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.14)) 62%, rgba(15,23,42,0.28) 100%)",
           }}
         />
         {/* 640 px and up: left editorial darkening scrim behind white headline, tapering off over the speaker. */}
@@ -223,10 +223,10 @@ export function HomeHeroMedia() {
           className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(15,23,42,var(--hero-dark-left,0.46)) 0%, rgba(15,23,42,0.24) 38%, rgba(15,23,42,0) 64%)",
+              "linear-gradient(90deg, rgba(15,23,42,var(--hero-dark-left,0.44)) 0%, rgba(15,23,42,0.20) 36%, rgba(15,23,42,0) 60%)",
           }}
         />
-        {/* Phones: smooth dissolve into pure white #ffffff below the compact video band. */}
+        {/* Phones: smooth dissolve into pure white #ffffff below the mobile video band. */}
         <div
           className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
