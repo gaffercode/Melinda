@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { PortalProvider } from "@/components/layout/PortalProvider";
@@ -8,9 +8,10 @@ import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
 
-const inter = Inter({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  style: ["normal", "italic"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -30,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={inter.variable}>
+    <html lang="id" className={plusJakartaSans.variable}>
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <PortalProvider>
           <SmoothScrollProvider />

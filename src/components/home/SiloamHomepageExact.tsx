@@ -317,15 +317,15 @@ export function SiloamHomepageExact({
             data-hero-foreground
             className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10"
           >
-          <div className="max-w-xl" data-hero-reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
+          <div className="max-w-3xl" data-hero-reveal>
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[12px] font-[500] tracking-[0.07em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.1)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
               <span>RSIA Melinda DHAI Kediri</span>
             </p>
-            <h1 className="melinda-h1 mt-3 font-[560] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
-              Kehangatan keluarga,
+            <h1 className="melinda-h1 mt-3 text-[clamp(1.5rem,2.15vw,2.15rem)] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_18px_rgba(15,23,42,0.28)]">
+              Kami merawat ibu, anak dan keluarga
               <br />
-              standar klinis terbaik.
+              dengan hangat dan standar klinis yang tinggi.
             </h1>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
@@ -409,7 +409,7 @@ export function SiloamHomepageExact({
                             : SMART_PLACEHOLDERS[placeholderIdx]
                       }
                       aria-label="Cari dokter, poliklinik, atau layanan RSIA Melinda DHAI"
-                      className="h-12 w-full rounded-lg border border-[#e3e8f0] bg-[#f7fafb] px-4 pr-20 text-[14px] text-[#0f172a] placeholder:text-[#7c808e] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-12 w-full rounded-lg border border-[#e3e8f0] bg-[#f7fafb] px-4 pr-20 text-base text-[#0f172a] placeholder:text-[#7c808e] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-[14px]"
                     />
                     <button
                       type="submit"
@@ -1479,7 +1479,7 @@ export function SiloamHomepageExact({
                       value={weight}
                       onChange={(e) => setWeight(e.target.value)}
                       placeholder="58"
-                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-base font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                     />
                     <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
                       kg
@@ -1500,7 +1500,7 @@ export function SiloamHomepageExact({
                       value={height}
                       onChange={(e) => setHeight(e.target.value)}
                       placeholder="160"
-                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-xs font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 pr-9 text-base font-[460] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                     />
                     <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[11px] text-[#64748b]">
                       cm
@@ -1516,7 +1516,7 @@ export function SiloamHomepageExact({
                     id="calc-bp"
                     value={systolicBp}
                     onChange={(e) => setSystolicBp(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-xs font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-base font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
                   >
                     <option value="">Pilih Rentang</option>
                     <option value="<120">&lt; 120 mmHg (Normal)</option>

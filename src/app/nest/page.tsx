@@ -8,43 +8,47 @@ import { MCU_PACKAGES } from "@/data/mcu";
 import { INPATIENT_ROOM_CLASSES } from "@/data/hospitals";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { McuPackageCard } from "@/components/hospital/McuPackageCard";
+import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { UNIT_CLINICAL_GUIDES } from "@/data/unit-guides";
 
 export const metadata = {
   title: "Persalinan Nyaman, SC ERACS & Ibu-Anak — RSIA Melinda DHAI Kediri",
+  description:
+    "Layanan persalinan normal 24 jam dan operasi sesar metode ERACS berbasis pedoman ERAS Society & SOAP di RSIA Melinda DHAI Kediri bersama tim dokter Sp.OG, Sp.An-KIC, Sp.A, dan konselor laktasi.",
 };
 
 const MATERNAL_STAGES = [
   {
     id: "stage-01",
     marker: "01",
-    meta: "Kehamilan",
+    meta: "Antenatal",
     title: "Kontrol Kehamilan, USG 4D & M-NIPT",
     description:
-      "Pemantauan rutin pertumbuhan bayi dengan USG 4D serta tes darah skrining kromosom M-NIPT mulai usia hamil 10 minggu.",
+      "Pemantauan pertumbuhan janin berkala sesuai kebijakan ANC 6 kali, skrining anatomi USG 2D/3D/4D, serta opsi tes darah skrining kromosom M-NIPT mulai usia kehamilan 10 minggu.",
   },
   {
     id: "stage-02",
     marker: "02",
     meta: "Persalinan",
-    title: "Persalinan Normal & SC ERACS",
+    title: "Persalinan Normal 24 Jam & SC ERACS",
     description:
-      "Kamar bersalin buka 24 jam dan operasi sesar ERACS bersama dokter kandungan serta dokter anestesi agar ibu pulih lebih cepat.",
+      "Kamar Bersalin (VK) dan Kamar Operasi siaga 24 jam dengan protokol SC ERACS (puasa prabedah modern, analgesia multimodal, dan mobilisasi dini 6 hingga 12 jam) bersama tim Sp.OG dan Sp.An-KIC.",
   },
   {
     id: "stage-03",
     marker: "03",
-    meta: "Pasca-Lahir",
-    title: "NICU 24 Jam, Laktasi & Dapur Sehat Jawa",
+    meta: "Nifas & Neonatal",
+    title: "IMD, NICU 24 Jam, Laktasi & Dapur Sehat Jawa",
     description:
-      "Perawatan 20 box bayi dan 2 bed NICU, konseling menyusui, menu Dapur Sehat Jawa, serta foto bayi baru lahir.",
+      "Inisiasi Menyusu Dini, rawat gabung ibu-bayi, dukungan 20 box bayi serta 2 bed NICU 24 jam, pendampingan konselor laktasi privat, dan menu pemulihan Dapur Sehat Jawa.",
   },
   {
     id: "stage-04",
     marker: "04",
     meta: "Tumbuh Kembang",
-    title: "Imunisasi IDAI & Poli Anak",
+    title: "Imunisasi IDAI & Kontrol Poli Anak",
     description:
-      "Pemantauan berat badan, tumbuh kembang, panduan MPASI, dan jadwal vaksinasi anak lengkap bersama dokter spesialis anak.",
+      "Evaluasi bayi baru lahir, pemantauan kurva pertumbuhan berat dan tinggi badan, konsultasi MPASI, serta vaksinasi lengkap mengikuti jadwal rekomendasi IDAI.",
   },
 ] as const;
 
@@ -122,7 +126,7 @@ export default function NestMaternityPage() {
                   Persalinan Nyaman SC ERACS &amp; Pendampingan Ibu-Anak
                 </h1>
                 <p className="melinda-lead mt-4">
-                  Pendampingan lengkap mulai dari kontrol USG 4D, persalinan normal 24 jam atau operasi sesar ERACS, perawatan bayi di ruang NICU, hingga konseling menyusui.
+                  Pendampingan klinis menyeluruh mulai dari kontrol kehamilan dan USG 4D, persalinan normal 24 jam maupun operasi sesar metode ERACS berbasis bukti, perawatan bayi di ruang NICU 24 jam, hingga konseling menyusui di ruang rawat inap keluarga.
                 </p>
               </div>
 
@@ -167,6 +171,9 @@ export default function NestMaternityPage() {
             <InteractiveTimeline items={MATERNAL_STAGES} variant="swiss-grid" className="mt-7" />
           </NestTimelineMotion>
         </section>
+
+        {/* 01B — Panduan Klinis Komprehensif Persalinan & SC ERACS */}
+        <ClinicalUnitGuide guide={UNIT_CLINICAL_GUIDES["persalinan-eracs"]} />
 
         {/* 02 — Program Kehamilan & Persalinan */}
         <section aria-label="Program kehamilan dan persalinan unggulan">

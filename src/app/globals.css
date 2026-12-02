@@ -2,8 +2,8 @@
 
 :root {
   color-scheme: light only;
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --default-font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --default-font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   /* Melinda brand palette: Deep Teal #078d8f, Neon Orange #f97316, Soft Lavender #e2e8f0,
      Obsidian Black #0f172a. Deep Teal is 4.0:1 against white, so teal text and any teal fill
      that carries white text use --primary-ink (5.5:1). */
@@ -52,28 +52,32 @@
   html {
     background-color: #ffffff;
     color: var(--text-body);
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
     font-optical-sizing: auto;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    text-rendering: geometricPrecision;
+  }
+
+  ::selection {
+    background-color: rgba(7, 141, 143, 0.16);
+    color: var(--text-title);
   }
 
   body {
     overflow-x: clip;
     background-color: #ffffff;
     color: var(--text-body);
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-    letter-spacing: -0.006em;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.75;
+    letter-spacing: 0.004em;
   }
 
   p,
   li {
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.006em;
+    font-family: var(--font-sans);
+    letter-spacing: 0.004em;
   }
 
   h1,
@@ -83,8 +87,8 @@
   h5,
   h6 {
     color: var(--text-title);
-    font-family: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
   }
 }
 
@@ -96,28 +100,28 @@
 
 @layer components {
   .melinda-eyebrow {
-    font-size: 11px;
+    font-size: 0.75rem;
     font-weight: 520;
-    line-height: 1.4;
-    letter-spacing: 0.11em;
+    line-height: 1.45;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--primary-light);
   }
 
   .melinda-h1 {
     font-size: clamp(1.875rem, 2.5vw, 2.5rem);
-    font-weight: 450;
-    line-height: 1.15;
-    letter-spacing: -0.026em;
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.018em;
     text-wrap: balance;
     color: var(--text-title);
   }
 
   .melinda-h2 {
     font-size: clamp(1.375rem, 1.8vw, 1.625rem);
-    font-weight: 460;
-    line-height: 1.24;
-    letter-spacing: -0.022em;
+    font-weight: 490;
+    line-height: 1.28;
+    letter-spacing: -0.014em;
     text-wrap: balance;
     color: var(--text-title);
   }
@@ -125,40 +129,40 @@
   .melinda-h3 {
     font-size: 1.0625rem;
     font-weight: 480;
-    line-height: 1.34;
-    letter-spacing: -0.015em;
+    line-height: 1.38;
+    letter-spacing: -0.008em;
     color: var(--text-title);
   }
 
   .melinda-lead {
-    font-size: 0.9375rem;
-    font-weight: 390;
-    line-height: 1.68;
-    letter-spacing: -0.006em;
+    font-size: 0.96875rem;
+    font-weight: 400;
+    line-height: 1.72;
+    letter-spacing: 0.002em;
     text-wrap: pretty;
     color: var(--text-body);
   }
 
   .melinda-body {
-    font-size: 0.875rem;
+    font-size: 0.90625rem;
     font-weight: 400;
-    line-height: 1.7;
-    letter-spacing: -0.006em;
+    line-height: 1.75;
+    letter-spacing: 0.004em;
     text-wrap: pretty;
     color: var(--text-body);
   }
 
   .melinda-caption {
-    font-size: 0.78125rem;
-    font-weight: 410;
-    line-height: 1.58;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.62;
     color: var(--text-label);
   }
 
   .melinda-meta {
-    font-size: 0.71875rem;
-    font-weight: 450;
-    line-height: 1.4;
+    font-size: 0.75rem;
+    font-weight: 440;
+    line-height: 1.48;
     color: var(--text-muted);
   }
 }
@@ -193,7 +197,7 @@
 .siloam-btn-gold {
   background-color: var(--text-accent);
   color: #ffffff;
-  font-weight: 560;
+  font-weight: 500;
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(249, 115, 22, 0.22);
   transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
@@ -207,7 +211,7 @@
 .siloam-btn-primary {
   background-color: var(--primary-ink);
   color: #ffffff;
-  font-weight: 560;
+  font-weight: 500;
   border-radius: 8px;
   transition: background-color 150ms ease;
 }
@@ -576,6 +580,9 @@ html:has(.portal-dialog[open]) {
 .patient-inline-action {
   color: var(--primary-ink);
   text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+  text-decoration-skip-ink: auto;
   text-underline-offset: 0.2em;
   min-height: 24px;
 }
@@ -605,7 +612,7 @@ html:has(.portal-dialog[open]) {
   border-radius: 0.5rem;
   background: white;
   color: var(--primary-dark);
-  font-weight: 560;
+  font-weight: 500;
   transition: background-color var(--motion-fast) var(--motion-ease);
 }
 

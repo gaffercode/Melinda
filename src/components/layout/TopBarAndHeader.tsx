@@ -1038,7 +1038,7 @@ export function TopBarAndHeader() {
               onChange={(e) => setNavSearch(e.target.value)}
               placeholder="Cari dokter atau layanan RSIA Melinda..."
               aria-label="Cari dokter atau layanan RSIA Melinda"
-              className="w-full bg-transparent text-sm focus:outline-none"
+              className="w-full bg-transparent text-base focus:outline-none sm:text-sm"
             />
             <button type="submit" aria-label="Cari" className="text-[var(--text-accent)]">
               <MorphingIcon active={false} from="search" to="search" className="h-4 w-4" />

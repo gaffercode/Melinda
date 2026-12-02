@@ -167,7 +167,7 @@ export function FloatingAndModals() {
                     id="booking-doctor"
                     value={booking.doctorSlug || selectedDoctorSlug}
                     onChange={(e) => setSelectedDoctorSlug(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-base text-[#0f172a] focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   >
                     {DOCTORS.map((doc) => (
                       <option key={doc.slug} value={doc.slug}>
@@ -188,7 +188,7 @@ export function FloatingAndModals() {
                     id="booking-mcu"
                     value={booking.mcuSlug || selectedMcuSlug}
                     onChange={(e) => setSelectedMcuSlug(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-base text-[#0f172a] focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   >
                     {bookablePackages.map((pkg) => (
                       <option key={pkg.slug} value={pkg.slug}>
@@ -210,7 +210,7 @@ export function FloatingAndModals() {
                   id="booking-hospital"
                   value={booking.hospitalSlug || selectedHospitalSlug}
                   onChange={(e) => setSelectedHospitalSlug(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] text-[#0f172a] focus:border-[#078d8f] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-base text-[#0f172a] focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                 >
                   {HOSPITAL_BRANCHES.map((hosp) => (
                     <option key={hosp.slug} value={hosp.slug}>
@@ -235,7 +235,7 @@ export function FloatingAndModals() {
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
                     placeholder="Contoh: Ibu Siti Aminah"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   />
                 </div>
                 <div>
@@ -252,7 +252,7 @@ export function FloatingAndModals() {
                     value={patientPhone}
                     onChange={(e) => setPatientPhone(e.target.value)}
                     placeholder="0812xxxxxxxx"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   />
                 </div>
               </div>
@@ -271,7 +271,7 @@ export function FloatingAndModals() {
                     required
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   />
                 </div>
                 <div>
@@ -289,7 +289,7 @@ export function FloatingAndModals() {
                         e.target.value as "Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan",
                       )
                     }
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] bg-white px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   >
                     <option value="Pribadi">Umum / Pribadi</option>
                     <option value="Asuransi AdMedika">Asuransi AdMedika</option>
@@ -373,7 +373,7 @@ export function FloatingAndModals() {
                   value={loginPhone}
                   onChange={(e) => setLoginPhone(e.target.value)}
                   placeholder="Contoh: 081288990011"
-                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] px-3.5 text-[13.5px] focus:border-[#078d8f] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] px-3.5 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                 />
               </div>
               <button type="submit" className="siloam-btn-primary h-11 w-full text-[13px]">

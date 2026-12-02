@@ -36,7 +36,7 @@ export function ExpandableSearch({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-10 w-full bg-transparent pr-9 pl-2.5 text-[13.5px] font-[400] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:outline-none"
+        className="h-10 w-full bg-transparent pr-9 pl-2.5 text-base font-[400] text-[#0f172a] placeholder:text-[var(--text-muted)] focus:outline-none sm:text-[13.5px]"
       />
       {value ? (
         <button
