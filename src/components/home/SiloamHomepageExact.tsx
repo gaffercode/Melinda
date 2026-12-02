@@ -581,10 +581,10 @@ export function SiloamHomepageExact({
               </div>
               <h2 className="melinda-h2 mt-2 max-w-3xl text-[#0f172a]">
                 <span className="melinda-mask">
-                  <span>Merawat ibu, bayi, dan keluarga</span>
+                  <span>Kami merawat ibu, anak dan keluarga</span>
                 </span>
                 <span className="melinda-mask">
-                  <span>dengan kehangatan dan standar klinis terbaik.</span>
+                  <span>dengan hangat dan standar klinis yang tinggi.</span>
                 </span>
               </h2>
               <div
