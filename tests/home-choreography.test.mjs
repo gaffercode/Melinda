@@ -51,7 +51,8 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.match(hook, /refreshPriority: 2/);
   assert.match(hook, /refreshPriority: 1/);
   assert.match(hook, /ScrollTrigger\.sort\(\)/);
-  assert.match(hook, /anticipatePin: 1/);
+  assert.match(hook, /anticipatePin: 0/);
+  assert.doesNotMatch(hook, /anticipatePin: 1/, "anticipatePin: 1 causes early -18px pin jumps under synchronous SmoothScrollProvider");
   assert.match(hook, /invalidateOnRefresh: true/);
   assert.match(hook, /focalMaxDrop/);
   assert.match(hook, /innerParallaxPx/);

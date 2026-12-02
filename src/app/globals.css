@@ -484,6 +484,15 @@ html:has(.portal-dialog[open]) {
   animation: melinda-item-in var(--motion-standard) var(--motion-ease);
 }
 
+.motion-nav-mega {
+  pointer-events: none;
+  will-change: height, opacity, transform;
+}
+
+.motion-nav-mega[data-open="true"] {
+  pointer-events: auto;
+}
+
 .motion-nav-panel {
   opacity: 0;
   transform: translate3d(0, -10px, 0);

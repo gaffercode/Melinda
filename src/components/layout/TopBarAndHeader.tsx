@@ -93,6 +93,7 @@ export function TopBarAndHeader() {
   const wasBeamVisibleRef = useRef(false);
 
   const megaPanelRef = useRef<HTMLDivElement>(null);
+  const megaInnerRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
@@ -261,6 +262,42 @@ export function TopBarAndHeader() {
     },
     { scope: headerRef },
   );
+
+  useLayoutEffect(() => {
+    const panel = megaPanelRef.current;
+    const inner = megaInnerRef.current;
+    if (!panel || !inner) return;
+    const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+    if (openMenu) {
+      const nextHeight = inner.scrollHeight;
+      if (!allowMotion) {
+        gsap.set(panel, { height: nextHeight, opacity: 1, y: 0 });
+        return;
+      }
+      gsap.to(panel, {
+        height: nextHeight,
+        opacity: 1,
+        y: 0,
+        duration: 0.34,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    } else {
+      if (!allowMotion) {
+        gsap.set(panel, { height: 0, opacity: 0, y: 0 });
+        return;
+      }
+      gsap.to(panel, {
+        height: 0,
+        opacity: 0,
+        y: -4,
+        duration: 0.24,
+        ease: "power2.inOut",
+        overwrite: "auto",
+      });
+    }
+  }, [openMenu]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -672,15 +709,16 @@ export function TopBarAndHeader() {
             <ScrollProgressNav className="absolute right-0 bottom-0 left-0" />
           ) : null}
 
-          {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY */}
+          {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY (GSAP height-morphed, zero 1-frame snap) */}
           <div
             ref={megaPanelRef}
             data-open={Boolean(openMenu)}
             aria-hidden={!openMenu}
             inert={!openMenu}
-            className="motion-nav-panel absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:block"
+            style={{ height: 0, opacity: 0 }}
+            className="motion-nav-mega absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:block"
           >
-            <div>
+            <div ref={megaInnerRef}>
               {renderedMenu === "layanan" ? (
                 <div key="panel-layanan" className="melinda-mega-content">
                   <div className="siloam-container grid grid-cols-12 gap-8 py-7">

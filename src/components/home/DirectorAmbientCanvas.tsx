@@ -138,20 +138,20 @@ export function DirectorAmbientCanvas() {
         });
     };
 
-    const preloader = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          preloader.disconnect();
-          boot();
-        }
-      },
-      { rootMargin: "320px 0px" },
-    );
-    preloader.observe(el);
+    let idle = 0;
+    const schedule = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(boot, { timeout: 2400 })
+        : window.setTimeout(boot, 900);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
 
     return () => {
       cancelled = true;
-      preloader.disconnect();
+      window.removeEventListener("load", schedule);
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      window.clearTimeout(idle);
       teardown();
     };
   }, []);

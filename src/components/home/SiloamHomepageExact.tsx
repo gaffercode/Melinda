@@ -774,6 +774,7 @@ export function SiloamHomepageExact({
                       data-coe-img
                       src={card.image}
                       alt={card.title}
+                      decoding="async"
                       style={{ objectPosition: card.objectPosition }}
                       className="h-full w-[112%] max-w-none -ml-[6%] object-cover will-change-transform"
                     />
@@ -878,6 +879,7 @@ export function SiloamHomepageExact({
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}
           alt={`Aktivitas Pelayanan ${HOSPITAL_INFO.director.name} di RSIA Melinda DHAI Kediri`}
+          decoding="async"
           style={{ objectPosition: "50% 30%" }}
           className="absolute inset-y-0 right-0 z-0 h-full w-full object-cover brightness-[0.95] contrast-[1.03] saturate-[1.04] will-change-transform lg:w-[60%]"
         />
@@ -1007,6 +1009,7 @@ export function SiloamHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/resepsionis.webp"
                 alt="Konfirmasi WhatsApp Admission RSIA Melinda DHAI"
+                decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
               />
               <div
@@ -1042,6 +1045,7 @@ export function SiloamHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/hospital-galeri-2.webp"
                 alt="Pendaftaran Poliklinik Online RSIA Melinda DHAI"
+                decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
               />
               <div
@@ -1104,6 +1108,7 @@ export function SiloamHomepageExact({
                       <img
                         src={news.image}
                         alt={news.title}
+                        decoding="async"
                         style={{
                           objectPosition: news.objectPosition ?? (news.imageFit ? "center" : "50% 35%"),
                           objectFit: news.imageFit,

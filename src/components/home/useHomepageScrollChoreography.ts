@@ -188,7 +188,7 @@ export function useHomepageScrollChoreography({
                 end: "+=210%",
                 pin: true,
                 scrub: storyScrub,
-                anticipatePin: 1,
+                anticipatePin: 0,
                 invalidateOnRefresh: true,
                 refreshPriority: 3,
                 onUpdate: (self) => {
@@ -403,7 +403,7 @@ export function useHomepageScrollChoreography({
                   end: () => `+=${Math.max(480, cachedDist)}`,
                   scrub: galleryScrub,
                   invalidateOnRefresh: true,
-                  anticipatePin: 1,
+                  anticipatePin: 0,
                   refreshPriority: 2,
                   onRefreshInit: measureCoeGeometry,
                   onUpdate: (self) => {
@@ -525,7 +525,7 @@ export function useHomepageScrollChoreography({
                   pin: true,
                   pinSpacing: true,
                   scrub: storyScrub,
-                  anticipatePin: 1,
+                  anticipatePin: 0,
                   invalidateOnRefresh: true,
                   refreshPriority: 1,
                 },
