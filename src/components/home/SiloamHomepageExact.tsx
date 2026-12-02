@@ -4,7 +4,7 @@ import type React from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AnimatedTabs,
   MagneticButton,
@@ -146,7 +146,7 @@ export function SiloamHomepageExact({
   news: readonly MelindaNewsItem[];
 }) {
   const router = useRouter();
-  const { setLoginOpen, openDoctorBooking } = usePortal();
+  const { locale, setLoginOpen, openDoctorBooking } = usePortal();
   const heroRef = useRef<HTMLElement | null>(null);
   useHomeHeroMotion(heroRef);
 
@@ -498,6 +498,19 @@ export function SiloamHomepageExact({
                 </span>
               </Link>
             ))}
+          </div>
+
+          <div data-hero-scroll-cue className="mt-6 flex justify-center">
+            <a
+              href="#counter-bar"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#dce8e9] bg-white/85 px-4 py-2 text-[12px] font-[500] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.05)] backdrop-blur-xs transition hover:border-[#078d8f] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+            >
+              <span>{locale === "en" ? "Scroll to services" : "Gulir ke layanan"}</span>
+              <ChevronDown
+                className="h-3.5 w-3.5 text-[#f97316] motion-safe:animate-bounce"
+                aria-hidden="true"
+              />
+            </a>
           </div>
         </div>
       </section>

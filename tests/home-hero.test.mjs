@@ -68,3 +68,14 @@ test("Header places promo strip above sticky navbar for zero-jitter scroll heigh
   assert.match(header, /data-scrolled=\{isScrolled \? "true" : "false"\}/);
   assert.match(header, /motion-reduce:transition-none/);
 });
+
+test("Homepage hero includes a scroll indicator cue to #counter-bar that fades on scroll under motion", () => {
+  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const motion = read("src/components/home/useHomeHeroMotion.ts");
+  assert.match(home, /data-hero-scroll-cue/);
+  assert.match(home, /href="#counter-bar"/);
+  assert.match(home, /Gulir ke layanan/);
+  assert.match(home, /Scroll to services/);
+  assert.match(motion, /scrollCueFadeEnd/);
+  assert.match(motion, /\[data-hero-scroll-cue\]/);
+});
