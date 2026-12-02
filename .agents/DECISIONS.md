@@ -193,3 +193,18 @@
   4. **Zero-Paint `#melindaDarkzone` GPU Alpha Veil (`SiloamHomepageExact.tsx`, `useHomepageScrollChoreography.ts`)**: replaced per-frame main-thread `backgroundColor` painting on the 2,000 px container with a sibling `[data-darkzone-veil]` (`bg-[#0f172a]`) scrubbed strictly on GPU `opacity: 0 -> 1`.
   5. **3,000-Path Vector SVG Map Re-Rasterization (`useHomepageScrollChoreography.ts`, `KediriGreyMapCanvas.tsx`)**: removed `scale: 0.985 -> 1` on `[data-location-map]` (pure `opacity + y` only) and isolated the 49 KB `<svg>` with `contain: layout paint style` + `will-change-transform`.
 - **Measured Playwright 165Hz Profile**: `791` continuous wheel frames (`y = 0 -> 10,822 px`): **`p50 = 6.1 ms`, `p95 = 6.2 ms` (~162 FPS)**, `backwardsCount = 0`, `ERRORS = []`.
+
+## 2026-12-02 — `/pusat-unggulan` Bespoke Description-Matched Clinical Motion Specimens (All 8 Units)
+- **Context**: Gaffer requested adding custom motion on `/pusat-unggulan` tailored specifically to each unit's clinical description ("Di halaman in tambhakan animasi / motion berkaitan dengan masing masing deskripsi di sana").
+- **Decision (SAFRS Tier R1 — zero new dependencies, pure GSAP + Swiss architectural SVG)**:
+  - **8 Bespoke Clinical Motion Artboards (`src/components/hospital/CoeClinicalMotionArt.tsx`)**: built 8 unique geometric SVG + GSAP timelines keyed 1:1 to `CENTERS_OF_EXCELLENCE` slugs in Melinda's palette (`#078d8f`, `#067577`, `#f97316`, `#e2e8f0`, `#ff5c5d`), strictly avoiding cheesy clipart or jagged ECG spikes:
+    1. `ibu-dan-anak` (`24H · ERACS`): concentric mother–newborn breathing embrace, 24-hour orbital dot, and smooth ERACS recovery curve (`autoRound: false`).
+    2. `obgyn-fetomaternal` (`2D · 3D · 4D`): sweeping 4D acoustic ultrasound sector fan + concentric depth rings + glowing fetal echo markers.
+    3. `anak-perinatologi` (`NICU · IDAI`): warm NICU dome glow, phototherapy rays, and ascending 3-stage IDAI growth curve.
+    4. `penyakit-dalam` (`PRIMECARE MCU`): 3 dead-center concentric rotating metabolic/vascular/organ balance gauges (`pathLength={1}` symmetric `<circle>` arcs) + calibrated biomarker bars.
+    5. `laktasi-nutrisi` (`ASI · GIZI JAWA`): calm maternal nourishment droplet with ripples + 3 rising Javanese warm herbal steam ribbons.
+    6. `anestesi-perioperatif` (`Sp.An-KIC`): precision ERACS pain-attenuation wave settling into a calm comfort zone with a gliding dose slider.
+    7. `diagnostik-nipt` (`M-NIPT · FARMASI`): oscillating non-invasive M-NIPT DNA base pairs + Hay Melinda express courier pulse.
+    8. `gawat-darurat-igd` (`IGD 24 JAM`): 24/7 crimson-orange readiness beacon ripples + rapid ambulance dispatch route with segment-synced beacon tracking.
+  - **Interactive Matrix & Accessibility (`src/components/hospital/PusatUnggulanShowcase.tsx`, `src/app/pusat-unggulan/page.tsx`)**: staggered GPU ScrollTrigger entrances (`force3D: true`, `once: true`, `clearProps: "transform,opacity,visibility"`), top Swiss hairline rule draws, sub-specialty glides, `.melinda-roll` links on `Jadwal Dokter`/`Detail Unit`, smooth hover/focus speed boost (`timeScale: 1 -> 1.65`), off-screen pause via `IntersectionObserver`, and full static fallback under `prefers-reduced-motion: reduce`.
+  - **Verification (`tests/pusat-unggulan-motion.test.mjs` + Playwright Edge)**: `biome lint` 0 (114 files), `tsc --noEmit` 0, `node --test` **51/51 pass**, `next build` 0 (66 routes), `deploy:dry-run` 0; live Playwright verified 8/8 animated units with off-screen pause confirmed (only visible rows move), `overflowX <= 0` on desktop `1440×900` & mobile `375×812`, `movedReduced: []` with all 8 cards `opacity: 1` under reduced motion, `errors: []`, and visual screenshot sign-off across all 8 cards.
