@@ -238,21 +238,22 @@ export function TopBarAndHeader() {
         setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
         if (!wordmark) return;
         if (!allowMotion || immediate) {
-          gsap.set(wordmark, { scale: scrolled && allowMotion ? 0.965 : 1 });
+          gsap.set(wordmark, { scale: scrolled && allowMotion ? 0.98 : 1, force3D: true });
           return;
         }
         gsap.to(wordmark, {
-          scale: scrolled ? 0.965 : 1,
-          duration: 0.28,
+          scale: scrolled ? 0.98 : 1,
+          duration: 0.36,
           ease: "power2.out",
+          force3D: true,
           overwrite: "auto",
         });
       };
 
-      applyScrolled((window.scrollY || 0) > 20, true);
+      applyScrolled((window.scrollY || 0) > 48, true);
 
       ScrollTrigger.create({
-        start: 20,
+        start: 48,
         end: "max",
         onEnter: () => applyScrolled(true),
         onLeaveBack: () => applyScrolled(false),
@@ -346,7 +347,7 @@ export function TopBarAndHeader() {
         ref={headerRef}
         id="navbar"
         data-scrolled={isScrolled ? "true" : "false"}
-        className="sticky top-0 z-50 w-full"
+        className="sticky top-0 z-50 w-full will-change-transform [transform:translate3d(0,0,0)]"
         onMouseLeave={scheduleCloseMenu}
         onMouseEnter={clearCloseTimer}
       >
@@ -454,12 +455,12 @@ export function TopBarAndHeader() {
           </nav>
         </div>
 
-        {/* 3. MAIN LUMINOUS / GLASSMORPHIC NAVBAR (Constant 63px height) */}
+        {/* 3. MAIN LUMINOUS / GLASSMORPHIC NAVBAR (Constant 63px height, permanent backdrop layer to prevent scroll pop) */}
         <div
-          className={`relative border-b transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`relative border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isScrolled || openMenu
-              ? "border-[#d8e7e9] bg-white/95 shadow-[0_10px_30px_-14px_rgba(7,141,143,0.18)] backdrop-blur-md"
-              : "border-[#edf1f3] bg-white"
+              ? "border-[#d8e7e9] bg-white/95 shadow-[0_10px_30px_-14px_rgba(7,141,143,0.18)]"
+              : "border-[#edf1f3] bg-white/98"
           }`}
         >
           <nav
@@ -628,7 +629,7 @@ export function TopBarAndHeader() {
             <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e2e8f0] bg-[#f7fafb] transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
+                className="melinda-field-shell group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e2e8f0] bg-[#f7fafb] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
               >
                 <input
                   id="inputSearchNavbar"
@@ -681,7 +682,7 @@ export function TopBarAndHeader() {
           >
             <div>
               {renderedMenu === "layanan" ? (
-                <div key="panel-layanan">
+                <div key="panel-layanan" className="melinda-mega-content">
                   <div className="siloam-container grid grid-cols-12 gap-8 py-7">
                     <div className="col-span-3 border-r border-[#edf3f4] pr-6">
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -803,7 +804,7 @@ export function TopBarAndHeader() {
 
               {/* PUSAT UNGGULAN MEGA-MENU — SWISS STYLE GRID LINES & ZERO GENERIC ICONS */}
               {renderedMenu === "coe" ? (
-                <div key="panel-coe">
+                <div key="panel-coe" className="melinda-mega-content">
                   <div className="siloam-container py-7">
                     <div className="grid grid-cols-12 border-t border-l border-[#e2e8f0]">
                       <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#067577] p-6 text-white">
@@ -862,7 +863,7 @@ export function TopBarAndHeader() {
               ) : null}
 
               {renderedMenu === "info" ? (
-                <div key="panel-info">
+                <div key="panel-info" className="melinda-mega-content">
                   <div className="siloam-container grid grid-cols-4 gap-7 py-7">
                     <div>
                       <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
@@ -991,7 +992,7 @@ export function TopBarAndHeader() {
         >
           <form
             onSubmit={handleNavSearch}
-            className="mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
+            className="melinda-field-shell mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
           >
             <input
               type="text"

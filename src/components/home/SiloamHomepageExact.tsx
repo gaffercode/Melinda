@@ -600,9 +600,9 @@ export function SiloamHomepageExact({
                 </div>
                 <div>
                   <p className="text-[22px] font-[420] tracking-tight text-[#067577]">
-                    Paripurna
+                    Terakreditasi
                   </p>
-                  <p className="melinda-caption mt-0.5">Akreditasi LARS</p>
+                  <p className="melinda-caption mt-0.5">LARS</p>
                 </div>
               </div>
             </div>
@@ -1621,7 +1621,7 @@ export function SiloamHomepageExact({
                       className="group flex h-full flex-col justify-between"
                     >
                       <div>
-                        <BlogBanner image={art.heroImage} />
+                        <BlogBanner image={art.heroImage} loading="eager" />
                         <div className="p-4">
                           <span className="melinda-eyebrow">
                             {art.category}
