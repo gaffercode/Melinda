@@ -50,3 +50,9 @@ test("Homepage hero motion is scoped, honours reduced motion and never hides ser
     assert.doesNotMatch(read(file), /biome-ignore|eslint-disable|@ts-|markers: true/);
   }
 });
+
+test("Retired hero photo and unused anatomy helper are deleted while MIT license stays", () => {
+  assert.equal(existsSync(join(ROOT, "public/media/hero/maternity-hero.webp")), false, "maternity-hero.webp must be removed");
+  assert.equal(existsSync(join(ROOT, "vendor/anatomy/iso-kit.ts")), false, "vendor/anatomy/iso-kit.ts must be removed");
+  assert.equal(existsSync(join(ROOT, "vendor/anatomy/LICENSE")), true, "vendor/anatomy/LICENSE must remain for OximeterFigure");
+});
