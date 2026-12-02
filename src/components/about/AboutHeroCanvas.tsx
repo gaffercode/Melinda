@@ -72,7 +72,8 @@ export function AboutHeroCanvas() {
     if (!el) return;
     let cancelled = false;
     let teardown = () => {};
-    // Very low-end devices keep the CSS mist instead of a WebGL loop.
+    // Skip heavy WebGL backdrop on mobile/tablet and very low-end devices; CSS mist stays crisp.
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if ((navigator.hardwareConcurrency ?? 8) <= 2 || (memory !== undefined && memory <= 2)) return;
 

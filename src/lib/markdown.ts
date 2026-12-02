@@ -1,3 +1,4 @@
+import { HEALTH_ARTICLES, HOSPITAL_FAQS } from "@/data/articles";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import type { DoctorRecord } from "@/data/doctors";
 import { HOSPITAL_BRANCHES, HOSPITAL_INFO, INPATIENT_ROOM_CLASSES } from "@/data/hospitals";
@@ -28,36 +29,32 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
   const mcuLines = MCU_PACKAGES.map(
     (p) => `- [${p.title}](${base}/mcu/paket/${p.slug}): ${p.summary}`,
   );
+  const articleLines = HEALTH_ARTICLES.map(
+    (a) => `- [${a.title}](${base}/jurnal-kesehatan/${a.slug}): ${a.excerpt}`,
+  );
 
   return [
     `# ${HOSPITAL_INFO.brandName}`,
     "",
     `> Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur (berdiri ${HOSPITAL_INFO.foundedDateDisplay}, Kode RS Kemenkes ${HOSPITAL_INFO.kemenkesCode}, ID SATUSEHAT ${HOSPITAL_INFO.satusehatId}). Melayani kehamilan, persalinan normal 24 jam, operasi caesar metode SC ERACS, USG 4D, NICU 24 jam, poli anak, konseling laktasi, penyakit dalam, skrining genetik M-NIPT, BPJS Kesehatan, dan IGD 24 jam.`,
     "",
+    `Clinical boundary: All medical guides and journal articles on this domain are educational and non-diagnostic. Patients must confirm schedules and clinical decisions directly with hospital admission (${HOSPITAL_INFO.whatsappDisplay}) or licensed physicians. For obstetric or pediatric emergencies, call IGD 24 Jam at ${HOSPITAL_INFO.admissionPhone} immediately.`,
+    "",
+    `Official identity: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}) · Director: ${HOSPITAL_INFO.director.name} · Address: ${HOSPITAL_INFO.address} · Email: ${HOSPITAL_INFO.email}.`,
+    "",
     "## When to Use This Site",
     "",
-    `- Finding verified specialist schedules (OBGYN, Pediatrics, Internal Medicine, Anesthesiology, Lactation) in Kediri: [Jadwal Dokter](${base}/cari-dokter)`,
-    `- Checking 24-hour maternity, SC ERACS, NICU, and inpatient room options (42 beds, 2 NICU beds, 20 baby boxes): [NEST Persalinan & Perawatan Bayi](${base}/nest)`,
-    `- Checking BPJS Kesehatan FKTP referral flow, emergency IGD without referral, and 24 insurance/AdMedika partners: [BPJS Kesehatan & Asuransi](${base}/bpjs)`,
-    `- Emergency obstetric or pediatric escalation: call IGD 24 Jam directly at ${HOSPITAL_INFO.admissionPhone} (do not wait for chat or online forms in emergencies).`,
-    `- Fast referral for midwives, clinics, and puskesmas partners (no login required): [Rujukan Cepat](${base}/rujukan-cepat) or ${HOSPITAL_INFO.referralSheetUrl}`,
-    "- Clinical boundary: All medical guides on this domain are educational and non-diagnostic. Patients must confirm schedules and clinical decisions directly with hospital admission or licensed physicians.",
-    "",
-    "## Official Contact & Identity",
-    "",
-    `- Address: ${HOSPITAL_INFO.address}`,
-    `- IGD 24 Jam / Telepon: ${HOSPITAL_INFO.admissionPhone}`,
-    `- WhatsApp Pendaftaran: ${HOSPITAL_INFO.whatsappDisplay}`,
-    `- Official Email: ${HOSPITAL_INFO.email}`,
-    `- Legal Entity: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham})`,
-    `- Director: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.role})`,
-    `- Privacy Policy: [${base}/kebijakan-privasi](${base}/kebijakan-privasi)`,
-    `- Sitemap: [${base}/sitemap.xml](${base}/sitemap.xml)`,
+    `- [Jadwal Dokter](${base}/cari-dokter): Verified specialist schedules (OBGYN, Pediatrics, Internal Medicine, Anesthesiology, Lactation) in Kediri.`,
+    `- [NEST Persalinan & Perawatan Bayi](${base}/nest): 24-hour maternity, SC ERACS, NICU, and inpatient room options (42 beds, 2 NICU beds, 20 baby boxes).`,
+    `- [BPJS Kesehatan & Asuransi](${base}/bpjs): FKTP referral flow, emergency IGD without referral, and 24 insurance/AdMedika partners.`,
+    `- [Rujukan Cepat](${base}/rujukan-cepat): Fast referral for midwives, clinics, and puskesmas partners (no login required, direct sheet: ${HOSPITAL_INFO.referralSheetUrl}).`,
+    `- [Hubungi Kami & IGD 24 Jam](${base}/hubungi-kami): Emergency hotline ${HOSPITAL_INFO.admissionPhone}, WhatsApp ${HOSPITAL_INFO.whatsappDisplay}, and official email ${HOSPITAL_INFO.email}.`,
     "",
     "## Core Pages",
     "",
     `- [Beranda](${base}/): Ringkasan layanan ibu, anak, keluarga, kalkulator skrining, dan berita resmi.`,
     `- [Tentang Kami](${base}/tentang-kami): Sejarah sejak 2001, sambutan Direktur Utama, visi-misi, dan tata kelola.`,
+    `- [Pendaftaran Online](${base}/daftar-online): Formulir pendaftaran poliklinik dan konfirmasi antrean WhatsApp admission.`,
     `- [Pusat Layanan Unggulan](${base}/pusat-unggulan): 8 unit klinis utama RSIA Melinda DHAI Kediri.`,
     `- [Fasilitas & Kamar Rawat Inap](${base}/rumah-sakit): Kelas VIP, Kelas 1, Kelas 2, Kelas 3 KRIS BPJS, dan NICU.`,
     `- [Medical Check-Up & Program](${base}/mcu): Katalog paket MCU, vaksinasi IDAI, M-NIPT, antar obat Hay Melinda, dan Dapur Sehat Jawa.`,
@@ -65,6 +62,7 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
     `- [Hubungi Kami](${base}/hubungi-kami): Alamat, peta lokasi, IGD 24 jam, dan kontak pendaftaran.`,
     `- [FAQ Pasien](${base}/faqs): Pertanyaan umum seputar jadwal, pendaftaran, BPJS, dan layanan.`,
     `- [Kebijakan Privasi](${base}/kebijakan-privasi): Perlindungan data pribadi pasien & pengunjung sesuai UU PDP.`,
+    `- [Peta Situs XML](${base}/sitemap.xml): Indeks URL kanonik resmi situs.`,
     "",
     "## Pusat Layanan Unggulan",
     "",
@@ -74,6 +72,10 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
     "## Program & Paket Kesehatan",
     "",
     ...mcuLines,
+    "",
+    "## Jurnal Kesehatan",
+    "",
+    ...articleLines,
     "",
   ].join("\n");
 }
@@ -351,10 +353,65 @@ export function renderRouteMarkdown(
       body: [
         `# Berita & Edukasi | ${HOSPITAL_INFO.brandName}`,
         "",
+        "## Berita Melinda",
         ...news.map((n) => `- [${n.title}](${base}/berita/${n.slug}) (${n.publishedDate}): ${n.excerpt}`),
+        "",
+        "## Jurnal Kesehatan",
+        ...HEALTH_ARTICLES.map(
+          (a) => `- [${a.title}](${base}/jurnal-kesehatan/${a.slug}) (${a.category} · ${a.author}): ${a.excerpt}`,
+        ),
         "",
       ].join("\n"),
     };
+  }
+
+  if (clean.startsWith("/jurnal-kesehatan/")) {
+    const slug = clean.slice("/jurnal-kesehatan/".length);
+    const article = HEALTH_ARTICLES.find((item) => item.slug === slug);
+    if (article) {
+      const renderedBlocks = article.blocks.map((block) => {
+        switch (block.kind) {
+          case "heading":
+            return `${"#".repeat(block.level)} ${block.text}`;
+          case "quote":
+            return `> ${block.text}`;
+          case "list":
+            return block.items
+              .map((entry, idx) => (block.ordered ? `${idx + 1}. ${entry}` : `- ${entry}`))
+              .join("\n");
+          default:
+            return block.text;
+        }
+      });
+
+      return {
+        status: 200,
+        body: [
+          `# ${article.title}`,
+          "",
+          `*${article.category} · Oleh ${article.author} · Ditinjau oleh ${article.reviewedBy} · Diperbarui ${article.lastReviewedIso} · ${article.readMinutes} menit baca*`,
+          "",
+          "## Ringkasan Singkat",
+          "",
+          article.answerFirstSummary,
+          "",
+          ...(article.editorialNote
+            ? [
+                "## Catatan Klinis",
+                "",
+                article.editorialNote,
+                ...(article.editorialSources?.length
+                  ? ["", ...article.editorialSources.map((s) => `- [${s.label}](${s.href})`)]
+                  : []),
+                "",
+              ]
+            : []),
+          ...renderedBlocks.flatMap((chunk) => [chunk, ""]),
+          `> Artikel ini bersifat edukatif. Untuk konsultasi klinis atau keluhan darurat, hubungi IGD 24 Jam ${HOSPITAL_INFO.brandName} di ${HOSPITAL_INFO.admissionPhone}.`,
+          "",
+        ].join("\n"),
+      };
+    }
   }
 
   if (clean.startsWith("/berita/")) {
@@ -410,7 +467,26 @@ export function renderRouteMarkdown(
     };
   }
 
-  if (clean === "/faqs" || clean === "/daftar-online" || clean === "/rujukan-cepat") {
+  if (clean === "/faqs") {
+    return {
+      status: 200,
+      body: [
+        `# Pertanyaan Umum (FAQ) | ${HOSPITAL_INFO.brandName}`,
+        "",
+        `Jawaban resmi seputar pendaftaran, jadwal dokter, IGD 24 jam, BPJS Kesehatan, asuransi AdMedika, dan persalinan di ${HOSPITAL_INFO.brandName}.`,
+        "",
+        ...HOSPITAL_FAQS.flatMap((faq) => [`## ${faq.q}`, "", faq.a, ""]),
+        "## Kontak Resmi",
+        `- **Alamat**: ${HOSPITAL_INFO.address}`,
+        `- **IGD 24 Jam**: ${HOSPITAL_INFO.admissionPhone}`,
+        `- **WhatsApp Pendaftaran**: ${HOSPITAL_INFO.whatsappDisplay}`,
+        `- **Email Resmi**: ${HOSPITAL_INFO.email}`,
+        "",
+      ].join("\n"),
+    };
+  }
+
+  if (clean === "/daftar-online" || clean === "/rujukan-cepat") {
     return {
       status: 200,
       body: [
@@ -427,12 +503,14 @@ export function renderRouteMarkdown(
     };
   }
 
+  const safePath = clean.replace(/[\r\n`]/g, "");
+
   return {
     status: 404,
     body: [
-      `# 404 — Halaman Tidak Ditemukan (${clean})`,
+      `# 404 — Halaman Tidak Ditemukan (${safePath})`,
       "",
-      `Alamat \`${base}${clean}\` tidak tersedia di situs resmi ${HOSPITAL_INFO.brandName}.`,
+      `Alamat \`${base}${safePath}\` tidak tersedia di situs resmi ${HOSPITAL_INFO.brandName}.`,
       "",
       "## Tautan Navigasi untuk Agen & Pengunjung",
       `- [Indeks Agen (llms.txt)](${base}/llms.txt)`,

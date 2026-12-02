@@ -209,6 +209,9 @@ export interface MedicalWebPageSchemaOptions {
   path: string;
   name: string;
   description: string;
+  authorName?: string;
+  datePublished?: string;
+  dateModified?: string;
   lastReviewed?: string;
   reviewedByName?: string;
   reviewedByRole?: string;
@@ -232,6 +235,22 @@ export function buildMedicalWebPageSchema(opts: MedicalWebPageSchemaOptions): Re
       url: opts.image ? buildAbsoluteUrl(opts.image) : buildAbsoluteUrl(DEFAULT_OG_IMAGE),
     },
   };
+
+  if (opts.datePublished) {
+    node.datePublished = opts.datePublished;
+  }
+
+  if (opts.dateModified) {
+    node.dateModified = opts.dateModified;
+  }
+
+  if (opts.authorName) {
+    node.author = {
+      "@type": "Person",
+      name: opts.authorName,
+      worksFor: { "@id": ORG_ID },
+    };
+  }
 
   if (opts.reviewedByName) {
     node.reviewedBy = {

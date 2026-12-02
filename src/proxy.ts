@@ -2,7 +2,14 @@ import { type NextRequest, NextResponse } from "next/server";
 import { prefersMarkdown } from "@/lib/accept-markdown";
 
 const BYPASS_PREFIXES = ["/_next", "/api", "/media"];
-const BYPASS_EXACT = new Set(["/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico"]);
+const BYPASS_EXACT = new Set([
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
+  "/favicon.ico",
+  "/privacy",
+  "/contact",
+]);
 
 function appendVaryAccept(response: NextResponse): NextResponse {
   const existing = response.headers.get("vary");
@@ -22,6 +29,10 @@ export function proxy(request: NextRequest) {
     BYPASS_PREFIXES.some((prefix) => pathname.startsWith(prefix)) ||
     /\.[a-z0-9]{2,6}$/i.test(pathname)
   ) {
+    return NextResponse.next();
+  }
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
     return NextResponse.next();
   }
 
