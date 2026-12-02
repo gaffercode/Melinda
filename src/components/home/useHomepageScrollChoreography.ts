@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scrollTelemetry } from "@/lib/scroll-telemetry";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
 
@@ -53,6 +54,7 @@ export function useHomepageScrollChoreography({
   scope: RefObject<HTMLDivElement | null>;
   coeCount: number;
 }) {
+  const stageTriggerRef = useRef<ScrollTrigger | null>(null);
   const coeTriggerRef = useRef<ScrollTrigger | null>(null);
   const activeCoeIdxRef = useRef(0);
 
@@ -147,15 +149,116 @@ export function useHomepageScrollChoreography({
           };
 
           // -------------------------------------------------------------------
-          // SECTION 2: PARTNER PENJAMINAN & ASURANSI (#counter-bar — above fold)
+          // SECTION 1–2: BELOOUSSOFF OPENING PINNED STAGE (#heroStage + #counter-bar)
+          // Desktop: inpatient room hero photo + Three.js shader STAY FIXED while
+          // hero foreground UI lifts away and #counter-bar rises (78% -> 100%) over it.
           // -------------------------------------------------------------------
+          const heroStage = el.querySelector<HTMLElement>("#heroStage");
+          const heroForeground = heroStage?.querySelector<HTMLElement>("[data-hero-foreground]");
+          const heroBgParallax = heroStage?.querySelector<HTMLElement>("[data-hero-parallax]");
+          const heroScrollCue = heroStage?.querySelector<HTMLElement>("[data-hero-scroll-cue]");
           const counterBar = el.querySelector<HTMLElement>("#counter-bar");
-          if (counterBar) {
-            const partnerHead = counterBar.querySelector<HTMLElement>("[data-home-partner-head]");
-            const partnerLogos = gsap.utils.toArray<HTMLElement>(
-              "[data-home-partner-logo]",
+          const stageMasks = counterBar
+            ? gsap.utils.toArray<HTMLElement>("[data-stage-editorial] .melinda-mask > span", counterBar)
+            : [];
+          const stageStats = counterBar?.querySelector<HTMLElement>("[data-stage-stats]") ?? null;
+          const partnerHead = counterBar?.querySelector<HTMLElement>("[data-home-partner-head]") ?? null;
+          const partnerLogos = counterBar
+            ? gsap.utils.toArray<HTMLElement>("[data-home-partner-logo]", counterBar)
+            : [];
+
+          if (isWide && heroStage && counterBar) {
+            heroStage.dataset.stageMode = "pinned";
+            gsap.set(counterBar, {
+              xPercent: -50,
+              yPercent: 112,
+              width: "78%",
+              height: "76%",
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+            });
+            if (stageMasks.length > 0) gsap.set(stageMasks, { yPercent: 115 });
+            if (stageStats) gsap.set(stageStats, { opacity: 0, y: 14 });
+            if (partnerHead) gsap.set(partnerHead, { opacity: 0, y: 12 });
+            if (partnerLogos.length > 0) gsap.set(partnerLogos, { opacity: 0, y: 14 });
+
+            const stageTl = gsap.timeline({
+              scrollTrigger: {
+                id: "home-hero-stage",
+                trigger: heroStage,
+                start: () => `top ${getHeaderHeight()}px`,
+                end: "+=210%",
+                pin: true,
+                scrub: storyScrub,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                refreshPriority: 3,
+                onUpdate: (self) => {
+                  scrollTelemetry.stageProgress = self.progress;
+                  if (heroForeground) {
+                    heroForeground.style.pointerEvents = self.progress > 0.22 ? "none" : "";
+                  }
+                },
+              },
+              defaults: { ease: "none" },
+            });
+
+            if (heroScrollCue) {
+              stageTl.to(heroScrollCue, { autoAlpha: 0, y: 6, duration: 0.6 }, 0);
+            }
+            if (heroForeground) {
+              stageTl.to(
+                heroForeground,
+                { yPercent: -16, autoAlpha: 0, duration: 1.8, ease: "power1.inOut" },
+                0.08,
+              );
+            }
+            if (heroBgParallax) {
+              // Photo stays locked in place while breathing subtly like a cinema lens
+              stageTl.to(heroBgParallax, { scale: 1.035, duration: 4.5, ease: "none" }, 0);
+            }
+
+            // P1: Crisp white architectural sheet rises at 78% width over the FIXED inpatient photo
+            stageTl.to(counterBar, { yPercent: 0, duration: 2.6, ease: "power1.out" }, 1.0);
+            if (stageMasks.length > 0) {
+              stageTl.to(
+                stageMasks,
+                { yPercent: 0, duration: 1.15, stagger: 0.22, ease },
+                2.0,
+              );
+            }
+
+            // P2: Sheet expands smoothly outward from 78% -> 100% full width & full height
+            stageTl.to(
               counterBar,
+              {
+                width: "100%",
+                height: "100%",
+                borderTopLeftRadius: 0,
+                borderTopRightRadius: 0,
+                duration: 2.0,
+                ease: "power1.inOut",
+              },
+              3.5,
             );
+            if (stageStats) {
+              stageTl.to(stageStats, { opacity: 1, y: 0, duration: 0.8, ease: calmEase }, 4.2);
+            }
+            if (partnerHead) {
+              stageTl.to(partnerHead, { opacity: 1, y: 0, duration: 0.65, ease: calmEase }, 4.55);
+            }
+            if (partnerLogos.length > 0) {
+              stageTl.to(
+                partnerLogos,
+                { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: calmEase },
+                4.75,
+              );
+            }
+            // Brief reading breath before unpinning directly into #siloamCoes
+            stageTl.to({}, { duration: 0.55 });
+
+            stageTriggerRef.current = stageTl.scrollTrigger ?? null;
+          } else if (counterBar) {
             const partnerTl = gsap.timeline({
               scrollTrigger: {
                 trigger: counterBar,
@@ -594,6 +697,23 @@ export function useHomepageScrollChoreography({
           ScrollTrigger.refresh();
 
           return () => {
+            scrollTelemetry.stageProgress = 0;
+            stageTriggerRef.current = null;
+            if (heroStage) delete heroStage.dataset.stageMode;
+            if (heroForeground) {
+              heroForeground.style.pointerEvents = "";
+              gsap.set(heroForeground, { clearProps: "transform,opacity,visibility" });
+            }
+            if (heroBgParallax) gsap.set(heroBgParallax, { clearProps: "transform" });
+            if (heroScrollCue) gsap.set(heroScrollCue, { clearProps: "transform,opacity,visibility" });
+            if (counterBar) {
+              gsap.set(counterBar, {
+                clearProps: "transform,width,height,borderTopLeftRadius,borderTopRightRadius",
+              });
+            }
+            for (const node of [...stageMasks, stageStats, partnerHead, ...partnerLogos]) {
+              if (node) gsap.set(node, { clearProps: "transform,opacity,visibility" });
+            }
             if (coeSection) delete coeSection.dataset.showcaseMode;
             coeTriggerRef.current = null;
             for (const tile of coeTiles) {
@@ -638,6 +758,17 @@ export function useHomepageScrollChoreography({
       );
       const handleCueClick = (event: MouseEvent) => {
         if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+        const stageSt = stageTriggerRef.current;
+        if (stageSt && window.matchMedia("(min-width: 1024px)").matches) {
+          event.preventDefault();
+          const targetY = stageSt.start + (stageSt.end - stageSt.start) * 0.84;
+          gsap.to(window, {
+            scrollTo: { y: targetY, autoKill: true },
+            duration: 1.05,
+            ease: "power2.inOut",
+          });
+          return;
+        }
         const target = el.querySelector<HTMLElement>("#counter-bar");
         if (!target) return;
         event.preventDefault();
@@ -655,6 +786,7 @@ export function useHomepageScrollChoreography({
         for (const img of pendingImages) {
           img.removeEventListener("load", refresh);
         }
+        stageTriggerRef.current = null;
         coeTriggerRef.current = null;
         motion.revert();
       };

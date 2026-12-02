@@ -14,6 +14,7 @@ const silkVertexShader = /* glsl */ `
 const silkFragmentShader = /* glsl */ `
   uniform float uTime;
   uniform float uVelocity;
+  uniform float uStageProgress;
   uniform vec2 uPointer;
   uniform float uSubjectX;
   uniform vec3 uTeal;
@@ -22,21 +23,22 @@ const silkFragmentShader = /* glsl */ `
 
   void main() {
     vec2 p = vUv * 2.0 - 1.0;
-    float t = uTime * 0.22;
-    float vel = uVelocity * 0.65;
+    float t = uTime * 0.24 + uStageProgress * 2.2;
+    float vel = uVelocity * 0.75;
 
-    // Gentle liquid-silk caustic waves that react smoothly to scroll velocity & pointer.
+    // Gentle liquid-silk caustic waves + volumetric light sweep reacting to scroll & stage progress.
     float w1 = sin(p.x * 2.4 + t + vel * 2.0 + sin(p.y * 2.1 - t * 0.7));
-    float w2 = cos(p.y * 2.8 - t * 0.85 + p.x * 1.4 - uPointer.x * 0.8);
-    float ribbon = smoothstep(0.15, 0.96, (w1 * 0.5 + w2 * 0.5) * 0.5 + 0.5);
+    float w2 = cos(p.y * 2.8 - t * 0.85 + p.x * 1.4 - uPointer.x * 0.8 + uStageProgress * 1.6);
+    float ribbon = smoothstep(0.14, 0.96, (w1 * 0.5 + w2 * 0.5) * 0.5 + 0.5);
 
-    // Keep the speaker's face & upper body completely clear; accentuate left editorial edge & top corners.
-    float clearOfSubject = smoothstep(0.22, 0.58, abs(p.x - uSubjectX));
-    float edgeFade = smoothstep(-1.05, -0.35, p.y) * smoothstep(1.05, 0.35, p.y);
+    // Keep the mother & newborn in the center completely clear while accenting the surrounding room light.
+    float clearOfSubject = smoothstep(0.22, 0.56, abs(p.x - uSubjectX));
+    float edgeFade = smoothstep(-1.05, -0.30, p.y) * smoothstep(1.05, 0.30, p.y);
     float mask = ribbon * clearOfSubject * edgeFade;
 
-    vec3 col = mix(uTeal, uWarm, smoothstep(0.55, 0.95, vUv.x * 0.45 + ribbon * 0.65));
-    float alpha = mask * (0.11 + abs(uVelocity) * 0.07);
+    vec3 col = mix(uTeal, uWarm, smoothstep(0.45, 0.95, vUv.x * 0.45 + ribbon * 0.55 + uStageProgress * 0.22));
+    float stageBoost = sin(uStageProgress * 3.14159265) * 0.09;
+    float alpha = mask * (0.12 + stageBoost + abs(uVelocity) * 0.08);
     gl_FragColor = vec4(col, alpha);
     #include <colorspace_fragment>
   }
@@ -46,6 +48,7 @@ const moteVertexShader = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
   uniform float uVelocity;
+  uniform float uStageProgress;
   uniform float uPixelRatio;
   uniform float uSubjectX;
   varying float vSeed;
@@ -54,12 +57,12 @@ const moteVertexShader = /* glsl */ `
   void main() {
     vSeed = aSeed;
     vec3 p = position;
-    // Slow upward drift accelerated subtly by scroll velocity; each mote wraps smoothly.
-    p.y = mod(p.y + 1.0 + uTime * (0.018 + aSeed * 0.02) + uVelocity * 0.14 * aSeed, 2.2) - 1.1;
-    p.x += sin(uTime * 0.25 + aSeed * 12.0) * 0.035;
+    // Slow upward drift accelerated smoothly by scroll velocity & stage depth; wraps seamlessly.
+    p.y = mod(p.y + 1.0 + uTime * (0.02 + aSeed * 0.022) + uStageProgress * (0.35 + aSeed * 0.35) + uVelocity * 0.16 * aSeed, 2.2) - 1.1;
+    p.x += sin(uTime * 0.26 + aSeed * 12.0 + uStageProgress * 2.4) * 0.04;
     float clearOfSubject = smoothstep(0.16, 0.42, abs(p.x - uSubjectX));
     vAlpha = clearOfSubject * smoothstep(-1.1, -0.6, p.y) * smoothstep(1.1, 0.55, p.y);
-    gl_PointSize = (5.0 + aSeed * 11.0) * uPixelRatio;
+    gl_PointSize = (5.0 + aSeed * 11.5) * uPixelRatio;
     gl_Position = vec4(p, 1.0);
   }
 `;
@@ -150,6 +153,7 @@ export function HomeHeroCanvas() {
             uniforms: {
               uTime: { value: 2 },
               uVelocity: { value: 0 },
+              uStageProgress: { value: 0 },
               uPointer: { value: new THREE.Vector2(0, 0) },
               uSubjectX: { value: initialSubject },
               uTeal: { value: teal },
@@ -178,6 +182,7 @@ export function HomeHeroCanvas() {
             uniforms: {
               uTime: { value: 4 },
               uVelocity: { value: 0 },
+              uStageProgress: { value: 0 },
               uPixelRatio: { value: pixelRatio },
               uSubjectX: { value: initialSubject },
               uTeal: { value: teal },
@@ -214,8 +219,10 @@ export function HomeHeroCanvas() {
             const tSec = time / 1000;
             silkMaterial.uniforms.uTime.value = 2 + tSec;
             silkMaterial.uniforms.uVelocity.value = scrollTelemetry.velocity;
+            silkMaterial.uniforms.uStageProgress.value = scrollTelemetry.stageProgress;
             material.uniforms.uTime.value = 4 + tSec;
             material.uniforms.uVelocity.value = scrollTelemetry.velocity;
+            material.uniforms.uStageProgress.value = scrollTelemetry.stageProgress;
 
             pointer.x += (pointer.tx - pointer.x) * HERO_MOTES.pointerDamping;
             pointer.y += (pointer.ty - pointer.y) * HERO_MOTES.pointerDamping;

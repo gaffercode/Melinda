@@ -44,8 +44,10 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.match(hook, /gsap\.registerPlugin\(useGSAP, ScrollTrigger, ScrollToPlugin\)/);
   assert.match(hook, /prefers-reduced-motion: no-preference/);
   assert.match(hook, /wide: "\(min-width: 1024px\)"/);
+  assert.match(hook, /id: "home-hero-stage"/);
   assert.match(hook, /id: "home-coe-horizontal"/);
   assert.match(hook, /id: "home-director-story"/);
+  assert.match(hook, /refreshPriority: 3/);
   assert.match(hook, /refreshPriority: 2/);
   assert.match(hook, /refreshPriority: 1/);
   assert.match(hook, /ScrollTrigger\.sort\(\)/);
@@ -63,7 +65,7 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
 
   // Verify top-to-bottom section registration order.
   const order = [
-    "SECTION 2: PARTNER",
+    "SECTION 1–2: BELOOUSSOFF OPENING PINNED STAGE",
     "SECTION 3: PUSAT UNGGULAN",
     "SHARED #melindaDarkzone",
     "SECTION 4: LAYANAN MEDIS",
@@ -82,6 +84,10 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   for (const attr of [
     "useHomepageScrollChoreography",
     "DirectorAmbientCanvas",
+    "data-hero-stage",
+    "data-hero-foreground",
+    "data-stage-sheet",
+    "data-stage-editorial",
     "data-home-partner-head",
     "data-home-partner-logo",
     "data-coe-rule",
@@ -128,6 +134,7 @@ test("Three.js GLSL hero silk shader and director ambient canvas cap DPR, read s
   const directorCanvas = read("src/components/home/DirectorAmbientCanvas.tsx");
 
   assert.match(heroCanvas, /scrollTelemetry/);
+  assert.match(heroCanvas, /stageProgress/);
   assert.match(heroCanvas, /silkFragmentShader/);
   assert.match(heroCanvas, /silkGeometry\.dispose\(\)/);
   assert.match(heroCanvas, /silkMaterial\.dispose\(\)/);

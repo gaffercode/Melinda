@@ -296,16 +296,24 @@ export function SiloamHomepageExact({
   return (
     <div ref={homeRef} id="Home">
       {/* =====================================================================
-          SECTION 1: HERO (#homepage, Compact Panoramic Showcase + Lowered Cards & 6 Swiss Tiles)
+          SECTION 1–2: BELOOUSSOFF OPENING PINNED STAGE (#heroStage)
+          Desktop: inpatient room photo + Three.js GLSL shader stay FIXED while
+          hero foreground lifts away and #counter-bar rises at 78% -> 100% over it.
+          Mobile & reduced-motion: clean normal vertical flow with zero pin.
          ===================================================================== */}
-      <section
-        ref={heroRef}
-        id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(680px,calc(94svh-var(--site-header-height,104px)),880px)]"
-      >
-        <HomeHeroMedia />
+      <div id="heroStage" data-hero-stage className="relative bg-white">
+        {/* SECTION 1: HERO (#homepage) */}
+        <section
+          ref={heroRef}
+          id="homepage"
+          className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(680px,calc(94svh-var(--site-header-height,104px)),880px)]"
+        >
+          <HomeHeroMedia />
 
-        <div className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10">
+          <div
+            data-hero-foreground
+            className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10"
+          >
           <div className="max-w-xl" data-hero-reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
@@ -540,50 +548,99 @@ export function SiloamHomepageExact({
               </Link>
             ))}
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* =====================================================================
-          SECTION 2: PARTNER KAMI (#counter-bar)
-         ===================================================================== */}
-      <section
-        id="counter-bar"
-        className="border-b border-[#e2e8f0] bg-white py-7 sm:py-8"
-      >
-        <div className="siloam-container">
-          <div data-home-partner-head className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
-              <span className="melinda-eyebrow text-[#067577]">
-                Partner Penjaminan &amp; Asuransi
-              </span>
+        {/* =====================================================================
+            SECTION 2: PARTNER KAMI & OPENING STATEMENT (#counter-bar)
+            Desktop pinned stage: Belooussoff rising curtain sheet (78% -> 100%).
+           ===================================================================== */}
+        <section
+          id="counter-bar"
+          data-stage-sheet
+          className="relative z-20 border-b border-[#e2e8f0] bg-white py-7 sm:py-8"
+        >
+          <div className="siloam-container flex h-full flex-col justify-center">
+            <div data-stage-editorial className="mb-8 hidden">
+              <div className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
+                <p className="melinda-eyebrow text-[#067577]">
+                  RSIA Melinda DHAI Kediri · Sejak 2001
+                </p>
+              </div>
+              <h2 className="melinda-h2 mt-2.5 max-w-3xl text-[#0f172a]">
+                <span className="melinda-mask">
+                  <span>Merawat ibu, bayi, dan keluarga</span>
+                </span>
+                <span className="melinda-mask">
+                  <span>dengan kehangatan dan standar klinis terbaik.</span>
+                </span>
+              </h2>
+              <div
+                data-stage-stats
+                className="mt-6 grid grid-cols-2 gap-4 border-y border-[#e2e8f0] py-4 sm:grid-cols-4"
+              >
+                <div>
+                  <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
+                    2001
+                  </p>
+                  <p className="melinda-caption mt-0.5">Melayani Kota Kediri</p>
+                </div>
+                <div>
+                  <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
+                    11
+                  </p>
+                  <p className="melinda-caption mt-0.5">Dokter Spesialis Aktif</p>
+                </div>
+                <div>
+                  <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
+                    24 Jam
+                  </p>
+                  <p className="melinda-caption mt-0.5">IGD Maternal &amp; NICU</p>
+                </div>
+                <div>
+                  <p className="text-[22px] font-[420] tracking-tight text-[#067577]">
+                    Paripurna
+                  </p>
+                  <p className="melinda-caption mt-0.5">Akreditasi LARS</p>
+                </div>
+              </div>
             </div>
 
-            <Link
-              href="/bpjs"
-              className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[var(--text-accent)] transition hover:text-[#c94a14]"
-            >
-              <span>+159 Asuransi Swasta &amp; Korporasi Lainnya</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+            <div data-home-partner-head className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
+                <span className="melinda-eyebrow text-[#067577]">
+                  Partner Penjaminan &amp; Asuransi
+                </span>
+              </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 text-[#4e5b6b]">
-            {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, homeClass }) => (
               <Link
-                key={name}
-                data-home-partner-logo
                 href="/bpjs"
-                title={name}
-                aria-label={`Mitra Penjaminan ${name}`}
-                className="inline-flex items-center text-[#4e5b6b] transition duration-150 hover:text-[#067577]"
+                className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[var(--text-accent)] transition hover:text-[#c94a14]"
               >
-                <Logo className={homeClass} />
+                <span>+159 Asuransi Swasta &amp; Korporasi Lainnya</span>
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
-            ))}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 text-[#4e5b6b]">
+              {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, homeClass }) => (
+                <Link
+                  key={name}
+                  data-home-partner-logo
+                  href="/bpjs"
+                  title={name}
+                  aria-label={`Mitra Penjaminan ${name}`}
+                  className="inline-flex items-center text-[#4e5b6b] transition duration-150 hover:text-[#067577]"
+                >
+                  <Logo className={homeClass} />
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* =====================================================================
           SECTION 3: PUSAT UNGGULAN — CONTINUOUS HORIZONTAL GPU SHOWCASE (#siloamCoes)
@@ -821,14 +878,14 @@ export function SiloamHomepageExact({
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}
           alt={`Aktivitas Pelayanan ${HOSPITAL_INFO.director.name} di RSIA Melinda DHAI Kediri`}
-          style={{ objectPosition: "55% 18%" }}
-          className="absolute inset-y-0 right-0 z-0 h-full w-full object-cover brightness-[0.76] contrast-[1.04] saturate-[0.88] will-change-transform lg:w-[60%]"
+          style={{ objectPosition: "50% 30%" }}
+          className="absolute inset-y-0 right-0 z-0 h-full w-full object-cover brightness-[0.95] contrast-[1.03] saturate-[1.04] will-change-transform lg:w-[60%]"
         />
         <div
           className="pointer-events-none absolute inset-0 z-[2]"
           style={{
             background:
-              "linear-gradient(90deg, #0f172a 0%, #0f172a 39%, rgba(15,23,42,0.92) 52%, rgba(15,23,42,0.58) 74%, rgba(15,23,42,0.44) 100%), linear-gradient(180deg, rgba(15,23,42,0.42) 0%, rgba(15,23,42,0.10) 45%, rgba(15,23,42,0.52) 100%)",
+              "linear-gradient(90deg, #0f172a 0%, #0f172a 39%, rgba(15,23,42,0.88) 49%, rgba(15,23,42,0.34) 68%, rgba(15,23,42,0.14) 100%), linear-gradient(180deg, rgba(15,23,42,0.28) 0%, rgba(15,23,42,0.06) 45%, rgba(15,23,42,0.34) 100%)",
           }}
         />
         {/* Behind-portrait drifting editorial watermark (Belooussoff #main-hand sandwich) */}
