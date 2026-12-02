@@ -131,8 +131,8 @@ test("Homepage hero uses compact responsive height, lightweight multi-source vid
   assert.ok(statSync(mp4Path).size < 1_500_000, `welcome.mp4 must stay lightweight (<1.5 MB), got ${statSync(mp4Path).size}`);
   assert.ok(statSync(webmPath).size < 1_500_000, `welcome.webm must stay lightweight (<1.5 MB), got ${statSync(webmPath).size}`);
 
-  assert.doesNotMatch(home, /lg:min-h-\[860px\]/, "tall 860px hero height must be replaced with Siloam 600px height");
-  assert.match(home, /lg:min-h-\[600px\]/);
+  assert.doesNotMatch(home, /lg:min-h-\[860px\]/, "legacy fixed 860px hero height must stay replaced with responsive svh cinematic height");
+  assert.match(home, /lg:min-h-\[clamp\(680px,calc\(94svh-var\(--site-header-height,104px\)\),880px\)\]/);
   assert.match(media, /h-\[clamp\(/);
   assert.match(media, /overflow-hidden/);
   assert.match(media, /object-cover/);

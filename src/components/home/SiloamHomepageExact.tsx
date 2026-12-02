@@ -301,23 +301,23 @@ export function SiloamHomepageExact({
       <section
         ref={heroRef}
         id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[600px]"
+        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(680px,calc(94svh-var(--site-header-height,104px)),880px)]"
       >
         <HomeHeroMedia />
 
-        <div className="siloam-container relative z-10 pt-[clamp(248px,35svh,298px)] pb-6 sm:pt-14 sm:pb-7 lg:pt-12 lg:pb-7">
+        <div className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10">
           <div className="max-w-xl" data-hero-reveal>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
               <span>RSIA Melinda DHAI Kediri</span>
             </p>
-            <h1 className="melinda-h1 mt-2.5 font-[560] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
+            <h1 className="melinda-h1 mt-3 font-[560] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
               Kehangatan keluarga,
               <br />
               standar klinis terbaik.
             </h1>
           </div>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
             <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
               <Link className="patient-hero-link" href="/cari-dokter">
                 <span className="melinda-roll">
@@ -359,10 +359,10 @@ export function SiloamHomepageExact({
           </div>
 
           {/* Aligned 2-Column Hero Cards Row */}
-          <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
+          <div className="mt-6 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
             {/* Left Column: White Search Box with EasyUI AnimatedTabs */}
             <div className="lg:col-span-6">
-              <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-4 shadow-[0_8px_28px_rgba(15,23,42,0.08)] sm:p-5">
+              <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] sm:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="melinda-caption font-[460]">Temukan</span>
                   <AnimatedTabs
@@ -489,17 +489,17 @@ export function SiloamHomepageExact({
 
             {/* Right Institutional Commitment Card (Verbatim Director Greeting) */}
             <div className="hidden lg:col-span-6 lg:flex lg:justify-end">
-              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white/95 p-4 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xs sm:p-5">
+              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white/95 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xs sm:p-6">
                 <div>
                   <p className="melinda-eyebrow">Sambutan Direktur Utama</p>
-                  <p className="melinda-h3 mt-1 text-[#067577]">
+                  <p className="melinda-h3 mt-1.5 text-[#067577]">
                     {HOSPITAL_INFO.director.welcomeGreeting}
                   </p>
-                  <p className="melinda-body mt-1.5">
+                  <p className="melinda-body mt-2">
                     {HOSPITAL_INFO.director.quote}
                   </p>
                 </div>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-1">
                   <p className="text-[12px] font-[520] text-[#067577]">
                     — {HOSPITAL_INFO.director.name}
                   </p>
@@ -516,13 +516,13 @@ export function SiloamHomepageExact({
             </div>
           </div>
 
-          {/* 6 ARCHITECTURAL SHORTCUT TILES (Inside 600px hero — exact Siloam vertical height) */}
-          <div data-hero-reveal className="mt-5 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/96 shadow-[0_8px_24px_rgba(15,23,42,0.10)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
+          {/* 6 ARCHITECTURAL SHORTCUT TILES (Inside cinematic hero with generous breathing room) */}
+          <div data-hero-reveal className="mt-7 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/96 shadow-[0_8px_24px_rgba(15,23,42,0.10)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
             {HERO_SHORTCUT_TILES.map((tile) => (
               <Link
                 key={tile.label}
                 href={tile.href}
-                className="group relative flex flex-col justify-between gap-2 border-r border-b border-[#dce8e9] px-3.5 py-3 transition-colors hover:bg-[#f7fafb]"
+                className="group relative flex flex-col justify-between gap-2.5 border-r border-b border-[#dce8e9] px-4 py-3.5 transition-colors hover:bg-[#f7fafb]"
               >
                 <span
                   aria-hidden="true"

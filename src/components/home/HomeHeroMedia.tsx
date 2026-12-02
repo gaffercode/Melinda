@@ -170,7 +170,7 @@ export function HomeHeroMedia() {
     <>
       <div
         data-hero-media
-        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(240px,34svh,290px)] overflow-hidden sm:inset-0 sm:h-full"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(290px,42svh,360px)] overflow-hidden sm:inset-0 sm:h-full"
       >
         <div data-hero-parallax className="absolute inset-x-0 -top-[4%] -bottom-[4%]">
           <div data-hero-settle className="absolute inset-0 [transform:scale(1.02)] motion-reduce:[transform:none]">
@@ -187,7 +187,7 @@ export function HomeHeroMedia() {
               disableRemotePlayback
               aria-hidden={muted}
               tabIndex={-1}
-              className="h-full w-full object-cover object-[66%_20%] sm:object-[32%_22%] lg:object-[50%_20%]"
+              className="h-full w-full object-cover object-[66%_18%] sm:object-[32%_20%] lg:object-[50%_18%]"
             >
               <source src={HERO_VIDEO.webm} type="video/webm" />
               <source src={HERO_VIDEO.src} type="video/mp4" />
@@ -215,7 +215,7 @@ export function HomeHeroMedia() {
           className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.26)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.14)) 56%, rgba(255,255,255,0) 64%, rgba(255,255,255,0.42) 78%, rgba(255,255,255,0.88) 91%, #ffffff 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.26)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.14)) 62%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.44) 84%, rgba(255,255,255,0.90) 94%, #ffffff 100%)",
           }}
         />
         {/* 640 px and up: left editorial darkening scrim behind white headline, tapering off over the speaker. */}
