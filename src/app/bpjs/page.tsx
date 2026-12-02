@@ -54,21 +54,28 @@ export default function BpjsAndInsurancePage() {
 
       <div className="siloam-container mt-6 space-y-16">
         <section>
-          <p className="melinda-eyebrow">Partner Utama &amp; +159 Asuransi Swasta</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-6 border-y border-[#e4f0f1] py-7 text-[#4e5b6b]">
-            {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, bpjsClass }, idx) => (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="melinda-eyebrow">25 Mitra Utama &amp; +159 Asuransi Swasta</p>
+            <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
+              Asuransi · TPA · Lab Klinik · PMI · Perbankan
+            </span>
+          </div>
+          <div className="mt-5 grid grid-cols-2 border-t border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-5">
+            {OFFICIAL_PARTNER_LOGOS.map(({ slug, name, src, bpjsClass }) => (
               <div
-                key={name}
+                key={slug}
                 title={name}
-                style={{ animationDelay: `${60 + idx * 60}ms` }}
-                className="inline-flex items-center"
+                className="flex h-[74px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-4 py-3 transition-colors duration-150 hover:bg-[#f7fafb]"
               >
-                <Logo className={bpjsClass} />
+                <img
+                  src={src}
+                  alt={name}
+                  loading="eager"
+                  decoding="async"
+                  className={`${bpjsClass} h-auto w-auto object-contain`}
+                />
               </div>
             ))}
-            <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
-              +159 Asuransi Swasta &amp; Korporasi Lainnya
-            </span>
           </div>
         </section>
 

@@ -569,14 +569,14 @@ export function SiloamHomepageExact({
             data-stage-content
             className="siloam-container relative z-10 flex h-full flex-col justify-center will-change-transform"
           >
-            <div data-stage-editorial className="mb-8 hidden">
+            <div data-stage-editorial className="mb-5 hidden">
               <div className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
                 <p className="melinda-eyebrow text-[#067577]">
                   RSIA Melinda DHAI Kediri · Sejak 2001
                 </p>
               </div>
-              <h2 className="melinda-h2 mt-2.5 max-w-3xl text-[#0f172a]">
+              <h2 className="melinda-h2 mt-2 max-w-3xl text-[#0f172a]">
                 <span className="melinda-mask">
                   <span>Merawat ibu, bayi, dan keluarga</span>
                 </span>
@@ -586,7 +586,7 @@ export function SiloamHomepageExact({
               </h2>
               <div
                 data-stage-stats
-                className="mt-6 grid grid-cols-2 gap-4 border-y border-[#e2e8f0] py-4 sm:grid-cols-4"
+                className="mt-4 grid grid-cols-2 gap-4 border-y border-[#e2e8f0] py-3 sm:grid-cols-4"
               >
                 <div>
                   <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
@@ -632,17 +632,23 @@ export function SiloamHomepageExact({
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 text-[#4e5b6b]">
-              {OFFICIAL_PARTNER_LOGOS.map(({ name, Logo, homeClass }) => (
+            <div className="mt-4 grid grid-cols-2 border-t border-l border-[#e2e8f0] sm:grid-cols-3 md:grid-cols-5">
+              {OFFICIAL_PARTNER_LOGOS.map(({ slug, name, src, homeClass }) => (
                 <Link
-                  key={name}
+                  key={slug}
                   data-home-partner-logo
                   href="/bpjs"
                   title={name}
                   aria-label={`Mitra Penjaminan ${name}`}
-                  className="inline-flex items-center text-[#4e5b6b] transition duration-150 hover:text-[#067577]"
+                  className="group flex h-[50px] items-center justify-center border-r border-b border-[#e2e8f0] bg-white px-3 py-2 transition-colors duration-150 hover:bg-[#f7fafb] sm:h-[54px]"
                 >
-                  <Logo className={homeClass} />
+                  <img
+                    src={src}
+                    alt={name}
+                    loading="eager"
+                    decoding="async"
+                    className={`${homeClass} h-auto w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]`}
+                  />
                 </Link>
               ))}
             </div>
