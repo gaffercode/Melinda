@@ -26,11 +26,14 @@ function hasScrollableAncestor(target: EventTarget | null, deltaY: number): bool
 }
 
 /**
- * Silky 60–120fps inertial wheel smoothing synced directly to `gsap.ticker`
- * (`lagSmoothing(0)`) so Windows discrete mouse-wheel notches and smooth trackpads
- * glide seamlessly through pinned GSAP ScrollTriggers with zero idle layout reads
- * and zero interference with native scrollbars, keyboard navigation, `<dialog open>`,
- * or touch devices.
+ * Silky 60–165fps inertial wheel smoothing synced directly to `gsap.ticker`
+ * (`lagSmoothing(0)`) so Windows discrete mouse-wheel notches and trackpads glide
+ * continuously through pinned GSAP ScrollTriggers.
+ *
+ * Uses a write-timestamp guard (`lastWriteTs`) so delayed asynchronous browser `scroll`
+ * events from our own `window.scrollTo` never falsely cancel active inertia mid-scroll,
+ * while native scrollbar drags, keyboard scrolling, `<dialog open>`, and touch input
+ * take over immediately.
  */
 export function SmoothScrollProvider() {
   useEffect(() => {
@@ -41,7 +44,7 @@ export function SmoothScrollProvider() {
     let currentY = window.scrollY || 0;
     let targetY = currentY;
     let active = false;
-    let lastWrittenY = currentY;
+    let lastWriteTs = 0;
     let cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
     gsap.ticker.lagSmoothing(0);
@@ -51,12 +54,13 @@ export function SmoothScrollProvider() {
     };
 
     const syncFromNative = () => {
+      // Ignore asynchronous scroll echoes triggered by our own gsap.ticker window.scrollTo calls.
+      if (active && performance.now() - lastWriteTs < 100) return;
       const y = window.scrollY || 0;
-      if (Math.abs(y - lastWrittenY) > 2) {
+      if (Math.abs(y - currentY) > 1.5) {
         active = false;
         currentY = y;
         targetY = y;
-        lastWrittenY = y;
         scrollTelemetry.progress =
           cachedMaxScroll > 0 ? Math.min(1, Math.max(0, y / cachedMaxScroll)) : 0;
       }
@@ -86,7 +90,6 @@ export function SmoothScrollProvider() {
       active = false;
       currentY = window.scrollY || 0;
       targetY = currentY;
-      lastWrittenY = currentY;
     };
 
     const tick = (_time: number, deltaMs: number) => {
@@ -101,12 +104,12 @@ export function SmoothScrollProvider() {
           currentY = targetY;
           active = false;
         } else {
-          // Frame-rate-independent exponential damping (velvety at 60/120/144Hz).
-          const alpha = 1 - Math.exp(-8.8 * dt);
+          // Frame-rate-independent exponential damping (velvety at 60/120/165Hz).
+          const alpha = 1 - Math.exp(-8.5 * dt);
           currentY += diff * alpha;
         }
-        lastWrittenY = currentY;
-        window.scrollTo(0, currentY);
+        lastWriteTs = performance.now();
+        window.scrollTo({ top: currentY, left: 0, behavior: "instant" });
         ScrollTrigger.update();
 
         const rawVel = Math.max(-1, Math.min(1, diff / 420));

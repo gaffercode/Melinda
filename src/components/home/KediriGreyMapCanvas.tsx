@@ -23,7 +23,8 @@ export function KediriGreyMapCanvas({ zoom }: KediriGreyMapCanvasProps) {
     <svg
       viewBox="0 0 640 480"
       preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 h-full w-full select-none"
+      style={{ contain: "layout paint style" }}
+      className="absolute inset-0 h-full w-full select-none will-change-transform"
       role="img"
       aria-label="Peta jalan monokrom lokasi RSIA Melinda DHAI Kediri di Jl. Balowerti II No. 59"
     >

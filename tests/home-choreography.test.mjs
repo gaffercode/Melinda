@@ -56,9 +56,11 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.match(hook, /invalidateOnRefresh: true/);
   assert.match(hook, /focalMaxDrop/);
   assert.match(hook, /innerParallaxPx/);
-  assert.match(hook, /clipPath:/);
+  assert.match(hook, /data-stage-bg/);
+  assert.match(hook, /data-darkzone-veil/);
   assert.match(hook, /gsap\.quickSetter/);
   assert.doesNotMatch(hook, /tile\.getBoundingClientRect\(\)/, "horizontal track must use cached geometry + quickSetter with zero per-frame layout thrashing");
+  assert.doesNotMatch(hook, /backgroundColor:\s*"#0f172a"/, "darkzone must use GPU opacity veil instead of main-thread backgroundColor paint");
   assert.match(hook, /delete coeSection\.dataset\.showcaseMode/);
   assert.match(hook, /document\.fonts\?\.ready\.then/);
   assert.match(hook, /window\.addEventListener\("load"/);

@@ -492,12 +492,12 @@ export function TopBarAndHeader() {
           </nav>
         </div>
 
-        {/* 3. MAIN LUMINOUS / GLASSMORPHIC NAVBAR (Constant 63px height, permanent backdrop layer to prevent scroll pop) */}
+        {/* 3. MAIN LUMINOUS NAVBAR (Constant 63px height, solid white — zero per-frame backdrop-blur GPU readback) */}
         <div
-          className={`relative border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          className={`relative border-b bg-white transition-[box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             isScrolled || openMenu
-              ? "border-[#d8e7e9] bg-white/95 shadow-[0_10px_30px_-14px_rgba(7,141,143,0.18)]"
-              : "border-[#edf1f3] bg-white/98"
+              ? "border-[#d8e7e9] shadow-[0_10px_28px_-14px_rgba(7,141,143,0.18)]"
+              : "border-[#edf1f3]"
           }`}
         >
           <nav
@@ -716,7 +716,7 @@ export function TopBarAndHeader() {
             aria-hidden={!openMenu}
             inert={!openMenu}
             style={{ height: 0, opacity: 0 }}
-            className="motion-nav-mega absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:block"
+            className="motion-nav-mega absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] xl:block"
           >
             <div ref={megaInnerRef}>
               {renderedMenu === "layanan" ? (

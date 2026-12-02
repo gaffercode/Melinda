@@ -158,6 +158,8 @@ export function useHomepageScrollChoreography({
           const heroBgParallax = heroStage?.querySelector<HTMLElement>("[data-hero-parallax]");
           const heroScrollCue = heroStage?.querySelector<HTMLElement>("[data-hero-scroll-cue]");
           const counterBar = el.querySelector<HTMLElement>("#counter-bar");
+          const stageBg = counterBar?.querySelector<HTMLElement>("[data-stage-bg]") ?? null;
+          const stageContent = counterBar?.querySelector<HTMLElement>("[data-stage-content]") ?? null;
           const stageMasks = counterBar
             ? gsap.utils.toArray<HTMLElement>("[data-stage-editorial] .melinda-mask > span", counterBar)
             : [];
@@ -167,14 +169,17 @@ export function useHomepageScrollChoreography({
             ? gsap.utils.toArray<HTMLElement>("[data-home-partner-logo]", counterBar)
             : [];
 
-          if (isWide && heroStage && counterBar) {
+          if (isWide && heroStage && counterBar && stageBg && stageContent) {
             heroStage.dataset.stageMode = "pinned";
-            // 100% GPU-composited clip-path + transform (ZERO per-frame width/height layout reflow)
-            gsap.set(counterBar, {
-              yPercent: 100,
-              clipPath: "inset(20% 11% 0% 11% round 24px 24px 0px 0px)",
+            // Pure 4x4 GPU transform matrix only (ZERO layout reflow, ZERO clip-path mask rasterization)
+            gsap.set(stageBg, {
+              yPercent: 102,
+              scaleX: 0.78,
+              scaleY: 0.8,
+              transformOrigin: "50% 100%",
               force3D: true,
             });
+            gsap.set(stageContent, { yPercent: 102, force3D: true });
             if (stageMasks.length > 0) gsap.set(stageMasks, { yPercent: 115, force3D: true });
             if (stageStats) gsap.set(stageStats, { opacity: 0, y: 14, force3D: true });
             if (partnerHead) gsap.set(partnerHead, { opacity: 0, y: 12, force3D: true });
@@ -221,7 +226,11 @@ export function useHomepageScrollChoreography({
             }
 
             // P1: Crisp white architectural sheet rises at 78% visual width over the FIXED inpatient photo
-            stageTl.to(counterBar, { yPercent: 0, duration: 2.6, ease: "power1.out", force3D: true }, 1.0);
+            stageTl.to(
+              [stageBg, stageContent],
+              { yPercent: 0, duration: 2.6, ease: "power1.out", force3D: true },
+              1.0,
+            );
             if (stageMasks.length > 0) {
               stageTl.to(
                 stageMasks,
@@ -230,13 +239,15 @@ export function useHomepageScrollChoreography({
               );
             }
 
-            // P2: GPU clip-path expands smoothly 78% -> 100% full-bleed with zero text reflow
+            // P2: Pure GPU scaleX/scaleY expands the sheet 78% -> 100% full-bleed with zero text reflow or mask pass
             stageTl.to(
-              counterBar,
+              stageBg,
               {
-                clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
+                scaleX: 1,
+                scaleY: 1,
                 duration: 2.0,
                 ease: "power1.inOut",
+                force3D: true,
               },
               3.5,
             );
@@ -433,19 +444,20 @@ export function useHomepageScrollChoreography({
           }
 
           // -------------------------------------------------------------------
-          // SHARED #melindaDarkzone SINGLE-PARENT COLOR MORPH (#f7fafb -> #0f172a)
-          // Reversible, zero border line — exact Belooussoff #darkzone pattern.
+          // SHARED #melindaDarkzone ZERO-PAINT GPU ALPHA VEIL MORPH (#f7fafb -> #0f172a)
+          // Reversible, zero border line, zero main-thread backgroundColor paint.
           // -------------------------------------------------------------------
           const darkzone = el.querySelector<HTMLElement>("#melindaDarkzone");
+          const darkzoneVeil = darkzone?.querySelector<HTMLElement>("[data-darkzone-veil]") ?? null;
           const servicesSection = el.querySelector<HTMLElement>("#siloamServices");
           const directorSection = el.querySelector<HTMLElement>("#patientStories");
 
-          if (darkzone && directorSection) {
+          if (darkzoneVeil && directorSection) {
             gsap.fromTo(
-              darkzone,
-              { backgroundColor: "#f7fafb" },
+              darkzoneVeil,
+              { opacity: 0 },
               {
-                backgroundColor: "#0f172a",
+                opacity: 1,
                 ease: "none",
                 scrollTrigger: {
                   trigger: directorSection,
@@ -638,15 +650,16 @@ export function useHomepageScrollChoreography({
             maskReveal(locSection, "top 86%");
             const mapCard = locSection.querySelector<HTMLElement>("[data-location-map]");
             if (mapCard) {
+              // Avoid scaling the 3,000-path SVG map (prevents CPU vector re-rasterization spike)
               gsap.fromTo(
                 mapCard,
-                { opacity: 0, scale: 0.985, y: 24 },
+                { opacity: 0, y: 18 },
                 {
                   opacity: 1,
-                  scale: 1,
                   y: 0,
-                  duration: 0.78,
+                  duration: 0.72,
                   ease,
+                  force3D: true,
                   clearProps: "transform,opacity,visibility",
                   scrollTrigger: { trigger: locSection, start: "top 86%", once: true },
                 },
@@ -729,9 +742,9 @@ export function useHomepageScrollChoreography({
             }
             if (heroBgParallax) gsap.set(heroBgParallax, { clearProps: "transform" });
             if (heroScrollCue) gsap.set(heroScrollCue, { clearProps: "transform,opacity,visibility" });
-            if (counterBar) {
-              gsap.set(counterBar, { clearProps: "transform,clipPath" });
-            }
+            if (stageBg) gsap.set(stageBg, { clearProps: "transform" });
+            if (stageContent) gsap.set(stageContent, { clearProps: "transform" });
+            if (darkzoneVeil) gsap.set(darkzoneVeil, { clearProps: "opacity" });
             for (const node of [...stageMasks, stageStats, partnerHead, ...partnerLogos]) {
               if (node) gsap.set(node, { clearProps: "transform,opacity,visibility" });
             }
@@ -742,7 +755,6 @@ export function useHomepageScrollChoreography({
               const img = tile.querySelector<HTMLElement>("[data-coe-img]");
               if (img) gsap.set(img, { clearProps: "transform" });
             }
-            if (darkzone) gsap.set(darkzone, { clearProps: "backgroundColor" });
             if (directorSection) {
               const wipe = directorSection.querySelector<HTMLElement>("[data-melinda-wipe]");
               if (wipe) gsap.set(wipe, { clearProps: "transform" });

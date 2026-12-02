@@ -560,7 +560,15 @@ export function SiloamHomepageExact({
           data-stage-sheet
           className="relative z-20 border-b border-[#e2e8f0] bg-white py-7 sm:py-8"
         >
-          <div className="siloam-container flex h-full flex-col justify-center">
+          <div
+            data-stage-bg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 bg-white will-change-transform"
+          />
+          <div
+            data-stage-content
+            className="siloam-container relative z-10 flex h-full flex-col justify-center will-change-transform"
+          >
             <div data-stage-editorial className="mb-8 hidden">
               <div className="flex items-center gap-2.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
@@ -802,14 +810,19 @@ export function SiloamHomepageExact({
       </section>
 
       {/* =====================================================================
-          SHARED #melindaDarkzone — Single-Parent Seamless Color Morph (#f7fafb -> #0f172a)
+          SHARED #melindaDarkzone — Zero-Paint GPU Alpha Veil Morph (#f7fafb -> #0f172a)
           Wraps Section 4 (#siloamServices) + Section 5 (#patientStories) with zero seam.
          ===================================================================== */}
-      <div id="melindaDarkzone" data-darkzone className="bg-[#f7fafb]">
+      <div id="melindaDarkzone" data-darkzone className="relative bg-[#f7fafb]">
+        <div
+          data-darkzone-veil
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[#0f172a] opacity-0 will-change-[opacity]"
+        />
       {/* =====================================================================
           SECTION 4: EDITORIAL 4 STATEMENTS (#siloamServices)
          ===================================================================== */}
-      <section id="siloamServices" className="bg-transparent py-16 sm:py-20">
+      <section id="siloamServices" className="relative z-10 bg-transparent py-16 sm:py-20">
         <div className="siloam-container grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:sticky lg:top-[calc(var(--site-header-height,104px)+28px)] lg:col-span-4 lg:pr-4">
             <p className="melinda-eyebrow">Layanan Medis Terpadu</p>
@@ -872,7 +885,7 @@ export function SiloamHomepageExact({
          ===================================================================== */}
       <section
         id="patientStories"
-        className="relative flex min-h-[540px] w-full items-center overflow-hidden bg-transparent lg:min-h-[min(740px,calc(100svh-var(--site-header-height,104px)))]"
+        className="relative z-10 flex min-h-[540px] w-full items-center overflow-hidden bg-transparent lg:min-h-[min(740px,calc(100svh-var(--site-header-height,104px)))]"
       >
         <DirectorAmbientCanvas />
         <img
