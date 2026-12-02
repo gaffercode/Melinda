@@ -668,7 +668,7 @@ export function SiloamHomepageExact({
               <img
                 src={PRIMARY_BPJS_PARTNER.src}
                 alt={PRIMARY_BPJS_PARTNER.name}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="h-[34px] w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-[44px]"
               />
@@ -688,7 +688,7 @@ export function SiloamHomepageExact({
                   <img
                     src={src}
                     alt={name}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className={`${homeClass} h-auto w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]`}
                   />
@@ -831,6 +831,7 @@ export function SiloamHomepageExact({
                       data-coe-img
                       src={card.image}
                       alt={card.title}
+                      loading="lazy"
                       decoding="async"
                       style={{ objectPosition: card.objectPosition }}
                       className="h-full w-[112%] max-w-none -ml-[6%] object-cover will-change-transform"
@@ -945,6 +946,7 @@ export function SiloamHomepageExact({
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}
           alt={`Aktivitas Pelayanan ${HOSPITAL_INFO.director.name} di RSIA Melinda DHAI Kediri`}
+          loading="lazy"
           decoding="async"
           style={{ objectPosition: "50% 30%" }}
           className="absolute inset-y-0 right-0 z-0 h-full w-full object-cover brightness-[0.95] contrast-[1.03] saturate-[1.04] will-change-transform lg:w-[60%]"
@@ -982,6 +984,10 @@ export function SiloamHomepageExact({
               <img
                 src={HOSPITAL_INFO.director.photo}
                 alt={HOSPITAL_INFO.director.name}
+                width={44}
+                height={44}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-11 shrink-0 rounded-full border border-white/40 object-cover object-top"
               />
               <div>
@@ -1075,6 +1081,7 @@ export function SiloamHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/resepsionis.webp"
                 alt="Konfirmasi WhatsApp Admission RSIA Melinda DHAI"
+                loading="lazy"
                 decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
               />
@@ -1114,6 +1121,7 @@ export function SiloamHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/hospital-galeri-2.webp"
                 alt=""
+                loading="lazy"
                 decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
               />
@@ -1180,6 +1188,7 @@ export function SiloamHomepageExact({
                       <img
                         src={news.image}
                         alt={news.title}
+                        loading="lazy"
                         decoding="async"
                         style={{
                           objectPosition: news.objectPosition ?? (news.imageFit ? "center" : "50% 35%"),
@@ -1254,6 +1263,8 @@ export function SiloamHomepageExact({
                   alt="Kementerian Kesehatan Republik Indonesia"
                   width={760}
                   height={567}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[4.25rem] w-auto max-w-full sm:h-[4.75rem] lg:h-[5.25rem]"
                 />
               </a>
@@ -1271,6 +1282,8 @@ export function SiloamHomepageExact({
                   alt="LARS DHP"
                   width={348}
                   height={304}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[4.25rem] w-auto shrink-0 sm:h-20 lg:h-[5.25rem]"
                 />
                 <span
@@ -1294,6 +1307,8 @@ export function SiloamHomepageExact({
                   alt="BPJS Kesehatan"
                   width={195}
                   height={30}
+                  loading="lazy"
+                  decoding="async"
                   className="h-auto w-36 max-w-full lg:w-44"
                 />
               </a>
@@ -1311,6 +1326,8 @@ export function SiloamHomepageExact({
                   alt="SATUSEHAT"
                   width={326}
                   height={73}
+                  loading="lazy"
+                  decoding="async"
                   className="h-auto w-36 max-w-full lg:w-44"
                 />
               </a>
@@ -1328,6 +1345,8 @@ export function SiloamHomepageExact({
                   alt="PERSI Jawa Timur"
                   width={96}
                   height={96}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.25rem]"
                 />
               </a>
@@ -1345,6 +1364,8 @@ export function SiloamHomepageExact({
                   alt="ARSSI — Asosiasi Rumah Sakit Swasta Indonesia"
                   width={420}
                   height={401}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.25rem]"
                 />
               </a>
@@ -1362,6 +1383,8 @@ export function SiloamHomepageExact({
                   alt="Asosiasi Perusahaan Sahabat Anak Indonesia"
                   width={640}
                   height={163}
+                  loading="lazy"
+                  decoding="async"
                   className="h-auto w-40 max-w-full sm:w-44 lg:w-48"
                 />
               </a>
@@ -1379,6 +1402,8 @@ export function SiloamHomepageExact({
                   alt="Medify"
                   width={1417}
                   height={305}
+                  loading="lazy"
+                  decoding="async"
                   className="h-auto w-36 max-w-full lg:w-44"
                 />
               </a>
@@ -1763,7 +1788,7 @@ export function SiloamHomepageExact({
                       className="group flex h-full flex-col justify-between"
                     >
                       <div>
-                        <BlogBanner image={art.heroImage} loading="eager" />
+                        <BlogBanner image={art.heroImage} loading="lazy" />
                         <div className="p-4">
                           <span className="melinda-eyebrow">
                             {art.category}
@@ -1820,6 +1845,8 @@ export function SiloamHomepageExact({
               <img
                 src={HOSPITAL_INFO.director.signature}
                 alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
+                loading="lazy"
+                decoding="async"
                 className="mt-1.5 h-10 object-contain opacity-85"
               />
               <p className="mt-1 text-[12.5px] font-[520] text-[#067577]">

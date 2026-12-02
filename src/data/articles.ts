@@ -16,11 +16,16 @@ export type ArticleBlock =
 export interface HealthArticle {
   slug: string;
   title: string;
+  seoTitle: string;
   category: (typeof ARTICLE_CATEGORIES)[number];
   author: string;
+  reviewedBy: string;
+  publishedAtIso: string;
+  lastReviewedIso: string;
   readMinutes: number;
   heroImage: string;
   excerpt: string;
+  answerFirstSummary: string;
   blocks: ArticleBlock[];
   editorialNote?: string;
   editorialSources?: { label: string; href: string }[];
@@ -47,11 +52,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "red-flag-pada-kehamilan",
     title: "Menjelang Hari Bahagia: Tanda Bahaya Trimester Akhir yang Kerap Dianggap “Bawaan Hamil”",
+    seoTitle: "Tanda Bahaya Trimester Akhir Kehamilan | RSIA Melinda",
     category: "Kehamilan",
     readMinutes: 5,
     heroImage: "/media/blog/melinda-kehamilan.webp",
     author: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Artikel ini membahas perubahan gerak janin, perdarahan, dan rembesan cairan menjelang persalinan, serta alasan keluhan tersebut perlu diperiksa.",
+    answerFirstSummary: "Pada trimester akhir kehamilan di atas 28 minggu, lima tanda bahaya wajib diperiksa segera ke dokter kandungan atau IGD 24 jam: gerakan janin berkurang atau berubah pola, bengkak mendadak disertai pusing dan pandangan kabur, rembesan air ketuban, perdarahan merah segar, serta kontraksi teratur sebelum 37 minggu atau demam di atas 38 °C.",
     editorialNote: "Bila gerak janin berkurang, berhenti, atau berubah dari pola biasanya, segera hubungi layanan bersalin atau IGD. Jangan menunggu hitungan gerak tertentu.",
     editorialSources: [
       {
@@ -249,11 +259,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "demam-pada-anak",
     title: "Demam pada Anak: Kapan Cukup Dirawat di Rumah dan Kapan Harus ke IGD?",
+    seoTitle: "Demam pada Anak: Rawat di Rumah atau ke IGD? | RSIA Melinda",
     category: "Kesehatan Anak",
     readMinutes: 6,
     heroImage: "/media/blog/melinda-demam-anak.webp",
     author: "dr. Hidayati Utami Dewi, Sp.A",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Bacaan untuk orang tua tentang cara mengamati kondisi anak saat demam, asupan cairan, dan tanda yang perlu diperiksakan.",
+    answerFirstSummary: "Anak usia di atas 3 bulan yang tetap aktif, responsif, mau minum, dan buang air kecil teratur umumnya dapat dipantau di rumah dengan hidrasi cukup dan pakaian tipis. Segera bawa ke IGD bila bayi di bawah 3 bulan bersuhu 38 °C atau lebih, anak sesak napas, kejang, lemas berat, dehidrasi, atau demam lebih dari 72 jam.",
     editorialNote: "Bayi di bawah 3 bulan dengan suhu 38 °C atau lebih perlu segera diperiksa. NICE tidak menganjurkan menyeka tubuh dengan air hangat sebagai pengobatan demam.",
     editorialSources: [
       {
@@ -477,11 +492,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "pemulihan-pasca-caesar",
     title: "Mengurai Cemas Setelah Operasi: Mitos vs Fakta Pemulihan Pasca-Caesar dan Panduan Aktivitas Aman",
+    seoTitle: "Mitos vs Fakta Pemulihan Pasca-Caesar | RSIA Melinda",
     category: "Persalinan",
     readMinutes: 5,
     heroImage: "/media/blog/melinda-pasca-caesar.webp",
     author: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Pelajari topik yang dapat dibahas dengan dokter sebelum pulang, mulai dari perawatan luka hingga kembali beraktivitas setelah operasi sesar.",
+    answerFirstSummary: "Pemulihan pasca-operasi caesar modern mengutamakan mobilisasi dini bertahap dan asupan tinggi protein seperti ikan, telur, serta daging agar luka cepat menyatu. Kulit luar biasanya mengering dalam 1 sampai 2 minggu, namun rahim dan lapisan perut memerlukan 6 hingga 12 minggu untuk pulih penuh. Hindari mengangkat beban melebihi berat bayi dan mengemudi sebelum kontrol nifas.",
     editorialNote: "Waktu kembali beraktivitas berbeda pada tiap ibu. Ikuti arahan tim perawatan, terutama untuk mengemudi, mengangkat beban, dan berolahraga.",
     editorialSources: [
       {
@@ -684,11 +704,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "medical-check-up-usia-30-an",
     title: "Medical Check-Up di Usia 30-an: Pemeriksaan Apa Saja yang Benar-Benar Perlu?",
+    seoTitle: "Medical Check-Up Usia 30-an yang Perlu | RSIA Melinda",
     category: "Medical Check-Up",
     readMinutes: 6,
     heroImage: "/media/blog/melinda-medical-check-up.webp",
     author: "dr. Ferdi Iskandar",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Pahami bagaimana riwayat keluarga, kebiasaan, dan faktor risiko memengaruhi pilihan medical check-up yang dapat dibahas dengan dokter pada usia 30-an.",
+    answerFirstSummary: "Medical check-up inti di usia 30-an berfokus pada lima pemeriksaan berbasis bukti: tekanan darah dan lingkar perut, panel gula darah puasa serta HbA1c, profil lipid lengkap (LDL, HDL, trigliserida), fungsi hati dan ginjal dasar, serta skrining sesuai gender seperti Pap smear atau HPV DNA. Diskusikan hasil bersama dokter sesuai riwayat keluarga.",
     editorialNote: "Pemeriksaan ditentukan bersama dokter berdasarkan usia, riwayat, dan faktor risiko. Rentang HbA1c untuk prediabetes adalah 5,7–6,4%. Perubahan gaya hidup dapat menurunkan risiko diabetes tipe 2, dengan hasil yang berbeda pada tiap orang.",
     editorialSources: [
       {
@@ -895,11 +920,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "asam-lambung-sering-kambuh",
     title: "Asam Lambung Sering Kambuh? Ini 5 Kebiasaan Harian yang Tanpa Sadar Memicunya",
+    seoTitle: "5 Pemicu Asam Lambung Sering Kambuh | RSIA Melinda",
     category: "Penyakit Dalam",
     readMinutes: 6,
     heroImage: "/media/blog/melinda-asam-lambung.webp",
     author: "dr. Al Imroatus Sholihah, Sp.PD",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Kenali hubungan pola makan dan waktu tidur dengan keluhan refluks, serta informasi yang dapat dicatat sebelum berkonsultasi.",
+    answerFirstSummary: "Asam lambung sering kambuh tidak hanya dipicu makanan pedas, tetapi juga kebiasaan mekanis yang melemahkan katup esofagus bawah. Lima pemicu harian utamanya adalah langsung berbaring setelah makan, terlalu banyak minum di sela makan, pakaian ketat di area perut, makan terburu-buru, dan minum kopi saat perut kosong. Beri jeda 2 sampai 3 jam sebelum tidur.",
     editorialNote: "Pemicu refluks dapat berbeda pada setiap orang. Hindari membatasi cairan sebagai aturan umum. Nyeri dada baru atau berat perlu segera dinilai karena bisa memiliki penyebab selain refluks.",
     editorialSources: [
       {
@@ -1076,11 +1106,16 @@ export const HEALTH_ARTICLES: readonly HealthArticle[] = [
   {
     slug: "mengenal-resistensi-insulin",
     title: "Gula Darah Normal tapi Sering Lemas? Kenali Gejala Awal Resistensi Insulin yang Kerap Terlewat",
+    seoTitle: "Gejala Awal Resistensi Insulin | RSIA Melinda Kediri",
     category: "Penyakit Dalam",
     readMinutes: 6,
     heroImage: "/media/blog/melinda-resistensi-insulin.webp",
     author: "dr. Al Imroatus Sholihah, Sp.PD",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn",
+    publishedAtIso: "2026-11-20",
+    lastReviewedIso: "2026-12-03",
     excerpt: "Pelajari apa itu resistensi insulin, faktor yang dapat meningkatkan risikonya, dan topik pemeriksaan yang bisa dibicarakan dengan dokter.",
+    answerFirstSummary: "Resistensi insulin terjadi ketika sel tubuh kurang responsif terhadap hormon insulin sehingga pankreas bekerja ekstra menjaga gula darah tetap tampak normal. Tanda awal yang patut didiskusikan dengan dokter meliputi cepat mengantuk setelah makan, sulit fokus, lingkar perut melebihi batas sehat, dan bercak gelap pada lipatan kulit. Perubahan pola makan, jalan santai, dan latihan beban membantu pemulihan.",
     editorialNote: "Resistensi insulin sering tidak bergejala. Rasa lemas atau kantuk saja tidak cukup untuk menegakkan diagnosis. Pemeriksaan resistensi insulin umumnya digunakan untuk riset.",
     editorialSources: [
       {

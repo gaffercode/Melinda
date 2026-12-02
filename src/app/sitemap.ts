@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { HEALTH_ARTICLES } from "@/data/articles";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
@@ -47,5 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(item.publishedAtIso ?? SITE_LAST_REVIEWED_ISO),
   }));
 
-  return [...staticEntries, ...newsEntries];
+  const articleEntries: MetadataRoute.Sitemap = HEALTH_ARTICLES.map((item) => ({
+    url: `${HOSPITAL_INFO.websiteUrl}/jurnal-kesehatan/${item.slug}`,
+    lastModified: new Date(item.lastReviewedIso),
+  }));
+
+  return [...staticEntries, ...newsEntries, ...articleEntries];
 }
