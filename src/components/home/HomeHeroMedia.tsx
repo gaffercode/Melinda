@@ -209,13 +209,13 @@ export function HomeHeroMedia() {
         <div data-hero-canvas className="absolute inset-0">
           <HomeHeroCanvas />
         </div>
-        {/* 640 px and up: subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid), crisp bottom edge with zero white fog over speaker. */}
+        {/* 640 px and up: subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid) + soft bottom gradient dissolve into #f7fafb. */}
         <div
           data-hero-lighting-veil
           className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.26)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.14)) 62%, rgba(15,23,42,0.28) 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.26)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.14)) 62%, rgba(247,250,251,0) 76%, rgba(247,250,251,0.72) 91%, #f7fafb 100%)",
           }}
         />
         {/* 640 px and up: left editorial darkening scrim behind white headline, tapering off over the speaker. */}
