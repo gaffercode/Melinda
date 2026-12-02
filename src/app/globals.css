@@ -21,8 +21,8 @@
   --red-emergency: #ff5c5d;
   --error: #e30000;
   --success: #4bb43a;
-  --page-background-1: #f6fbfb;
-  --page-background-2: #eef7f7;
+  --page-background-1: #f7fafb;
+  --page-background-2: #f0f6f8;
   --light-blue-1: #eef7f7;
   --light-blue-10: #e6f5f6;
   --card-line: #e2e8f0;
@@ -165,7 +165,7 @@
 
 .siloam-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1rem;
@@ -181,8 +181,8 @@
 
 @media (min-width: 1024px) {
   .siloam-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 3.75rem;
+    padding-right: 3.75rem;
   }
 }
 

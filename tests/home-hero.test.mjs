@@ -141,3 +141,14 @@ test("Homepage hero uses compact responsive height, lightweight multi-source vid
   assert.match(media, /data-hero-lighting-veil/);
   assert.match(media, /--hero-dark-top/);
 });
+
+test("Site container width and background palette match Siloam crisp white rhythm (1600px max / 60px desktop inset, #ffffff + #f7fafb)", () => {
+  const css = read("src/app/globals.css");
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  assert.match(css, /\.siloam-container\s*\{[\s\S]*?max-width:\s*1600px;/);
+  assert.match(css, /padding-left:\s*3\.75rem;\s*padding-right:\s*3\.75rem;/);
+  assert.match(css, /--page-background-1:\s*#f7fafb;/);
+  assert.doesNotMatch(home, /#f4f1ec/i, "dull warm beige #f4f1ec must not return on homepage hero");
+  assert.doesNotMatch(media, /#f4f1ec|244,\s*241,\s*236/i, "video dissolve must blend into crisp #ffffff");
+});

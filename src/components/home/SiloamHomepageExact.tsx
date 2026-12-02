@@ -295,7 +295,7 @@ export function SiloamHomepageExact({
       <section
         ref={heroRef}
         id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-[#f4f1ec] lg:min-h-[clamp(580px,68vh,660px)]"
+        className="relative flex flex-col justify-end overflow-hidden bg-white lg:min-h-[clamp(580px,68vh,660px)]"
       >
         <HomeHeroMedia />
 
@@ -335,7 +335,7 @@ export function SiloamHomepageExact({
           <div className="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
             {/* Left Column: White Search Box with EasyUI AnimatedTabs */}
             <div className="lg:col-span-6">
-              <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl bg-white p-5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] sm:p-6">
+              <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] sm:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="melinda-caption font-[460]">Temukan</span>
                   <AnimatedTabs
@@ -462,7 +462,7 @@ export function SiloamHomepageExact({
 
             {/* Right Institutional Commitment Card (Verbatim Director Greeting) */}
             <div className="hidden lg:col-span-6 lg:flex lg:justify-end">
-              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl bg-white/90 p-5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] backdrop-blur-xs sm:p-6">
+              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white/95 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xs sm:p-6">
                 <div>
                   <p className="melinda-eyebrow">Sambutan Direktur Utama</p>
                   <p className="melinda-h3 mt-1.5 text-[#067577]">
@@ -521,7 +521,7 @@ export function SiloamHomepageExact({
          ===================================================================== */}
       <section
         id="counter-bar"
-        className="border-b border-[#e5ecec] bg-white py-7 sm:py-8"
+        className="border-y border-[#e2e8f0] bg-[#f7fafb] py-7 sm:py-8"
       >
         <div className="siloam-container">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -687,7 +687,7 @@ export function SiloamHomepageExact({
       {/* =====================================================================
           SECTION 4: EDITORIAL 4 STATEMENTS (#siloamServices)
          ===================================================================== */}
-      <section id="siloamServices" className="border-b border-[#e7eff0] bg-[#f8fbfb] py-16 sm:py-20">
+      <section id="siloamServices" className="border-b border-[#e2e8f0] bg-[#f7fafb] py-16 sm:py-20">
         <div className="siloam-container grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4 lg:pr-4">
             <p className="melinda-eyebrow">Layanan Medis Terpadu</p>
@@ -1191,7 +1191,7 @@ export function SiloamHomepageExact({
                         className={`flex flex-col items-start rounded-lg px-3 py-2 text-left transition ${
                           active
                             ? "bg-[#eef8f8] ring-1.5 ring-[#078d8f]"
-                            : "bg-[#f8fbfb] ring-1 ring-[#e5eff0] hover:bg-[#f2f8f8]"
+                            : "bg-[#f7fafb] ring-1 ring-[#e2e8f0] hover:bg-[#f0f6f8]"
                         }`}
                       >
                         <span

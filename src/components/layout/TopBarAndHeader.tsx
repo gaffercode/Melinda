@@ -591,7 +591,7 @@ export function TopBarAndHeader() {
             <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e5edef] bg-[#f8fbfb] transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
+                className="group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e2e8f0] bg-[#f7fafb] transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
               >
                 <input
                   id="inputSearchNavbar"

@@ -209,13 +209,13 @@ export function HomeHeroMedia() {
         <div data-hero-canvas className="absolute inset-0">
           <HomeHeroCanvas />
         </div>
-        {/* Subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid) + bottom surface blend */}
+        {/* Subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid) + crisp white surface blend */}
         <div
           data-hero-lighting-veil
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.34)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.22)) 58%, rgba(15,23,42,0.12) 78%, rgba(244,241,236,0.88) 93%, #f4f1ec 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.34)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.22)) 58%, rgba(15,23,42,0.12) 78%, rgba(255,255,255,0.90) 93%, #ffffff 100%)",
           }}
         />
         {/* 640 px and up: left editorial darkening scrim behind white headline, tapering off over the speaker. */}
@@ -226,12 +226,12 @@ export function HomeHeroMedia() {
               "linear-gradient(90deg, rgba(15,23,42,var(--hero-dark-left,0.46)) 0%, rgba(15,23,42,0.24) 38%, rgba(15,23,42,0) 64%)",
           }}
         />
-        {/* Phones: smooth dissolve into the warm #f4f1ec surface below the compact video band. */}
+        {/* Phones: smooth dissolve into pure white #ffffff below the compact video band. */}
         <div
           className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.12) 55%, rgba(244,241,236,0.92) 86%, #f4f1ec 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.12) 55%, rgba(255,255,255,0.92) 86%, #ffffff 100%)",
           }}
         />
       </div>

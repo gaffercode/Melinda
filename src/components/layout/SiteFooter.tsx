@@ -36,7 +36,7 @@ export function SiteFooter() {
   return (
     <div id="footer" className="bg-white">
       {/* 1. PROGRAM RUJUKAN CEPAT — ARCHITECTURAL DISPATCH CARD (#mySiloamFooter) */}
-      <section id="mySiloamFooter" className="border-t border-[#e7eff0] bg-[#f5fafb] py-12">
+      <section id="mySiloamFooter" className="border-t border-[#e2e8f0] bg-[#f7fafb] py-12">
         <div className="siloam-container">
           <div className="relative overflow-hidden border border-[#e2e8f0] bg-white p-6 sm:p-8 lg:p-9">
             <div
