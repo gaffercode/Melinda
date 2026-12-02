@@ -6,6 +6,9 @@ import { MagneticButton } from "@/components/easyui";
 import { MELINDAOS_NEWS_SLUG } from "@/data/news";
 import { getNews, getNewsBySlug } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildNewsArticleSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import { MelindaArchitecture } from "./MelindaArchitecture";
 
 export const revalidate = 300;
@@ -21,10 +24,18 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const news = await getNewsBySlug((await params).slug);
   if (!news) return {};
-  return {
-    title: `${news.title} | RSIA Melinda Kediri`,
-    description: news.excerpt,
-  };
+  const desc =
+    news.excerpt.length > 158
+      ? `${news.excerpt.slice(0, 155).trimEnd()}...`
+      : news.excerpt;
+  return buildPageMetadata({
+    path: `/berita/${news.slug}`,
+    title: `${news.title} | RSIA Melinda`,
+    description: desc,
+    image: news.image,
+    imageAlt: news.imageAlt ?? news.title,
+    type: "article",
+  });
 }
 
 export default async function BeritaDetailPage({
@@ -40,6 +51,7 @@ export default async function BeritaDetailPage({
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd data={buildNewsArticleSchema(news)} />
       <EditorialPageHeader
         crumbs={[
           { label: "Beranda", href: "/" },

@@ -49,6 +49,7 @@ export function DirectorAmbientCanvas() {
     const el = host.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(max-width: 1023px)").matches) return;
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if ((navigator.hardwareConcurrency ?? 8) <= 2 || (memory !== undefined && memory <= 2)) return;
 

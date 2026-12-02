@@ -27,8 +27,28 @@ export function ClinicalUnitGuide({
             <p className="melinda-caption mt-4">
               Disusun mengikuti pedoman klinis nasional dan internasional terkini sesuai lingkup layanan RSIA Melinda DHAI Kediri.
             </p>
+            {guide.reviewedBy ? (
+              <div className="mt-4 border-t border-[#e2e8f0] pt-3">
+                <p className="melinda-meta text-[#067577]">
+                  Ditinjau klinis: <span className="font-[520] text-[#0f172a]">{guide.reviewedBy}</span>
+                </p>
+                {guide.lastReviewedIso ? (
+                  <p className="melinda-meta mt-0.5 tabular-nums">
+                    Pembaruan pedoman: <time dateTime={guide.lastReviewedIso}>{guide.lastReviewedIso}</time>
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </div>
           <div className="max-w-[65ch] space-y-4 lg:col-span-8">
+            {guide.answerFirstSummary ? (
+              <div className="border-l-2 border-[#067577] bg-[#f7fafb] px-5 py-4">
+                <p className="melinda-eyebrow text-[#067577]">Ringkasan Singkat</p>
+                <p className="melinda-body mt-1.5 text-[15px] leading-[1.72] text-[#0f172a]">
+                  {guide.answerFirstSummary}
+                </p>
+              </div>
+            ) : null}
             {guide.overviewParagraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 42)} className="melinda-body text-[15px] leading-[1.78]">
                 {paragraph}

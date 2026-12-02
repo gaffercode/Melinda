@@ -5,15 +5,19 @@ import { BlogBanner } from "@/components/layout/BlogBanner";
 import { ARTICLE_CATEGORIES, HEALTH_ARTICLES } from "@/data/articles";
 import type { MelindaNewsItem } from "@/data/news";
 import { getNews } from "@/lib/news";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "./editorial-feed.module.css";
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/berita",
   title: "Berita & Edukasi | RSIA Melinda DHAI Kediri",
-  description: "Baca kabar layanan dan kegiatan RSIA Melinda DHAI Kediri, serta artikel edukasi tentang kehamilan, persalinan, anak, dan kesehatan keluarga.",
-  robots: { index: false, follow: true },
-};
+  description:
+    "Baca kabar layanan dan kegiatan RSIA Melinda DHAI Kediri, serta artikel edukasi tentang kehamilan, persalinan, anak, dan kesehatan keluarga.",
+});
 
 const editions = [
   { key: "semua", label: "Semua", href: "/berita" },
@@ -107,6 +111,12 @@ export default async function BeritaIndexPage({
 
   return (
     <div className={styles.page}>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Berita & Edukasi" },
+        ])}
+      />
       <div className={styles.container}>
         <header>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Berita & Edukasi" }]} />

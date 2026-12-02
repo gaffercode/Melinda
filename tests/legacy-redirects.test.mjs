@@ -49,7 +49,10 @@ test("Every redirect destination is a page that exists", () => {
 
 test("Sitemap, robots and the canonical base exist", () => {
   assert.ok(existsSync(join(ROOT, "src/app/sitemap.ts")));
-  assert.ok(existsSync(join(ROOT, "src/app/robots.ts")));
+  assert.ok(
+    existsSync(join(ROOT, "src/app/robots.ts")) ||
+      existsSync(join(ROOT, "src/app/robots.txt/route.ts")),
+  );
   assert.ok(read("src/app/layout.tsx").includes("metadataBase"));
   assert.ok(read("src/data/hospitals.ts").includes('websiteUrl: "https://melinda.co.id"'));
 });

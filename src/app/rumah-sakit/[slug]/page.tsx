@@ -8,6 +8,7 @@ import {
 import { DOCTORS } from "@/data/doctors";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return HOSPITAL_BRANCHES.map((h) => ({ slug: h.slug }));
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const hospital = getHospitalBySlug((await params).slug);
   if (!hospital) return {};
-  return {
-    title: `${hospital.name} | RSIA Melinda Kediri`,
+  return buildPageMetadata({
+    path: `/rumah-sakit/${hospital.slug}`,
+    title: `${hospital.shortName} | RSIA Melinda Kediri`,
     description: hospital.summary,
-  };
+    image: hospital.image,
+  });
 }
 
 export default async function HospitalDetailPage({

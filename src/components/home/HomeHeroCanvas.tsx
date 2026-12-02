@@ -113,7 +113,13 @@ export function HomeHeroCanvas() {
     let cancelled = false;
     let teardown = () => {};
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-    if ((navigator.hardwareConcurrency ?? 8) <= 2 || (memory !== undefined && memory <= 2)) return;
+    if (
+      window.matchMedia("(max-width: 1023px)").matches ||
+      (navigator.hardwareConcurrency ?? 8) <= 2 ||
+      (memory !== undefined && memory <= 2)
+    ) {
+      return;
+    }
 
     const start = () => {
       import("three")

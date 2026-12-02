@@ -4,6 +4,7 @@ export interface MelindaNewsItem {
   slug: string;
   badge: string;
   publishedDate: string;
+  publishedAtIso?: string;
   readMinutes: number;
   title: string;
   cardSubtitle: string;
@@ -27,6 +28,7 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     slug: "selamat-bergabung-dr-al-imroatus-sholihah-sppd",
     badge: "Dokter Baru",
     publishedDate: "November 2026",
+    publishedAtIso: "2026-11-28",
     readMinutes: 3,
     title:
       "dr. Al Imroatus Sholihah, Sp.PD Bergabung di RSIA Melinda",
@@ -52,6 +54,7 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     slug: MELINDAOS_NEWS_SLUG,
     badge: "Transformasi Digital",
     publishedDate: "November 2026",
+    publishedAtIso: "2026-11-25",
     readMinutes: 3,
     title:
       "MelindaOS: 14 Bulan Membangun Platform AI untuk Tata Kelola Rumah Sakit",
@@ -100,6 +103,7 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     slug: "program-rujukan-cepat-satu-halaman-melinda",
     badge: "Jejaring Rujukan",
     publishedDate: "November 2026",
+    publishedAtIso: "2026-11-20",
     readMinutes: 3,
     title:
       "Program Rujukan Cepat Satu Halaman untuk Bidan, Klinik & Puskesmas Mitra",
@@ -125,6 +129,7 @@ export const MELINDA_NEWS: readonly MelindaNewsItem[] = [
     slug: "rencana-pembangunan-sky-bridge-rsia-melinda",
     badge: "Pengembangan Fasilitas",
     publishedDate: "November 2026",
+    publishedAtIso: "2026-11-15",
     readMinutes: 3,
     title:
       "Rencana Sky Bridge Penghubung Gedung RSIA Melinda",

@@ -4,5 +4,16 @@
     "deploymentEnabled": {
       "codex/melinda-canonical-20261203": false
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/((?!_next/|media/|api/|robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico).*)",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    }
+  ]
 }

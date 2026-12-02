@@ -312,8 +312,8 @@ export function DoctorDirectoryClient({
             </p>
           </div>
           <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredDoctors.map((doc) => (
-              <DoctorCard key={doc.slug} doctor={doc} motionOnEntry />
+            {filteredDoctors.map((doc, idx) => (
+              <DoctorCard key={doc.slug} doctor={doc} motionOnEntry priority={idx === 0} />
             ))}
           </div>
         </div>
@@ -326,8 +326,8 @@ export function DoctorDirectoryClient({
               countLabel={`${obgynDoctors.length} Dokter`}
             />
             <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
-              {obgynDoctors.map((doc) => (
-                <DoctorCard key={doc.slug} doctor={doc} />
+              {obgynDoctors.map((doc, idx) => (
+                <DoctorCard key={doc.slug} doctor={doc} priority={idx === 0} />
               ))}
             </div>
           </section>

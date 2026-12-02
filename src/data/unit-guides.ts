@@ -47,6 +47,9 @@ export interface ClinicalUnitGuideData {
   key: UnitGuideKey;
   eyebrow: string;
   title: string;
+  answerFirstSummary?: string;
+  reviewedBy?: string;
+  lastReviewedIso?: string;
   overviewParagraphs: readonly string[];
   clinicalPillarsTitle: string;
   clinicalPillarsEyebrow: string;
@@ -73,6 +76,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "persalinan-eracs",
     eyebrow: "Standar Klinis Persalinan & Pemulihan Cepat",
     title: "Pendekatan Terpadu Persalinan Normal 24 Jam dan SC ERACS",
+    answerFirstSummary:
+      "SC ERACS (Enhanced Recovery After Cesarean Surgery) di RSIA Melinda DHAI Kediri adalah protokol operasi caesar berbasis pedoman ERAS Society dan SOAP 2025 hingga 2026 yang menggabungkan pengaturan puasa modern, analgesia multimodal non-opioid, pencegahan mual, serta mobilisasi dini dalam 6 hingga 12 jam pascaoperasi dengan dukungan Kamar Bersalin dan NICU siaga 24 jam.",
+    reviewedBy: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin. & dr. Hanifah Ratih, Sp.An-KIC",
+    lastReviewedIso: "2026-12-03",
     overviewParagraphs: [
       "Persalinan di RSIA Melinda DHAI Kediri dijalankan melalui kerja sama terstruktur antara dokter spesialis obstetri dan ginekologi, dokter spesialis anestesi konsultan perawatan intensif (dr. Hanifah Ratih, Sp.An-KIC), dokter spesialis anak (dr. Hidayati Utami Dewi, Sp.A), bidan jaga 24 jam, serta konselor laktasi. Baik pada persalinan pervaginam (normal) maupun operasi sesar terencana, setiap langkah dirancang untuk menjaga keselamatan ibu dan bayi sekaligus mempercepat kemandirian ibu selama masa nifas.",
       "Pada persalinan sesar, kami menerapkan kerangka Enhanced Recovery After Cesarean Surgery (ERACS) yang merujuk pada pembaruan pedoman ERAS Society dan Society for Obstetric Anesthesia and Perinatology (SOAP) 2025 hingga 2026. Protokol ini meninggalkan kebiasaan puasa berkepanjangan sejak tengah malam dan menggantinya dengan pengaturan nutrisi prabedah yang lebih fisiologis, pengendalian nyeri berlapis berbasis non-opioid, pencegahan mual pascaoperasi, serta mobilisasi dini yang terukur.",
@@ -242,6 +249,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "obgyn-usg4d",
     eyebrow: "Standar Pelayanan Antenatal & Pencitraan Obstetri",
     title: "Kontrol Kehamilan Terstruktur, USG 2D/3D/4D, dan Kesehatan Reproduksi Wanita",
+    answerFirstSummary:
+      "Layanan OBGYN dan USG 4D di RSIA Melinda DHAI Kediri adalah pemeriksaan kehamilan terstruktur minimal 6 kali sesuai Permenkes Nomor 21 Tahun 2021 dan standar ISUOG, mencakup USG 2D, 3D, 4D, dan Doppler arteri umbilikalis, skrining kromosom M-NIPT sejak usia 10 minggu, serta Private Clinic hari Minggu bersama dokter spesialis Sp.OG.",
+    reviewedBy: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    lastReviewedIso: "2026-12-03",
     overviewParagraphs: [
       "Poliklinik Kebidanan dan Kandungan (OBGYN) RSIA Melinda DHAI Kediri melayani pemeriksaan kehamilan sejak trimester pertama hingga persiapan persalinan, skrining kelainan anatomi dan pertumbuhan janin, konsultasi program hamil, kontrasepsi, serta tata laksana keluhan ginekologi. Layanan dijalankan oleh tiga dokter spesialis kandungan berpengalaman, yakni dr. Dibya Arfianda, Sp.OG., M.Ked.Klin., dr. Boyong Baskoro, Sp.OG, dan Dr. Sutoko Andrianto, Sp.OG (K), dengan jadwal layanan Senin sampai Minggu termasuk Private Clinic pada hari Minggu.",
       "Alur pemeriksaan kehamilan kami menyelaraskan kebijakan Kementerian Kesehatan RI dalam Permenkes No. 21 Tahun 2021, yang mewajibkan minimal 6 kali kunjungan antenatal (ANC) dengan minimal 2 kali pemeriksaan USG oleh dokter, bersama pedoman teknis International Society of Ultrasound in Obstetrics and Gynecology (ISUOG) untuk evaluasi anatomi janin yang sistematis.",
@@ -405,6 +416,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "nicu-anak",
     eyebrow: "Perinatologi, NICU 24 Jam & Pediatri",
     title: "Perawatan Bayi Baru Lahir, Ruang NICU 24 Jam, Tumbuh Kembang, dan Imunisasi IDAI",
+    answerFirstSummary:
+      "Unit Kesehatan Anak dan NICU 24 Jam RSIA Melinda DHAI Kediri menyediakan 20 box bayi baru lahir dan 2 tempat tidur NICU intensif dengan CPAP, fototerapi bayi kuning sesuai kurva AAP, Perawatan Metode Kanguru (KMC) untuk bayi prematur, serta poliklinik tumbuh kembang dan imunisasi lengkap jadwal IDAI.",
+    reviewedBy: "dr. Hidayati Utami Dewi, Sp.A",
+    lastReviewedIso: "2026-12-03",
     overviewParagraphs: [
       "Unit Kesehatan Anak dan Perinatologi RSIA Melinda DHAI Kediri mendampingi kesehatan buah hati mulai dari detik pertama kelahiran hingga masa kanak-kanak bersama dr. Hidayati Utami Dewi, Sp.A dan tim perawat perinatologi 24 jam. Fasilitas kami mencakup 20 box bayi baru lahir untuk observasi stabil, 2 bed Neonatal Intensive Care Unit (NICU) 24 jam dengan dukungan Continuous Positive Airway Pressure (CPAP) serta pemantauan tanda vital berkelanjutan, hingga layanan terapi sinar (fototerapi) bagi bayi kuning.",
       "Setiap intervensi neonatal dan anak mengacu pada panduan klinis mutakhir. Penanganan bayi kuning (hiperbilirubinemia) merujuk pada pembaruan pedoman American Academy of Pediatrics (AAP) yang menilai kadar bilirubin berdasarkan usia jam lahir dan faktor risiko neurotoksisitas agar terapi sinar diberikan tepat sasaran tanpa tindakan berlebihan. Pada bayi prematur atau berat badan lahir rendah (BBLR) yang kondisinya sudah stabil, tim mendorong penerapan Kangaroo Mother Care (KMC) atau perawatan metode kanguru sesuai rekomendasi WHO untuk menjaga kestabilan suhu, pernapasan, dan kenaikan berat badan.",
@@ -574,6 +589,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "penyakit-dalam",
     eyebrow: "Penyakit Dalam Dewasa, MCU & Komorbid Maternal",
     title: "Layanan Spesialis Penyakit Dalam, PrimeCare MCU, dan Pendampingan Ibu Hamil Berisiko Medis",
+    answerFirstSummary:
+      "Poli Spesialis Penyakit Dalam RSIA Melinda DHAI Kediri melayani tata laksana diabetes, hipertensi, gangguan tiroid, dislipidemia, dan penyakit metabolik berdasarkan panduan ADA, ESC, dan PERKENI, sekaligus mendampingi ibu hamil dengan komorbid medis bersama dokter kandungan serta layanan PrimeCare Medical Check-Up dan EKG.",
+    reviewedBy: "dr. Al Imroatus Sholihah, Sp.PD",
+    lastReviewedIso: "2026-12-03",
     overviewParagraphs: [
       "Poliklinik Spesialis Penyakit Dalam RSIA Melinda DHAI Kediri hadir bersama dr. Al Imroatus Sholihah, Sp.PD untuk menjawab dua kebutuhan penting keluarga: menjaga kesehatan metabolik serta organ dalam pasien dewasa dan lansia, sekaligus mendampingi ibu hamil maupun calon ibu yang memiliki kondisi penyerta medis seperti hipertensi, diabetes, anemia, dan gangguan tiroid.",
       "Pendekatan klinis kami mengacu pada pedoman internasional dan nasional terkini. Tata laksana diabetes melitus mengikuti ADA Standards of Care in Diabetes (2025/2026) yang menekankan perlindungan organ jantung dan ginjal secara proaktif di samping pengendalian gula darah. Untuk tekanan darah tinggi, evaluasi risiko mengadopsi pembaruan ESC 2024 Hypertension Guidelines yang mendorong intervensi gaya hidup dan terapi lebih dini pada kelompok berisiko kardiovaskular tinggi dengan target tekanan sistolik terukur.",
@@ -737,6 +756,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "konseling-laktasi",
     eyebrow: "Pendampingan Menyusui Berbasis Bukti & Gizi Maternal",
     title: "Klinik Konseling Laktasi Privat, Manajemen ASI Perah, dan Dapur Sehat Jawa",
+    answerFirstSummary:
+      "Klinik Konseling Laktasi RSIA Melinda DHAI Kediri adalah layanan pendampingan menyusui privat berbasis standar WHO, UNICEF, dan ABM Protocol Nomor 36 untuk evaluasi pelekatan, perbaikan posisi menyusui, tata laksana payudara bengkak dan mastitis, serta panduan penyimpanan ASI perah (ASIP) bagi ibu bekerja.",
+    reviewedBy: "Andreanti Dewi Anggraeni, S.E., M.M. & Tim Klinis RSIA Melinda",
+    lastReviewedIso: "2026-12-03",
     overviewParagraphs: [
       "Keberhasilan menyusui jarang terjadi secara kebetulan; proses ini membutuhkan informasi yang tepat sejak kehamilan, pelekatan yang benar sejak jam pertama setelah lahir, serta pendampingan empatik saat ibu menghadapi kendala di rumah. Klinik Konseling Laktasi RSIA Melinda DHAI Kediri mendampingi ibu dan pasangan secara privat bersama konselor laktasi Andreanti Dewi Anggraeni, S.E., M.M., bersinergi dengan bidan kamar bersalin, dokter spesialis anak, dan Instalasi Gizi rumah sakit.",
       "Seluruh edukasi dan tata laksana menyusui kami mengacu pada Sepuluh Langkah Menuju Keberhasilan Menyusui (Ten Steps to Successful Breastfeeding) dari WHO dan UNICEF serta rekomendasi ASI Eksklusif 6 bulan dari IDAI. Untuk penanganan keluhan payudara bengkak, saluran tersumbat, hingga spektrum mastitis, pendekatan kami menerapkan pembaruan Academy of Breastfeeding Medicine (ABM) Clinical Protocol #36 yang berfokus pada meredakan peradangan secara lembut, bukan pemijatan keras yang justru berisiko mencederai jaringan payudara.",

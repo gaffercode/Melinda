@@ -7,7 +7,10 @@ import { buildWhatsAppUrl } from "@/data/hospitals";
 import { McuBookTrigger } from "@/components/hospital/McuBookTrigger";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getClinicalGuideByMcuSlug } from "@/data/unit-guides";
+import { buildMedicalWebPageSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return MCU_PACKAGES.map((p) => ({ slug: p.slug }));
@@ -20,14 +23,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const pkg = getMcuBySlug((await params).slug);
   if (!pkg) return {};
-  return {
-    title: `${pkg.title} | RSIA Melinda Kediri`,
+  return buildPageMetadata({
+    path: `/mcu/paket/${pkg.slug}`,
+    canonical: `/mcu/paket/${pkg.slug}`,
+    title: `${pkg.title} | RSIA Melinda`,
     description: pkg.summary,
-    alternates:
-      pkg.slug === "baby-newborn-photography"
-        ? { canonical: `/mcu/paket/${pkg.slug}` }
-        : undefined,
-  };
+    image: pkg.image,
+  });
 }
 
 export default async function McuDetailPage({
@@ -47,6 +49,17 @@ export default async function McuDetailPage({
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildMedicalWebPageSchema({
+          path: `/mcu/paket/${pkg.slug}`,
+          name: `${pkg.title} — RSIA Melinda DHAI Kediri`,
+          description: pkg.summary,
+          image: pkg.image,
+          reviewedByName: clinicalGuide?.reviewedBy,
+          lastReviewed: clinicalGuide?.lastReviewedIso,
+          citations: clinicalGuide?.references.map((r) => `${r.organization}: ${r.title} (${r.year})`),
+        })}
+      />
       <EditorialPageHeader
         crumbs={[
           { label: "Beranda", href: "/" },

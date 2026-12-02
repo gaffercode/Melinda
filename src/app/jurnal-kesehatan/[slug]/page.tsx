@@ -5,6 +5,7 @@ import { ArticleProgress } from "@/components/easeui/ArticleProgress";
 import { BlogBanner } from "@/components/layout/BlogBanner";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { getArticleBySlug, HEALTH_ARTICLES, type HealthArticle } from "@/data/articles";
+import { buildPageMetadata } from "@/lib/seo";
 import styles from "../article-editorial.module.css";
 
 const articleIndex = "/berita?rubrik=jurnal#jurnal-kesehatan";
@@ -22,17 +23,15 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   if (!article) return {};
 
   const title = `${article.title} | Jurnal Kesehatan RSIA Melinda`;
-  return {
+  return buildPageMetadata({
+    path: `/jurnal-kesehatan/${article.slug}`,
     title,
     description: article.excerpt,
+    image: article.heroImage,
+    type: "article",
     authors: [{ name: article.author }],
     robots: { index: false, follow: false },
-    openGraph: {
-      type: "article",
-      title,
-      description: article.excerpt,
-    },
-  };
+  });
 }
 
 function ReadingBlock({ block }: { block: ArticleBlock }) {

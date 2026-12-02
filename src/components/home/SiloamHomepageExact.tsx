@@ -745,7 +745,7 @@ export function SiloamHomepageExact({
                     onClick={() => scrollToCoeSlide(idx)}
                     className="inline-flex items-center gap-1.5 border border-[#e2e8f0] bg-white px-2.5 py-1.5 text-[11.5px] font-[450] text-[#525c73] transition-colors hover:border-[#078d8f] hover:text-[#067577] data-[active=true]:border-[#067577] data-[active=true]:bg-[#067577] data-[active=true]:font-[520] data-[active=true]:text-white"
                   >
-                    <span className="tabular-nums text-[10px] opacity-80">{slide.index}</span>
+                    <span className="tabular-nums text-[10px]">{slide.index}</span>
                     <span>{slide.eyebrow}</span>
                   </button>
                 ))}
@@ -1436,8 +1436,13 @@ export function SiloamHomepageExact({
 
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-[12px] font-[500] text-[#0f172a]">Fase Ibu Saat Ini</p>
-                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]">
+                  <p id="calc-maternal-stage-label" className="text-[12px] font-[500] text-[#0f172a]">
+                    Fase Ibu Saat Ini
+                  </p>
+                  <fieldset
+                    aria-labelledby="calc-maternal-stage-label"
+                    className="m-0 mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg border-0 bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]"
+                  >
                     {(
                       [
                         { v: "Hamil" as const, label: "Sedang Hamil" },
@@ -1449,6 +1454,7 @@ export function SiloamHomepageExact({
                         <button
                           key={g.v}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setMaternalStage(g.v)}
                           className={`h-8.5 rounded-md text-xs font-[520] transition ${
                             active
@@ -1460,14 +1466,17 @@ export function SiloamHomepageExact({
                         </button>
                       );
                     })}
-                  </div>
+                  </fieldset>
                 </div>
 
                 <div>
-                  <p className="text-[12px] font-[500] text-[#0f172a]">
+                  <p id="calc-warning-label" className="text-[12px] font-[500] text-[#0f172a]">
                     Tanda Waspada (Flek / Pusing Berat)?
                   </p>
-                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]">
+                  <fieldset
+                    aria-labelledby="calc-warning-label"
+                    className="m-0 mt-1.5 grid grid-cols-2 gap-1.5 rounded-lg border-0 bg-[#f3f8f8] p-1 ring-1 ring-[#e5eff0]"
+                  >
                     {(
                       [
                         { v: "N" as const, label: "Tidak Ada" },
@@ -1479,6 +1488,7 @@ export function SiloamHomepageExact({
                         <button
                           key={s.v}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setWarningSymptom(s.v)}
                           className={`h-8.5 rounded-md text-xs font-[520] transition ${
                             active
@@ -1492,15 +1502,18 @@ export function SiloamHomepageExact({
                         </button>
                       );
                     })}
-                  </div>
+                  </fieldset>
                 </div>
               </div>
 
               <div className="mt-4">
-                <p className="text-[12px] font-[500] text-[#0f172a]">
+                <p id="calc-gestation-label" className="text-[12px] font-[500] text-[#0f172a]">
                   Usia Kehamilan / Tahap Saat Ini
                 </p>
-                <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <fieldset
+                  aria-labelledby="calc-gestation-label"
+                  className="m-0 mt-1.5 grid grid-cols-2 gap-2 border-0 p-0 sm:grid-cols-3"
+                >
                   {(
                     [
                       { v: "promil", label: "Pra-Hamil", sub: "Program Hamil" },
@@ -1516,6 +1529,7 @@ export function SiloamHomepageExact({
                       <button
                         key={stage.v}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => setGestationWindow(stage.v)}
                         className={`flex flex-col items-start rounded-lg px-3 py-2 text-left transition ${
                           active
@@ -1534,7 +1548,7 @@ export function SiloamHomepageExact({
                       </button>
                     );
                   })}
-                </div>
+                </fieldset>
               </div>
 
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">

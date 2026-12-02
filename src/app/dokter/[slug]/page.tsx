@@ -12,6 +12,9 @@ import {
 import { DoctorBookTrigger } from "@/components/hospital/DoctorBookTrigger";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { PoliSilhouette, getPoliMeta } from "@/components/hospital/PoliSilhouette";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildPhysicianSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return DOCTORS.map((doc) => ({ slug: doc.slug }));
@@ -22,10 +25,17 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const doctor = getDoctorBySlug((await params).slug);
   if (!doctor) return {};
-  return {
-    title: `${doctor.name} | RSIA Melinda Kediri`,
-    description: doctor.biography,
-  };
+  const desc =
+    doctor.biography.length > 158
+      ? `${doctor.biography.slice(0, 155).trimEnd()}...`
+      : doctor.biography;
+  return buildPageMetadata({
+    path: `/dokter/${doctor.slug}`,
+    title: `${doctor.name} | RSIA Melinda`,
+    description: desc,
+    image: doctor.photo,
+    imageAlt: `${doctor.name} - ${doctor.specialty} RSIA Melinda DHAI Kediri`,
+  });
 }
 
 export default async function DoctorDetailPage({
@@ -53,6 +63,14 @@ export default async function DoctorDetailPage({
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Jadwal Dokter", href: "/cari-dokter" },
+          { label: doctor.name },
+        ])}
+      />
+      <JsonLd data={buildPhysicianSchema(doctor)} />
       <header className="relative overflow-hidden bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white pt-6 pb-8 sm:pt-9 sm:pb-10">
         <div className="siloam-container relative z-10">
           <Breadcrumb
