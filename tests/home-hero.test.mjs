@@ -7,21 +7,24 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 
-// Gaffer, 2026-12-02: the welcome video is the homepage hero, with a Three.js light layer and GSAP motion.
-test("Homepage hero plays the welcome video muted, inline, pausable, with its first frame as poster", () => {
+// Gaffer, 2026-12-02: the inpatient room maternity photograph is the homepage hero, with Three.js silk layer and GSAP motion.
+test("Homepage hero renders the inpatient room maternity image with high-priority preload and accessible bilingual alt", () => {
   const media = read("src/components/home/HomeHeroMedia.tsx");
-  for (const file of ["public/media/hero/welcome.mp4", "public/media/hero/welcome-poster.webp"]) {
-    assert.ok(existsSync(join(ROOT, file)), `${file} must exist`);
-  }
-  for (const attr of [/\bmuted\b/, /\bplaysInline\b/, /\bloop\b/, /poster=\{HERO_VIDEO\.poster\}/, /preload="none"/]) {
+  const heroPath = join(ROOT, "public/media/hero/maternity-hero.webp");
+  assert.ok(existsSync(heroPath), "public/media/hero/maternity-hero.webp must exist");
+  assert.ok(statSync(heroPath).size < 250_000, `maternity-hero.webp must stay lightweight (<250 KB), got ${statSync(heroPath).size}`);
+
+  for (const attr of [
+    /src:\s*"\/media\/hero\/maternity-hero\.webp"/,
+    /preload\(HERO_IMAGE\.src,\s*\{\s*as:\s*"image",\s*fetchPriority:\s*"high"\s*\}\)/,
+    /fetchPriority="high"/,
+    /object-cover/,
+    /kamar rawat inap RSIA Melinda DHAI Kediri/,
+    /inpatient room at RSIA Melinda DHAI Kediri/,
+  ]) {
     assert.match(media, attr);
   }
-  assert.doesNotMatch(media, /autoPlay/, "playback starts from JS after the motion and data checks");
-  assert.match(media, /prefers-reduced-motion: reduce/);
-  assert.match(media, /saveData/);
-  assert.match(media, /IntersectionObserver/);
-  assert.match(media, /Jeda video sambutan/);
-  assert.match(media, /Putar video sambutan/);
+  assert.doesNotMatch(media, /<video\b/, "hero uses the still inpatient room photograph instead of video");
 });
 
 test("Homepage hero canvas caps the pixel ratio, loads Three.js late and disposes everything", () => {
@@ -51,8 +54,7 @@ test("Homepage hero motion is scoped, honours reduced motion and never hides ser
   }
 });
 
-test("Retired hero photo and unused anatomy helper are deleted while MIT license stays", () => {
-  assert.equal(existsSync(join(ROOT, "public/media/hero/maternity-hero.webp")), false, "maternity-hero.webp must be removed");
+test("Unused anatomy helper stays deleted while MIT license remains", () => {
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/iso-kit.ts")), false, "vendor/anatomy/iso-kit.ts must be removed");
   assert.equal(existsSync(join(ROOT, "vendor/anatomy/LICENSE")), true, "vendor/anatomy/LICENSE must remain for OximeterFigure");
 });
@@ -83,61 +85,15 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar above the fo
   assert.match(motion, /\[data-hero-scroll-cue\]/);
 });
 
-test("Homepage hero provides WebVTT captions (ID/EN) and an accessible mute/unmute toggle", () => {
-  const media = read("src/components/home/HomeHeroMedia.tsx");
-  const vttIdPath = join(ROOT, "public/media/hero/welcome-id.vtt");
-  const vttEnPath = join(ROOT, "public/media/hero/welcome-en.vtt");
-  assert.ok(existsSync(vttIdPath), "welcome-id.vtt must exist");
-  assert.ok(existsSync(vttEnPath), "welcome-en.vtt must exist");
-
-  const vttId = readFileSync(vttIdPath, "utf8");
-  const vttEn = readFileSync(vttEnPath, "utf8");
-  assert.match(vttId, /^WEBVTT\r?\n/);
-  assert.match(vttId, /Selamat datang di RSIA Melinda Kediri\./);
-  assert.match(vttId, /Saya Melinda\./);
-  assert.match(vttId, /menerima Anda sebagai pasien kami\./);
-  assert.match(vttEn, /^WEBVTT\r?\n/);
-  assert.match(vttEn, /Welcome to RSIA Melinda Kediri\./);
-
-  for (const pattern of [
-    /welcome-id\.vtt/,
-    /welcome-en\.vtt/,
-    /<track[\s\S]*kind="captions"/,
-    /aria-pressed=\{!muted\}/,
-    /Nyalakan suara video sambutan/,
-    /Bisukan video sambutan/,
-    /Unmute welcome video/,
-    /Mute welcome video/,
-    /data-hero-caption/,
-    /aria-live="polite"/,
-    /aria-atomic="true"/,
-    /cuechange/,
-  ]) {
-    assert.match(media, pattern);
-  }
-  assert.doesNotMatch(
-    media,
-    /\{!muted && activeCaption \?\s*\(\s*<div[\s\S]*?data-hero-caption/,
-    "aria-live caption container must stay mounted in the DOM so screen readers announce Cue 1 reliably",
-  );
-});
-
-test("Homepage hero uses compact responsive height, lightweight multi-source video, and subtle dark lighting veil", () => {
+test("Homepage hero uses cinematic responsive height and subtle dark lighting veil over the inpatient room photo", () => {
   const media = read("src/components/home/HomeHeroMedia.tsx");
   const home = read("src/components/home/SiloamHomepageExact.tsx");
-  const mp4Path = join(ROOT, "public/media/hero/welcome.mp4");
-  const webmPath = join(ROOT, "public/media/hero/welcome.webm");
-  assert.ok(existsSync(webmPath), "welcome.webm must exist for VP9 progressive enhancement");
-  assert.ok(statSync(mp4Path).size < 1_500_000, `welcome.mp4 must stay lightweight (<1.5 MB), got ${statSync(mp4Path).size}`);
-  assert.ok(statSync(webmPath).size < 1_500_000, `welcome.webm must stay lightweight (<1.5 MB), got ${statSync(webmPath).size}`);
 
   assert.doesNotMatch(home, /lg:min-h-\[860px\]/, "legacy fixed 860px hero height must stay replaced with responsive svh cinematic height");
   assert.match(home, /lg:min-h-\[clamp\(680px,calc\(94svh-var\(--site-header-height,104px\)\),880px\)\]/);
   assert.match(media, /h-\[clamp\(/);
   assert.match(media, /overflow-hidden/);
   assert.match(media, /object-cover/);
-  assert.match(media, /type="video\/webm"/);
-  assert.match(media, /type="video\/mp4"/);
   assert.match(media, /data-hero-lighting-veil/);
   assert.match(media, /--hero-dark-top/);
 });
@@ -150,5 +106,5 @@ test("Site container width and background palette match Siloam crisp white rhyth
   assert.match(css, /padding-left:\s*3\.75rem;\s*padding-right:\s*3\.75rem;/);
   assert.match(css, /--page-background-1:\s*#f7fafb;/);
   assert.doesNotMatch(home, /#f4f1ec/i, "dull warm beige #f4f1ec must not return on homepage hero");
-  assert.doesNotMatch(media, /#f4f1ec|244,\s*241,\s*236/i, "video dissolve must blend into crisp #ffffff");
+  assert.doesNotMatch(media, /#f4f1ec|244,\s*241,\s*236/i, "hero dissolve must blend into crisp #ffffff");
 });

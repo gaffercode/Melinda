@@ -85,8 +85,8 @@ export const HERO_MOTES = {
   countCompact: 56,
   pointerDamping: 0.045,
   pointerReach: 0.05,
-  /** Speaker's column in clip space (-1..1), matching the video framing in HomeHeroMedia. */
-  subjectX: { phone: 0.08, tablet: 0.5, desktop: 0.18 },
+  /** Subject column in clip space (-1..1), keeping the mother and newborn clear in HomeHeroMedia. */
+  subjectX: { phone: -0.06, tablet: -0.04, desktop: -0.06 },
 } as const;
 
 const subjectX = () => {
