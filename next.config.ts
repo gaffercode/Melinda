@@ -5,6 +5,53 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async headers() {
+    const isProd = process.env.NODE_ENV === "production";
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(self)",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              isProd
+                ? "script-src 'self' 'unsafe-inline'"
+                : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+              "font-src 'self' https://fonts.gstatic.com data:",
+              "img-src 'self' data: blob: https:",
+              "connect-src 'self' https://melindaos.app https://places.googleapis.com",
+              "object-src 'none'",
+              "frame-ancestors 'self'",
+              "base-uri 'self'",
+              "form-action 'self' https://api.whatsapp.com https://melindaos.app",
+            ].join("; "),
+          },
+        ],
+      },
+    ];
+  },
   // Paths of the previous melinda.co.id site. Permanent (308) since the cutover to Vercel on
   // 2026-12-01: the public route names are final.
   async redirects() {
@@ -25,7 +72,7 @@ const nextConfig: NextConfig = {
       { source: "/sejarah-rumah-sakit-melinda", destination: "/tentang-kami", permanent: true },
       { source: "/tentang-rsia-melinda-kediri", destination: "/tentang-kami", permanent: true },
       { source: "/rsia-melinda-kediri", destination: "/tentang-kami", permanent: true },
-      { source: "/blog-post", destination: "/jurnal-kesehatan", permanent: true },
+      { source: "/blog-post", destination: "/berita?rubrik=jurnal#jurnal-kesehatan", permanent: true },
       { source: "/9-bulan-yang-menakjubkan", destination: "/berita?rubrik=jurnal#jurnal-kesehatan", permanent: true },
       { source: "/red-flag-pada-kehamilan", destination: "/jurnal-kesehatan/red-flag-pada-kehamilan", permanent: true },
       { source: "/memahami-kelainan-kromosom-pada-anak", destination: "/berita?rubrik=jurnal#jurnal-kesehatan", permanent: true },

@@ -1,11 +1,14 @@
 import { MCU_CATEGORIES } from "@/data/mcu";
 import { McuCatalogClient } from "@/components/hospital/McuCatalogClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/mcu",
   title: "Medical Check-Up & Program Kesehatan | RSIA Melinda Kediri",
-  description: "Bandingkan paket medical check-up RSIA Melinda Kediri. Lihat isi paket, persiapan pemeriksaan, serta program persalinan, USG, dan imunisasi.",
-};
+  description:
+    "Bandingkan paket medical check-up RSIA Melinda Kediri. Lihat isi paket, persiapan pemeriksaan, serta program persalinan, USG, dan imunisasi.",
+});
 
 export default async function McuPage({
   searchParams,

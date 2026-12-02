@@ -9,13 +9,18 @@ import { INPATIENT_ROOM_CLASSES } from "@/data/hospitals";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { McuPackageCard } from "@/components/hospital/McuPackageCard";
 import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { UNIT_CLINICAL_GUIDES } from "@/data/unit-guides";
+import { buildBreadcrumbSchema, buildMedicalWebPageSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/nest",
   title: "NEST: Panduan Persalinan & Perawatan Bayi | RSIA Melinda",
   description:
     "Rencanakan kehamilan, persalinan normal 24 jam atau sesar metode ERACS, rawat inap, perawatan bayi NICU, dan konsultasi menyusui di RSIA Melinda Kediri.",
-};
+  image: "/media/facilities/eracs.webp",
+});
 
 const MATERNAL_STAGES = [
   {
@@ -66,6 +71,26 @@ export default function NestMaternityPage() {
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Pusat Layanan Unggulan", href: "/pusat-unggulan" },
+          { label: "01 · Persalinan & ERACS" },
+        ])}
+      />
+      <JsonLd
+        data={buildMedicalWebPageSchema({
+          path: "/nest",
+          name: "NEST: Panduan Persalinan & Perawatan Bayi RSIA Melinda DHAI Kediri",
+          description:
+            "Panduan kehamilan, persalinan normal 24 jam, SC ERACS, rawat inap keluarga, NICU 24 jam, dan konseling laktasi di RSIA Melinda DHAI Kediri.",
+          reviewedByName: UNIT_CLINICAL_GUIDES["persalinan-eracs"].reviewedBy,
+          reviewedByRole: "Tim Spesialis OBGYN & Anestesi RSIA Melinda DHAI Kediri",
+          lastReviewed: UNIT_CLINICAL_GUIDES["persalinan-eracs"].lastReviewedIso,
+          citations: UNIT_CLINICAL_GUIDES["persalinan-eracs"].references.map((r) => `${r.organization}: ${r.title} (${r.year})`),
+          image: "/media/facilities/eracs.webp",
+        })}
+      />
       {/* SWISS STYLE ARCHITECTURAL HEADER FOR UNIT 01 (ZERO HEARTBEAT WAVES) */}
       <header className="bg-white pt-6 pb-8 sm:pt-8 sm:pb-10">
         <div className="siloam-container">

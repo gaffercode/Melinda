@@ -3,12 +3,15 @@ import { SPECIALTY_FILTERS } from "@/data/doctors";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { DoctorDirectoryClient } from "@/components/hospital/DoctorDirectoryClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/cari-dokter",
   title: "Jadwal Dokter RSIA Melinda DHAI Kediri",
-  description: "Cek jadwal dokter kandungan, anak, penyakit dalam, dan poli lain di RSIA Melinda Kediri. Cari berdasarkan nama atau hari dan konfirmasi kunjungan.",
-  alternates: { canonical: "/cari-dokter" },
-};
+  description:
+    "Cek jadwal dokter kandungan, anak, penyakit dalam, dan poli lain di RSIA Melinda Kediri. Cari berdasarkan nama atau hari dan konfirmasi kunjungan.",
+  canonical: "/cari-dokter",
+});
 
 export default async function CariDokterPage({
   searchParams,

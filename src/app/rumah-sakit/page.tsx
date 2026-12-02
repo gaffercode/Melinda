@@ -1,11 +1,14 @@
 import type { RegionFilter } from "@/data/hospitals";
 import { HospitalDirectoryClient } from "@/components/hospital/HospitalDirectoryClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/rumah-sakit",
   title: "Fasilitas & Kamar Rawat Inap | RSIA Melinda Kediri",
-  description: "Lihat fasilitas poliklinik, IGD, NICU, ruang bersalin, serta foto dan pilihan kamar rawat inap RSIA Melinda DHAI Kediri.",
-};
+  description:
+    "Lihat fasilitas poliklinik, IGD, NICU, ruang bersalin, serta foto dan pilihan kamar rawat inap RSIA Melinda DHAI Kediri.",
+});
 
 export default async function RumahSakitPage({
   searchParams,

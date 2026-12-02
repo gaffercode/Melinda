@@ -14,12 +14,18 @@ import {
   type StoryBlock,
 } from "@/data/hospitals";
 import { getMelindaNewsBySlug } from "@/data/news";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/tentang-kami",
   title: "Tentang RSIA Melinda DHAI Kediri | Sejarah & Manajemen",
-  description: "Kenali sejarah RSIA Melinda DHAI Kediri sejak 2001, sambutan Direktur Utama, visi dan misi, serta struktur manajemen dan Komite Medik.",
-  alternates: { canonical: "/tentang-kami" },
-};
+  description:
+    "Kenali sejarah RSIA Melinda DHAI Kediri sejak 2001, sambutan Direktur Utama, visi dan misi, serta struktur manajemen dan Komite Medik.",
+  canonical: "/tentang-kami",
+  image: "/media/brand/director-ferdi-desk.webp",
+});
 
 // The current director's own terms, read from the leaders list (Gaffer, 2026-12-01).
 const directorTerms = MELINDA_STORY.leaders
@@ -107,6 +113,12 @@ function ChapterBody({ blocks }: { blocks: readonly StoryBlock[] }) {
 export default function TentangKamiPage() {
   return (
     <div className="bg-white">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { label: "Beranda", href: "/" },
+          { label: "Tentang Kami" },
+        ])}
+      />
       <section className={styles.hero} aria-labelledby="tentang-judul">
         <AboutHeroCanvas />
         <div className={`siloam-container ${styles.heroInner}`}>
@@ -396,6 +408,45 @@ export default function TentangKamiPage() {
                 </li>
               ))}
             </ol>
+            <h3 className="melinda-h3 mt-10">Data resmi &amp; legalitas rumah sakit</h3>
+            <dl className="mt-4 grid grid-cols-1 gap-4 border-t border-b border-[#e2e8f0] py-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <dt className="melinda-caption">Kode RS Kemenkes RI</dt>
+                <dd className="melinda-body mt-1 font-medium tabular-nums text-[var(--text-title)]">
+                  {HOSPITAL_INFO.kemenkesCode}
+                </dd>
+              </div>
+              <div>
+                <dt className="melinda-caption">ID Fasilitas SATUSEHAT</dt>
+                <dd className="melinda-body mt-1 font-medium tabular-nums text-[var(--text-title)]">
+                  {HOSPITAL_INFO.satusehatId}
+                </dd>
+              </div>
+              <div>
+                <dt className="melinda-caption">Status Akreditasi</dt>
+                <dd className="melinda-body mt-1 font-medium text-[var(--text-title)]">
+                  {HOSPITAL_INFO.accreditation} (LARS DHP)
+                </dd>
+              </div>
+              <div>
+                <dt className="melinda-caption">Badan Hukum</dt>
+                <dd className="melinda-body mt-1 font-medium text-[var(--text-title)]">
+                  {HOSPITAL_INFO.legalEntity} ({HOSPITAL_INFO.skMenkumham})
+                </dd>
+              </div>
+              <div>
+                <dt className="melinda-caption">Kapasitas Rawat Inap</dt>
+                <dd className="melinda-body mt-1 font-medium tabular-nums text-[var(--text-title)]">
+                  {HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (2 bed NICU &amp; 20 box bayi)
+                </dd>
+              </div>
+              <div>
+                <dt className="melinda-caption">Kontak Resmi &amp; Email</dt>
+                <dd className="melinda-body mt-1 font-medium text-[var(--text-title)]">
+                  {HOSPITAL_INFO.admissionPhone} · {HOSPITAL_INFO.email}
+                </dd>
+              </div>
+            </dl>
           </div>
         </section>
       </AboutChoreography>

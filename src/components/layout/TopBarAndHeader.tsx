@@ -400,7 +400,7 @@ export function TopBarAndHeader() {
                 className={`transition-colors duration-200 ${
                   pathname !== "/tentang-kami" && !pathname.startsWith("/jurnal-kesehatan")
                     ? "font-[500] text-white"
-                    : "font-[380] text-white/80 hover:text-white"
+                    : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
                 {isEn ? "Patients & Visitors" : "Pasien & Pengunjung"}
@@ -410,7 +410,7 @@ export function TopBarAndHeader() {
                 className={`transition-colors duration-200 ${
                   pathname.startsWith("/tentang-kami")
                     ? "font-[500] text-white"
-                    : "font-[380] text-white/80 hover:text-white"
+                    : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
                 {isEn ? "About & Leadership" : "Profil & Manajemen"}
@@ -420,7 +420,7 @@ export function TopBarAndHeader() {
                 className={`transition-colors duration-200 ${
                   pathname.startsWith("/berita") || pathname.startsWith("/jurnal-kesehatan")
                     ? "font-[500] text-white"
-                    : "font-[380] text-white/80 hover:text-white"
+                    : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
                 {isEn ? "News & Health Education" : "Berita & Edukasi"}
@@ -482,8 +482,9 @@ export function TopBarAndHeader() {
               <button
                 type="button"
                 onClick={() => setLocale(locale === "id" ? "en" : "id")}
-                className="inline-flex items-center gap-1 text-[12px] font-[460] text-white/90 transition hover:text-white"
+                className="inline-flex items-center gap-1 text-[12px] font-[460] text-white/95 transition hover:text-white"
                 title="Ubah Bahasa"
+                aria-label={isEn ? "EN - Switch language to Indonesian" : "ID - Ubah bahasa ke Bahasa Inggris"}
               >
                 <span>{locale.toUpperCase()}</span>
                 <ChevronDown className="h-3 w-3 text-white/75" strokeWidth={1.6} />

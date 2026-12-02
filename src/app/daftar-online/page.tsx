@@ -3,11 +3,14 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MagneticButton, SpotlightCard } from "@/components/easyui";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Daftar Online & Antar Obat Hay Melinda | RSIA Melinda Kediri",
-  description: "Pilih dokter dan hari praktik, lalu konfirmasi pendaftaran RSIA Melinda Kediri melalui WhatsApp. Tanyakan juga layanan antar obat Hay Melinda.",
-};
+export const metadata = buildPageMetadata({
+  path: "/daftar-online",
+  title: "Daftar Online & Antar Obat Hay Melinda | RSIA Melinda",
+  description:
+    "Pilih dokter dan hari praktik, lalu konfirmasi pendaftaran RSIA Melinda Kediri melalui WhatsApp. Tanyakan juga layanan antar obat Hay Melinda.",
+});
 
 const DIGITAL_PILLARS = [
   {

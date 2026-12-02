@@ -2,11 +2,14 @@ import { ArrowUpRight } from "lucide-react";
 import { FastReferralClient } from "@/components/hospital/FastReferralClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { HOSPITAL_INFO } from "@/data/hospitals";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
+  path: "/rujukan-cepat",
   title: "Rujukan Cepat Bidan & Faskes | RSIA Melinda Kediri",
-  description: "Bidan, klinik, dan puskesmas dapat mengisi lembar Rujukan Cepat RSIA Melinda Kediri sebelum pasien tiba. Lihat tautan dan kontak tim IGD.",
-};
+  description:
+    "Bidan, klinik, dan puskesmas dapat mengisi lembar Rujukan Cepat RSIA Melinda Kediri sebelum pasien tiba. Lihat tautan dan kontak tim IGD.",
+});
 
 export default function RujukanCepatPage() {
   return (
