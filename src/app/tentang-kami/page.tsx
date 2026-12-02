@@ -18,6 +18,7 @@ import { getMelindaNewsBySlug } from "@/data/news";
 export const metadata = {
   title: "Tentang RSIA Melinda DHAI Kediri | Sejarah & Manajemen",
   description: "Kenali sejarah RSIA Melinda DHAI Kediri sejak 2001, sambutan Direktur Utama, visi dan misi, serta struktur manajemen dan Komite Medik.",
+  alternates: { canonical: "/tentang-kami" },
 };
 
 // The current director's own terms, read from the leaders list (Gaffer, 2026-12-01).
