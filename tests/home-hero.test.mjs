@@ -79,3 +79,36 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar that fades o
   assert.match(motion, /scrollCueFadeEnd/);
   assert.match(motion, /\[data-hero-scroll-cue\]/);
 });
+
+test("Homepage hero provides WebVTT captions (ID/EN) and an accessible mute/unmute toggle", () => {
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  const vttIdPath = join(ROOT, "public/media/hero/welcome-id.vtt");
+  const vttEnPath = join(ROOT, "public/media/hero/welcome-en.vtt");
+  assert.ok(existsSync(vttIdPath), "welcome-id.vtt must exist");
+  assert.ok(existsSync(vttEnPath), "welcome-en.vtt must exist");
+
+  const vttId = readFileSync(vttIdPath, "utf8");
+  const vttEn = readFileSync(vttEnPath, "utf8");
+  assert.match(vttId, /^WEBVTT\r?\n/);
+  assert.match(vttId, /Selamat datang di RSIA Melinda Kediri\./);
+  assert.match(vttId, /Saya Melinda\./);
+  assert.match(vttId, /menerima Anda sebagai pasien kami\./);
+  assert.match(vttEn, /^WEBVTT\r?\n/);
+  assert.match(vttEn, /Welcome to RSIA Melinda Kediri\./);
+
+  for (const pattern of [
+    /welcome-id\.vtt/,
+    /welcome-en\.vtt/,
+    /<track[\s\S]*kind="captions"/,
+    /aria-pressed=\{!muted\}/,
+    /Nyalakan suara video sambutan/,
+    /Bisukan video sambutan/,
+    /Unmute welcome video/,
+    /Mute welcome video/,
+    /data-hero-caption/,
+    /aria-live="polite"/,
+    /cuechange/,
+  ]) {
+    assert.match(media, pattern);
+  }
+});
