@@ -290,22 +290,22 @@ export function SiloamHomepageExact({
   return (
     <div id="Home">
       {/* =====================================================================
-          SECTION 1: HERO (#homepage, Tall Panoramic Showcase + Lowered Cards & 6 Swiss Tiles)
+          SECTION 1: HERO (#homepage, Compact Panoramic Showcase + Lowered Cards & 6 Swiss Tiles)
          ===================================================================== */}
       <section
         ref={heroRef}
         id="homepage"
-        className="relative flex flex-col justify-end overflow-hidden bg-[#f4f1ec] lg:min-h-[860px]"
+        className="relative flex flex-col justify-end overflow-hidden bg-[#f4f1ec] lg:min-h-[clamp(580px,68vh,660px)]"
       >
         <HomeHeroMedia />
 
-        <div className="siloam-container relative z-10 pt-40 pb-10 sm:pt-64 lg:pt-[325px] lg:pb-12">
+        <div className="siloam-container relative z-10 pt-[clamp(232px,34vh,276px)] pb-8 sm:pt-[clamp(108px,15vh,148px)] lg:pt-[clamp(124px,17vh,164px)] lg:pb-10">
           <div className="max-w-xl" data-hero-reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/88 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.06)] backdrop-blur-xs">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[11.5px] font-[520] tracking-[0.06em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
               <span>RSIA Melinda DHAI Kediri</span>
             </p>
-            <h1 className="melinda-h1 mt-3 font-[560] text-[#067577] drop-shadow-[0_1px_10px_rgba(255,255,255,0.75)]">
+            <h1 className="melinda-h1 mt-3 font-[560] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_16px_rgba(15,23,42,0.42)]">
               Kehangatan keluarga,
               <br />
               standar klinis terbaik.

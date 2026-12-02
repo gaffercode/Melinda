@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export const HERO_MOTION = {
   settle: { duration: 1.8, ease: "power2.out" },
   reveal: { y: 18, duration: 0.7, stagger: 0.08, ease: "power3.out" },
-  parallaxYPercent: 8,
+  parallaxYPercent: 6,
   canvasFadeEnd: 0.7,
   scrollCueFadeEnd: 0.18,
 } as const;

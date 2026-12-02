@@ -8,7 +8,10 @@ import { usePortal } from "@/components/layout/PortalProvider";
 
 export const HERO_VIDEO = {
   src: "/media/hero/welcome.mp4",
+  webm: "/media/hero/welcome.webm",
   poster: "/media/hero/welcome-poster.webp",
+  width: 1280,
+  height: 540,
   captions: {
     id: "/media/hero/welcome-id.vtt",
     en: "/media/hero/welcome-en.vtt",
@@ -165,15 +168,17 @@ export function HomeHeroMedia() {
 
   return (
     <>
-      <div data-hero-media className="pointer-events-none absolute inset-x-0 top-0 h-[19rem] overflow-hidden sm:h-[82%]">
-        <div data-hero-parallax className="absolute inset-0">
+      <div
+        data-hero-media
+        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(220px,33vh,268px)] overflow-hidden sm:h-[clamp(350px,46vh,435px)]"
+      >
+        <div data-hero-parallax className="absolute inset-x-0 -top-[8%] -bottom-[8%]">
           <div data-hero-settle className="absolute inset-0 [transform:scale(1.05)] motion-reduce:[transform:none]">
             <video
               ref={video}
-              src={HERO_VIDEO.src}
               poster={HERO_VIDEO.poster}
-              width={1280}
-              height={720}
+              width={HERO_VIDEO.width}
+              height={HERO_VIDEO.height}
               muted
               loop
               playsInline
@@ -182,8 +187,10 @@ export function HomeHeroMedia() {
               disableRemotePlayback
               aria-hidden={muted}
               tabIndex={-1}
-              className="h-full w-full object-cover object-[60%_30%] sm:object-[30%_30%] lg:object-[30%_24%]"
+              className="h-full w-full object-cover object-[66%_22%] sm:object-[32%_22%] lg:object-[50%_18%]"
             >
+              <source src={HERO_VIDEO.webm} type="video/webm" />
+              <source src={HERO_VIDEO.src} type="video/mp4" />
               <track
                 kind="captions"
                 src={HERO_VIDEO.captions.id}
@@ -202,42 +209,40 @@ export function HomeHeroMedia() {
         <div data-hero-canvas className="absolute inset-0">
           <HomeHeroCanvas />
         </div>
+        {/* Subtle dark lighting veil (tunable via --hero-dark-top / --hero-dark-mid) + bottom surface blend */}
         <div
-          className="absolute inset-0"
+          data-hero-lighting-veil
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(15,23,42,0.06) 0%, rgba(244,241,236,0) 18%, rgba(244,241,236,0.04) 54%, rgba(244,241,236,0.82) 82%, #f4f1ec 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,var(--hero-dark-top,0.34)) 0%, rgba(15,23,42,var(--hero-dark-mid,0.22)) 58%, rgba(15,23,42,0.12) 78%, rgba(244,241,236,0.88) 93%, #f4f1ec 100%)",
           }}
         />
+        {/* 640 px and up: left editorial darkening scrim behind white headline, tapering off over the speaker. */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[52%]"
+          className="pointer-events-none absolute inset-0 hidden sm:block"
           style={{
             background:
-              "radial-gradient(ellipse 52% 85% at 18% 78%, rgba(244,241,236,0.86) 0%, rgba(244,241,236,0.38) 58%, rgba(244,241,236,0) 100%)",
+              "linear-gradient(90deg, rgba(15,23,42,var(--hero-dark-left,0.46)) 0%, rgba(15,23,42,0.24) 38%, rgba(15,23,42,0) 64%)",
           }}
         />
-        {/* 640 px and up: a soft light pool behind the headline, so it never reads over flowers or window frames. */}
+        {/* Phones: smooth dissolve into the warm #f4f1ec surface below the compact video band. */}
         <div
-          className="absolute inset-0 hidden sm:block"
+          className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
             background:
-              "radial-gradient(ellipse 32% 24% at 17% 50%, rgba(244,241,236,0.78) 0%, rgba(244,241,236,0.45) 55%, rgba(244,241,236,0) 100%)",
+              "linear-gradient(180deg, rgba(15,23,42,0.18) 0%, rgba(15,23,42,0.12) 55%, rgba(244,241,236,0.92) 86%, #f4f1ec 100%)",
           }}
-        />
-        {/* Phones: the video is a band above the copy, so the headline never sits on the speaker's face. */}
-        <div
-          className="absolute inset-0 sm:hidden"
-          style={{ background: "linear-gradient(180deg, rgba(244,241,236,0) 36%, #f4f1ec 56%)" }}
         />
       </div>
 
-      <div className="absolute top-4 right-4 z-20 flex items-center gap-2 sm:top-6 sm:right-6">
+      <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5 sm:top-6 sm:right-6 sm:gap-2">
         <button
           type="button"
           onClick={toggleMute}
           aria-pressed={!muted}
           aria-label={soundLabel}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-[12.5px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.08)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white/90 px-3 text-[12px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577] sm:gap-2 sm:px-4 sm:text-[12.5px]"
         >
           {muted ? (
             <VolumeX className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -251,7 +256,7 @@ export function HomeHeroMedia() {
           type="button"
           onClick={toggle}
           aria-label={label}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-white/90 px-4 text-[12.5px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.08)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
+          className="inline-flex h-11 items-center gap-1.5 rounded-full bg-white/90 px-3 text-[12px] font-[520] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.12)] backdrop-blur-xs transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577] sm:gap-2 sm:px-4 sm:text-[12.5px]"
         >
           <span aria-hidden="true" className="inline-flex h-3 w-3 items-center justify-center">
             {playing ? (

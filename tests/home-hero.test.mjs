@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -120,4 +120,24 @@ test("Homepage hero provides WebVTT captions (ID/EN) and an accessible mute/unmu
     /\{!muted && activeCaption \?\s*\(\s*<div[\s\S]*?data-hero-caption/,
     "aria-live caption container must stay mounted in the DOM so screen readers announce Cue 1 reliably",
   );
+});
+
+test("Homepage hero uses compact responsive height, lightweight multi-source video, and subtle dark lighting veil", () => {
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const mp4Path = join(ROOT, "public/media/hero/welcome.mp4");
+  const webmPath = join(ROOT, "public/media/hero/welcome.webm");
+  assert.ok(existsSync(webmPath), "welcome.webm must exist for VP9 progressive enhancement");
+  assert.ok(statSync(mp4Path).size < 1_500_000, `welcome.mp4 must stay lightweight (<1.5 MB), got ${statSync(mp4Path).size}`);
+  assert.ok(statSync(webmPath).size < 1_500_000, `welcome.webm must stay lightweight (<1.5 MB), got ${statSync(webmPath).size}`);
+
+  assert.doesNotMatch(home, /lg:min-h-\[860px\]/, "tall 860px hero height must be replaced with compact responsive height");
+  assert.match(home, /lg:min-h-\[clamp\(/);
+  assert.match(media, /h-\[clamp\(/);
+  assert.match(media, /overflow-hidden/);
+  assert.match(media, /object-cover/);
+  assert.match(media, /type="video\/webm"/);
+  assert.match(media, /type="video\/mp4"/);
+  assert.match(media, /data-hero-lighting-veil/);
+  assert.match(media, /--hero-dark-top/);
 });
