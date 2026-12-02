@@ -1,10 +1,51 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { scrollTelemetry } from "@/lib/scroll-telemetry";
 
-const vertexShader = /* glsl */ `
+const silkVertexShader = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
+
+const silkFragmentShader = /* glsl */ `
+  uniform float uTime;
+  uniform float uVelocity;
+  uniform vec2 uPointer;
+  uniform float uSubjectX;
+  uniform vec3 uTeal;
+  uniform vec3 uWarm;
+  varying vec2 vUv;
+
+  void main() {
+    vec2 p = vUv * 2.0 - 1.0;
+    float t = uTime * 0.22;
+    float vel = uVelocity * 0.65;
+
+    // Gentle liquid-silk caustic waves that react smoothly to scroll velocity & pointer.
+    float w1 = sin(p.x * 2.4 + t + vel * 2.0 + sin(p.y * 2.1 - t * 0.7));
+    float w2 = cos(p.y * 2.8 - t * 0.85 + p.x * 1.4 - uPointer.x * 0.8);
+    float ribbon = smoothstep(0.15, 0.96, (w1 * 0.5 + w2 * 0.5) * 0.5 + 0.5);
+
+    // Keep the speaker's face & upper body completely clear; accentuate left editorial edge & top corners.
+    float clearOfSubject = smoothstep(0.22, 0.58, abs(p.x - uSubjectX));
+    float edgeFade = smoothstep(-1.05, -0.35, p.y) * smoothstep(1.05, 0.35, p.y);
+    float mask = ribbon * clearOfSubject * edgeFade;
+
+    vec3 col = mix(uTeal, uWarm, smoothstep(0.55, 0.95, vUv.x * 0.45 + ribbon * 0.65));
+    float alpha = mask * (0.11 + abs(uVelocity) * 0.07);
+    gl_FragColor = vec4(col, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
+const moteVertexShader = /* glsl */ `
   attribute float aSeed;
   uniform float uTime;
+  uniform float uVelocity;
   uniform float uPixelRatio;
   uniform float uSubjectX;
   varying float vSeed;
@@ -13,10 +54,9 @@ const vertexShader = /* glsl */ `
   void main() {
     vSeed = aSeed;
     vec3 p = position;
-    // Slow upward drift with a gentle sway; each mote wraps back to the bottom.
-    p.y = mod(p.y + 1.0 + uTime * (0.018 + aSeed * 0.02), 2.2) - 1.1;
+    // Slow upward drift accelerated subtly by scroll velocity; each mote wraps smoothly.
+    p.y = mod(p.y + 1.0 + uTime * (0.018 + aSeed * 0.02) + uVelocity * 0.14 * aSeed, 2.2) - 1.1;
     p.x += sin(uTime * 0.25 + aSeed * 12.0) * 0.035;
-    // Keep the speaker's face and body clear: motes fade near her column and at the top and bottom.
     float clearOfSubject = smoothstep(0.16, 0.42, abs(p.x - uSubjectX));
     vAlpha = clearOfSubject * smoothstep(-1.1, -0.6, p.y) * smoothstep(1.1, 0.55, p.y);
     gl_PointSize = (5.0 + aSeed * 11.0) * uPixelRatio;
@@ -24,7 +64,7 @@ const vertexShader = /* glsl */ `
   }
 `;
 
-const fragmentShader = /* glsl */ `
+const moteFragmentShader = /* glsl */ `
   uniform vec3 uTeal;
   uniform vec3 uWarm;
   varying float vSeed;
@@ -39,7 +79,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-/** Ambient motion parameters for the homepage hero (one place to tune). */
+/** Ambient Three.js parameters for the homepage hero (one place to tune). */
 export const HERO_MOTES = {
   count: 120,
   countCompact: 56,
@@ -56,10 +96,10 @@ const subjectX = () => {
 };
 
 /**
- * Light layer over the homepage welcome video: a few warm motes of light drifting at the edges,
- * clear of the speaker. Three.js loads only after the page has loaded and the browser is idle, the
- * pixel ratio is capped at 2, the loop stops off screen, and everything is disposed on unmount.
- * With `prefers-reduced-motion: reduce` one still frame is drawn and the pointer is ignored.
+ * Scroll-reactive Three.js atmospheric layer over the homepage welcome video:
+ * a liquid-silk GLSL caustic plane + warm luminous motes clear of the speaker.
+ * Loads Three.js dynamically after `load` + idle, caps DPR at 2, pauses off screen,
+ * reads `scrollTelemetry` without React re-renders, and disposes every GPU resource on unmount.
  */
 export function HomeHeroCanvas() {
   const host = useRef<HTMLDivElement | null>(null);
@@ -78,7 +118,11 @@ export function HomeHeroCanvas() {
           if (cancelled) return;
           let renderer: InstanceType<typeof THREE.WebGLRenderer>;
           try {
-            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
+            renderer = new THREE.WebGLRenderer({
+              alpha: true,
+              antialias: false,
+              powerPreference: "low-power",
+            });
           } catch {
             return;
           }
@@ -92,6 +136,29 @@ export function HomeHeroCanvas() {
           renderer.setClearColor(0x000000, 0);
           el.appendChild(renderer.domElement);
 
+          const teal = token("--primary");
+          const warm = token("--secondary");
+          const initialSubject = subjectX();
+
+          // Layer 1: Liquid-silk GLSL atmospheric shader plane
+          const silkGeometry = new THREE.PlaneGeometry(2, 2);
+          const silkMaterial = new THREE.ShaderMaterial({
+            vertexShader: silkVertexShader,
+            fragmentShader: silkFragmentShader,
+            transparent: true,
+            depthWrite: false,
+            uniforms: {
+              uTime: { value: 2 },
+              uVelocity: { value: 0 },
+              uPointer: { value: new THREE.Vector2(0, 0) },
+              uSubjectX: { value: initialSubject },
+              uTeal: { value: teal },
+              uWarm: { value: warm },
+            },
+          });
+          const silkMesh = new THREE.Mesh(silkGeometry, silkMaterial);
+
+          // Layer 2: Luminous teal/orange motes clear of speaker
           const count = compact ? HERO_MOTES.countCompact : HERO_MOTES.count;
           const positions = new Float32Array(count * 3);
           const seeds = new Float32Array(count);
@@ -104,40 +171,55 @@ export function HomeHeroCanvas() {
           geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
           geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
           const material = new THREE.ShaderMaterial({
-            vertexShader,
-            fragmentShader,
+            vertexShader: moteVertexShader,
+            fragmentShader: moteFragmentShader,
             transparent: true,
             depthWrite: false,
             uniforms: {
               uTime: { value: 4 },
+              uVelocity: { value: 0 },
               uPixelRatio: { value: pixelRatio },
-              uSubjectX: { value: subjectX() },
-              uTeal: { value: token("--primary") },
-              uWarm: { value: token("--secondary") },
+              uSubjectX: { value: initialSubject },
+              uTeal: { value: teal },
+              uWarm: { value: warm },
             },
           });
           const motes = new THREE.Points(geometry, material);
+
           const scene = new THREE.Scene();
+          scene.add(silkMesh);
           scene.add(motes);
           const camera = new THREE.Camera();
 
           const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
           let running = false;
           const draw = () => {
-            motes.position.set(pointer.x * HERO_MOTES.pointerReach, -pointer.y * HERO_MOTES.pointerReach, 0);
+            motes.position.set(
+              pointer.x * HERO_MOTES.pointerReach,
+              -pointer.y * HERO_MOTES.pointerReach,
+              0,
+            );
             renderer.render(scene, camera);
           };
           const resize = () => {
             const { clientWidth: w, clientHeight: h } = el;
             if (!w || !h) return;
             renderer.setSize(w, h, false);
-            material.uniforms.uSubjectX.value = subjectX();
+            const sx = subjectX();
+            silkMaterial.uniforms.uSubjectX.value = sx;
+            material.uniforms.uSubjectX.value = sx;
             if (!running) draw();
           };
           const frame = (time: number) => {
-            material.uniforms.uTime.value = 4 + time / 1000;
+            const tSec = time / 1000;
+            silkMaterial.uniforms.uTime.value = 2 + tSec;
+            silkMaterial.uniforms.uVelocity.value = scrollTelemetry.velocity;
+            material.uniforms.uTime.value = 4 + tSec;
+            material.uniforms.uVelocity.value = scrollTelemetry.velocity;
+
             pointer.x += (pointer.tx - pointer.x) * HERO_MOTES.pointerDamping;
             pointer.y += (pointer.ty - pointer.y) * HERO_MOTES.pointerDamping;
+            silkMaterial.uniforms.uPointer.value.set(pointer.x, pointer.y);
             draw();
           };
           const onPointer = (event: PointerEvent) => {
@@ -163,6 +245,8 @@ export function HomeHeroCanvas() {
             visibility.disconnect();
             resizer.disconnect();
             window.removeEventListener("pointermove", onPointer);
+            silkGeometry.dispose();
+            silkMaterial.dispose();
             geometry.dispose();
             material.dispose();
             renderer.dispose();

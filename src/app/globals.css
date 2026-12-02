@@ -240,6 +240,72 @@
   background-color: var(--swiss-line);
 }
 
+/* Belooussoff-inspired editorial primitives: double-label roll hover & line mask reveal */
+.melinda-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.45em;
+  line-height: 1.45em;
+  vertical-align: middle;
+}
+
+.melinda-roll-in {
+  display: flex;
+  flex-direction: column;
+  transition: transform 450ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.melinda-roll-in > span {
+  display: block;
+  height: 1.45em;
+  line-height: 1.45em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .melinda-roll:hover .melinda-roll-in,
+  a:hover .melinda-roll-in,
+  button:hover .melinda-roll-in {
+    transform: translateY(-50%);
+  }
+}
+
+.melinda-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.melinda-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* Desktop curtain-reveal footer: upper page curtain lifts smoothly over fixed teal <footer> */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html[data-footer-curtain="active"] main#main-content {
+    position: relative;
+    z-index: 2;
+    background-color: #ffffff;
+  }
+
+  html[data-footer-curtain="active"] [data-footer-upper] {
+    position: relative;
+    z-index: 2;
+    background-color: #ffffff;
+    margin-bottom: var(--site-footer-height, 0px);
+    box-shadow: 0 32px 64px -18px rgba(15, 23, 42, 0.24);
+  }
+
+  html[data-footer-curtain="active"] [data-curtain-footer] {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+  }
+}
+
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
@@ -518,5 +584,13 @@ html:has(.portal-dialog[open]) {
     animation-duration: 0s;
     scroll-behavior: auto;
     transition-duration: 0s;
+  }
+
+  .melinda-mask > span {
+    transform: none;
+  }
+
+  .melinda-roll-in {
+    transform: none;
   }
 }

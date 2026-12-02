@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -31,7 +31,43 @@ const REFERRAL_STEPS = [
 
 export function SiteFooter() {
   const [expandedSeo, setExpandedSeo] = useState(false);
+  const curtainFooterRef = useRef<HTMLElement | null>(null);
   const referralRef = useRef<HTMLElement | null>(null);
+
+  // Belooussoff desktop curtain-reveal footer: activates on desktop (>= 1024px) for the
+  // deep teal <footer> band (~375px), lifting #mySiloamFooter + SEO strip cleanly above it.
+  useEffect(() => {
+    const footerEl = curtainFooterRef.current;
+    if (!footerEl) return;
+
+    const root = document.documentElement;
+    const syncCurtain = () => {
+      const wide = window.matchMedia("(min-width: 1024px)").matches;
+      const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+      const h = Math.round(footerEl.getBoundingClientRect().height);
+      const fits = h > 0 && h <= window.innerHeight * 0.8;
+
+      if (wide && allowMotion && fits) {
+        root.style.setProperty("--site-footer-height", `${h}px`);
+        root.dataset.footerCurtain = "active";
+      } else {
+        delete root.dataset.footerCurtain;
+        root.style.removeProperty("--site-footer-height");
+      }
+      ScrollTrigger.refresh();
+    };
+
+    syncCurtain();
+    const observer = new ResizeObserver(syncCurtain);
+    observer.observe(footerEl);
+    window.addEventListener("resize", syncCurtain, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", syncCurtain);
+      delete root.dataset.footerCurtain;
+      root.style.removeProperty("--site-footer-height");
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -57,21 +93,14 @@ export function SiteFooter() {
 
         const steps = gsap.utils.toArray<HTMLElement>("ol > li", section);
         if (steps.length > 0) {
-          gsap.set(steps, { opacity: 0, y: 14 });
-          ScrollTrigger.batch(steps, {
-            start: "top 90%",
-            once: true,
-            onEnter: (batch) => {
-              gsap.to(batch, {
-                opacity: 1,
-                y: 0,
-                duration: 0.55,
-                stagger: 0.1,
-                ease: "power3.out",
-                overwrite: true,
-                clearProps: "transform,opacity,visibility",
-              });
-            },
+          gsap.from(steps, {
+            opacity: 0,
+            y: 14,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: { trigger: section, start: "top 88%", once: true },
           });
         }
       });
@@ -89,6 +118,7 @@ export function SiteFooter() {
 
   return (
     <div id="footer" className="bg-white">
+      <div data-footer-upper className="bg-white">
       {/* 1. PROGRAM RUJUKAN CEPAT — ARCHITECTURAL DISPATCH CARD (#mySiloamFooter) */}
       <section ref={referralRef} id="mySiloamFooter" className="border-t border-[#e2e8f0] bg-[#f7fafb] py-12">
         <div className="siloam-container">
@@ -203,8 +233,10 @@ export function SiteFooter() {
         </div>
       </div>
 
+      </div>
+
       {/* 3. FOOTER COLUMNS (#078d8f) */}
-      <footer className="bg-[var(--primary-ink)] text-white">
+      <footer ref={curtainFooterRef} data-curtain-footer className="bg-[var(--primary-ink)] text-white">
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>

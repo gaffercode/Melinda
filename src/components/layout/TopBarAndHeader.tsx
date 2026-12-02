@@ -18,6 +18,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 type MegaMenuKey = "layanan" | "coe" | "info";
 type NavItemKey = "dokter" | "layanan" | "igd" | "coe" | "kamar" | "info";
 
+function RollLabel({ text }: { text: string }) {
+  return (
+    <span className="melinda-roll">
+      <span className="melinda-roll-in">
+        <span>{text}</span>
+        <span aria-hidden="true">{text}</span>
+      </span>
+    </span>
+  );
+}
+
 export function MelindaWordmark() {
   return (
     <div
@@ -505,7 +516,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Find a Doctor" : "Jadwal Dokter"}
+                <RollLabel text={isEn ? "Find a Doctor" : "Jadwal Dokter"} />
               </Link>
 
               <button
@@ -524,7 +535,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Health Services" : "Layanan Kesehatan"}</span>
+                <RollLabel text={isEn ? "Health Services" : "Layanan Kesehatan"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -544,7 +555,7 @@ export function TopBarAndHeader() {
                   hoveredNav === "igd" ? "text-[#067577]" : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Admission & Emergency" : "Konsultasi & IGD"}
+                <RollLabel text={isEn ? "Admission & Emergency" : "Konsultasi & IGD"} />
               </button>
 
               <button
@@ -561,7 +572,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Centers of Excellence" : "Pusat Unggulan"}</span>
+                <RollLabel text={isEn ? "Centers of Excellence" : "Pusat Unggulan"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -582,7 +593,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                {isEn ? "Rooms & Facilities" : "Kamar & Fasilitas"}
+                <RollLabel text={isEn ? "Rooms & Facilities" : "Kamar & Fasilitas"} />
               </Link>
 
               <button
@@ -601,7 +612,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <span>{isEn ? "Information" : "Informasi"}</span>
+                <RollLabel text={isEn ? "Information" : "Informasi"} />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
