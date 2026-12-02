@@ -150,7 +150,7 @@ export default function TentangKamiPage() {
             {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className="melinda-eyebrow">Dari pimpinan</p>
-              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur</h2>
+              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur Utama</h2>
               <div className={`mt-6 ${styles.signatory}`}>
                 <div className={styles.portraitFrame}>
                   <img

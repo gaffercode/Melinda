@@ -265,7 +265,7 @@ export function TopBarAndHeader() {
   };
 
   const navItemBaseClass =
-    "relative z-10 inline-flex h-full items-center px-3.5 whitespace-nowrap text-[13.5px] font-[420] tracking-[0.012em] transition-colors duration-200 xl:px-4";
+    "relative z-10 inline-flex h-full items-center px-3 whitespace-nowrap text-[13.5px] font-[420] tracking-[0.012em] transition-colors duration-200";
 
   return (
     <>
@@ -435,7 +435,7 @@ export function TopBarAndHeader() {
               onMouseLeave={() => {
                 if (!openMenu) setHoveredNav(null);
               }}
-              className="relative hidden h-full items-center lg:flex"
+              className="relative hidden h-full items-center xl:flex"
             >
               <span
                 aria-hidden="true"
@@ -582,10 +582,12 @@ export function TopBarAndHeader() {
             </div>
 
             {/* Right Spotlight Search + EasyUI CommandMenu (Ctrl+K) + MorphingIcon Mobile Toggle */}
-            <div className="flex items-center gap-2">
+            {/* From xl the pill takes what the nav leaves (36–208 px): text field + ⌘K from 11rem,
+                text field only from 8rem (so the placeholder is not cut), a search ⌘K chip below. */}
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
               <form
                 onSubmit={handleNavSearch}
-                className="group hidden h-9 w-48 items-center rounded-full border border-[#e5edef] bg-[#f8fbfb] px-3.5 transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-52"
+                className="group @container hidden h-9 w-48 items-center justify-center rounded-full border border-[#e5edef] bg-[#f8fbfb] transition-[background-color,border-color,box-shadow] duration-(--motion-fast) ease-(--motion-ease) focus-within:border-[#078d8f] focus-within:bg-white focus-within:shadow-[0_4px_16px_rgba(7,141,143,0.10)] hover:border-[#cfe3e5] hover:bg-white md:flex xl:w-auto xl:min-w-9 xl:max-w-52 xl:flex-1"
               >
                 <input
                   id="inputSearchNavbar"
@@ -594,14 +596,17 @@ export function TopBarAndHeader() {
                   onChange={(e) => setNavSearch(e.target.value)}
                   placeholder={isEn ? "Search RSIA Melinda" : "Cari di RSIA Melinda"}
                   aria-label="Cari di RSIA Melinda"
-                  className="w-full bg-transparent text-[12.5px] font-[400] tracking-[0.006em] text-[#4a556b] placeholder:font-[380] placeholder:text-[#8b95a7] focus:outline-none"
+                  className="w-full bg-transparent text-[12.5px] font-[400] tracking-[0.006em] text-[#4a556b] placeholder:font-[380] placeholder:text-[#8b95a7] focus:outline-none min-w-0 text-ellipsis px-2.5 @min-[11rem]:pr-0 @min-[11rem]:pl-3.5 @max-[8rem]:hidden"
                 />
                 <button
                   type="button"
                   onClick={() => setCommandOpen(true)}
                   aria-label="Buka pencarian cepat (Ctrl+K)"
-                  className="ml-1 shrink-0 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[var(--text-muted)] transition hover:border-[#078d8f] hover:text-[#067577]"
+                  className="mr-3.5 ml-1 hidden shrink-0 items-center gap-1 rounded border border-[#dcebed] bg-white px-1.5 py-0.5 text-[10px] font-[500] text-[var(--text-muted)] transition hover:border-[#078d8f] hover:text-[#067577] @min-[11rem]:inline-flex @max-[8rem]:mx-0 @max-[8rem]:inline-flex @max-[8rem]:h-full @max-[8rem]:w-full @max-[8rem]:justify-center @max-[8rem]:rounded-full @max-[8rem]:border-0 @max-[8rem]:bg-transparent"
                 >
+                  <span className="hidden @max-[8rem]:inline-flex">
+                    <MorphingIcon active={false} from="search" to="search" className="h-3 w-3" />
+                  </span>
                   ⌘K
                 </button>
               </form>
@@ -613,7 +618,7 @@ export function TopBarAndHeader() {
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2e8f0] text-[#067577] transition hover:bg-[#eef7f7] lg:hidden"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#e2e8f0] text-[#067577] transition hover:bg-[#eef7f7] xl:hidden"
               >
                 <MorphingIcon active={mobileOpen} from="menu" to="close" className="h-5 w-5" />
               </button>
@@ -631,7 +636,7 @@ export function TopBarAndHeader() {
             data-open={Boolean(openMenu)}
             aria-hidden={!openMenu}
             inert={!openMenu}
-            className="motion-nav-panel absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:block"
+            className="motion-nav-panel absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white/98 shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] backdrop-blur-xl xl:block"
           >
             <div>
               {renderedMenu === "layanan" ? (
@@ -862,7 +867,7 @@ export function TopBarAndHeader() {
                             onClick={closeMegaMenuNow}
                             className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
                           >
-                            Sambutan Direktur &amp; Kisah Keluarga
+                            Sambutan Direktur Utama &amp; Kisah Keluarga
                           </Link>
                         </li>
                       </ul>
@@ -941,7 +946,7 @@ export function TopBarAndHeader() {
           id="mobile-navigation"
           inert={!mobileOpen}
           data-open={mobileOpen}
-          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#e2e8f0] bg-white px-4 py-4 shadow-lg lg:hidden"
+          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#e2e8f0] bg-white px-4 py-4 shadow-lg xl:hidden"
         >
           <form
             onSubmit={handleNavSearch}
@@ -968,7 +973,7 @@ export function TopBarAndHeader() {
               { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
               { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
               { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
-              { label: "Sambutan Direktur & Kisah Keluarga", href: "/cerita-pasien" },
+              { label: "Sambutan Direktur Utama & Kisah Keluarga", href: "/cerita-pasien" },
               { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
               { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
               { label: "Hubungi Kami & FAQ", href: "/hubungi-kami" },
@@ -1013,7 +1018,7 @@ export function TopBarAndHeader() {
       <div
         aria-hidden="true"
         onClick={closeMegaMenuNow}
-        className={`fixed inset-0 z-40 hidden bg-slate-950/10 transition-opacity duration-(--motion-panel) lg:block ${
+        className={`fixed inset-0 z-40 hidden bg-slate-950/10 transition-opacity duration-(--motion-panel) xl:block ${
           openMenu ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
