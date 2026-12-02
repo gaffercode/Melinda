@@ -9,6 +9,7 @@ import { HOSPITAL_BRANCHES, HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospi
 import { MCU_PACKAGES } from "@/data/mcu";
 import { usePortal } from "./PortalProvider";
 import { PortalDialog } from "./PortalDialog";
+import { MelindaChatWidget } from "./MelindaChatWidget";
 
 const bookablePackages = MCU_PACKAGES.filter((pkg) => !pkg.isInformational);
 
@@ -65,6 +66,9 @@ export function FloatingAndModals() {
 
   return (
     <>
+      {/* FLOATING "Chat dengan Melinda" ANIMATED ASSISTANT WIDGET */}
+      <MelindaChatWidget />
+
       {/* FLOATING "Chat Admission" BUTTON */}
       <div className="fixed right-5 bottom-5 z-40">
         <button
