@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 
-export const DEFAULT_OG_IMAGE = "/media/brand/og-melinda.webp";
+export const DEFAULT_OG_IMAGE = "/media/brand/og-melinda.jpg";
 
 export interface PageSeoOptions {
   path: string;
@@ -23,7 +23,9 @@ export function buildAbsoluteUrl(path: string): string {
 export function buildPageMetadata(opts: PageSeoOptions): Metadata {
   const canonicalPath = opts.canonical ?? opts.path;
   const canonicalUrl = buildAbsoluteUrl(canonicalPath);
-  const imagePath = opts.image ?? DEFAULT_OG_IMAGE;
+  const rawImagePath = opts.image ?? DEFAULT_OG_IMAGE;
+  // WhatsApp and legacy social scrapers reliably render JPEG/PNG previews, whereas WebP og:image is often dropped.
+  const imagePath = rawImagePath.toLowerCase().endsWith(".webp") ? DEFAULT_OG_IMAGE : rawImagePath;
   const imageUrl = imagePath.startsWith("http") ? imagePath : buildAbsoluteUrl(imagePath);
   const imageAlt = opts.imageAlt ?? opts.title;
 
@@ -44,7 +46,7 @@ export function buildPageMetadata(opts: PageSeoOptions): Metadata {
       description: opts.description,
       images: [
         imagePath === DEFAULT_OG_IMAGE
-          ? { url: imageUrl, width: 1200, height: 630, alt: imageAlt }
+          ? { url: imageUrl, width: 1200, height: 630, type: "image/jpeg", alt: imageAlt }
           : { url: imageUrl, alt: imageAlt },
       ],
     },
