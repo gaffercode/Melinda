@@ -32,9 +32,11 @@
   --text-body-strong: #374151;
   --text-label: #64748b;
   --text-muted: #526275;
-  --text-accent: #a43b13;
-  --accent-hover: #7d2b10;
-  --text-accent-on-dark: #ffd1b4;
+  --text-accent: #ce3e0b;
+  --accent-hover: #ad3107;
+  --text-accent-on-dark: #ffb88c;
+  --brand-red-orange: #ea580c;
+  --brand-red-orange-vivid: #ff5a1f;
   --focus-ring: #067577;
   --motion-fast: 140ms;
   --motion-standard: 200ms;
@@ -296,6 +298,7 @@
     background: transparent;
     padding-top: clamp(5rem, 16vh, 9.5rem);
     padding-bottom: 2.5rem;
+    pointer-events: none;
   }
 
   [data-hero-stage][data-stage-mode="pinned"] [data-stage-bg] {
@@ -613,11 +616,28 @@ html:has(.portal-dialog[open]) {
   background: white;
   color: var(--primary-dark);
   font-weight: 500;
-  transition: background-color var(--motion-fast) var(--motion-ease);
+  transition: background-color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease);
 }
 
 .patient-hero-link:hover {
-  background: var(--light-blue-1);
+  background: #fff7ed;
+  border-color: rgba(249, 115, 22, 0.55);
+  color: var(--text-accent);
+}
+
+.patient-hero-link-accent {
+  background: var(--text-accent);
+  border-color: var(--text-accent);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(206, 62, 11, 0.28);
+}
+
+.patient-hero-link-accent:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #ffffff;
 }
 
 .patient-copy-icon {

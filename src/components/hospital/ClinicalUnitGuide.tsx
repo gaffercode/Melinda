@@ -125,8 +125,8 @@ export function ClinicalUnitGuide({
         <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
         <div className="grid grid-cols-1 border-t border-l border-[#e2e8f0] lg:grid-cols-3">
           <div className="border-r border-b border-[#e2e8f0] bg-white p-6 sm:p-7">
-            <p className="melinda-eyebrow">Kontrol Terjadwal</p>
-            <h3 className="melinda-h3 mt-2">Kapan Perlu Berkonsultasi</h3>
+            <p className="melinda-eyebrow">{guide.routineEyebrow ?? "Kontrol Terjadwal"}</p>
+            <h3 className="melinda-h3 mt-2">{guide.routineHeading ?? "Kapan Perlu Berkonsultasi"}</h3>
             <ul className="mt-4 divide-y divide-[#edf5f6] text-[13.5px] leading-[1.68] text-[#525c73]">
               {guide.routineIndications.map((item) => (
                 <li key={item.slice(0, 36)} className="py-2.5 first:pt-0 last:pb-0">
@@ -137,8 +137,12 @@ export function ClinicalUnitGuide({
           </div>
 
           <div className="border-r border-b border-[#e2e8f0] bg-[#fffaf7] p-6 sm:p-7">
-            <p className="melinda-eyebrow text-[var(--text-accent)]">Kewaspadaan Medis</p>
-            <h3 className="melinda-h3 mt-2">Tanda Bahaya (Segera ke IGD 24 Jam)</h3>
+            <p className="melinda-eyebrow text-[var(--text-accent)]">
+              {guide.urgentEyebrow ?? "Kewaspadaan Medis"}
+            </p>
+            <h3 className="melinda-h3 mt-2">
+              {guide.urgentHeading ?? "Tanda Bahaya (Segera ke IGD 24 Jam)"}
+            </h3>
             <ul className="mt-4 divide-y divide-[#f7e5da] text-[13.5px] leading-[1.68] text-[#4b5563]">
               {guide.urgentRedFlags.map((item) => (
                 <li key={item.slice(0, 36)} className="py-2.5 first:pt-0 last:pb-0">
@@ -155,7 +159,7 @@ export function ClinicalUnitGuide({
           </div>
 
           <div className="border-r border-b border-[#e2e8f0] bg-[#f7fafb] p-6 sm:p-7">
-            <p className="melinda-eyebrow">Sebelum Kunjungan</p>
+            <p className="melinda-eyebrow">{guide.preparationEyebrow ?? "Sebelum Kunjungan"}</p>
             <h3 className="melinda-h3 mt-2">{guide.preparationTitle}</h3>
             <ol className="mt-4 divide-y divide-[#e4eff0] text-[13.5px] leading-[1.68] text-[#525c73]">
               {guide.preparationSteps.map((step, idx) => (
@@ -209,7 +213,9 @@ export function ClinicalUnitGuide({
       {/* 6. Rujukan Klinis & Catatan Edukatif */}
       <section aria-label="Rujukan klinis dan catatan edukatif">
         <div className="border border-[#e2e8f0] bg-[#f7fafb] p-6 sm:p-7">
-          <p className="melinda-eyebrow">Referensi Pedoman Klinis</p>
+          <p className="melinda-eyebrow">
+            {guide.referencesEyebrow ?? "Referensi Pedoman Klinis"}
+          </p>
           <ul className="mt-3 divide-y divide-[#e4eff0] text-[13px] leading-[1.65] text-[#525c73]">
             {guide.references.map((ref) => (
               <li

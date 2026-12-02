@@ -235,12 +235,17 @@ export function SiteFooter() {
 
       </div>
 
-      {/* 3. FOOTER COLUMNS (#078d8f) */}
+      {/* 3. FOOTER COLUMNS (#078d8f + Melinda Red-Orange signature seam) */}
       <footer ref={curtainFooterRef} data-curtain-footer className="bg-[var(--primary-ink)] text-white">
+        <div
+          aria-hidden="true"
+          className="h-[3px] w-full bg-gradient-to-r from-[#ce3e0b] via-[#f97316] to-[#ff7229]"
+        />
         <div className="siloam-container py-12">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             <div>
               <h4 className="text-[13.5px] font-[540] text-white">Tentang RSIA Melinda</h4>
+              <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/tentang-kami" className="hover:underline">Profil &amp; Visi Misi</Link></li>
                 <li><Link href="/tentang-kami#sejarah" className="hover:underline">Sejarah Sejak 2001</Link></li>
@@ -252,6 +257,7 @@ export function SiteFooter() {
 
             <div>
               <h4 className="text-[13.5px] font-[540] text-white">Untuk Pasien &amp; Ibu</h4>
+              <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/cari-dokter" className="hover:underline">Jadwal 11 Dokter</Link></li>
                 <li><Link href="/nest" className="hover:underline">Persalinan Nyaman &amp; ERACS</Link></li>
@@ -263,6 +269,7 @@ export function SiteFooter() {
 
             <div>
               <h4 className="text-[13.5px] font-[540] text-white">Penjaminan &amp; Program</h4>
+              <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/bpjs" className="hover:underline">BPJS Kesehatan &amp; KRIS</Link></li>
                 <li><Link href="/bpjs" className="hover:underline">Mitra Asuransi AdMedika</Link></li>
@@ -274,16 +281,18 @@ export function SiteFooter() {
 
             <div>
               <h4 className="text-[13.5px] font-[540] text-white">Edukasi &amp; Jejaring</h4>
+              <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
               <ul className="mt-4 space-y-2.5 text-[12.5px] font-[390] text-white/90">
                 <li><Link href="/mcu/paket/pelatihan-usg-klinis" className="hover:underline">Pelatihan USG Dokter &amp; Bidan</Link></li>
                 <li><Link href="/berita" className="hover:underline">Berita &amp; Edukasi</Link></li>
-                <li><Link href="/cerita-pasien" className="hover:underline">Sambutan &amp; Pelayanan Keluarga</Link></li>
+                <li><Link href="/tentang-kami#sambutan" className="hover:underline">Sambutan Direktur Utama</Link></li>
                 <li><Link href="/hubungi-kami" className="hover:underline">Kontak IGD &amp; Admission</Link></li>
               </ul>
             </div>
 
             <div className="col-span-2 sm:col-span-1">
               <h4 className="text-[13.5px] font-[540] text-white">Hubungi RSIA Melinda DHAI</h4>
+              <span aria-hidden="true" className="mt-1.5 block h-[2px] w-6 bg-[#f97316]" />
               <p className="mt-3 text-[12.5px] font-[390] leading-[1.6] text-white/90">
                 {HOSPITAL_INFO.address}
               </p>

@@ -11,8 +11,17 @@ https://bpjs-kesehatan.go.id/assets/img/logo/logo-color.svg
 SATUSEHAT: official Kementerian Kesehatan RI SATUSEHAT Platform wordmark.
 https://satusehat.kemkes.go.id/platform/assets/illustrations/logo-satset.png
 
-Medify: logo-text.png, official Medify site header.
-https://www.medify.id/assets-2021/image/logo-text.png
+Medify: logo-text.png (1417x305 HD), official Medify asset.
+https://medify.id/images/logo-text.png
 
 PERSI Jawa Timur: lambang-96.webp, official PERSI Jawa Timur site header.
 https://persijatim.id/wp-content/themes/persi-jatim/assets/img/lambang-96.webp
+
+Kementerian Kesehatan RI: official 2024 rev vector SVG via Wikimedia Commons (normalized to UTF-8).
+https://commons.wikimedia.org/wiki/File:Logo_Kementerian_Kesehatan_Republik_Indonesia_(2024_rev).svg
+
+ARSSI (Asosiasi Rumah Sakit Swasta Indonesia): official artwork provided by Gaffer (trimmed transparent WebP).
+https://arssi.or.id/
+
+Asosiasi Perusahaan Sahabat Anak Indonesia (APSAI): official artwork provided by Gaffer (trimmed transparent WebP).
+https://apsai.or.id/

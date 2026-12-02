@@ -117,11 +117,19 @@ export default async function CoeDetailPage({
               </div>
             </div>
 
-            <div className="border-t border-[#e2e8f0] bg-[#eef7f7] lg:col-span-5 lg:border-t-0">
+            <div
+              className={`border-t border-[#e2e8f0] lg:col-span-5 lg:border-t-0 ${
+                coe.slug === "diagnostik-nipt" ? "bg-[#f6f1eb]" : "bg-[#eef7f7]"
+              }`}
+            >
               <img
                 src={coe.heroImage}
                 alt={coe.name}
-                className="aspect-[16/10] w-full object-cover object-top lg:h-full lg:min-h-[360px] lg:aspect-auto"
+                className={
+                  coe.slug === "diagnostik-nipt"
+                    ? "aspect-[4/5] w-full object-contain lg:h-full lg:max-h-[460px] lg:aspect-auto"
+                    : "aspect-[16/10] w-full object-cover object-top lg:h-full lg:min-h-[360px] lg:aspect-auto"
+                }
               />
             </div>
           </div>

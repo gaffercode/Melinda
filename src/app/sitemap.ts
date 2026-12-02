@@ -9,7 +9,7 @@ import { getNewsOrLocal } from "@/lib/news";
 export const revalidate = 300;
 
 const STATIC_PATHS = [
-  "", "/berita", "/bpjs", "/cari-dokter", "/cerita-pasien", "/daftar-online", "/faqs", "/hubungi-kami",
+  "", "/berita", "/bpjs", "/cari-dokter", "/daftar-online", "/faqs", "/hubungi-kami",
   "/jadwal-dokter", "/jurnal-kesehatan", "/mcu", "/nest", "/pusat-unggulan",
   "/rujukan-cepat", "/rumah-sakit", "/tentang-kami",
 ];

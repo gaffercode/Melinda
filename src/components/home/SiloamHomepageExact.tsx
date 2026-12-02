@@ -315,11 +315,11 @@ export function SiloamHomepageExact({
 
           <div
             data-hero-foreground
-            className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-16 sm:pb-9 lg:pt-20 lg:pb-10"
+            className="siloam-container relative z-10 pt-[clamp(298px,43svh,368px)] pb-7 sm:pt-12 sm:pb-9 lg:pt-12 lg:pb-12"
           >
           <div className="max-w-3xl" data-hero-reveal>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1 text-[12px] font-[500] tracking-[0.07em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.1)] backdrop-blur-xs">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#f97316]/35 bg-white/92 px-3.5 py-1 text-[12px] font-[540] tracking-[0.07em] text-[#067577] uppercase shadow-[0_2px_10px_rgba(15,23,42,0.1)] backdrop-blur-xs">
+              <span className="h-2 w-2 rounded-full bg-[#ff5a1f]" />
               <span>RSIA Melinda DHAI Kediri</span>
             </p>
             <h1 className="melinda-h1 mt-3 text-[clamp(1.5rem,2.15vw,2.15rem)] text-[#067577] sm:text-white sm:drop-shadow-[0_2px_18px_rgba(15,23,42,0.28)]">
@@ -333,7 +333,7 @@ export function SiloamHomepageExact({
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
             <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
-              <Link className="patient-hero-link" href="/cari-dokter">
+              <Link className="patient-hero-link patient-hero-link-accent" href="/cari-dokter">
                 <span className="melinda-roll">
                   <span className="melinda-roll-in">
                     <span>Cari dokter</span>
@@ -373,10 +373,14 @@ export function SiloamHomepageExact({
           </div>
 
           {/* Aligned 2-Column Hero Cards Row */}
-          <div className="mt-6 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
+          <div className="mt-5 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-stretch" data-hero-reveal>
             {/* Left Column: White Search Box with EasyUI AnimatedTabs */}
             <div className="lg:col-span-6">
               <div className="relative flex h-full max-w-[510px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] sm:p-6">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] rounded-t-xl bg-gradient-to-r from-[#067577] via-[#078d8f] to-[#f97316]"
+                />
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="melinda-caption font-[460]">Temukan</span>
                   <AnimatedTabs
@@ -416,7 +420,7 @@ export function SiloamHomepageExact({
                     />
                     <button
                       type="submit"
-                      className="absolute top-1.5 right-1.5 h-9 rounded-md bg-[#067577] px-3.5 text-[12.5px] font-[520] text-white transition hover:bg-[#055f61]"
+                      className="absolute top-1.5 right-1.5 h-9 rounded-md bg-[var(--text-accent)] px-4 text-[12.5px] font-[540] text-white shadow-[0_2px_8px_rgba(206,62,11,0.28)] transition hover:bg-[var(--accent-hover)]"
                     >
                       Cari
                     </button>
@@ -503,9 +507,13 @@ export function SiloamHomepageExact({
 
             {/* Right Institutional Commitment Card (Verbatim Director Greeting) */}
             <div className="hidden lg:col-span-6 lg:flex lg:justify-end">
-              <div className="flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white/95 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xs sm:p-6">
+              <div className="relative flex h-full w-full max-w-[490px] flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white/95 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.08)] backdrop-blur-xs sm:p-6">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] rounded-t-xl bg-gradient-to-r from-[#ce3e0b] via-[#f97316] to-[#ff7229]"
+                />
                 <div>
-                  <p className="melinda-eyebrow">Sambutan Direktur Utama</p>
+                  <p className="melinda-eyebrow text-[var(--text-accent)]">Sambutan Direktur Utama</p>
                   <p className="melinda-h3 mt-1.5 text-[#067577]">
                     {HOSPITAL_INFO.director.welcomeGreeting}
                   </p>
@@ -520,7 +528,7 @@ export function SiloamHomepageExact({
                   <button
                     type="button"
                     onClick={() => setStoryModalOpen(true)}
-                    className="inline-flex items-center gap-1 text-[12px] font-[520] text-[#067577] hover:text-[#055f61] hover:underline"
+                    className="inline-flex items-center gap-1 text-[12px] font-[540] text-[var(--text-accent)] hover:text-[var(--accent-hover)] hover:underline"
                   >
                     <span>Baca selengkapnya</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -531,7 +539,7 @@ export function SiloamHomepageExact({
           </div>
 
           {/* 6 ARCHITECTURAL SHORTCUT TILES (Inside cinematic hero with generous breathing room) */}
-          <div data-hero-reveal className="mt-7 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/96 shadow-[0_8px_24px_rgba(15,23,42,0.10)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
+          <div data-hero-reveal className="mt-6 grid grid-cols-2 border-t border-l border-[#dce8e9] bg-white/96 shadow-[0_8px_24px_rgba(15,23,42,0.10)] backdrop-blur-xs sm:grid-cols-3 lg:grid-cols-6">
             {HERO_SHORTCUT_TILES.map((tile) => (
               <Link
                 key={tile.label}
@@ -540,13 +548,13 @@ export function SiloamHomepageExact({
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] bg-[#f97316] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  className="absolute inset-x-0 top-0 h-[2.5px] bg-[#f97316]/35 transition-colors duration-200 group-hover:bg-[#f97316]"
                 />
                 <div className="flex items-center justify-between">
-                  <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#067577] group-hover:text-[var(--text-accent)]">
+                  <span className="text-[10.5px] font-[560] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                     {tile.num}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[var(--text-muted)] group-hover:text-[var(--text-accent)]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#ea580c]/75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--text-accent)]" />
                 </div>
                 <span className="text-[13px] font-[480] leading-tight text-[#0f172a] group-hover:text-[#067577]">
                   {tile.label}
@@ -707,10 +715,10 @@ export function SiloamHomepageExact({
           <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-xl">
               <div className="flex items-center gap-3">
-                <p className="melinda-eyebrow">01 — 06 · Pusat Unggulan</p>
+                <p className="melinda-eyebrow text-[var(--text-accent)]">01 — 06 · Pusat Unggulan</p>
                 <span
                   data-coe-counter
-                  className="text-[11px] font-[560] tabular-nums tracking-[0.08em] text-[#067577]"
+                  className="rounded-full bg-[#fff7ed] px-2 py-0.5 text-[11px] font-[560] tabular-nums tracking-[0.08em] text-[var(--text-accent)] ring-1 ring-[#f97316]/25"
                 >
                   01 / 06
                 </span>
@@ -809,11 +817,11 @@ export function SiloamHomepageExact({
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 z-10 h-[2px] bg-[#f97316] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                  className="absolute inset-x-0 top-0 z-10 h-[2.5px] bg-[#f97316]/40 transition-colors duration-200 group-hover:bg-[#f97316]"
                 />
                 <div>
                   <div className="flex items-center justify-between border-b border-[#e2e8f0] px-4 py-2.5 text-[11px]">
-                    <span className="font-[540] tabular-nums tracking-[0.12em] text-[#067577] group-hover:text-[var(--text-accent)]">
+                    <span className="font-[560] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
                       {card.index}
                     </span>
                     <span className="font-[440] text-[#64748b]">{card.eyebrow}</span>
@@ -866,7 +874,7 @@ export function SiloamHomepageExact({
       <section id="siloamServices" className="relative z-10 bg-transparent py-16 sm:py-20">
         <div className="siloam-container grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:sticky lg:top-[calc(var(--site-header-height,104px)+28px)] lg:col-span-4 lg:pr-4">
-            <p className="melinda-eyebrow">Layanan Medis Terpadu</p>
+            <p className="melinda-eyebrow text-[var(--text-accent)]">Layanan Medis Terpadu</p>
             <h2 className="melinda-h2 mt-2">
               <span className="melinda-mask">
                 <span>Panduan Memilih Layanan</span>
@@ -901,6 +909,10 @@ export function SiloamHomepageExact({
                   data-service-rule
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-px origin-left bg-[#d5e5e6] transition-colors group-hover:bg-[#f97316]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-0 h-[2px] w-10 bg-[#f97316] transition-all duration-200 group-hover:w-20"
                 />
                 <div>
                   <span className="text-[11px] font-[540] tabular-nums tracking-[0.12em] text-[var(--text-accent)]">
@@ -1007,7 +1019,7 @@ export function SiloamHomepageExact({
                 <ArrowRight className="h-4 w-4" />
               </button>
               <Link
-                href="/cerita-pasien"
+                href="/tentang-kami#sambutan"
                 className="inline-flex items-center gap-2 hover:text-[#fb923c]"
               >
                 <span className="melinda-roll">
@@ -1038,7 +1050,7 @@ export function SiloamHomepageExact({
       <section id="makeAppointment" className="bg-white py-16">
         <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="melinda-eyebrow">Pendaftaran &amp; Konfirmasi</p>
+            <p className="melinda-eyebrow text-[var(--text-accent)]">Pendaftaran &amp; Konfirmasi</p>
             <h2 className="melinda-h2 mt-2">
               <span className="melinda-mask">
                 <span>Cara Daftar Kunjungan Poliklinik</span>
@@ -1074,6 +1086,9 @@ export function SiloamHomepageExact({
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <span className="mb-2 inline-block rounded bg-[var(--text-accent)] px-2.5 py-0.5 text-[10.5px] font-[540] tracking-wide text-white uppercase">
+                  Respons Cepat
+                </span>
                 <h3 className="melinda-h3 text-white">
                   WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay})
                 </h3>
@@ -1110,6 +1125,9 @@ export function SiloamHomepageExact({
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <span className="mb-2 inline-block rounded bg-[var(--text-accent)] px-2.5 py-0.5 text-[10.5px] font-[540] tracking-wide text-white uppercase">
+                  Booking Online
+                </span>
                 <h3 className="melinda-h3 text-white">Pendaftaran Poliklinik Online</h3>
                 <span className="mt-2 inline-flex items-center gap-2 text-[12.5px] font-[500] text-white/90 group-hover:text-[#fb923c]">
                   <span className="melinda-roll">
@@ -1222,7 +1240,24 @@ export function SiloamHomepageExact({
           <h2 id="accreditation-network-title" className="melinda-caption font-semibold">
             Akreditasi dan Mitra RSIA Melinda
           </h2>
-          <ul className="mx-auto mt-5 grid max-w-[20.5rem] grid-cols-2 gap-x-5 gap-y-3 md:max-w-[66rem] md:grid-cols-5">
+          <ul className="mx-auto mt-5 grid max-w-[24rem] grid-cols-2 gap-x-6 gap-y-4 md:max-w-[66rem] md:grid-cols-4 md:gap-x-8 md:gap-y-6">
+            <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
+              <a
+                href="https://kemkes.go.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi Kementerian Kesehatan RI (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/kemenkes-ri.svg"
+                  alt="Kementerian Kesehatan Republik Indonesia"
+                  width={760}
+                  height={567}
+                  className="h-[4.25rem] w-auto max-w-full sm:h-[4.75rem] lg:h-[5.25rem]"
+                />
+              </a>
+            </li>
             <li data-accred-item className="flex h-24 min-w-0 flex-col items-center justify-center gap-1 sm:h-28">
               <a
                 href="https://dhp.or.id/"
@@ -1236,7 +1271,7 @@ export function SiloamHomepageExact({
                   alt="LARS DHP"
                   width={348}
                   height={304}
-                  className="h-[4.5rem] w-auto shrink-0 sm:h-20 lg:h-[5.75rem]"
+                  className="h-[4.25rem] w-auto shrink-0 sm:h-20 lg:h-[5.25rem]"
                 />
                 <span
                   aria-hidden="true"
@@ -1282,23 +1317,6 @@ export function SiloamHomepageExact({
             </li>
             <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
               <a
-                href="https://www.medify.id/"
-                target="_blank"
-                rel="noreferrer noopener"
-                title="Situs resmi Medify (tab baru)"
-                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
-              >
-                <img
-                  src="/media/brand/medify.png"
-                  alt="Medify"
-                  width={146}
-                  height={31}
-                  className="h-auto w-36 max-w-full lg:w-44"
-                />
-              </a>
-            </li>
-            <li data-accred-item className="col-span-2 flex h-24 min-w-0 items-center justify-center sm:h-28 md:col-span-1">
-              <a
                 href="https://persijatim.id/"
                 target="_blank"
                 rel="noreferrer noopener"
@@ -1310,7 +1328,58 @@ export function SiloamHomepageExact({
                   alt="PERSI Jawa Timur"
                   width={96}
                   height={96}
-                  className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.5rem]"
+                  className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.25rem]"
+                />
+              </a>
+            </li>
+            <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
+              <a
+                href="https://arssi.or.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi ARSSI (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/arssi.webp"
+                  alt="ARSSI — Asosiasi Rumah Sakit Swasta Indonesia"
+                  width={420}
+                  height={401}
+                  className="h-[4.5rem] w-auto sm:h-20 lg:h-[5.25rem]"
+                />
+              </a>
+            </li>
+            <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
+              <a
+                href="https://apsai.or.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi Asosiasi Perusahaan Sahabat Anak Indonesia (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/sahabat-anak-indonesia.webp"
+                  alt="Asosiasi Perusahaan Sahabat Anak Indonesia"
+                  width={640}
+                  height={163}
+                  className="h-auto w-40 max-w-full sm:w-44 lg:w-48"
+                />
+              </a>
+            </li>
+            <li data-accred-item className="flex h-24 min-w-0 items-center justify-center sm:h-28">
+              <a
+                href="https://www.medify.id/"
+                target="_blank"
+                rel="noreferrer noopener"
+                title="Situs resmi Medify (tab baru)"
+                className="flex items-center justify-center transition-opacity duration-(--motion-fast) ease-(--motion-ease) hover:opacity-80"
+              >
+                <img
+                  src="/media/brand/medify.png"
+                  alt="Medify"
+                  width={1417}
+                  height={305}
+                  className="h-auto w-36 max-w-full lg:w-44"
                 />
               </a>
             </li>
