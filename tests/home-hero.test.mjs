@@ -1,0 +1,52 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
+
+// Gaffer, 2026-12-02: the welcome video is the homepage hero, with a Three.js light layer and GSAP motion.
+test("Homepage hero plays the welcome video muted, inline, pausable, with its first frame as poster", () => {
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  for (const file of ["public/media/hero/welcome.mp4", "public/media/hero/welcome-poster.webp"]) {
+    assert.ok(existsSync(join(ROOT, file)), `${file} must exist`);
+  }
+  for (const attr of [/\bmuted\b/, /\bplaysInline\b/, /\bloop\b/, /poster=\{HERO_VIDEO\.poster\}/, /preload="none"/]) {
+    assert.match(media, attr);
+  }
+  assert.doesNotMatch(media, /autoPlay/, "playback starts from JS after the motion and data checks");
+  assert.match(media, /prefers-reduced-motion: reduce/);
+  assert.match(media, /saveData/);
+  assert.match(media, /IntersectionObserver/);
+  assert.match(media, /Jeda video sambutan/);
+  assert.match(media, /Putar video sambutan/);
+});
+
+test("Homepage hero canvas caps the pixel ratio, loads Three.js late and disposes everything", () => {
+  const canvas = read("src/components/home/HomeHeroCanvas.tsx");
+  assert.match(canvas, /Math\.min\(window\.devicePixelRatio, 2\)/);
+  assert.match(canvas, /import\("three"\)/);
+  assert.match(canvas, /requestIdleCallback/);
+  assert.match(canvas, /prefers-reduced-motion: reduce/);
+  for (const call of ["geometry.dispose()", "material.dispose()", "renderer.dispose()", "renderer.forceContextLoss()", "setAnimationLoop(null)"]) {
+    assert.ok(canvas.includes(call), `teardown must call ${call}`);
+  }
+});
+
+test("Homepage hero motion is scoped, honours reduced motion and never hides server-painted copy", () => {
+  const motion = read("src/components/home/useHomeHeroMotion.ts");
+  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  assert.match(motion, /useGSAP\(/);
+  assert.match(motion, /\{ scope \}/);
+  assert.match(motion, /\(prefers-reduced-motion: no-preference\)/);
+  assert.match(motion, /if \(!firstRenderWasHydration\.current\)/, "copy reveal runs only on client-side navigation");
+  assert.match(motion, /scrollTrigger/);
+  assert.match(home, /<HomeHeroMedia \/>/);
+  assert.match(home, /useHomeHeroMotion\(heroRef\)/);
+  assert.ok(home.includes('id="homepage"'));
+  for (const file of ["src/components/home/HomeHeroMedia.tsx", "src/components/home/HomeHeroCanvas.tsx", "src/components/home/useHomeHeroMotion.ts"]) {
+    assert.doesNotMatch(read(file), /biome-ignore|eslint-disable|@ts-|markers: true/);
+  }
+});
