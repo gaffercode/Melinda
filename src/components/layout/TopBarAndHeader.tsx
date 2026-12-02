@@ -4,18 +4,27 @@ import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { CommandMenu, MorphingIcon, ScrollProgressNav } from "@/components/easyui";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { usePortal } from "./PortalProvider";
 
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
 type MegaMenuKey = "layanan" | "coe" | "info";
 type NavItemKey = "dokter" | "layanan" | "igd" | "coe" | "kamar" | "info";
 
 export function MelindaWordmark() {
   return (
-    <div id="logo" className="group flex items-center gap-2.5 select-none">
+    <div
+      id="logo"
+      data-header-wordmark
+      className="group flex origin-left items-center gap-2.5 select-none will-change-transform"
+    >
       <img
         src="/media/brand/logo-melinda.webp"
         alt="Logo RSIA Melinda DHAI"
@@ -206,23 +215,40 @@ export function TopBarAndHeader() {
     return () => window.removeEventListener("resize", syncNavIndicators);
   }, [syncNavIndicators]);
 
-  useEffect(() => {
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        const y = window.scrollY || 0;
-        setIsScrolled((prev) => (prev ? y > 8 : y > 20));
-        rafId = 0;
+  useGSAP(
+    () => {
+      const header = headerRef.current;
+      if (!header) return;
+
+      const wordmark = header.querySelector<HTMLElement>("[data-header-wordmark]");
+      const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+      const applyScrolled = (scrolled: boolean, immediate = false) => {
+        setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+        if (!wordmark) return;
+        if (!allowMotion || immediate) {
+          gsap.set(wordmark, { scale: scrolled && allowMotion ? 0.965 : 1 });
+          return;
+        }
+        gsap.to(wordmark, {
+          scale: scrolled ? 0.965 : 1,
+          duration: 0.28,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      };
+
+      applyScrolled((window.scrollY || 0) > 20, true);
+
+      ScrollTrigger.create({
+        start: 20,
+        end: "max",
+        onEnter: () => applyScrolled(true),
+        onLeaveBack: () => applyScrolled(false),
       });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
+    },
+    { scope: headerRef },
+  );
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

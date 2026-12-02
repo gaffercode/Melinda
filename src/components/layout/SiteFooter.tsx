@@ -1,10 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton, Stepper } from "@/components/easyui";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const REFERRAL_STEPS = [
   {
@@ -26,6 +31,55 @@ const REFERRAL_STEPS = [
 
 export function SiteFooter() {
   const [expandedSeo, setExpandedSeo] = useState(false);
+  const referralRef = useRef<HTMLElement | null>(null);
+
+  useGSAP(
+    () => {
+      const section = referralRef.current;
+      if (!section) return;
+
+      const motion = gsap.matchMedia();
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        const rule = section.querySelector<HTMLElement>("[data-referral-rule]");
+        if (rule) {
+          gsap.fromTo(
+            rule,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 0.75,
+              ease: "power2.out",
+              transformOrigin: "left center",
+              scrollTrigger: { trigger: section, start: "top 88%", once: true },
+            },
+          );
+        }
+
+        const steps = gsap.utils.toArray<HTMLElement>("ol > li", section);
+        if (steps.length > 0) {
+          gsap.set(steps, { opacity: 0, y: 14 });
+          ScrollTrigger.batch(steps, {
+            start: "top 90%",
+            once: true,
+            onEnter: (batch) => {
+              gsap.to(batch, {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.1,
+                ease: "power3.out",
+                overwrite: true,
+                clearProps: "transform,opacity,visibility",
+              });
+            },
+          });
+        }
+      });
+
+      return () => motion.revert();
+    },
+    { scope: referralRef },
+  );
   const waAdmissionUrl = buildWhatsAppUrl(
     "Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan jadwal poliklinik dan layanan RSIA Melinda.",
   );
@@ -36,11 +90,13 @@ export function SiteFooter() {
   return (
     <div id="footer" className="bg-white">
       {/* 1. PROGRAM RUJUKAN CEPAT — ARCHITECTURAL DISPATCH CARD (#mySiloamFooter) */}
-      <section id="mySiloamFooter" className="border-t border-[#e2e8f0] bg-[#f7fafb] py-12">
+      <section ref={referralRef} id="mySiloamFooter" className="border-t border-[#e2e8f0] bg-[#f7fafb] py-12">
         <div className="siloam-container">
           <div className="relative overflow-hidden border border-[#e2e8f0] bg-white p-6 sm:p-8 lg:p-9">
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
+              data-referral-rule
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left will-change-transform"
               style={{
                 background: "linear-gradient(90deg, #067577 0%, #078d8f 60%, #f97316 100%)",
               }}
