@@ -149,7 +149,7 @@ Last updated: 2026-12-03 (Next.js 16.4.6 security upgrade on `fix/melindasite-ne
 - Production build on port 4362: `/layanan-nipt` answers `307` to `/mcu/paket/skrining-genetik-m-nipt-hpv`; `/robots.txt` names `https://melinda.co.id/sitemap.xml`; the sitemap lists 62 URLs.
 
 ## Open risks
-- The last-good behaviour relies on Next.js 16.3.8 `unstable_cache`, which Next marks deprecated. Recheck the outage case after any Next.js upgrade.
+- The last-good behaviour relies on Next.js `unstable_cache` (full matrix verified on 16.3.8; warm stale-on-error across TTL and cold fail-closed re-verified on 16.4.6), which Next marks deprecated. Recheck the outage case after any Next.js upgrade.
 - With the variable set, a deploy fails while the feed is down. Deploy only while MelindaOS answers; unsetting the variable makes every feed item answer 404.
 - Not yet checked on Vercel: that its data cache returns the expired feed during an outage as `next start` does. Check this on a preview before the variable is set in production.
 - Deferred minors (validator looseness, `image.alt` unused, remote images without `referrerPolicy`, sitemap drops feed URLs during an outage, no canonical tags yet, text used as React keys, unbounded lists, unused `getMelindaNewsBySlug`, narrow redirect tests) are listed in the plan ledger.

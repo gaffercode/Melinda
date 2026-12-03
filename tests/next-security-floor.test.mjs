@@ -37,19 +37,27 @@ test("package.json pins next to an exact semver >= 16.4.6", () => {
   );
 });
 
-test("pnpm-lock.yaml contains no vulnerable next@16.3.x or next@16.4.0..16.4.4 entries", () => {
+test("pnpm-lock.yaml resolves every next package entry to >= 16.4.6", () => {
   assert.ok(fs.existsSync(LOCKFILE_PATH), "Missing pnpm-lock.yaml");
   const lockfile = fs.readFileSync(LOCKFILE_PATH, "utf8");
 
-  assert.equal(
-    /next@16\.3\./.test(lockfile),
-    false,
-    "pnpm-lock.yaml must not contain any next@16.3. entries",
+  const resolvedVersions = [];
+  for (const match of lockfile.matchAll(/(?:^|[\s/'"])next@(\d+)\.(\d+)\.(\d+)(?=[^\d]|$)/gm)) {
+    resolvedVersions.push({
+      raw: `${match[1]}.${match[2]}.${match[3]}`,
+      tuple: [Number(match[1]), Number(match[2]), Number(match[3])],
+    });
+  }
+
+  assert.ok(
+    resolvedVersions.length > 0,
+    "pnpm-lock.yaml must contain at least one resolved next@X.Y.Z entry",
   );
 
-  assert.equal(
-    /next@16\.4\.[0-4](?!\d)/.test(lockfile),
-    false,
-    "pnpm-lock.yaml must not contain any next@16.4.0..next@16.4.4 entries",
-  );
+  for (const entry of resolvedVersions) {
+    assert.ok(
+      compareSemver(entry.tuple, MIN_NEXT_VERSION) >= 0,
+      `pnpm-lock.yaml contains vulnerable next@${entry.raw} (< 16.4.6)`,
+    );
+  }
 });
