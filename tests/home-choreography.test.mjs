@@ -193,7 +193,7 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
     assert.ok(journalSection.includes(attr), `HomepageJournalSection.tsx must wire ${attr}`);
   }
 
-  for (const attr of ["data-location-map", "data-reviews-panel", "data-rating-bar", "tabular-nums", "melinda-mask"]) {
+  for (const attr of ["data-location-map", "data-reviews-panel", "tabular-nums", "melinda-mask"]) {
     assert.ok(reviews.includes(attr), `MelindaLocationAndReviews.tsx must wire ${attr}`);
   }
 

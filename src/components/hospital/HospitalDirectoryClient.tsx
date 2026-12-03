@@ -12,6 +12,12 @@ import {
   type RegionFilter,
 } from "@/data/hospitals";
 
+// Visible room-tier wording where it differs from the data label in HOSPITAL_INFO.bedSummary.breakdown.
+const ROOM_TIER_LABELS: Readonly<Record<string, string>> = {
+  "Kelas 3 (KRIS)": "Kelas 3 standar KRIS BPJS",
+  "NICU Intensif": "NICU",
+};
+
 const REGIONS: readonly RegionFilter[] = [
   "Semua",
   "Rumah Sakit Utama",
@@ -139,8 +145,11 @@ export function HospitalDirectoryClient({
           </p>
           <h2 className="melinda-h2 mt-1.5">Pilihan Kelas Kamar Rawat Inap (VIP – KRIS)</h2>
           <p className="melinda-body mt-2">
-            Tersedia kamar VIP (4 Bed), Kelas 1 (6 Bed), Kelas 2 (14 Bed), Kelas 3 standar KRIS BPJS
-            (16 Bed), NICU (2 Bed), dan 20 Box Bayi.
+            Tersedia kamar{" "}
+            {HOSPITAL_INFO.bedSummary.breakdown
+              .map((row) => `${ROOM_TIER_LABELS[row.label] ?? row.label} (${row.beds} Bed)`)
+              .join(", ")}
+            , dan {HOSPITAL_INFO.bedSummary.babyBoxes} Box Bayi.
           </p>
         </div>
 

@@ -74,7 +74,7 @@ try {
       const pending = page.waitForResponse((response) => response.url() === `${base}/api/google-reviews`);
       await route(page, "/");
       const section = page.locator("#melindaLocationReviews");
-      await visible(section.getByText("Live Review Stream", { exact: true }));
+      await visible(section.getByText("Ulasan Google Pilihan", { exact: true }));
       assert.ok(await section.locator("article").count());
       release();
       assert.equal((await pending).status(), 200);

@@ -5,7 +5,7 @@ import { NestTimelineMotion } from "@/components/easyui/NestTimelineMotion";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { MCU_PACKAGES } from "@/data/mcu";
-import { INPATIENT_ROOM_CLASSES } from "@/data/hospitals";
+import { HOSPITAL_INFO, INPATIENT_ROOM_CLASSES, NICU_BED_COUNT } from "@/data/hospitals";
 import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { McuPackageCard } from "@/components/hospital/McuPackageCard";
 import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
@@ -45,7 +45,7 @@ const MATERNAL_STAGES = [
     meta: "Nifas & Neonatal",
     title: "IMD, NICU 24 Jam, Laktasi & Dapur Sehat Jawa",
     description:
-      "Inisiasi Menyusu Dini, rawat gabung ibu-bayi, dukungan 20 box bayi serta 2 bed NICU 24 jam, pendampingan konselor laktasi privat, dan menu pemulihan Dapur Sehat Jawa.",
+      `Inisiasi Menyusu Dini, rawat gabung ibu-bayi, dukungan ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi serta ${NICU_BED_COUNT} bed NICU 24 jam, pendampingan konselor laktasi privat, dan menu pemulihan Dapur Sehat Jawa.`,
   },
   {
     id: "stage-04",

@@ -9,10 +9,18 @@ import { usePortal } from "@/components/layout/PortalProvider";
 import { PortalDialog } from "@/components/layout/PortalDialog";
 import {
   computeMaternalScreening,
+  type DiastolicBpRange,
   type MaternalScreeningResult,
   type MaternalStage,
   type WarningSymptom,
 } from "@/components/home/sections/home-data";
+
+const DIASTOLIC_OPTIONS: ReadonlyArray<{ value: DiastolicBpRange; label: string }> = [
+  { value: "<80", label: "< 80 mmHg (Normal)" },
+  { value: "80-89", label: "80 – 89 mmHg (Pantau)" },
+  { value: "90-109", label: "90 – 109 mmHg (Evaluasi)" },
+  { value: ">=110", label: "≥ 110 mmHg (Segera IGD)" },
+];
 
 export function MaternalCalculatorSection() {
   const { setLoginOpen } = usePortal();
@@ -24,8 +32,11 @@ export function MaternalCalculatorSection() {
   const [height, setHeight] = useState("");
   const [gestationWindow, setGestationWindow] = useState("");
   const [systolicBp, setSystolicBp] = useState("");
+  const [diastolicBp, setDiastolicBp] = useState<DiastolicBpRange>("");
   const [calcResult, setCalcResult] = useState<MaternalScreeningResult | null>(null);
   const [calcModalOpen, setCalcModalOpen] = useState(false);
+  // Inputs snapshot of the last click that produced no result; the hint hides itself once any input changes.
+  const [rejectedInputsKey, setRejectedInputsKey] = useState<string | null>(null);
 
   const isCalcFormComplete =
     maternalStage !== "" &&
@@ -33,20 +44,36 @@ export function MaternalCalculatorSection() {
     weight.trim() !== "" &&
     height.trim() !== "" &&
     gestationWindow !== "" &&
-    systolicBp !== "";
+    systolicBp !== "" &&
+    diastolicBp !== "";
+
+  const inputsKey = [
+    maternalStage,
+    warningSymptom,
+    weight,
+    height,
+    gestationWindow,
+    systolicBp,
+    diastolicBp,
+  ].join("|");
 
   const handleCalculateMaternalScreening = () => {
     if (!isCalcFormComplete) return;
-    setCalcResult(
-      computeMaternalScreening({
-        maternalStage,
-        warningSymptom,
-        weight,
-        height,
-        gestationWindow,
-        systolicBp,
-      }),
-    );
+    const result = computeMaternalScreening({
+      maternalStage,
+      warningSymptom,
+      weight,
+      height,
+      gestationWindow,
+      systolicBp,
+      diastolicBp,
+    });
+    if (!result) {
+      setRejectedInputsKey(inputsKey);
+      return;
+    }
+    setRejectedInputsKey(null);
+    setCalcResult(result);
     setCalcModalOpen(true);
   };
 
@@ -80,6 +107,7 @@ export function MaternalCalculatorSection() {
                       setWeight("58");
                       setHeight("160");
                       setSystolicBp("<120");
+                      setDiastolicBp("<80");
                     }}
                     className="rounded-full border border-[#e2e8f0] bg-[#f8fcfc] px-2.5 py-1 text-[10.5px] font-[520] text-[#067577] transition hover:border-[#078d8f] hover:bg-[#eef7f7]"
                   >
@@ -208,14 +236,15 @@ export function MaternalCalculatorSection() {
                 </fieldset>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <label htmlFor="calc-weight" className="block text-[12px] font-[500] text-[#0f172a]">
-                    Berat Badan Ibu
+                    Berat Badan Sebelum Hamil (kg)
                   </label>
                   <div className="relative mt-1.5">
                     <input
                       id="calc-weight"
+                      aria-describedby="calc-weight-help"
                       type="number"
                       min="30"
                       max="200"
@@ -228,6 +257,9 @@ export function MaternalCalculatorSection() {
                       kg
                     </span>
                   </div>
+                  <p id="calc-weight-help" className="melinda-caption mt-1">
+                    Masa promil atau nifas: isi berat badan saat ini.
+                  </p>
                 </div>
 
                 <div>
@@ -268,6 +300,29 @@ export function MaternalCalculatorSection() {
                     <option value=">=160">≥ 160 mmHg (Segera IGD)</option>
                   </select>
                 </div>
+
+                <div>
+                  <label htmlFor="calc-diastolic" className="block text-[12px] font-[500] text-[#0f172a]">
+                    Tekanan Darah Diastolik
+                  </label>
+                  <select
+                    id="calc-diastolic"
+                    value={diastolicBp}
+                    onChange={(e) =>
+                      setDiastolicBp(
+                        DIASTOLIC_OPTIONS.find((o) => o.value === e.target.value)?.value ?? "",
+                      )
+                    }
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-base font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
+                  >
+                    <option value="">Pilih Rentang</option>
+                    {DIASTOLIC_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div className="mt-5">
@@ -283,6 +338,11 @@ export function MaternalCalculatorSection() {
                   <span>Lihat Ringkasan Panduan Kehamilan</span>
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
+                {rejectedInputsKey === inputsKey ? (
+                  <p role="alert" className="melinda-caption mt-2 text-[var(--text-accent)]">
+                    Periksa kembali berat badan (30–200 kg) dan tinggi badan (120–210 cm).
+                  </p>
+                ) : null}
               </div>
             </div>
 

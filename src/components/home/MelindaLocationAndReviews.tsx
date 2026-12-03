@@ -4,14 +4,8 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Minus, Plus, RotateCcw, Star } from "lucide-react";
 import { AnimatedNumber, MorphingIcon } from "@/components/easyui";
 import { HOSPITAL_INFO } from "@/data/hospitals";
-import { FALLBACK_GOOGLE_REVIEWS, type PublicGoogleReview } from "@/data/reviews";
+import { CURATED_GOOGLE_RATING, FALLBACK_GOOGLE_REVIEWS, type PublicGoogleReview } from "@/data/reviews";
 import { KediriGreyMapCanvas } from "./KediriGreyMapCanvas";
-
-const RATING_BREAKDOWN = [
-  { stars: 5, pct: 92 },
-  { stars: 4, pct: 7 },
-  { stars: 3, pct: 1 },
-] as const;
 
 function GoogleLogoG({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -81,7 +75,7 @@ function FractionalRatingStars({ rating = 4.9 }: { rating?: number }) {
 
 export function MelindaLocationAndReviews() {
   const [reviews, setReviews] = useState<readonly PublicGoogleReview[]>(FALLBACK_GOOGLE_REVIEWS);
-  const [ratingScore, setRatingScore] = useState<number>(4.9);
+  const [ratingScore, setRatingScore] = useState<number>(CURATED_GOOGLE_RATING);
   const [isLivePlacesApi, setIsLivePlacesApi] = useState<boolean>(false);
   const [pageIdx, setPageIdx] = useState<number>(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(true);
@@ -261,8 +255,8 @@ export function MelindaLocationAndReviews() {
                   <div className="flex items-center gap-2">
                     <span className="text-[13px] font-[520] text-[#0f172a]">Google Reviews</span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-[520] text-emerald-700 ring-1 ring-emerald-500/20">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      <span>{isLivePlacesApi ? "Google Live API" : "Live Review Stream"}</span>
+                      {isLivePlacesApi && <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-500" />}
+                      <span>{isLivePlacesApi ? "Google Live API" : "Ulasan Google Pilihan"}</span>
                     </span>
                   </div>
                 </div>
@@ -315,24 +309,6 @@ export function MelindaLocationAndReviews() {
                     </p>
                   </div>
                 </div>
-
-                <div className="flex flex-col gap-1 sm:min-w-[148px]">
-                  {RATING_BREAKDOWN.map((row) => (
-                    <div key={row.stars} className="flex items-center gap-2 text-[10.5px]">
-                      <span className="w-5 font-[520] tabular-nums text-[#64748b]">{row.stars}★</span>
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#eef2f6]">
-                        <div
-                          data-rating-bar
-                          style={{ width: `${row.pct}%` }}
-                          className="h-full origin-left rounded-full bg-[#fbbc04] will-change-transform"
-                        />
-                      </div>
-                      <span className="w-7 text-right font-[450] tabular-nums text-[var(--text-muted)]">
-                        {row.pct}%
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
 
               <div className="mt-4 space-y-3">
@@ -367,9 +343,11 @@ export function MelindaLocationAndReviews() {
                             <span className="text-[10.5px] font-[500] text-[#067577]">
                               {rev.serviceTag}
                             </span>
-                            <span className="text-[10.5px] text-[var(--text-muted)]">
-                              · {rev.relativeTime}
-                            </span>
+                            {rev.relativeTime && (
+                              <span className="text-[10.5px] text-[var(--text-muted)]">
+                                · {rev.relativeTime}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>

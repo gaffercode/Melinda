@@ -108,6 +108,8 @@ export type MaternalScreeningBadge =
   | "Anjuran Konsultasi Poli"
   | "Segera Evaluasi Medis / IGD";
 
+export type DiastolicBpRange = "" | "<80" | "80-89" | "90-109" | ">=110";
+
 export interface MaternalScreeningInput {
   maternalStage: MaternalStage | "";
   warningSymptom: WarningSymptom | "";
@@ -115,6 +117,7 @@ export interface MaternalScreeningInput {
   height: string | number;
   gestationWindow: string;
   systolicBp: string;
+  diastolicBp: DiastolicBpRange;
 }
 
 export interface MaternalScreeningResult {
@@ -139,13 +142,22 @@ const MATERNAL_MILESTONE_MAP: Record<string, string> = {
 
 export function computeMaternalScreening(
   input: MaternalScreeningInput,
-): MaternalScreeningResult {
-  const w = Number(input.weight) || 60;
-  const h = (Number(input.height) || 160) / 100;
+): MaternalScreeningResult | null {
+  const w = Number(input.weight);
+  const heightCm = Number(input.height);
+  if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(heightCm) || heightCm <= 0) return null;
+  if (w < 30 || w > 200 || heightCm < 120 || heightCm > 210) return null;
+  if (!Object.hasOwn(MATERNAL_MILESTONE_MAP, input.gestationWindow)) return null;
+  if (input.systolicBp === "" || input.diastolicBp === "" || input.warningSymptom === "") {
+    return null;
+  }
+
+  const h = heightCm / 100;
   const bmiVal = w / (h * h);
 
-  const hasHighBp = input.systolicBp === "140-159" || input.systolicBp === ">=160";
-  const needsUrgentEval = input.warningSymptom === "Y" || input.systolicBp === ">=160";
+  const hasHighBp = input.systolicBp === "140-159" || input.diastolicBp === "90-109";
+  const needsUrgentEval =
+    input.warningSymptom === "Y" || input.systolicBp === ">=160" || input.diastolicBp === ">=110";
 
   const badge: MaternalScreeningBadge = needsUrgentEval
     ? "Segera Evaluasi Medis / IGD"
@@ -162,7 +174,7 @@ export function computeMaternalScreening(
   return {
     badge,
     bmi: bmiVal.toFixed(1),
-    milestoneNote: MATERNAL_MILESTONE_MAP[input.gestationWindow] ?? MATERNAL_MILESTONE_MAP.t2,
+    milestoneNote: MATERNAL_MILESTONE_MAP[input.gestationWindow],
     actionNote,
   };
 }

@@ -3,8 +3,6 @@
 import type React from "react";
 import { createContext, useContext, useState } from "react";
 
-export type PortalLocale = "id" | "en";
-
 interface BookingDraft {
   isOpen: boolean;
   mode: "doctor" | "mcu";
@@ -14,8 +12,6 @@ interface BookingDraft {
 }
 
 interface PortalContextValue {
-  locale: PortalLocale;
-  setLocale: (loc: PortalLocale) => void;
   booking: BookingDraft;
   openDoctorBooking: (doctorSlug?: string, hospitalSlug?: string) => void;
   openMcuBooking: (mcuSlug?: string, hospitalSlug?: string) => void;
@@ -29,7 +25,6 @@ interface PortalContextValue {
 const PortalContext = createContext<PortalContextValue | null>(null);
 
 export function PortalProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = useState<PortalLocale>("id");
   const [booking, setBooking] = useState<BookingDraft>({
     isOpen: false,
     mode: "doctor",
@@ -62,8 +57,6 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   return (
     <PortalContext.Provider
       value={{
-        locale,
-        setLocale,
         booking,
         openDoctorBooking,
         openMcuBooking,

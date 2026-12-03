@@ -9,6 +9,7 @@ import {
   GOVERNANCE_CHART,
   HOSPITAL_INFO,
   MELINDA_STORY,
+  NICU_BED_COUNT,
   SERVICE_PHILOSOPHY,
   SERVICE_PROMISE,
   type StoryBlock,
@@ -74,7 +75,7 @@ const STORY_SIDEWAYS = [...MELINDA_STORY.chapters.slice(STORY_SPLIT), MELINDA_ST
 
 const METRICS = [
   { value: 25, suffix: "+", label: `Tahun melayani sejak ${HOSPITAL_INFO.foundedDateDisplay}` },
-  { value: HOSPITAL_INFO.bedSummary.totalBeds, suffix: "", label: "Tempat tidur, 20 box bayi & 2 bed NICU" },
+  { value: HOSPITAL_INFO.bedSummary.totalBeds, suffix: "", label: `Tempat tidur, ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi & ${NICU_BED_COUNT} bed NICU` },
   { value: 24, suffix: "/7", label: "IGD ibu-anak & ambulance buka setiap hari" },
   { value: 11, suffix: "", label: "Dokter spesialis & dokter umum aktif" },
 ];
@@ -439,7 +440,7 @@ export default function TentangKamiPage() {
               <div>
                 <dt className="melinda-caption">Kapasitas Rawat Inap</dt>
                 <dd className="melinda-body mt-1 font-medium tabular-nums text-[var(--text-title)]">
-                  {HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (2 bed NICU &amp; 20 box bayi)
+                  {HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur ({NICU_BED_COUNT} bed NICU &amp; {HOSPITAL_INFO.bedSummary.babyBoxes} box bayi)
                 </dd>
               </div>
               <div>

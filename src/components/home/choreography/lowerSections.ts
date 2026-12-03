@@ -87,28 +87,6 @@ export function registerLowerSections(ctx: ChoreographyContext): void {
       itemDuration: 0.75,
       start: "top 86%",
     });
-    const ratingBars = gsap.utils.toArray<HTMLElement>(
-      "#melindaLocationReviews [data-rating-bar]",
-      el,
-    );
-    if (ratingBars.length > 0) {
-      gsap.fromTo(
-        ratingBars,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: calmEase,
-          transformOrigin: "left center",
-          scrollTrigger: {
-            trigger: locSection,
-            start: "top 82%",
-            once: true,
-          },
-        },
-      );
-    }
   }
 
   // -------------------------------------------------------------------

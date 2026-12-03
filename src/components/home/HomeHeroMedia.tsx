@@ -2,7 +2,6 @@
 
 import { preload } from "react-dom";
 import { HomeHeroCanvas } from "@/components/home/HomeHeroCanvas";
-import { usePortal } from "@/components/layout/PortalProvider";
 
 export const HERO_IMAGE = {
   src: "/media/hero/maternity-hero.webp",
@@ -17,11 +16,7 @@ export const HERO_IMAGE = {
  */
 export function HomeHeroMedia() {
   preload(HERO_IMAGE.src, { as: "image", fetchPriority: "high" });
-  const { locale } = usePortal();
-  const alt =
-    locale === "en"
-      ? "Mother and newborn resting comfortably in an inpatient room at RSIA Melinda DHAI Kediri"
-      : "Ibu dan bayi baru lahir beristirahat nyaman di kamar rawat inap RSIA Melinda DHAI Kediri";
+  const alt = "Ibu dan bayi baru lahir beristirahat nyaman di kamar rawat inap RSIA Melinda DHAI Kediri";
 
   return (
     <div

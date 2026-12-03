@@ -1,5 +1,5 @@
 import type { DoctorRecord } from "@/data/doctors";
-import { HOSPITAL_INFO } from "@/data/hospitals";
+import { HOSPITAL_INFO, NICU_BED_COUNT } from "@/data/hospitals";
 import type { MelindaNewsItem } from "@/data/news";
 import { buildAbsoluteUrl, DEFAULT_OG_IMAGE } from "@/lib/seo";
 
@@ -37,7 +37,7 @@ export function buildHospitalAndWebsiteGraph(): Record<string, unknown> {
         alternateName: [HOSPITAL_INFO.shortName, "RSIA Melinda Kediri"],
         legalName: HOSPITAL_INFO.legalEntity,
         description:
-          "Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri dengan 42 tempat tidur (termasuk 2 bed NICU 24 jam dan 20 box bayi), melayani kehamilan, persalinan normal 24 jam, SC ERACS, USG 4D, poli anak, laktasi, penyakit dalam, BPJS Kesehatan, dan IGD 24 jam.",
+          `Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri dengan ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU 24 jam dan ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi), melayani kehamilan, persalinan normal 24 jam, SC ERACS, USG 4D, poli anak, laktasi, penyakit dalam, BPJS Kesehatan, dan IGD 24 jam.`,
         url: HOSPITAL_INFO.websiteUrl,
         logo: {
           "@type": "ImageObject",

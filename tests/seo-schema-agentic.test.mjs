@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -206,7 +206,22 @@ test("Wave D: Mobile CWV Three.js desktop-only guard, eager first doctor image, 
   assert.ok(footerSrc.includes("HOSPITAL_INFO.email"), "SiteFooter must show official institutional email");
 
   const headerSrc = read("src/components/layout/TopBarAndHeader.tsx");
-  assert.ok(headerSrc.includes('aria-label={isEn ? "EN - Switch language to Indonesian"'), "Language toggle must have descriptive aria-label matching visible text");
+  assert.ok(!headerSrc.includes("setLocale"), "TopBarAndHeader must not wire a language toggle (site is Indonesian-only)");
+  assert.ok(!headerSrc.includes("Ubah Bahasa"), "TopBarAndHeader must not render the language toggle button");
+  const tsxFiles = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(rel);
+      else if (entry.name.endsWith(".tsx")) tsxFiles.push(rel);
+    }
+  };
+  walk("src");
+  for (const file of tsxFiles) {
+    const src = read(file);
+    assert.ok(!/\bisEn\b/.test(src), `${file} must not branch on isEn (Indonesian-only)`);
+    assert.ok(!src.includes("locale ==="), `${file} must not branch on locale (Indonesian-only)`);
+  }
 
   const homeSrc = read("src/components/home/MelindaHomepageExact.tsx");
   assert.ok(homeSrc.includes("<MaternalCalculatorSection"), "MelindaHomepageExact.tsx must wire <MaternalCalculatorSection");
