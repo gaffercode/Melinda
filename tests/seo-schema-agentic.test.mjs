@@ -242,10 +242,21 @@ test("Review Fix Pass: strict Schema.org Hospital/Physician validity, non-MD Per
 
   const footerSrc = read("src/components/layout/SiteFooter.tsx");
   assert.ok(footerSrc.includes("text-[#fff2e2]"), "Footer IGD hotline must use WCAG AA >= 4.5:1 contrast color on dark teal");
-  assert.ok(footerSrc.includes("Designed &amp; Created by"), "Footer must include professional English creator credit");
+  assert.ok(footerSrc.includes("Architected &amp; Designed by"), "Footer must include executive English creator credit");
   assert.ok(footerSrc.includes("dr. Ferdi Iskandar"), "Footer credit must name dr. Ferdi Iskandar");
   assert.ok(footerSrc.includes("Sentra Artificial Intelligence"), "Footer credit must name Sentra Artificial Intelligence");
   assert.ok(footerSrc.includes('lang="en"'), "English footer credit must declare lang='en' for assistive technologies");
+  for (const regToken of [
+    "HOSPITAL_INFO.kemenkesCode",
+    "HOSPITAL_INFO.satusehatId",
+    "HOSPITAL_INFO.skMenkumham",
+    "UU No. 17/2023 tentang Kesehatan",
+    "UU No. 27/2022 (UU PDP)",
+    "Permenkes No. 24/2022 (RME)",
+    "Standar KRIS BPJS Kesehatan",
+  ]) {
+    assert.ok(footerSrc.includes(regToken), `SiteFooter.tsx must include regulatory token: ${regToken}`);
+  }
 
   const nextCfg = read("next.config.ts");
   assert.ok(nextCfg.includes("object-src 'none'"), "CSP must include object-src 'none'");

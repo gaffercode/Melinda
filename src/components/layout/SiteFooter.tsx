@@ -337,6 +337,50 @@ export function SiteFooter() {
               </div>
             </div>
           </div>
+
+          {/* 3b. REGULATORY & COMPLIANCE STRIP */}
+          <div className="mt-8 border-t border-white/15 pt-5">
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
+              <div className="space-y-2">
+                <p className="text-[11px] font-[560] uppercase tracking-[0.1em] text-[#fff2e2]">
+                  Legalitas &amp; Kepatuhan Regulasi
+                </p>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] font-[430] leading-[1.5] text-white/90">
+                  <span>
+                    Kode RS Kemenkes:{" "}
+                    <strong className="font-[540] text-white">{HOSPITAL_INFO.kemenkesCode}</strong>
+                  </span>
+                  <span aria-hidden="true" className="text-white/40">·</span>
+                  <span>
+                    SATUSEHAT ID:{" "}
+                    <strong className="font-[540] text-white">{HOSPITAL_INFO.satusehatId}</strong>
+                  </span>
+                  <span aria-hidden="true" className="text-white/40">·</span>
+                  <span>{HOSPITAL_INFO.accreditation}</span>
+                  <span aria-hidden="true" className="text-white/40">·</span>
+                  <span>{HOSPITAL_INFO.skMenkumham}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-[500] leading-[1.4] text-white/95">
+                  <span className="mr-1 font-[430] text-white/85">Regulasi:</span>
+                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                    UU No. 17/2023 tentang Kesehatan
+                  </span>
+                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                    UU No. 27/2022 (UU PDP)
+                  </span>
+                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                    Permenkes No. 24/2022 (RME)
+                  </span>
+                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                    Standar KRIS BPJS Kesehatan
+                  </span>
+                </div>
+              </div>
+              <p className="max-w-md text-[11.5px] font-[410] leading-[1.55] text-white/85 lg:text-right">
+                Informasi kesehatan pada situs ini bersifat edukatif dan tidak menggantikan konsultasi, diagnosis, atau penanganan medis langsung oleh dokter.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* 4. BOTTOM COPYRIGHT BAR */}
@@ -345,9 +389,9 @@ export function SiteFooter() {
             <div className="space-y-0.5 text-center sm:text-left">
               <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
               <p lang="en" className="text-[11.5px] font-[430] leading-[1.45] text-white/85">
-                Designed &amp; Created by{" "}
+                Architected &amp; Designed by{" "}
                 <span className="font-[540] text-[#fff2e2]">dr. Ferdi Iskandar</span>
-                {" · "}
+                {" — "}
                 <span className="font-[500] text-white/95">Sentra Artificial Intelligence</span>
               </p>
             </div>
