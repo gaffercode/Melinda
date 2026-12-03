@@ -9,10 +9,10 @@ const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 
 test("Wave A: src/lib/seo.ts defines WhatsApp-safe JPEG OG image (<300 KB), multi-platform favicons, and complete canonical/OG/Twitter metadata builder", () => {
   const seoSrc = read("src/lib/seo.ts");
-  assert.ok(seoSrc.includes('DEFAULT_OG_IMAGE = "/media/brand/og-melinda.jpg"'));
-  const ogJpgPath = join(ROOT, "public/media/brand/og-melinda.jpg");
-  assert.ok(existsSync(ogJpgPath), "WhatsApp-safe og-melinda.jpg must exist on disk");
-  assert.ok(statSync(ogJpgPath).size < 300_000, "og-melinda.jpg must stay under WhatsApp 300 KB limit");
+  assert.ok(seoSrc.includes('DEFAULT_OG_IMAGE = "/media/brand/og-melinda-v2.jpg"'));
+  const ogJpgPath = join(ROOT, "public/media/brand/og-melinda-v2.jpg");
+  assert.ok(existsSync(ogJpgPath), "WhatsApp-safe og-melinda-v2.jpg must exist on disk");
+  assert.ok(statSync(ogJpgPath).size < 300_000, "og-melinda-v2.jpg must stay under WhatsApp 300 KB limit");
   assert.ok(seoSrc.includes('type: "image/jpeg"'), "Default OG image must declare image/jpeg type");
   assert.ok(seoSrc.includes('.endsWith(".webp")'), "WebP detail images must fall back to WhatsApp-safe JPEG OG image");
 
@@ -242,6 +242,10 @@ test("Review Fix Pass: strict Schema.org Hospital/Physician validity, non-MD Per
 
   const footerSrc = read("src/components/layout/SiteFooter.tsx");
   assert.ok(footerSrc.includes("text-[#fff2e2]"), "Footer IGD hotline must use WCAG AA >= 4.5:1 contrast color on dark teal");
+  assert.ok(footerSrc.includes("Designed &amp; Created by"), "Footer must include professional English creator credit");
+  assert.ok(footerSrc.includes("dr. Ferdi Iskandar"), "Footer credit must name dr. Ferdi Iskandar");
+  assert.ok(footerSrc.includes("Sentra Artificial Intelligence"), "Footer credit must name Sentra Artificial Intelligence");
+  assert.ok(footerSrc.includes('lang="en"'), "English footer credit must declare lang='en' for assistive technologies");
 
   const nextCfg = read("next.config.ts");
   assert.ok(nextCfg.includes("object-src 'none'"), "CSP must include object-src 'none'");
