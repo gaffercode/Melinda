@@ -239,7 +239,7 @@ export function MaternalCalculatorSection() {
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <label htmlFor="calc-weight" className="block text-[12px] font-[500] text-[#0f172a]">
-                    Berat Badan Sebelum Hamil (kg)
+                    {maternalStage === "PromilNifas" ? "Berat Badan Saat Ini (kg)" : "Berat Badan Sebelum Hamil (kg)"}
                   </label>
                   <div className="relative mt-1.5">
                     <input
@@ -451,7 +451,9 @@ export function MaternalCalculatorSection() {
                 {calcResult.badge}
               </p>
               <p className="melinda-caption mt-1">
-                Indeks Massa Tubuh (IMT): {calcResult.bmi} kg/m²
+                {calcResult.bmi !== null
+                  ? `Indeks Massa Tubuh (IMT): ${calcResult.bmi} kg/m²`
+                  : "IMT tidak dihitung: berat atau tinggi badan di luar rentang 30–200 kg / 120–210 cm."}
               </p>
             </div>
             <p className="melinda-caption mt-4 font-[500] text-[#067577]">

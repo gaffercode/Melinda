@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { computeMaternalScreening } from "../src/components/home/sections/home-data.ts";
 
 test("computeMaternalScreening classifies normal BMI and blood pressure as Edukasi Rutin with toFixed(1) BMI and milestone note", () => {
@@ -168,4 +169,28 @@ test("computeMaternalScreening returns null outside the input range (weight 30-2
 test("computeMaternalScreening accepts the range boundaries", () => {
   assert.ok(computeMaternalScreening({ ...BASE_INPUT, weight: "30", height: "120" }));
   assert.ok(computeMaternalScreening({ ...BASE_INPUT, weight: "200", height: "210" }));
+});
+
+test("computeMaternalScreening keeps IGD guidance when weight or height is invalid, without a BMI", () => {
+  const cases = [
+    { ...BASE_INPUT, height: "119", warningSymptom: "Y" },
+    { ...BASE_INPUT, weight: "25", systolicBp: ">=160" },
+    { ...BASE_INPUT, weight: "60abc", diastolicBp: ">=110" },
+  ];
+  for (const input of cases) {
+    const result = computeMaternalScreening(input);
+    assert.ok(result, `expected an urgent result for ${JSON.stringify(input)}`);
+    assert.equal(result.badge, "Segera Evaluasi Medis / IGD");
+    assert.equal(result.bmi, null);
+    assert.match(result.actionNote, /IGD 24 Jam/);
+  }
+});
+
+test("MaternalCalculatorSection asks Promil/Nifas visitors for current weight and hides a missing BMI", () => {
+  const source = readFileSync(
+    new URL("../src/components/home/sections/MaternalCalculatorSection.tsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /maternalStage === "PromilNifas"\s*\?\s*"Berat Badan Saat Ini \(kg\)"\s*:\s*"Berat Badan Sebelum Hamil \(kg\)"/);
+  assert.match(source, /calcResult\.bmi !== null/);
 });
