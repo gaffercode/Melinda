@@ -13,6 +13,8 @@
     "lint": "biome lint src scripts tests",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "preflight:news": "node scripts/preflight-news-feed.mjs",
+    "preflight:release": "node scripts/preflight-news-feed.mjs --require-url",
     "deploy:dry-run": "node scripts/deploy-dry-run.mjs",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run build"
   },
