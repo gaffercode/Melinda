@@ -24,7 +24,7 @@ const PRIVACY_SECTIONS = [
     title: "2. Pengolahan Data pada Situs Web Publik (Zero Server PII)",
     paragraphs: [
       "Situs web publik ini dirancang sebagai portal informasi layanan rumah sakit, jadwal dokter, panduan klinis edukatif, dan bantuan akses pendaftaran. Situs ini tidak meminta pembuatan akun pasien dan tidak menyimpan data medis pribadi di basis data situs publik.",
-      `Ketika Anda menggunakan formulir pendaftaran, lembar Rujukan Cepat cadangan, atau fitur "Minta dihubungi" pada widget Chat dengan Melinda, data yang Anda ketik hanya disusun secara lokal di peramban untuk diteruskan ke saluran WhatsApp resmi pendaftaran (${HOSPITAL_INFO.whatsappDisplay}) atas persetujuan Anda sendiri.`,
+      `Tiga alur penerusan dari peramban ke saluran WhatsApp resmi (${HOSPITAL_INFO.whatsappDisplay}) beroperasi dengan prinsip Zero Server PII dan pengendalian masing-masing: (1) formulir cadangan Rujukan Cepat di /rujukan-cepat mewajibkan prinsip data minimum berupa inisial/kode pasien tanpa nama lengkap, NIK, atau No. Rekam Medis serta konfirmasi otorisasi perujuk sebelum membuka WhatsApp; (2) fitur "Minta dihubungi" pada widget Chat dengan Melinda mewajibkan centang checkbox persetujuan eksplisit sebelum meneruskan permintaan kontak; dan (3) formulir pendaftaran poliklinik menyusun pesan secara lokal di peramban menuju WhatsApp Admission tanpa menyimpan data di server situs web publik ini.`,
     ],
   },
   {
