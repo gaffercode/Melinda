@@ -40,7 +40,7 @@ test("Homepage hero canvas caps the pixel ratio, loads Three.js late and dispose
 
 test("Homepage hero motion is scoped, honours reduced motion and never hides server-painted copy", () => {
   const motion = read("src/components/home/useHomeHeroMotion.ts");
-  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
   assert.match(motion, /useGSAP\(/);
   assert.match(motion, /\{ scope \}/);
   assert.match(motion, /\(prefers-reduced-motion: no-preference\)/);
@@ -81,7 +81,7 @@ test("Header places promo strip above sticky navbar for zero-jitter scroll heigh
 });
 
 test("Homepage hero includes a scroll indicator cue to #counter-bar above the fold and keeps pinned #counter-bar non-blocking at y=0", () => {
-  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
   const motion = read("src/components/home/useHomeHeroMotion.ts");
   const css = read("src/app/globals.css");
   const choreo = read("src/components/home/useHomepageScrollChoreography.ts");
@@ -100,7 +100,7 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar above the fo
 
 test("Homepage hero uses cinematic responsive height and subtle dark lighting veil over the inpatient room photo", () => {
   const media = read("src/components/home/HomeHeroMedia.tsx");
-  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
 
   assert.doesNotMatch(home, /lg:min-h-\[860px\]/, "legacy fixed 860px hero height must stay replaced with responsive svh cinematic height");
   assert.match(home, /lg:min-h-\[clamp\(680px,calc\(94svh-var\(--site-header-height,104px\)\),880px\)\]/);
@@ -114,7 +114,7 @@ test("Homepage hero uses cinematic responsive height and subtle dark lighting ve
 test("Site container width and background palette match Siloam crisp white rhythm (1600px max / 60px desktop inset, #ffffff + #f7fafb)", () => {
   const css = read("src/app/globals.css");
   const media = read("src/components/home/HomeHeroMedia.tsx");
-  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
   assert.match(css, /\.siloam-container\s*\{[\s\S]*?max-width:\s*1600px;/);
   assert.match(css, /padding-left:\s*3\.75rem;\s*padding-right:\s*3\.75rem;/);
   assert.match(css, /--page-background-1:\s*#f7fafb;/);

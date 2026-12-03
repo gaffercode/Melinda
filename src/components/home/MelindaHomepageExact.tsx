@@ -143,7 +143,7 @@ const HERO_SHORTCUT_TILES = [
   { num: "06", label: "Kamar VIP–KRIS", href: "/rumah-sakit" },
 ] as const;
 
-export function SiloamHomepageExact({
+export function MelindaHomepageExact({
   initialTab = "all",
   news: newsItems,
 }: {

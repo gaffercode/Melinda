@@ -178,8 +178,8 @@ test("the Director's welcome is Gaffer's text: greeting, four paragraphs, closin
   assert.match(data, /welcomeClosing: "Terima kasih telah menjadi bagian dari perjalanan RSIA Melinda DHAI Kediri\."/);
   assert.match(data, /welcomeSignoff: "Salam hormat,"/);
   assert.match(data, /welcomeSignatureTitle: "Direktur Utama RSIA Melinda DHAI Kediri"/);
-  for (const file of ["src/app/tentang-kami/page.tsx", "src/components/home/SiloamHomepageExact.tsx"]) {
+  for (const file of ["src/app/tentang-kami/page.tsx", "src/components/home/MelindaHomepageExact.tsx"]) {
     assert.match(read(file), /director\.welcomeClosing/, `${file} shows the closing line`);
   }
-  assert.doesNotMatch(read("src/components/home/SiloamHomepageExact.tsx"), /welcomeParagraphs\[\d\]/, "no paragraph picked by position");
+  assert.doesNotMatch(read("src/components/home/MelindaHomepageExact.tsx"), /welcomeParagraphs\[\d\]/, "no paragraph picked by position");
 });
