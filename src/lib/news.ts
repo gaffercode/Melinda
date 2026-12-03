@@ -5,7 +5,7 @@ import { mergeNews, readNewsFeed, toMelindaNewsItem, type PublicNewsItem } from 
 
 /**
  * The last feed that passed the contract, refreshed every 300 seconds. A refresh that fails
- * keeps the previous value (Next.js 16.3 `unstable_cache` returns the stale entry when its
+ * keeps the previous value (Next.js 16.4.6 `unstable_cache` returns the stale entry when its
  * refresh throws), so a page rendered during an outage still has the feed items. Only a cold
  * cache with a failing feed throws. The HTTP answer itself is never cached. The value is the
  * contract's own shape; how the site displays an item is decided outside the cache.
