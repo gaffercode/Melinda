@@ -7,16 +7,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { CommandMenu, MorphingIcon, ScrollProgressNav } from "@/components/easyui";
-import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+import { HeaderMegaMenuPanels } from "./header/HeaderMegaMenuPanels";
+import { HeaderMobileDrawer } from "./header/HeaderMobileDrawer";
+import { type MegaMenuKey, type NavItemKey, resolveActiveRouteKey } from "./header/header-nav-data";
+import { useHeaderNavIndicators } from "./header/useHeaderNavIndicators";
 import { usePortal } from "./PortalProvider";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-type MegaMenuKey = "layanan" | "coe" | "info";
-type NavItemKey = "dokter" | "layanan" | "igd" | "coe" | "kamar" | "info";
 
 function RollLabel({ text }: { text: string }) {
   return (
@@ -65,33 +65,6 @@ export function TopBarAndHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
-  const navContainerRef = useRef<HTMLDivElement | null>(null);
-  const navItemRefs = useRef<Partial<Record<NavItemKey, HTMLElement | null>>>({});
-  const wasPillVisibleRef = useRef(false);
-  const [pillState, setPillState] = useState<{
-    left: number;
-    width: number;
-    visible: boolean;
-    animateGlide: boolean;
-  }>({
-    left: 0,
-    width: 0,
-    visible: false,
-    animateGlide: false,
-  });
-  const [beamState, setBeamState] = useState<{
-    left: number;
-    width: number;
-    visible: boolean;
-    animateGlide: boolean;
-  }>({
-    left: 0,
-    width: 0,
-    visible: false,
-    animateGlide: false,
-  });
-  const wasBeamVisibleRef = useRef(false);
-
   const megaPanelRef = useRef<HTMLDivElement>(null);
   const megaInnerRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
@@ -102,26 +75,13 @@ export function TopBarAndHeader() {
     "Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan jadwal dokter dan informasi layanan.",
   );
 
-  const activeRouteKey: NavItemKey | null =
-    pathname.startsWith("/cari-dokter") ||
-    pathname.startsWith("/jadwal-dokter") ||
-    pathname.startsWith("/dokter")
-      ? "dokter"
-      : pathname.startsWith("/mcu")
-        ? "layanan"
-        : pathname.startsWith("/pusat-unggulan") || pathname === "/nest"
-          ? "coe"
-          : pathname.startsWith("/rumah-sakit")
-            ? "kamar"
-            : pathname.startsWith("/tentang-kami") ||
-                pathname.startsWith("/berita") ||
-                pathname.startsWith("/jurnal-kesehatan") ||
-                pathname.startsWith("/bpjs") ||
-                pathname.startsWith("/rujukan-cepat") ||
-                pathname.startsWith("/hubungi-kami") ||
-                pathname.startsWith("/faqs")
-              ? "info"
-              : null;
+  const activeRouteKey = resolveActiveRouteKey(pathname);
+
+  const { navContainerRef, navItemRefs, pillState, beamState } = useHeaderNavIndicators({
+    hoveredNav,
+    openMenu,
+    activeRouteKey,
+  });
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimerRef.current !== null) {
@@ -135,6 +95,10 @@ export function TopBarAndHeader() {
     setOpenMenu(null);
     setHoveredNav(null);
   }, [clearCloseTimer]);
+
+  const closeMobileDrawer = useCallback(() => {
+    setMobileOpen(false);
+  }, []);
 
   const scheduleCloseMenu = useCallback(() => {
     clearCloseTimer();
@@ -181,51 +145,6 @@ export function TopBarAndHeader() {
       root.style.removeProperty("--site-header-height");
     };
   }, []);
-
-  const syncNavIndicators = useCallback(() => {
-    const pillTargetKey = hoveredNav ?? openMenu;
-    if (pillTargetKey) {
-      const el = navItemRefs.current[pillTargetKey];
-      if (el) {
-        const shouldGlide = wasPillVisibleRef.current;
-        wasPillVisibleRef.current = true;
-        setPillState({
-          left: Math.round(el.offsetLeft),
-          width: Math.round(el.offsetWidth),
-          visible: true,
-          animateGlide: shouldGlide,
-        });
-      }
-    } else {
-      wasPillVisibleRef.current = false;
-      setPillState((prev) => ({ ...prev, visible: false }));
-    }
-
-    const beamTargetKey = hoveredNav ?? openMenu ?? activeRouteKey;
-    if (beamTargetKey) {
-      const el = navItemRefs.current[beamTargetKey];
-      if (el) {
-        const pad = 14;
-        const shouldGlide = wasBeamVisibleRef.current;
-        wasBeamVisibleRef.current = true;
-        setBeamState({
-          left: Math.round(el.offsetLeft + pad),
-          width: Math.max(18, Math.round(el.offsetWidth - pad * 2)),
-          visible: true,
-          animateGlide: shouldGlide,
-        });
-      }
-    } else {
-      wasBeamVisibleRef.current = false;
-      setBeamState((prev) => ({ ...prev, visible: false }));
-    }
-  }, [hoveredNav, openMenu, activeRouteKey]);
-
-  useEffect(() => {
-    syncNavIndicators();
-    window.addEventListener("resize", syncNavIndicators);
-    return () => window.removeEventListener("resize", syncNavIndicators);
-  }, [syncNavIndicators]);
 
   useGSAP(
     () => {
@@ -319,7 +238,7 @@ export function TopBarAndHeader() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeMegaMenuNow, mobileOpen, openMenu]);
+  }, [closeMegaMenuNow, mobileOpen, navItemRefs, openMenu]);
 
   useEffect(() => {
     if (previousPath.current === pathname) return;
@@ -711,385 +630,25 @@ export function TopBarAndHeader() {
           ) : null}
 
           {/* 4. OUT-OF-FLOW FLOATING MEGA-MENU OVERLAY (GSAP height-morphed, zero 1-frame snap) */}
-          <div
-            ref={megaPanelRef}
-            data-open={Boolean(openMenu)}
-            aria-hidden={!openMenu}
-            inert={!openMenu}
-            style={{ height: 0, opacity: 0 }}
-            className="motion-nav-mega absolute top-full right-0 left-0 z-50 hidden overflow-hidden border-b border-[#e2eef0] bg-white shadow-[0_22px_48px_-16px_rgba(15,23,42,0.12)] xl:block"
-          >
-            <div ref={megaInnerRef}>
-              {renderedMenu === "layanan" ? (
-                <div key="panel-layanan" className="melinda-mega-content">
-                  <div className="siloam-container grid grid-cols-12 gap-8 py-7">
-                    <div className="col-span-3 border-r border-[#edf3f4] pr-6">
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Layanan Medis Utama
-                      </p>
-                      <ul className="space-y-1 text-[13.5px]">
-                        {[
-                          { label: "Persalinan Nyaman & SC ERACS", href: "/nest" },
-                          {
-                            label: "OBGYN & USG 4D",
-                            href: "/mcu/paket/usg-4d-dan-fetomaternal",
-                          },
-                          {
-                            label: "NICU 24 Jam & Kesehatan Anak",
-                            href: "/pusat-unggulan/anak-perinatologi",
-                          },
-                          {
-                            label: "Poli Spesialis Penyakit Dalam",
-                            href: "/pusat-unggulan/penyakit-dalam",
-                          },
-                          {
-                            label: "Klinik Konseling Laktasi",
-                            href: "/pusat-unggulan/laktasi-nutrisi",
-                          },
-                        ].map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={closeMegaMenuNow}
-                              className="group flex items-center justify-between px-2 py-1.5 font-[420] text-[#3d485c] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                            >
-                              <span>{item.label}</span>
-                              <ArrowRight
-                                strokeWidth={1.6}
-                                className="h-3.5 w-3.5 text-[var(--text-accent)] opacity-0 transition-opacity group-hover:opacity-100"
-                              />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="col-span-5">
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Program &amp; Penunjang
-                      </p>
-                      <div className="grid grid-cols-2 gap-x-5 gap-y-1">
-                        {[
-                          { label: "Semua Layanan & Paket", href: "/mcu" },
-                          {
-                            label: "PrimeCare MCU (Sp.PD)",
-                            href: "/mcu/paket/mcu-primecare-penyakit-dalam",
-                          },
-                          {
-                            label: "Antar Obat Hay Melinda",
-                            href: "/mcu/paket/hay-melinda-antar-obat",
-                          },
-                          {
-                            label: "Skrining M-NIPT & HPV DNA",
-                            href: "/mcu/paket/skrining-genetik-m-nipt-hpv",
-                          },
-                          {
-                            label: "Baby Newborn Photography",
-                            href: "/mcu/paket/baby-newborn-photography",
-                          },
-                          {
-                            label: "Dapur Sehat Jawa",
-                            href: "/mcu/paket/dapur-sehat-jawa",
-                          },
-                          {
-                            label: "Imunisasi Anak & Ibu Hamil",
-                            href: "/mcu/paket/vaksinasi-anak-idai-dan-ibu-hamil",
-                          },
-                          {
-                            label: "Lab, EKG & Radiologi 24 Jam",
-                            href: "/mcu/paket/laboratorium-pk-dan-radiologi-24-jam",
-                          },
-                          {
-                            label: "Melinda Voyage Outreach",
-                            href: "/mcu/paket/melinda-voyage-outreach",
-                          },
-                        ].map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMegaMenuNow}
-                            className="px-2 py-1.5 text-[13px] font-[400] text-[#525e73] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="col-span-4 flex flex-col justify-between bg-gradient-to-br from-[#067577] via-[#055f61] to-[#067577] p-6 text-white">
-                      <div>
-                        <span className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
-                          Terakreditasi LARS
-                        </span>
-                        <h4 className="melinda-h3 mt-2 text-white">
-                          Layanan Ibu, Anak &amp; Keluarga
-                        </h4>
-                        <p className="mt-2 text-[12.5px] font-[390] leading-[1.6] text-white/85">
-                          Temukan paket persalinan ERACS, tes M-NIPT, imunisasi anak, hingga antar obat Hay Melinda.
-                        </p>
-                      </div>
-                      <Link
-                        href="/mcu"
-                        onClick={closeMegaMenuNow}
-                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-[500] text-[#067577] transition hover:bg-[#fff7ed] hover:text-[var(--text-accent)]"
-                      >
-                        <span>Lihat Semua Layanan</span>
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-
-              {/* PUSAT UNGGULAN MEGA-MENU — SWISS STYLE GRID LINES & ZERO GENERIC ICONS */}
-              {renderedMenu === "coe" ? (
-                <div key="panel-coe" className="melinda-mega-content">
-                  <div className="siloam-container py-7">
-                    <div className="grid grid-cols-12 border-t border-l border-[#e2e8f0]">
-                      <div className="col-span-3 flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-[#067577] p-6 text-white">
-                        <div>
-                          <p className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
-                            01 — 08 · Pusat Unggulan
-                          </p>
-                          <h4 className="melinda-h3 mt-2 text-white">
-                            Pusat Layanan Ibu, Anak &amp; Keluarga
-                          </h4>
-                          <p className="mt-2.5 text-[12.5px] font-[380] leading-[1.6] text-white/85">
-                            Mulai dari persalinan ERACS, poli kandungan &amp; anak, penyakit dalam, laktasi, hingga anestesi.
-                          </p>
-                        </div>
-                        <Link
-                          href="/pusat-unggulan"
-                          onClick={closeMegaMenuNow}
-                          className="mt-5 inline-flex w-full items-center justify-between border border-white/30 px-4 py-2 text-[12px] font-[500] text-white transition hover:border-white hover:bg-white hover:text-[#067577]"
-                        >
-                          <span>Semua Pusat Unggulan</span>
-                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                        </Link>
-                      </div>
-
-                      <div className="col-span-9 grid grid-cols-4">
-                        {CENTERS_OF_EXCELLENCE.map((coe, idx) => (
-                          <Link
-                            key={coe.slug}
-                            href={
-                              coe.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${coe.slug}`
-                            }
-                            onClick={closeMegaMenuNow}
-                            className="group relative flex flex-col justify-between border-r border-b border-[#e2e8f0] bg-white p-4 transition-colors duration-200 hover:bg-[#f6fbfb]"
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="absolute inset-x-0 top-0 h-[2px] bg-[#f97316] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                            />
-                            <div>
-                              <span className="text-[10.5px] font-[540] tabular-nums tracking-[0.12em] text-[#067577] transition-colors group-hover:text-[var(--text-accent)]">
-                                {String(idx + 1).padStart(2, "0")}
-                              </span>
-                              <p className="mt-1.5 text-[13.5px] font-[480] leading-[1.32] text-[#0f172a] transition-colors group-hover:text-[#067577]">
-                                {isEn ? coe.nameEn : coe.shortName}
-                              </p>
-                              <p className="mt-1.5 line-clamp-2 text-[11.5px] font-[400] leading-[1.52] text-[#64748b]">
-                                {coe.summary}
-                              </p>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-
-              {renderedMenu === "info" ? (
-                <div key="panel-info" className="melinda-mega-content">
-                  <div className="siloam-container grid grid-cols-4 gap-7 py-7">
-                    <div>
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Fasilitas &amp; Rawat Inap
-                      </p>
-                      <ul className="space-y-1">
-                        {[
-                          { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
-                          { label: "Layanan Persalinan & Ibu-Anak", href: "/nest" },
-                          { label: "Mitra AdMedika & BPJS Kesehatan", href: "/bpjs" },
-                        ].map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={closeMegaMenuNow}
-                              className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Berita &amp; Edukasi
-                      </p>
-                      <ul className="space-y-1">
-                        <li>
-                          <Link
-                            href="/berita"
-                            onClick={closeMegaMenuNow}
-                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[var(--text-accent)] transition hover:bg-[#fff5ef]"
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#f97316]" />
-                            <span>Berita Melinda &amp; Jurnal Kesehatan</span>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link
-                            href="/tentang-kami#sambutan"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            Sambutan Direktur Utama
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Profil Institusi
-                      </p>
-                      <ul className="space-y-1">
-                        <li>
-                          <Link
-                            href="/tentang-kami"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            Sejarah &amp; Manajemen RSIA Melinda
-                          </Link>
-                        </li>
-                        <li>
-                          <Link
-                            href="/daftar-online"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            Pendaftaran Online &amp; Hay Melinda
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div>
-                      <p className="melinda-eyebrow mb-3 border-b border-[#f0f5f6] pb-2 text-[#8a97aa]">
-                        Bantuan &amp; Rujukan
-                      </p>
-                      <ul className="space-y-1">
-                        <li>
-                          <Link
-                            href="/rujukan-cepat"
-                            onClick={closeMegaMenuNow}
-                            className="flex items-center gap-2 px-2 py-1.5 text-[13.25px] font-[460] text-[#067577] transition hover:bg-[#f0f9f9]"
-                          >
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#078d8f]" />
-                            <span>Rujukan Cepat 1 Halaman</span>
-                          </Link>
-                        </li>
-                        <li>
-                          <Link
-                            href="/hubungi-kami"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            Hubungi Kami ({HOSPITAL_INFO.admissionPhone})
-                          </Link>
-                        </li>
-                        <li>
-                          <Link
-                            href="/faqs"
-                            onClick={closeMegaMenuNow}
-                            className="block px-2 py-1.5 text-[13.25px] font-[410] text-[#4b566b] transition hover:bg-[#f4fafa] hover:text-[#067577]"
-                          >
-                            Pertanyaan Umum (FAQ)
-                          </Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-            </div>
-          </div>
+          <HeaderMegaMenuPanels
+            openMenu={openMenu}
+            renderedMenu={renderedMenu}
+            isEn={isEn}
+            megaPanelRef={megaPanelRef}
+            megaInnerRef={megaInnerRef}
+            closeMegaMenuNow={closeMegaMenuNow}
+          />
         </div>
 
         {/* MOBILE DRAWER */}
-        <div
-          id="mobile-navigation"
-          inert={!mobileOpen}
-          data-open={mobileOpen}
-          className="motion-nav-panel absolute top-full right-0 left-0 z-50 max-h-[65dvh] overflow-auto border-b border-[#e2e8f0] bg-white px-4 py-4 shadow-lg xl:hidden"
-        >
-          <form
-            onSubmit={handleNavSearch}
-            className="melinda-field-shell mb-3 flex h-10 items-center rounded-xl border border-[#e2e8f0] bg-[#f4f7f9] px-3"
-          >
-            <input
-              type="text"
-              value={navSearch}
-              onChange={(e) => setNavSearch(e.target.value)}
-              placeholder="Cari dokter atau layanan RSIA Melinda..."
-              aria-label="Cari dokter atau layanan RSIA Melinda"
-              className="w-full bg-transparent text-base focus:outline-none sm:text-sm"
-            />
-            <button type="submit" aria-label="Cari" className="text-[var(--text-accent)]">
-              <MorphingIcon active={false} from="search" to="search" className="h-4 w-4" />
-            </button>
-          </form>
-          <div className="divide-y divide-[#f1f3f8]">
-            {[
-              { label: "Pasien & Pengunjung (Beranda)", href: "/" },
-              { label: "Jadwal & Cari Dokter", href: "/cari-dokter" },
-              { label: "Layanan Kesehatan & Program", href: "/mcu" },
-              { label: "Pusat Layanan Unggulan", href: "/pusat-unggulan" },
-              { label: "Persalinan Nyaman & Ibu-Anak", href: "/nest" },
-              { label: "Profil RS & Kamar VIP – KRIS", href: "/rumah-sakit" },
-              { label: "Berita Melinda & Jurnal Kesehatan", href: "/berita" },
-              { label: "Sambutan Direktur Utama", href: "/tentang-kami#sambutan" },
-              { label: "Asuransi AdMedika & BPJS", href: "/bpjs" },
-              { label: "Sejarah & Manajemen Kami", href: "/tentang-kami" },
-              { label: "Hubungi Kami & FAQ", href: "/hubungi-kami" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between py-2.5 text-[13.5px] font-[430] text-[#4f5970]"
-              >
-                <span>{item.label}</span>
-                <ChevronRight className="h-4 w-4 text-[#808392]" strokeWidth={1.6} />
-              </Link>
-            ))}
-            <a
-              href={HOSPITAL_INFO.staffPortalUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-between py-2.5 text-[13.5px] font-[430] text-[#4f5970]"
-            >
-              <span>{HOSPITAL_INFO.staffPortalLabel}</span>
-              <ChevronRight className="h-4 w-4 text-[#808392]" strokeWidth={1.6} />
-            </a>
-          </div>
-          <a
-            href={waAdmissionUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            onClick={() => setMobileOpen(false)}
-            className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#067577] text-xs font-[500] text-white"
-          >
-            <span>WhatsApp Admission ({HOSPITAL_INFO.whatsappDisplay})</span>
-          </a>
-        </div>
+        <HeaderMobileDrawer
+          mobileOpen={mobileOpen}
+          navSearch={navSearch}
+          waAdmissionUrl={waAdmissionUrl}
+          onNavSearchChange={setNavSearch}
+          onSearchSubmit={handleNavSearch}
+          onClose={closeMobileDrawer}
+        />
       </header>
 
       {/* EasyUI Command Menu (Ctrl+K / Cmd+K) */}
