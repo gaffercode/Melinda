@@ -246,6 +246,16 @@ export async function attachBrowserGuards(
 
   page.on("requestfailed", (request: Request) => {
     const failureText = request.failure()?.errorText ?? "failed";
+    if (failureText === "net::ERR_ABORTED" && request.method().toUpperCase() === "GET") {
+      try {
+        const parsed = new URL(request.url());
+        if (parsed.origin === baseOrigin && parsed.searchParams.has("_rsc")) {
+          return;
+        }
+      } catch {
+        // Fall through and record unparseable failed URL
+      }
+    }
     requestFailures.push(`${request.method()} ${request.url()} (${failureText})`);
   });
 

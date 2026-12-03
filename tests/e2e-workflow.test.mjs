@@ -323,3 +323,50 @@ test("evaluateHorizontalClipping catches controls clipped by overflow-x hidden/c
   assert.equal(viewportOverflow.clipped, true);
   assert.equal(viewportOverflow.reason, "viewport");
 });
+
+test("attachBrowserGuards ignores cancelled same-origin _rsc prefetches while flagging real request failures", async () => {
+  const listeners = new Map();
+  const mockPage = {
+    on(event, handler) {
+      listeners.set(event, handler);
+    },
+    async route() {},
+  };
+
+  const guards = await attachBrowserGuards(mockPage, { baseURL: "http://127.0.0.1:4350" });
+  const onRequestFailed = listeners.get("requestfailed");
+  assert.equal(typeof onRequestFailed, "function", "Expected requestfailed listener to be registered");
+
+  onRequestFailed({
+    url: () => "http://127.0.0.1:4350/cari-dokter?_rsc=1Kjxkqbv7SgcWyS9",
+    method: () => "GET",
+    failure: () => ({ errorText: "net::ERR_ABORTED" }),
+  });
+  assert.deepEqual(
+    guards.requestFailures,
+    [],
+    "Same-origin aborted Next.js _rsc prefetch must be ignored",
+  );
+
+  onRequestFailed({
+    url: () => "http://127.0.0.1:4350/media/hero.webp",
+    method: () => "GET",
+    failure: () => ({ errorText: "net::ERR_ABORTED" }),
+  });
+  onRequestFailed({
+    url: () => "https://example.com/cari-dokter?_rsc=1Kjxkqbv7SgcWyS9",
+    method: () => "GET",
+    failure: () => ({ errorText: "net::ERR_ABORTED" }),
+  });
+  onRequestFailed({
+    url: () => "http://127.0.0.1:4350/cari-dokter?_rsc=1Kjxkqbv7SgcWyS9",
+    method: () => "GET",
+    failure: () => ({ errorText: "net::ERR_CONNECTION_REFUSED" }),
+  });
+
+  assert.equal(
+    guards.requestFailures.length,
+    3,
+    `Expected all non-prefetch or non-aborted failures to remain recorded, got ${JSON.stringify(guards.requestFailures)}`,
+  );
+});
