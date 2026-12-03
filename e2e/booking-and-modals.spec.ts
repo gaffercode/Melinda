@@ -22,13 +22,12 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     expect(invalidCount).toBeGreaterThan(0);
 
     await dialog.locator("#patient-name").fill("Pengunjung Uji");
-    await dialog.locator("#patient-phone").fill("080000000000");
     await dialog.getByRole("button", { name: "Konfirmasi Pendaftaran" }).click();
 
     await expect(
-      dialog.getByRole("heading", { name: "Pra-Registrasi Berhasil Tercatat" }),
+      dialog.getByRole("heading", { name: "Langkah Terakhir: Kirim ke WhatsApp Admission" }),
     ).toBeVisible();
-    await expect(dialog.getByRole("status")).toContainText(/MLD-2026-\d{4}/);
+    await expect(dialog.getByRole("status")).toContainText("Pendaftaran belum tercatat");
 
     const waLink = dialog.getByRole("link", { name: "Kirim ke WA Admission" });
     await expect(waLink).toBeVisible();

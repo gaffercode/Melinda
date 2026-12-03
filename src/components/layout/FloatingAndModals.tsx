@@ -8,6 +8,7 @@ import { MorphingIcon } from "@/components/easyui";
 import { DOCTORS } from "@/data/doctors";
 import { buildWhatsAppUrl, HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
+import { jakartaDateISO } from "@/lib/jakarta-date";
 import { usePortal } from "./PortalProvider";
 import { PortalDialog } from "./PortalDialog";
 import { MelindaChatWidget } from "./MelindaChatWidget";
@@ -31,12 +32,11 @@ export function FloatingAndModals() {
     HOSPITAL_BRANCHES[0].slug,
   );
   const [patientName, setPatientName] = useState("");
-  const [patientPhone, setPatientPhone] = useState("");
-  const [visitDate, setVisitDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [visitDate, setVisitDate] = useState(() => jakartaDateISO());
   const [payerType, setPayerType] = useState<"Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan">(
     "Pribadi",
   );
-  const [bookingReceipt, setBookingReceipt] = useState<string | null>(null);
+  const [bookingReady, setBookingReady] = useState(false);
   const [loginPhone, setLoginPhone] = useState("");
   const [loginSent, setLoginSent] = useState(false);
 
@@ -47,12 +47,11 @@ export function FloatingAndModals() {
 
   const handleConfirmBooking = (e: React.FormEvent) => {
     e.preventDefault();
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    setBookingReceipt(`MLD-2026-${randomNum}`);
+    setBookingReady(true);
   };
 
   useLayoutEffect(() => {
-    if (booking.isOpen) setBookingReceipt(null);
+    if (booking.isOpen) setBookingReady(false);
   }, [booking.isOpen]);
 
   useLayoutEffect(() => {
@@ -62,7 +61,7 @@ export function FloatingAndModals() {
   const closeLogin = () => setLoginOpen(false);
 
   const waReceiptUrl = buildWhatsAppUrl(
-    `Halo Admission RSIA Melinda DHAI Kediri, saya telah mengisi pendaftaran online (${bookingReceipt ?? "Reservasi Baru"}): Layanan ${booking.mode === "doctor" ? activeDoctor.name : activeMcu.title}, Nama Pasien: ${patientName || "-"}, Rencana Tanggal: ${visitDate}, Penjamin: ${payerType}. Mohon konfirmasi jadwal.`,
+    `Halo Admission RSIA Melinda DHAI Kediri, saya ingin mendaftar: Layanan ${booking.mode === "doctor" ? activeDoctor.name : activeMcu.title}, Nama Pasien: ${patientName || "-"}, Rencana Tanggal: ${visitDate}, Penjamin: ${payerType}. Mohon konfirmasi jadwal.`,
   );
 
   return (
@@ -93,8 +92,8 @@ export function FloatingAndModals() {
                   : "Reservasi Layanan & Paket"}
               </p>
               <h3 id="booking-modal-title" className="melinda-h3 mt-1">
-                {bookingReceipt
-                  ? "Pra-Registrasi Berhasil Tercatat"
+                {bookingReady
+                  ? "Langkah Terakhir: Kirim ke WhatsApp Admission"
                   : booking.mode === "doctor"
                     ? "Buat Janji Konsultasi Dokter"
                     : "Reservasi Paket & Layanan"}
@@ -110,10 +109,11 @@ export function FloatingAndModals() {
             </button>
           </div>
 
-          {bookingReceipt ? (
-            <div className="py-5 text-center" role="status">
-              <p className="melinda-eyebrow text-[#067577]">Nomor Referensi</p>
-              <p className="mt-1 text-2xl font-[520] text-[#067577]">{bookingReceipt}</p>
+          {bookingReady ? (
+            <div className="py-5 text-center">
+              <p role="status" className="text-[13px] text-[#0f172a]">
+                Pendaftaran belum tercatat sampai Admission membalas pesan WhatsApp Anda.
+              </p>
               <div className="mt-4 space-y-1.5 border border-[#e2e8f0] bg-[#f6fbfb] p-4 text-left text-[12.5px]">
                 <p>
                   <span className="text-[var(--text-muted)]">Layanan:</span>{" "}
@@ -136,12 +136,12 @@ export function FloatingAndModals() {
                   <span className="font-[500] text-[#0f172a]">{payerType}</span>
                 </p>
               </div>
-              <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-2.5">
                 <a
                   href={waReceiptUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="siloam-btn-gold inline-flex h-11 items-center justify-center px-3 text-[12.5px]"
+                  className="siloam-btn-gold inline-flex h-11 w-full items-center justify-center px-3 text-[12.5px]"
                 >
                   Kirim ke WA Admission
                 </a>
@@ -150,7 +150,7 @@ export function FloatingAndModals() {
                   onClick={closeBooking}
                   className="siloam-btn-primary h-11 w-full text-[12.5px]"
                 >
-                  Selesai
+                  Batal
                 </button>
               </div>
             </div>
@@ -221,7 +221,7 @@ export function FloatingAndModals() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3">
                 <div>
                   <label
                     htmlFor="patient-name"
@@ -239,23 +239,6 @@ export function FloatingAndModals() {
                     className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                   />
                 </div>
-                <div>
-                  <label
-                    htmlFor="patient-phone"
-                    className="block text-[12px] font-[500] text-[#0f172a]"
-                  >
-                    Nomor WhatsApp Aktif
-                  </label>
-                  <input
-                    id="patient-phone"
-                    type="tel"
-                    required
-                    value={patientPhone}
-                    onChange={(e) => setPatientPhone(e.target.value)}
-                    placeholder="0812xxxxxxxx"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
-                  />
-                </div>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -270,6 +253,7 @@ export function FloatingAndModals() {
                     id="visit-date"
                     type="date"
                     required
+                    min={jakartaDateISO()}
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
                     className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
