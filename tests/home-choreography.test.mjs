@@ -37,7 +37,7 @@ test("Header, smooth scroll inertia, and reading progress hairline use GPU GSAP 
 
 test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal track, single-parent darkzone morph, documentary pin + wipe, and ScrollTrigger.sort()", () => {
   const hook = read("src/components/home/useHomepageScrollChoreography.ts");
-  const home = read("src/components/home/SiloamHomepageExact.tsx");
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
   const reviews = read("src/components/home/MelindaLocationAndReviews.tsx");
   const footer = read("src/components/layout/SiteFooter.tsx");
 
@@ -122,7 +122,7 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
     "melinda-mask",
     "melinda-roll",
   ]) {
-    assert.ok(home.includes(attr), `SiloamHomepageExact.tsx must wire ${attr}`);
+    assert.ok(home.includes(attr), `MelindaHomepageExact.tsx must wire ${attr}`);
   }
 
   for (const attr of ["data-location-map", "data-reviews-panel", "data-rating-bar", "tabular-nums", "melinda-mask"]) {

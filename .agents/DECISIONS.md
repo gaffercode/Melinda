@@ -255,3 +255,7 @@
     4. **Poli Spesialis Penyakit Dalam (`/pusat-unggulan/penyakit-dalam`)**: ADA Standards of Care 2025/2026 (cardiorenal protection), ESC 2024 Hypertension Guidelines (120–129 mmHg target), Konsensus PERKENI hyperglycemia in pregnancy (OGTT 24–28w, insulin gold standard).
     5. **Klinik Konseling Laktasi (`/pusat-unggulan/laktasi-nutrisi`)**: WHO/UNICEF Ten Steps, ABM Clinical Protocol #36 (Mastitis Spectrum — gentle anti-inflammatory management, ice packs, avoiding harsh deep massage), CDC/ABM Human Milk Storage table, IDAI exclusive breastfeeding 6m + Dapur Sehat Jawa.
   - **Verification (`tests/unit-guides.test.mjs` + Playwright Edge)**: `biome lint` 0 (123 files), `tsc --noEmit` 0, `node --test` **55/55 pass**, `next build` 0 (66 routes), `deploy:dry-run` 0; live Playwright Edge verified all 6 routes HTTP 200, tables + interactive FAQ accordions (`aria-expanded: "true"`), clinical references & educational notices present, `overflowX: 0` mobile / `-15` desktop, `errors: []`, and visual screenshot sign-off.
+
+## 2026-12-03 | Melinda filenames
+
+Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.test.mjs` for the portal suite. The homepage module export follows the filename. The rename covers internal files and references, and the portal tests continue to pin the existing section IDs.

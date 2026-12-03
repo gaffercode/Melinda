@@ -47,7 +47,7 @@ test("PR21: 6 /jurnal-kesehatan/[slug] articles are published, GEO-optimized, sc
 });
 
 test("PR21: Homepage below-the-fold images lazy-load, AboutHeroCanvas skips mobile WebGL, and footer legal links have accessible touch targets", () => {
-  const homeSrc = read("src/components/home/SiloamHomepageExact.tsx");
+  const homeSrc = read("src/components/home/MelindaHomepageExact.tsx");
   assert.equal(
     homeSrc.includes('loading="eager"'),
     false,

@@ -379,7 +379,7 @@ Melinda/
     ├── melinda-ssot-and-ui.test.mjs
     ├── melindaos-portal-link.test.mjs
     ├── news-feed.test.mjs
-    └── siloam-portal.test.mjs
+    └── melinda-portal.test.mjs
 ~~~
 
 ### Repository boundaries
