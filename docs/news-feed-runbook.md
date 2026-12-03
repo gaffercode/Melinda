@@ -39,4 +39,4 @@ Operates the MelindaOS public news feed integration (`src/lib/news.ts`, `src/lib
 
 ## Next.js Upgrade Check
 
-- `unstable_cache` stale-on-error retention and cold-cache fail-closed behavior were verified on **Next.js 16.3.8**. Re-verify both behaviors (warm stale retention on refresh failure + cold-cache error boundary) after every Next.js upgrade.
+- `unstable_cache` stale-on-error retention and cold-cache fail-closed behavior were verified on **Next.js 16.4.6**. Re-verify both behaviors (warm stale retention on refresh failure + cold-cache error boundary) after every Next.js upgrade.
