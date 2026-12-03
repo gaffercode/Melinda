@@ -255,7 +255,7 @@ export function MelindaLocationAndReviews() {
                   <div className="flex items-center gap-2">
                     <span className="text-[13px] font-[520] text-[#0f172a]">Google Reviews</span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10.5px] font-[520] text-emerald-700 ring-1 ring-emerald-500/20">
-                      {isLivePlacesApi && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />}
+                      {isLivePlacesApi && <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-500" />}
                       <span>{isLivePlacesApi ? "Google Live API" : "Ulasan Google Pilihan"}</span>
                     </span>
                   </div>

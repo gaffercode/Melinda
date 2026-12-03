@@ -157,3 +157,15 @@ test("computeMaternalScreening returns null for malformed weight, blank height, 
   assert.equal(computeMaternalScreening({ ...BASE_INPUT, height: "  " }), null);
   assert.equal(computeMaternalScreening({ ...BASE_INPUT, gestationWindow: "toString" }), null);
 });
+
+test("computeMaternalScreening returns null outside the input range (weight 30-200 kg, height 120-210 cm)", () => {
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, weight: "25" }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, weight: "201" }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, height: "119" }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, height: "211" }), null);
+});
+
+test("computeMaternalScreening accepts the range boundaries", () => {
+  assert.ok(computeMaternalScreening({ ...BASE_INPUT, weight: "30", height: "120" }));
+  assert.ok(computeMaternalScreening({ ...BASE_INPUT, weight: "200", height: "210" }));
+});

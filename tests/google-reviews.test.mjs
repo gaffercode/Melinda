@@ -79,3 +79,16 @@ test("reviews section no longer renders unbacked claims", () => {
     assert.equal(src.includes(gone), false, `must not contain ${gone}`);
   }
 });
+
+test("live Places mapping drops a review that carries no numeric rating instead of inventing 5 stars", () => {
+  const unrated = { ...liveReview(9), rating: undefined };
+  const out = mapPlacesResponse({ reviews: [liveReview(1), unrated, liveReview(2)] });
+  assert.ok(out);
+  assert.equal(out.reviews.length, 2);
+  assert.ok(out.reviews.every((r) => r.rating === 4));
+  assert.equal(
+    out.reviews.some((r) => r.id === unrated.name),
+    false,
+  );
+  assert.equal(mapPlacesResponse({ reviews: [liveReview(1), unrated] }), null);
+});

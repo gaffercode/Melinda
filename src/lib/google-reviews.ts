@@ -13,6 +13,8 @@ export interface PlacesPayload {
   }>;
 }
 
+type RatedPlacesReview = NonNullable<PlacesPayload["reviews"]>[number] & { rating: number };
+
 export interface GoogleReviewsResponse {
   mode: "google-places-live" | "curated-live-stream";
   rating: number;
@@ -47,7 +49,7 @@ const AVATAR_PALETTE = ["#067577", "#f97316", "#055f61", "#4a556b"] as const;
 
 export function mapPlacesResponse(data: PlacesPayload): GoogleReviewsResponse | null {
   const mapped: PublicGoogleReview[] = (data.reviews ?? [])
-    .filter((r) => Boolean(r.text?.text))
+    .filter((r): r is RatedPlacesReview => Boolean(r.text?.text) && typeof r.rating === "number")
     .slice(0, 6)
     .map((r, idx) => {
       const anon = anonymizeDisplayName(r.authorAttribution?.displayName ?? "");
@@ -59,7 +61,7 @@ export function mapPlacesResponse(data: PlacesPayload): GoogleReviewsResponse | 
         avatarBg: AVATAR_PALETTE[idx % AVATAR_PALETTE.length],
         serviceTag: "RSIA Melinda DHAI Kediri",
         relativeTime: r.relativePublishTimeDescription,
-        rating: r.rating ?? 5,
+        rating: r.rating,
         comment: r.text?.text ?? "",
         ownerReplied: false,
       };

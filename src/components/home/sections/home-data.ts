@@ -146,6 +146,7 @@ export function computeMaternalScreening(
   const w = Number(input.weight);
   const heightCm = Number(input.height);
   if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(heightCm) || heightCm <= 0) return null;
+  if (w < 30 || w > 200 || heightCm < 120 || heightCm > 210) return null;
   if (!Object.hasOwn(MATERNAL_MILESTONE_MAP, input.gestationWindow)) return null;
   if (input.systolicBp === "" || input.diastolicBp === "" || input.warningSymptom === "") {
     return null;

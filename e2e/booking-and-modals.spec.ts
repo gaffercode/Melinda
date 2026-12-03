@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { assertCleanGuards, attachBrowserGuards, requireBaseURL } from "./helpers/portal";
 
 test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
-  test("@desktop-only doctor profile booking validates empty input and generates WA receipt", async ({
+  test("@desktop-only doctor profile booking validates empty input and hands off to WhatsApp", async ({
     page,
     baseURL,
   }) => {

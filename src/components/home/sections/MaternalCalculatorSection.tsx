@@ -35,6 +35,8 @@ export function MaternalCalculatorSection() {
   const [diastolicBp, setDiastolicBp] = useState<DiastolicBpRange>("");
   const [calcResult, setCalcResult] = useState<MaternalScreeningResult | null>(null);
   const [calcModalOpen, setCalcModalOpen] = useState(false);
+  // Inputs snapshot of the last click that produced no result; the hint hides itself once any input changes.
+  const [rejectedInputsKey, setRejectedInputsKey] = useState<string | null>(null);
 
   const isCalcFormComplete =
     maternalStage !== "" &&
@@ -44,6 +46,16 @@ export function MaternalCalculatorSection() {
     gestationWindow !== "" &&
     systolicBp !== "" &&
     diastolicBp !== "";
+
+  const inputsKey = [
+    maternalStage,
+    warningSymptom,
+    weight,
+    height,
+    gestationWindow,
+    systolicBp,
+    diastolicBp,
+  ].join("|");
 
   const handleCalculateMaternalScreening = () => {
     if (!isCalcFormComplete) return;
@@ -56,7 +68,11 @@ export function MaternalCalculatorSection() {
       systolicBp,
       diastolicBp,
     });
-    if (!result) return;
+    if (!result) {
+      setRejectedInputsKey(inputsKey);
+      return;
+    }
+    setRejectedInputsKey(null);
     setCalcResult(result);
     setCalcModalOpen(true);
   };
@@ -322,6 +338,11 @@ export function MaternalCalculatorSection() {
                   <span>Lihat Ringkasan Panduan Kehamilan</span>
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
+                {rejectedInputsKey === inputsKey ? (
+                  <p role="alert" className="melinda-caption mt-2 text-[var(--text-accent)]">
+                    Periksa kembali berat badan (30–200 kg) dan tinggi badan (120–210 cm).
+                  </p>
+                ) : null}
               </div>
             </div>
 
