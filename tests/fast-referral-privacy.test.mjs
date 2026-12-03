@@ -113,7 +113,7 @@ test("Rujukan Cepat page, Kebijakan Privasi page, and FloatingAndModals align wi
   assert.equal(privacyLinkCount, 2, "FloatingAndModals must include /kebijakan-privasi links in Modal 1 and Modal 2");
   assert.ok(modalsSrc.includes("Zero Server PII"), "FloatingAndModals must note Zero Server PII");
   assert.match(modalsSrc, /<MelindaChatWidget\s*\/>/, "MelindaChatWidget mount must remain intact");
-  assert.ok(modalsSrc.includes("Konfirmasi Pendaftaran"), "Modal 1 submit text must remain intact");
+  assert.ok(modalsSrc.includes("Lanjutkan ke WhatsApp"), "Modal 1 submit text must remain intact");
   assert.ok(modalsSrc.includes("Lanjut ke Admission"), "Modal 2 submit text must remain intact");
 });
 

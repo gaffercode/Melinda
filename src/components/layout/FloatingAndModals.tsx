@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type React from "react";
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MorphingIcon } from "@/components/easyui";
 import { DOCTORS } from "@/data/doctors";
 import { buildWhatsAppUrl, HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
@@ -33,10 +33,12 @@ export function FloatingAndModals() {
   );
   const [patientName, setPatientName] = useState("");
   const [visitDate, setVisitDate] = useState(() => jakartaDateISO());
+  const [minDate, setMinDate] = useState(() => jakartaDateISO());
   const [payerType, setPayerType] = useState<"Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan">(
     "Pribadi",
   );
   const [bookingReady, setBookingReady] = useState(false);
+  const readyHeadingRef = useRef<HTMLHeadingElement>(null);
   const [loginPhone, setLoginPhone] = useState("");
   const [loginSent, setLoginSent] = useState(false);
 
@@ -51,8 +53,16 @@ export function FloatingAndModals() {
   };
 
   useLayoutEffect(() => {
-    if (booking.isOpen) setBookingReady(false);
+    if (!booking.isOpen) return;
+    const today = jakartaDateISO();
+    setBookingReady(false);
+    setMinDate(today);
+    setVisitDate(today);
   }, [booking.isOpen]);
+
+  useEffect(() => {
+    if (bookingReady) readyHeadingRef.current?.focus();
+  }, [bookingReady]);
 
   useLayoutEffect(() => {
     if (isLoginOpen) setLoginSent(false);
@@ -91,7 +101,12 @@ export function FloatingAndModals() {
                   ? "Pendaftaran Poliklinik"
                   : "Reservasi Layanan & Paket"}
               </p>
-              <h3 id="booking-modal-title" className="melinda-h3 mt-1">
+              <h3
+                id="booking-modal-title"
+                ref={readyHeadingRef}
+                tabIndex={-1}
+                className="melinda-h3 mt-1 focus:outline-none"
+              >
                 {bookingReady
                   ? "Langkah Terakhir: Kirim ke WhatsApp Admission"
                   : booking.mode === "doctor"
@@ -111,7 +126,7 @@ export function FloatingAndModals() {
 
           {bookingReady ? (
             <div className="py-5 text-center">
-              <p role="status" className="text-[13px] text-[#0f172a]">
+              <p role="status" className="patient-alert text-left text-[13px] font-[500] text-[#0f172a]">
                 Pendaftaran belum tercatat sampai Admission membalas pesan WhatsApp Anda.
               </p>
               <div className="mt-4 space-y-1.5 border border-[#e2e8f0] bg-[#f6fbfb] p-4 text-left text-[12.5px]">
@@ -124,7 +139,7 @@ export function FloatingAndModals() {
                 <p>
                   <span className="text-[var(--text-muted)]">Pasien:</span>{" "}
                   <span className="font-[500] text-[#0f172a]">
-                    {patientName || "Pasien Terdaftar"}
+                    {patientName || "-"}
                   </span>
                 </p>
                 <p>
@@ -148,7 +163,7 @@ export function FloatingAndModals() {
                 <button
                   type="button"
                   onClick={closeBooking}
-                  className="siloam-btn-primary h-11 w-full text-[12.5px]"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-[var(--primary)] bg-white px-3 text-[12.5px] font-medium text-[var(--primary-ink)] transition-colors hover:bg-[var(--light-blue-1)]"
                 >
                   Batal
                 </button>
@@ -253,7 +268,7 @@ export function FloatingAndModals() {
                     id="visit-date"
                     type="date"
                     required
-                    min={jakartaDateISO()}
+                    min={minDate}
                     value={visitDate}
                     onChange={(e) => setVisitDate(e.target.value)}
                     className="mt-1.5 h-10 w-full rounded-lg border border-[#e2e8f0] px-3 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
@@ -300,7 +315,7 @@ export function FloatingAndModals() {
                 type="submit"
                 className="siloam-btn-gold flex h-11 w-full items-center justify-center gap-2 text-[13px]"
               >
-                <span>Konfirmasi Pendaftaran</span>
+                <span>Lanjutkan ke WhatsApp</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>

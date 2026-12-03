@@ -1,26 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
-import { registerHooks } from "node:module";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) {
-      const base = join(ROOT, "src", specifier.slice(2));
-      for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts")]) {
-        if (existsSync(candidate)) {
-          return nextResolve(pathToFileURL(candidate).href, context);
-        }
-      }
-    }
-    return nextResolve(specifier, context);
-  },
-});
 
 const { jakartaDateISO } = await import("../src/lib/jakarta-date.ts");
 

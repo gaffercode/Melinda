@@ -17,12 +17,12 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
-    await dialog.getByRole("button", { name: "Konfirmasi Pendaftaran" }).click();
+    await dialog.getByRole("button", { name: "Lanjutkan ke WhatsApp" }).click();
     const invalidCount = await dialog.locator("input:invalid").count();
     expect(invalidCount).toBeGreaterThan(0);
 
     await dialog.locator("#patient-name").fill("Pengunjung Uji");
-    await dialog.getByRole("button", { name: "Konfirmasi Pendaftaran" }).click();
+    await dialog.getByRole("button", { name: "Lanjutkan ke WhatsApp" }).click();
 
     await expect(
       dialog.getByRole("heading", { name: "Langkah Terakhir: Kirim ke WhatsApp Admission" }),
