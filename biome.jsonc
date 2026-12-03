@@ -5,7 +5,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["src/**", "scripts/**", "tests/**"]
+    "includes": ["src/**", "scripts/**", "tests/**", "e2e/**", "playwright.config.ts"]
   },
   "formatter": {
     "enabled": false
