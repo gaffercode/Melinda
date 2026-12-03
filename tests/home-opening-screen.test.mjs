@@ -159,8 +159,142 @@ test("the GSAP sequence yields on input, records completion, and tears down on h
   assert.match(screen, /"pointerdown", "keydown", "wheel", "touchstart"/);
   assert.match(screen, /addEventListener\(event, skip, \{ passive: true/);
   assert.match(screen, /removeEventListener\(event, skip/);
+  assert.match(screen, /import\s*\{[^}]*consumeOpeningTapClick[^}]*\}\s*from\s*"@\/lib\/opening-screen"/);
+  assert.match(screen, /event\.type === "pointerdown" \|\| event\.type === "touchstart"/);
+  assert.match(screen, /consumeOpeningTapClick\(event\)/);
+  assert.match(screen, /const release = \(\) => \{\s*yielding = true;\s*detachYieldListeners\(\);/);
   assert.match(screen, /addEventListener\("pageshow"/);
   assert.match(screen, /event\.persisted/);
   assert.match(screen, /removeEventListener\("pageshow"/);
   assert.match(screen, /setPhase\("done"\)/);
+});
+
+function createMockEventTarget() {
+  const listeners = new Map();
+  const addCalls = [];
+  const captureOf = (options) => (typeof options === "boolean" ? options : Boolean(options?.capture));
+
+  return {
+    addCalls,
+    activeListenerCount() {
+      let total = 0;
+      for (const entries of listeners.values()) {
+        total += entries.length;
+      }
+      return total;
+    },
+    addEventListener(type, fn, options) {
+      addCalls.push({ type, options });
+      const entries = listeners.get(type) ?? [];
+      const capture = captureOf(options);
+      if (!entries.some((entry) => entry.fn === fn && entry.capture === capture)) {
+        entries.push({ fn, capture });
+        listeners.set(type, entries);
+      }
+    },
+    removeEventListener(type, fn, options) {
+      const entries = listeners.get(type);
+      if (!entries) return;
+      const capture = captureOf(options);
+      const next = entries.filter((entry) => !(entry.fn === fn && entry.capture === capture));
+      if (next.length === 0) {
+        listeners.delete(type);
+      } else {
+        listeners.set(type, next);
+      }
+    },
+    dispatch(type, extra = {}) {
+      let defaultPrevented = false;
+      let immediateStopped = false;
+      const event = {
+        type,
+        preventDefault() {
+          defaultPrevented = true;
+        },
+        stopImmediatePropagation() {
+          immediateStopped = true;
+        },
+        ...extra,
+      };
+      const entries = [...(listeners.get(type) ?? [])];
+      for (const entry of entries) {
+        entry.fn(event);
+        if (immediateStopped) break;
+      }
+      return { defaultPrevented, immediateStopped };
+    },
+  };
+}
+
+test("consumeOpeningTapClick suppresses one trailing click across quick and slow touch skips", async (t) => {
+  const { consumeOpeningTapClick } = await import("../src/lib/opening-screen.ts");
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+
+  const target = createMockEventTarget();
+  consumeOpeningTapClick({ type: "pointerdown", clientX: 48, clientY: 780 }, target);
+  assert.ok(target.activeListenerCount() > 0);
+  for (const call of target.addCalls) {
+    if (["pointerdown", "touchstart", "pointermove", "touchmove"].includes(call.type)) {
+      assert.equal(call.options?.passive, true);
+    }
+  }
+
+  // Paired touchstart arrives right after pointerdown and must not disarm the guard.
+  target.dispatch("touchstart", { touches: [{ clientX: 48, clientY: 780 }] });
+  assert.ok(target.activeListenerCount() > 0);
+
+  // Slow hold scenario: even after time advances past the 180 ms overlay fade, touchend + click remain guarded.
+  t.mock.timers.tick(250);
+  target.dispatch("pointerup", { clientX: 48, clientY: 780 });
+  target.dispatch("touchend", { changedTouches: [{ clientX: 48, clientY: 780 }] });
+
+  const firstClick = target.dispatch("click");
+  assert.equal(firstClick.defaultPrevented, true);
+  assert.equal(firstClick.immediateStopped, true);
+  assert.equal(target.activeListenerCount(), 0);
+
+  // Subsequent intentional click passes through untouched.
+  const secondClick = target.dispatch("click");
+  assert.equal(secondClick.defaultPrevented, false);
+  assert.equal(secondClick.immediateStopped, false);
+});
+
+test("consumeOpeningTapClick disarms on swipe movement, new taps after release, cancel/keydown, and timers", async (t) => {
+  const { consumeOpeningTapClick } = await import("../src/lib/opening-screen.ts");
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+
+  // 1. Movement > 10 px (swipe) disarms cleanly.
+  const swipeTarget = createMockEventTarget();
+  consumeOpeningTapClick({ type: "touchstart", touches: [{ clientX: 100, clientY: 300 }] }, swipeTarget);
+  swipeTarget.dispatch("touchmove", { touches: [{ clientX: 100, clientY: 285 }] });
+  assert.equal(swipeTarget.activeListenerCount(), 0);
+  assert.equal(swipeTarget.dispatch("click").defaultPrevented, false);
+
+  // 2. Second tap after pointerup without a click disarms so the next click works.
+  const secondTapTarget = createMockEventTarget();
+  consumeOpeningTapClick({ type: "pointerdown", clientX: 48, clientY: 780 }, secondTapTarget);
+  secondTapTarget.dispatch("pointerup", { clientX: 48, clientY: 780 });
+  secondTapTarget.dispatch("pointerdown", { clientX: 48, clientY: 780 });
+  assert.equal(secondTapTarget.activeListenerCount(), 0);
+  assert.equal(secondTapTarget.dispatch("click").defaultPrevented, false);
+
+  // 3. pointercancel and keydown disarm immediately.
+  for (const eventType of ["pointercancel", "touchcancel", "keydown"]) {
+    const cancelTarget = createMockEventTarget();
+    consumeOpeningTapClick({ type: "pointerdown", clientX: 10, clientY: 10 }, cancelTarget);
+    cancelTarget.dispatch(eventType);
+    assert.equal(cancelTarget.activeListenerCount(), 0, eventType);
+  }
+
+  // 4. Post-release 450 ms timer and 2000 ms safety cap prevent listener leaks.
+  const releaseTimerTarget = createMockEventTarget();
+  consumeOpeningTapClick({ type: "pointerdown", clientX: 10, clientY: 10 }, releaseTimerTarget);
+  releaseTimerTarget.dispatch("pointerup", { clientX: 10, clientY: 10 });
+  t.mock.timers.tick(450);
+  assert.equal(releaseTimerTarget.activeListenerCount(), 0);
+
+  const maxTimerTarget = createMockEventTarget();
+  consumeOpeningTapClick({ type: "pointerdown", clientX: 10, clientY: 10 }, maxTimerTarget);
+  t.mock.timers.tick(2000);
+  assert.equal(maxTimerTarget.activeListenerCount(), 0);
 });
