@@ -143,20 +143,34 @@ try {
     await route(page, "/rujukan-cepat");
     await visible(page.locator("main a[href^='tel:']").first());
     const submit = page.locator("main form button[type='submit']");
+    const consent = page.locator("#ref-auth-consent");
     assert.equal(await submit.isDisabled(), true);
-    await page.locator("#ref-sender").fill("Petugas Uji");
-    await page.locator("#ref-patient").fill("Pasien Sintetis");
-    await page.locator("#ref-summary").fill("Simulasi QA tanpa pengiriman.");
     await page.evaluate(() => {
+      document.documentElement.dataset.auditOpenCount = "0";
       window.open = (url) => {
+        const next = Number(document.documentElement.dataset.auditOpenCount ?? "0") + 1;
+        document.documentElement.dataset.auditOpenCount = String(next);
         document.documentElement.dataset.auditOpened = String(url);
         return null;
       };
     });
+    await page.locator("#ref-sender").fill("Petugas Uji");
+    await page.locator("#ref-patient").fill("Ny. S");
+    await page.locator("#ref-summary").fill("Simulasi QA tanpa pengiriman.");
+    assert.equal(await submit.isDisabled(), true);
+    assert.equal(await page.locator("html").getAttribute("data-audit-open-count"), "0");
+    await consent.check();
+    assert.equal(await submit.isDisabled(), false);
+    await consent.uncheck();
+    assert.equal(await submit.isDisabled(), true);
+    assert.equal(await page.locator("html").getAttribute("data-audit-open-count"), "0");
+    await consent.check();
     await submit.click();
+    assert.equal(await page.locator("html").getAttribute("data-audit-open-count"), "1");
+    assert.equal(await consent.isChecked(), false);
     const referralUrl = new URL(await page.locator("html").getAttribute("data-audit-opened"));
     assert.equal(referralUrl.hostname, "api.whatsapp.com");
-    assert.match(referralUrl.searchParams.get("text"), /Pasien Sintetis/);
+    assert.match(referralUrl.searchParams.get("text"), /Ny\. S/);
     await route(page, "/hubungi-kami");
     assert.equal(await page.locator("main a[href^='tel:']").first().getAttribute("href"), "tel:+62354691016");
     const copy = page.getByRole("button", { name: "Salin alamat" });
