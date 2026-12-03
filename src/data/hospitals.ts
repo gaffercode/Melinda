@@ -135,8 +135,11 @@ export const HOSPITAL_INFO = {
     welcomeSignoff: "Salam hormat,",
     welcomeSignatureTitle: "Direktur Utama RSIA Melinda DHAI Kediri",
   },
+  // Gaffer, 2026-12-04: 159 private/corporate insurers in total, excluding BPJS.
+  privateInsurerCount: 159,
   bedSummary: {
     totalBeds: 42,
+    babyBoxes: 20,
     breakdown: [
       { label: "VIP", beds: 4, note: "Tulip, Rafflesia & Neonatus VIP" },
       { label: "Kelas 1", beds: 6, note: "Alamanda, Anggrek & Neonatus Kelas 1" },
@@ -146,6 +149,10 @@ export const HOSPITAL_INFO = {
     ],
   },
 } as const;
+
+// Derived from the breakdown row so the NICU count has one source.
+export const NICU_BED_COUNT: number =
+  HOSPITAL_INFO.bedSummary.breakdown.find((row) => row.label === "NICU Intensif")?.beds ?? 0;
 
 export function buildWhatsAppUrl(message = ""): string {
   const clean = message.trim();

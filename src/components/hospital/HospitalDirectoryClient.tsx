@@ -9,6 +9,7 @@ import {
   HOSPITAL_GALLERY_MEDIA,
   HOSPITAL_INFO,
   INPATIENT_ROOM_CLASSES,
+  NICU_BED_COUNT,
   type RegionFilter,
 } from "@/data/hospitals";
 
@@ -140,7 +141,7 @@ export function HospitalDirectoryClient({
           <h2 className="melinda-h2 mt-1.5">Pilihan Kelas Kamar Rawat Inap (VIP – KRIS)</h2>
           <p className="melinda-body mt-2">
             Tersedia kamar VIP (4 Bed), Kelas 1 (6 Bed), Kelas 2 (14 Bed), Kelas 3 standar KRIS BPJS
-            (16 Bed), NICU (2 Bed), dan 20 Box Bayi.
+            (16 Bed), NICU ({NICU_BED_COUNT} Bed), dan {HOSPITAL_INFO.bedSummary.babyBoxes} Box Bayi.
           </p>
         </div>
 

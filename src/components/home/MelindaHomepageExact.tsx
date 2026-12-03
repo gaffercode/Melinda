@@ -273,7 +273,7 @@ export function MelindaHomepageExact({
                 href="/bpjs"
                 className="inline-flex items-center gap-1.5 text-[12px] font-[520] text-[var(--text-accent)] transition hover:text-[#c94a14]"
               >
-                <span>+159 Asuransi Swasta &amp; Korporasi Lainnya</span>
+                <span>{HOSPITAL_INFO.privateInsurerCount} Asuransi Swasta &amp; Korporasi</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
