@@ -16,7 +16,7 @@ Last updated: 2026-12-04 (Single floating button LIVE: monorepo `main` `ea9d8a4d
     - The `/cari-dokter` input receives taps at 10/50/90%.
     - The assistant opens from the Admission dialog, and Escape returns focus to "Chat Admission".
   - **Process note:** `gh event listen` returns HTTP 403 on this account, so CI was read with `gh pr checks` on request.
-  - **Kept, not deleted (needs Gaffer's OK):** the worktree, branch `fix/melindasite-single-fab`, `split/melindasite-single-fab` and GitHub branch `release/single-fab-20261204`.
+  - **Cleanup (Gaffer: "Ya, hapus"):** deleted the worktree, branch `fix/melindasite-single-fab` (`dbb8c78c`), `split/melindasite-single-fab` (`89850534`) and GitHub branch `release/single-fab-20261204` (`4dc252a`). All were first checked to be contained in monorepo `main` or GitHub `main`.
   - **Audit:** read-only UI/UX audit of live `melinda.co.id`. The report is in git-ignored `docs/superpowers/audits/2026-12-04-design-audit.md`, with evidence in `2026-12-04-evidence/`; both exist on the main checkout only.
   - **P0 found:** the "Chat dengan Melinda" launcher (145×102 px at 390) covered content and intercepted taps on the `/cari-dokter` search input.
   - **Fix (Gaffer: WhatsApp Admission is the primary channel):** "Chat Admission" is now the only floating button. The assistant keeps its dialog and its "Minta dihubungi" consent flow, and opens from a "Chat dengan Melinda" row in the Chat Admission dialog. Closing it returns focus to the floating button. The launcher markup and 120 lines of launcher CSS are removed.
