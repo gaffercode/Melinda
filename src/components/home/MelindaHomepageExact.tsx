@@ -8,6 +8,7 @@ import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import type { MelindaNewsItem } from "@/data/news";
 import { DirectorAmbientCanvas } from "@/components/home/DirectorAmbientCanvas";
 import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
+import { HomeOpeningScreen } from "@/components/home/HomeOpeningScreen";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
 import { useHomeHeroMotion } from "@/components/home/useHomeHeroMotion";
 import { useHomepageScrollChoreography } from "@/components/home/useHomepageScrollChoreography";
@@ -56,6 +57,7 @@ export function MelindaHomepageExact({
 
   return (
     <div ref={homeRef} id="Home">
+      <HomeOpeningScreen />
       {/* =====================================================================
           SECTION 1–2: BELOOUSSOFF OPENING PINNED STAGE (#heroStage)
           Desktop: inpatient room photo + Three.js GLSL shader stay FIXED while

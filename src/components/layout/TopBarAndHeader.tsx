@@ -39,6 +39,7 @@ export function MelindaWordmark() {
       <img
         src="/media/brand/logo-melinda.webp"
         alt="Logo RSIA Melinda DHAI"
+        decoding="async"
         className="h-8 w-8 shrink-0 object-contain"
       />
       <span className="text-[18.5px] font-[520] tracking-[-0.022em] text-[#067577] transition-colors duration-200 group-hover:text-[#078d8f] sm:text-[20px]">

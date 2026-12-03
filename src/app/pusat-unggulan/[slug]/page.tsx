@@ -151,6 +151,7 @@ export default async function CoeDetailPage({
               <img
                 src={coe.heroImage}
                 alt={coe.name}
+                decoding="async"
                 className={
                   coe.slug === "diagnostik-nipt"
                     ? "aspect-[4/5] w-full object-contain lg:h-full lg:max-h-[460px] lg:aspect-auto"

@@ -70,6 +70,7 @@ export default async function BeritaDetailPage({
               <img
                 src={news.image}
                 alt={news.imageAlt ?? news.title}
+                decoding="async"
                 style={{
                   objectFit: news.imageFit ?? "cover",
                   objectPosition: news.objectPosition ?? (news.imageFit ? "center" : "50% 35%"),

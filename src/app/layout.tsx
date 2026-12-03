@@ -4,6 +4,7 @@ import "./globals.css";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildHospitalAndWebsiteGraph } from "@/lib/schema";
+import { OPENING_INIT_SCRIPT } from "@/lib/opening-screen";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
@@ -67,7 +68,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={plusJakartaSans.variable}>
+    <html lang="id" className={plusJakartaSans.variable} suppressHydrationWarning>
+      <head>
+        <script
+          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+          suppressHydrationWarning
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static anti-FOUC flag from src/lib/opening-screen.ts
+          dangerouslySetInnerHTML={{ __html: OPENING_INIT_SCRIPT }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <JsonLd data={buildHospitalAndWebsiteGraph()} />
         <PortalProvider>
