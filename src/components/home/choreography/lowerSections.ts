@@ -5,6 +5,23 @@ export function registerLowerSections(ctx: ChoreographyContext): void {
   const { el, sectionReveal, maskReveal, tokens } = ctx;
   const { ease, calmEase } = tokens;
 
+  // Media-sized clip-path reveal: the frame opens like a film gate. Never full-viewport
+  // (a full-screen clip-path was measured as jank, DECISIONS 2026-12-02).
+  const mediaReveal = (selector: string, start: string) => {
+    for (const media of gsap.utils.toArray<HTMLElement>(selector, el)) {
+      gsap.fromTo(
+        media,
+        { clipPath: "inset(12% 8% 12% 8% round 20px)" },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 0px)",
+          duration: 1.1,
+          ease,
+          scrollTrigger: { trigger: media, start, once: true },
+        },
+      );
+    }
+  };
+
   // -------------------------------------------------------------------
   // SECTION 6: PENDAFTARAN POLIKLINIK (#makeAppointment)
   // Belooussoff counter-parallax cards (.bg yPercent 10 -> 0).
@@ -51,6 +68,7 @@ export function registerLowerSections(ctx: ChoreographyContext): void {
     itemStagger: 0.08,
     start: "top 88%",
   });
+  mediaReveal("#promoHomepage [data-news-card] img", "top 90%");
   sectionReveal("#accreditation-network [data-accred-item]", {
     y: 18,
     itemDuration: 0.55,
@@ -122,4 +140,5 @@ export function registerLowerSections(ctx: ChoreographyContext): void {
     itemStagger: 0.08,
     start: "top 88%",
   });
+  mediaReveal("#articleHomepage [data-article-card] img", "top 90%");
 }

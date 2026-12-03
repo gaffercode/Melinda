@@ -41,7 +41,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, 0, 0],
     fov: 42,
     fluid: { intensity: 0.85, warp: 0.55, hue: 0 },
-    orb: { visible: 0.35, scale: 0.9 },
+    orb: { visible: 0.35, scale: 0.5 },
     particles: { spread: 1, opacity: 0.55 },
   },
   trust: {
@@ -49,7 +49,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0.2, 0, 0],
     fov: 38,
     fluid: { intensity: 0.6, warp: 0.4, hue: 0.08 },
-    orb: { visible: 0, scale: 0.7 },
+    orb: { visible: 0, scale: 0.45 },
     particles: { spread: 0.55, opacity: 0.8 },
   },
   track: {
@@ -57,7 +57,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [-0.6, 0, 0],
     fov: 46,
     fluid: { intensity: 0.5, warp: 0.7, hue: 0.12 },
-    orb: { visible: 0, scale: 0.7 },
+    orb: { visible: 0, scale: 0.45 },
     particles: { spread: 1.4, opacity: 0.6 },
   },
   darkzone: {
@@ -65,7 +65,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, 0, 0],
     fov: 34,
     fluid: { intensity: 0.25, warp: 0.35, hue: 0.32 },
-    orb: { visible: 1, scale: 1.15 },
+    orb: { visible: 1, scale: 0.62 },
     particles: { spread: 0.8, opacity: 0.9 },
   },
   stories: {
@@ -73,7 +73,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0.4, 0, 0],
     fov: 40,
     fluid: { intensity: 0.45, warp: 0.5, hue: 0.2 },
-    orb: { visible: 0.4, scale: 0.85 },
+    orb: { visible: 0.4, scale: 0.5 },
     particles: { spread: 1.1, opacity: 0.6 },
   },
   calm: {
@@ -81,7 +81,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, -0.2, 0],
     fov: 44,
     fluid: { intensity: 0.4, warp: 0.25, hue: 0.05 },
-    orb: { visible: 0, scale: 0.6 },
+    orb: { visible: 0, scale: 0.4 },
     particles: { spread: 1.6, opacity: 0.35 },
   },
   footer: {
@@ -89,7 +89,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, -0.6, 0],
     fov: 50,
     fluid: { intensity: 0.7, warp: 0.2, hue: 0 },
-    orb: { visible: 0, scale: 0.6 },
+    orb: { visible: 0, scale: 0.4 },
     particles: { spread: 2, opacity: 0.25 },
   },
   about: {
@@ -97,7 +97,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, 0.1, 0],
     fov: 40,
     fluid: { intensity: 0.75, warp: 0.45, hue: 0.06 },
-    orb: { visible: 0.6, scale: 0.95 },
+    orb: { visible: 0.6, scale: 0.55 },
     particles: { spread: 1.2, opacity: 0.5 },
   },
   units: {
@@ -105,7 +105,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0.2, 0, 0],
     fov: 38,
     fluid: { intensity: 0.65, warp: 0.6, hue: 0.14 },
-    orb: { visible: 0.25, scale: 0.8 },
+    orb: { visible: 0.25, scale: 0.45 },
     particles: { spread: 0.9, opacity: 0.7 },
   },
 };

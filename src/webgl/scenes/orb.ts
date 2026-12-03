@@ -20,7 +20,7 @@ export function createOrb(): StageScene {
     },
   });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(1.6, 0.2, 0);
+  mesh.position.set(1.5, 0.15, 0);
   const u = material.uniforms;
 
   return {

@@ -209,6 +209,27 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.match(footer, /data-referral-rule/);
 });
 
+test("Homepage sections drive the stage camera through seven chapters without adding pins", () => {
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
+  const chapters = [...home.matchAll(/data-stage-chapter="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, ["hero", "trust", "track", "darkzone", "stories", "calm", "footer"]);
+  assert.match(home, /id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" className="relative bg-transparent"/,
+    "the darkzone is a window onto the stage; its GPU veil dims the fluid");
+
+  const lower = read("src/components/home/choreography/lowerSections.ts");
+  assert.match(lower, /clipPath: "inset\(12% 8% 12% 8% round 20px\)"/);
+  for (const selector of ['"#promoHomepage [data-news-card] img"', '"#articleHomepage [data-article-card] img"']) {
+    assert.ok(lower.includes(`mediaReveal(${selector}`), `${selector} must use the media-sized clip reveal`);
+  }
+
+  // Three homepage pins exist (hero stage, COE track, director documentary); the redesign adds none.
+  const sources = ["openingStage", "coeHorizontalTrack", "darkzoneAndDirector", "lowerSections", "shared"].map((m) =>
+    read(`src/components/home/choreography/${m}.ts`),
+  );
+  const pins = sources.join("\n").match(/pin: (true|[a-zA-Z.]+)/g) ?? [];
+  assert.ok(pins.length <= 3, `homepage must keep at most 3 pins, found ${pins.length}`);
+});
+
 // Gaffer, 2026-12-04: one persistent WebGL stage replaces the hero, director and about canvases.
 test("The persistent WebGL stage loads three late, reads scrollTelemetry, caps DPR and disposes all GPU resources", () => {
   const stage = read("src/components/webgl/StageCanvas.tsx");

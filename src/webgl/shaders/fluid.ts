@@ -62,11 +62,11 @@ void main() {
   vec2 m = vec2(uMouse.x * aspect, uMouse.y);
   float glow = exp(-7.0 * distance(p, m));
 
-  vec3 col = mix(uColorB, uColorA, clamp(f * f * 1.7, 0.0, 1.0));
+  vec3 col = mix(uColorB, uColorA, clamp(pow(f, 1.4) * 1.9 - 0.15, 0.0, 1.0));
   col = mix(col, uColorC, clamp(length(r) * 0.42 + uHue, 0.0, 1.0) * 0.35);
   col += glow * 0.16 * uColorA;
 
-  vec3 outColor = mix(uBase, col, clamp(uIntensity * (0.3 + 0.55 * f) + glow * 0.12, 0.0, 1.0));
+  vec3 outColor = mix(uBase, col, clamp(uIntensity * (0.35 + 0.65 * f) + glow * 0.12, 0.0, 1.0));
   gl_FragColor = vec4(outColor, 1.0);
   #include <colorspace_fragment>
 }
