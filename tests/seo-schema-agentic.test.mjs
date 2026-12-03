@@ -194,11 +194,9 @@ test("Wave C: GEO answer-first summaries, E-E-A-T reviewer stamps on ClinicalUni
 });
 
 test("Wave D: Mobile CWV Three.js desktop-only guard, eager first doctor image, accessible footer headings/privacy link, and calculator ARIA", () => {
-  const heroCanvas = read("src/components/home/HomeHeroCanvas.tsx");
-  assert.match(heroCanvas, /max-width:\s*1023px/, "HomeHeroCanvas must skip heavy Three.js boot on mobile viewports");
-
-  const dirCanvas = read("src/components/home/DirectorAmbientCanvas.tsx");
-  assert.match(dirCanvas, /max-width:\s*1023px/, "DirectorAmbientCanvas must skip Three.js boot on mobile viewports");
+  const tier = read("src/webgl/tier.ts");
+  assert.match(tier, /env\.width <= 1023/, "mobile viewports must get the lite stage tier, not the full one");
+  assert.match(read("src/components/webgl/StageCanvas.tsx"), /requestIdleCallback/, "three.js must boot only after load + idle");
 
   const footerSrc = read("src/components/layout/SiteFooter.tsx");
   assert.doesNotMatch(footerSrc, /<h4\b/, "SiteFooter must not skip heading levels to <h4>");

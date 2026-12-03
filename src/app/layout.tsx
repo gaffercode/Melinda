@@ -8,6 +8,7 @@ import { OPENING_INIT_SCRIPT } from "@/lib/opening-screen";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { StageCanvas } from "@/components/webgl/StageCanvas";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
@@ -81,10 +82,14 @@ export default function RootLayout({
         <JsonLd data={buildHospitalAndWebsiteGraph()} />
         <PortalProvider>
           <MotionProvider />
-          <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
-          <TopBarAndHeader />
-          <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
-          <SiteFooter />
+          <StageCanvas />
+          {/* The shell sits on z-index 1 above the fixed WebGL stage (z-index 0). */}
+          <div className="relative z-[1] flex min-h-screen flex-1 flex-col">
+            <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
+            <TopBarAndHeader />
+            <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
+            <SiteFooter />
+          </div>
           <FloatingAndModals />
         </PortalProvider>
       </body>

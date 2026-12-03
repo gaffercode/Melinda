@@ -6,7 +6,6 @@ import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react
 import { SpotlightCard } from "@/components/easyui";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import type { MelindaNewsItem } from "@/data/news";
-import { DirectorAmbientCanvas } from "@/components/home/DirectorAmbientCanvas";
 import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
 import { HomeOpeningScreen } from "@/components/home/HomeOpeningScreen";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
@@ -573,7 +572,6 @@ export function MelindaHomepageExact({
         id="patientStories"
         className="relative z-10 flex min-h-[540px] w-full items-center overflow-hidden bg-transparent lg:min-h-[min(740px,calc(100svh-var(--site-header-height,104px)))]"
       >
-        <DirectorAmbientCanvas />
         <img
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}

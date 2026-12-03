@@ -10,32 +10,14 @@
   min-height: 24rem;
   overflow: hidden;
   border-bottom: 1px solid var(--swiss-line);
-  background-color: #ffffff;
+  /* A window onto the site-wide WebGL stage ("about" chapter). */
+  background-color: transparent;
 }
 
 @media (min-width: 1024px) {
   .hero {
     min-height: 28rem;
   }
-}
-
-.heroCanvas {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(110% 62% at 72% 100%, var(--light-blue-10) 0%, rgb(230 245 246 / 0) 62%);
-}
-
-.heroCanvas canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1.4s var(--motion-ease);
-}
-
-.heroCanvas[data-state="ready"] canvas {
-  opacity: 1;
 }
 
 /* Same rhythm as EditorialPageHeader: pt-6 pb-8, sm:pt-9 sm:pb-10. */

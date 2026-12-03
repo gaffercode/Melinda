@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AboutChoreography } from "@/components/about/AboutChoreography";
-import { AboutHeroCanvas } from "@/components/about/AboutHeroCanvas";
 import styles from "@/components/about/AboutPage.module.css";
 import { OrgChart } from "@/components/about/OrgChart";
 import { Breadcrumb } from "@/components/easyui";
@@ -121,7 +120,6 @@ export default function TentangKamiPage() {
         ])}
       />
       <section className={styles.hero} aria-labelledby="tentang-judul">
-        <AboutHeroCanvas />
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
           <div className={`mt-5 ${styles.heroText}`}>

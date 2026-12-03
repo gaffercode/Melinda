@@ -16,20 +16,16 @@ test("/tentang-kami keeps the deep-link anchors, the verbatim welcome and the ap
   assert.match(page, /HOSPITAL_INFO\.director\.welcomeParagraphs\.map/);
   assert.match(page, /MELINDA_STORY\.chapters/);
   assert.match(page, /<OrgChart \/>/);
-  assert.match(page, /<AboutHeroCanvas \/>/);
+  assert.doesNotMatch(page, /AboutHeroCanvas/);
   assert.doesNotMatch(page, /biome-ignore|eslint-disable|@ts-/);
 });
 
-test("the hero canvas loads three on demand, caps DPR, pauses off screen and disposes", () => {
-  const canvas = read("src/components/about/AboutHeroCanvas.tsx");
-  assert.match(canvas, /import\("three"\)/);
-  assert.doesNotMatch(canvas, /^import .* from "three"/m, "three must not be in the initial bundle");
-  assert.match(canvas, /Math\.min\(window\.devicePixelRatio, 2\)/);
-  assert.match(canvas, /IntersectionObserver/);
-  assert.match(canvas, /prefers-reduced-motion: reduce/);
-  for (const call of ["geometry.dispose()", "material.dispose()", "renderer.dispose()", "setAnimationLoop(null)"]) {
-    assert.ok(canvas.includes(call), `${call} must run on unmount`);
-  }
+test("the hero is a transparent window onto the persistent stage, which loads three on demand", () => {
+  const css = read("src/components/about/AboutPage.module.css");
+  assert.match(css, /\.hero\s*\{[\s\S]*?background-color:\s*transparent;/);
+  const stage = read("src/components/webgl/StageCanvas.tsx");
+  assert.match(stage, /import\("@\/webgl\/engine"\)/);
+  assert.doesNotMatch(stage, /^import .* from "three"/m, "three must not be in the initial bundle");
 });
 
 test("the scroll choreography is reduced-motion aware, reverted on unmount and refreshed after load", () => {
