@@ -9,10 +9,18 @@ import { usePortal } from "@/components/layout/PortalProvider";
 import { PortalDialog } from "@/components/layout/PortalDialog";
 import {
   computeMaternalScreening,
+  type DiastolicBpRange,
   type MaternalScreeningResult,
   type MaternalStage,
   type WarningSymptom,
 } from "@/components/home/sections/home-data";
+
+const DIASTOLIC_OPTIONS: ReadonlyArray<{ value: DiastolicBpRange; label: string }> = [
+  { value: "<80", label: "< 80 mmHg (Normal)" },
+  { value: "80-89", label: "80 – 89 mmHg (Pantau)" },
+  { value: "90-109", label: "90 – 109 mmHg (Evaluasi)" },
+  { value: ">=110", label: "≥ 110 mmHg (Segera IGD)" },
+];
 
 export function MaternalCalculatorSection() {
   const { setLoginOpen } = usePortal();
@@ -24,6 +32,7 @@ export function MaternalCalculatorSection() {
   const [height, setHeight] = useState("");
   const [gestationWindow, setGestationWindow] = useState("");
   const [systolicBp, setSystolicBp] = useState("");
+  const [diastolicBp, setDiastolicBp] = useState<DiastolicBpRange>("");
   const [calcResult, setCalcResult] = useState<MaternalScreeningResult | null>(null);
   const [calcModalOpen, setCalcModalOpen] = useState(false);
 
@@ -33,20 +42,22 @@ export function MaternalCalculatorSection() {
     weight.trim() !== "" &&
     height.trim() !== "" &&
     gestationWindow !== "" &&
-    systolicBp !== "";
+    systolicBp !== "" &&
+    diastolicBp !== "";
 
   const handleCalculateMaternalScreening = () => {
     if (!isCalcFormComplete) return;
-    setCalcResult(
-      computeMaternalScreening({
-        maternalStage,
-        warningSymptom,
-        weight,
-        height,
-        gestationWindow,
-        systolicBp,
-      }),
-    );
+    const result = computeMaternalScreening({
+      maternalStage,
+      warningSymptom,
+      weight,
+      height,
+      gestationWindow,
+      systolicBp,
+      diastolicBp,
+    });
+    if (!result) return;
+    setCalcResult(result);
     setCalcModalOpen(true);
   };
 
@@ -211,8 +222,11 @@ export function MaternalCalculatorSection() {
               <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                 <div>
                   <label htmlFor="calc-weight" className="block text-[12px] font-[500] text-[#0f172a]">
-                    Berat Badan Ibu
+                    Berat Badan Sebelum Hamil (kg)
                   </label>
+                  <p className="melinda-caption mt-0.5">
+                    Masa promil atau nifas: isi berat badan saat ini.
+                  </p>
                   <div className="relative mt-1.5">
                     <input
                       id="calc-weight"
@@ -266,6 +280,29 @@ export function MaternalCalculatorSection() {
                     <option value="120-139">120 – 139 mmHg (Pantau)</option>
                     <option value="140-159">140 – 159 mmHg (Evaluasi)</option>
                     <option value=">=160">≥ 160 mmHg (Segera IGD)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="calc-diastolic" className="block text-[12px] font-[500] text-[#0f172a]">
+                    Tekanan Darah Diastolik
+                  </label>
+                  <select
+                    id="calc-diastolic"
+                    value={diastolicBp}
+                    onChange={(e) =>
+                      setDiastolicBp(
+                        DIASTOLIC_OPTIONS.find((o) => o.value === e.target.value)?.value ?? "",
+                      )
+                    }
+                    className="mt-1.5 h-10 w-full rounded-lg border border-[#dce9ea] bg-[#f9fcfc] px-3 text-base font-[460] text-[#0f172a] focus:border-[#078d8f] focus:bg-white focus:outline-none sm:text-xs"
+                  >
+                    <option value="">Pilih Rentang</option>
+                    {DIASTOLIC_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
