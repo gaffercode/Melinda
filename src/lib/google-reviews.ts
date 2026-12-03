@@ -58,7 +58,7 @@ export function mapPlacesResponse(data: PlacesPayload): GoogleReviewsResponse | 
         badgeLabel: "Google Maps Live",
         avatarBg: AVATAR_PALETTE[idx % AVATAR_PALETTE.length],
         serviceTag: "RSIA Melinda DHAI Kediri",
-        relativeTime: r.relativePublishTimeDescription ?? "Terbaru",
+        relativeTime: r.relativePublishTimeDescription,
         rating: r.rating ?? 5,
         comment: r.text?.text ?? "",
         ownerReplied: false,

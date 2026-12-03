@@ -60,7 +60,6 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     rating: 5,
     comment:
       "Saat istri mengalami keluhan darurat malam hari, tim IGD 24 jam sigap langsung menangani tanpa berbelit. Kamar perawatan bersih, ber-AC dingin, dan seluruh staf ramah seperti keluarga sendiri.",
-    ownerReplied: true,
   },
   {
     id: "rev-nipt",
@@ -72,6 +71,5 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     rating: 5,
     comment:
       "Konsultasi skrining kehamilan M-NIPT dan pemeriksaan kesehatan pra-kehamilan dijelaskan sangat runtut dan transparan. Pendaftaran cepat dan lokasi di Balowerti sangat strategis.",
-    ownerReplied: true,
   },
 ];

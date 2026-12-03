@@ -48,6 +48,13 @@ test("live Places mapping falls back to the curated rating when Places sends non
   assert.equal(out.rating, CURATED_GOOGLE_RATING);
 });
 
+test("live Places mapping does not invent recency when Places sends no publish time", () => {
+  const bare = (n) => ({ ...liveReview(n), relativePublishTimeDescription: undefined });
+  const out = mapPlacesResponse({ reviews: [bare(1), bare(2)] });
+  assert.ok(out);
+  assert.ok(out.reviews.every((r) => r.relativeTime === undefined));
+});
+
 test("live Places mapping returns null when fewer than 2 reviews carry text", () => {
   assert.equal(mapPlacesResponse({ rating: 5, reviews: [liveReview(1)] }), null);
   assert.equal(mapPlacesResponse({ rating: 5, reviews: [liveReview(1), { rating: 5 }] }), null);
@@ -59,8 +66,11 @@ test("curated reviews carry only confirmed claims", () => {
     assert.notEqual(rev.badgeLabel, "Ulasan Terverifikasi", rev.id);
     assert.equal(rev.relativeTime, undefined, `${rev.id} must not carry a stale relative time`);
     assert.equal(rev.rating, 5, rev.id);
-    assert.equal(rev.ownerReplied, true, rev.id);
   }
+  assert.deepEqual(
+    FALLBACK_GOOGLE_REVIEWS.filter((r) => r.ownerReplied === true).map((r) => r.id),
+    ["rev-eracs", "rev-obgyn", "rev-anak"],
+  );
 });
 
 test("reviews section no longer renders unbacked claims", () => {

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { CURATED_GOOGLE_RATING, FALLBACK_GOOGLE_REVIEWS } from "@/data/reviews";
-import { mapPlacesResponse, type PlacesPayload } from "@/lib/google-reviews";
+import { type GoogleReviewsResponse, mapPlacesResponse, type PlacesPayload } from "@/lib/google-reviews";
 
 export async function GET() {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
@@ -22,6 +22,7 @@ export async function GET() {
       if (res.ok) {
         const live = mapPlacesResponse((await res.json()) as PlacesPayload);
         if (live) return NextResponse.json(live);
+        console.error("[google-reviews] places returned fewer than 2 text reviews; serving curated");
       } else {
         console.error(`[google-reviews] places unavailable: HTTP ${res.status}`);
       }
@@ -38,5 +39,5 @@ export async function GET() {
     userRatingCount: null,
     mapsUri: null,
     reviews: FALLBACK_GOOGLE_REVIEWS,
-  });
+  } satisfies GoogleReviewsResponse);
 }
