@@ -1,9 +1,22 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Single floating button on branch `fix/melindasite-single-fab`, not merged; audit fixes M0-M3 LIVE via `gaffercode/Melinda#37`)
+Last updated: 2026-12-04 (Single floating button LIVE: monorepo `main` `ea9d8a4d`, `gaffercode/Melinda#38` merged `1e72aee`)
 
 ## Current state
-- **2026-12-04 (Design audit + single floating button), worktree `D:\DEV\Monorepo.worktrees\melindasite-single-fab`, branch `fix/melindasite-single-fab`, base `ef98a534`. Tier R1. Not merged, not pushed.**
+- **2026-12-04 (Design audit + single floating button), worktree `D:\DEV\Monorepo.worktrees\melindasite-single-fab`, branch `fix/melindasite-single-fab` (`dbb8c78c`), base `ef98a534`. Tier R1. LIVE.**
+  - **Release (Gaffer: "Ya, merge & rilis"):**
+    - Merged into monorepo `main` as `ea9d8a4d` (no-ff); on `main`, typecheck 0 and unit 138/138.
+    - Subtree split `split/melindasite-single-fab` `89850534`: tree `aaad964c` equals the capsule on `main`, and it extends the #37 split `dbab8604`, so a plain `--no-ff` merge onto GitHub `main` was clean. The only GitHub-only differences remain `README.md` and `vercel.json`.
+    - Fresh clone `release/single-fab-20261204` `4dc252a`: frozen install, lint, typecheck, test 138/138, build 70/70 and dry-run all exit 0; no token patterns.
+    - PR https://github.com/gaffercode/Melinda/pull/38: `verify`, `e2e` and Vercel green. Devin Review: "No Issues Found", no inline comments.
+    - Merged as `1e72aee` (23:25Z) with the full SHA in `--match-head-commit` (a short SHA is rejected). Vercel Production `success`.
+  - **Live smoke check:**
+    - 58/58 sitemap URLs 200.
+    - At 390 and 1440, the only fixed button is "Chat Admission" (146×43).
+    - The `/cari-dokter` input receives taps at 10/50/90%.
+    - The assistant opens from the Admission dialog, and Escape returns focus to "Chat Admission".
+  - **Process note:** `gh event listen` returns HTTP 403 on this account, so CI was read with `gh pr checks` on request.
+  - **Kept, not deleted (needs Gaffer's OK):** the worktree, branch `fix/melindasite-single-fab`, `split/melindasite-single-fab` and GitHub branch `release/single-fab-20261204`.
   - **Audit:** read-only UI/UX audit of live `melinda.co.id`. The report is in git-ignored `docs/superpowers/audits/2026-12-04-design-audit.md`, with evidence in `2026-12-04-evidence/`; both exist on the main checkout only.
   - **P0 found:** the "Chat dengan Melinda" launcher (145×102 px at 390) covered content and intercepted taps on the `/cari-dokter` search input.
   - **Fix (Gaffer: WhatsApp Admission is the primary channel):** "Chat Admission" is now the only floating button. The assistant keeps its dialog and its "Minta dihubungi" consent flow, and opens from a "Chat dengan Melinda" row in the Chat Admission dialog. Closing it returns focus to the floating button. The launcher markup and 120 lines of launcher CSS are removed.
