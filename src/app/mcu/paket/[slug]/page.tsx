@@ -77,6 +77,7 @@ export default async function McuDetailPage({
             <img
               src={pkg.image}
               alt={pkg.title}
+              decoding="async"
               className="aspect-[16/9] w-full object-cover"
             />
           </div>

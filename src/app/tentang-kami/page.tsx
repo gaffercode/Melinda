@@ -172,6 +172,7 @@ export default function TentangKamiPage() {
                     alt={HOSPITAL_INFO.director.name}
                     width={640}
                     height={480}
+                    decoding="async"
                     className="aspect-[4/3] w-full object-cover object-top"
                   />
                 </div>
@@ -209,6 +210,7 @@ export default function TentangKamiPage() {
                   alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
                   width={271}
                   height={150}
+                  decoding="async"
                   className="mt-3 h-12 w-auto object-contain"
                 />
                 <p className="melinda-h3 mt-2">{HOSPITAL_INFO.director.name}</p>

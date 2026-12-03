@@ -70,6 +70,7 @@ function Story({ story, featured = false }: { story: FeedStory; featured?: boole
               src={story.image}
               alt=""
               loading={featured ? "eager" : "lazy"}
+              decoding="async"
               style={{
                 objectPosition: story.objectPosition,
                 objectFit: story.imageFit,

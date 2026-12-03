@@ -95,6 +95,7 @@ export default async function DoctorDetailPage({
                 <img
                   src={doctor.photo}
                   alt={doctor.name}
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
