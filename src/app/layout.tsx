@@ -7,7 +7,7 @@ import { buildHospitalAndWebsiteGraph } from "@/lib/schema";
 import { OPENING_INIT_SCRIPT } from "@/lib/opening-screen";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
-import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { MotionProvider } from "@/components/layout/MotionProvider";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
@@ -80,7 +80,7 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <JsonLd data={buildHospitalAndWebsiteGraph()} />
         <PortalProvider>
-          <SmoothScrollProvider />
+          <MotionProvider />
           <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
           <TopBarAndHeader />
           <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>

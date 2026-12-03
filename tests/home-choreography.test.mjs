@@ -11,7 +11,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 test("Header, smooth scroll inertia, and reading progress hairline use GPU GSAP ScrollTrigger without scroll-frame React re-renders", () => {
   const header = read("src/components/layout/TopBarAndHeader.tsx");
   const progress = read("src/components/easyui/ScrollProgressNav.tsx");
-  const smooth = read("src/components/layout/SmoothScrollProvider.tsx");
+  const smooth = read("src/components/layout/MotionProvider.tsx");
   const layout = read("src/app/layout.tsx");
 
   assert.match(header, /gsap\.registerPlugin\(useGSAP, ScrollTrigger\)/);
@@ -28,11 +28,18 @@ test("Header, smooth scroll inertia, and reading progress hairline use GPU GSAP 
   assert.doesNotMatch(progress, /useState\(/, "ScrollProgressNav must drive scaleX directly via GSAP without per-frame setState");
   assert.doesNotMatch(progress, /biome-ignore|eslint-disable|@ts-|markers: true/);
 
+  // Gaffer, 2026-12-04: Lenis replaces the hand-rolled wheel smoother; it runs on gsap.ticker.
+  assert.match(smooth, /new Lenis\(/);
+  assert.match(smooth, /autoRaf: false/);
+  assert.match(smooth, /lenis\.on\("scroll", ScrollTrigger\.update\)/);
+  assert.match(smooth, /gsap\.ticker\.add\(raf\)/);
   assert.match(smooth, /gsap\.ticker\.lagSmoothing\(0\)/);
-  assert.match(smooth, /ScrollTrigger\.update\(\)/);
-  assert.match(smooth, /prefers-reduced-motion: no-preference/);
+  assert.match(smooth, /allowNestedScroll: true/);
+  assert.match(smooth, /shouldSmoothScroll\(/);
   assert.match(smooth, /dialog\[open\]/);
-  assert.match(layout, /<SmoothScrollProvider \/>/);
+  assert.match(smooth, /lenis\.destroy\(\)/);
+  assert.match(layout, /<MotionProvider \/>/);
+  assert.throws(() => read("src/components/layout/SmoothScrollProvider.tsx"), /ENOENT/);
 });
 
 test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal track, single-parent darkzone morph, documentary pin + wipe, and ScrollTrigger.sort()", () => {
