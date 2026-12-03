@@ -128,3 +128,32 @@ test("computeMaternalScreening returns null when a required blood-pressure or wa
   assert.equal(computeMaternalScreening({ ...BASE_INPUT, systolicBp: "" }), null);
   assert.equal(computeMaternalScreening({ ...BASE_INPUT, warningSymptom: "" }), null);
 });
+
+test("computeMaternalScreening keeps diastolicBp='80-89' with normal systolic and BMI as Edukasi Rutin", () => {
+  const result = computeMaternalScreening({ ...BASE_INPUT, diastolicBp: "80-89" });
+  assert.ok(result);
+  assert.equal(result.badge, "Edukasi Rutin");
+});
+
+test("computeMaternalScreening lets warningSymptom='Y' outrank diastolicBp='90-109'", () => {
+  const result = computeMaternalScreening({
+    ...BASE_INPUT,
+    warningSymptom: "Y",
+    diastolicBp: "90-109",
+  });
+  assert.ok(result);
+  assert.equal(result.badge, "Segera Evaluasi Medis / IGD");
+});
+
+test("computeMaternalScreening points diastolicBp='>=110' to the IGD in its actionNote", () => {
+  const result = computeMaternalScreening({ ...BASE_INPUT, diastolicBp: ">=110" });
+  assert.ok(result);
+  assert.ok(result.actionNote.includes("IGD 24 Jam RSIA Melinda DHAI"));
+});
+
+test("computeMaternalScreening returns null for malformed weight, blank height, and inherited-property gestationWindow", () => {
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, weight: "60abc" }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, weight: "-5" }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, height: "  " }), null);
+  assert.equal(computeMaternalScreening({ ...BASE_INPUT, gestationWindow: "toString" }), null);
+});

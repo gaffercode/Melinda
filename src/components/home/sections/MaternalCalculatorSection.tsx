@@ -91,6 +91,7 @@ export function MaternalCalculatorSection() {
                       setWeight("58");
                       setHeight("160");
                       setSystolicBp("<120");
+                      setDiastolicBp("<80");
                     }}
                     className="rounded-full border border-[#e2e8f0] bg-[#f8fcfc] px-2.5 py-1 text-[10.5px] font-[520] text-[#067577] transition hover:border-[#078d8f] hover:bg-[#eef7f7]"
                   >
@@ -219,17 +220,15 @@ export function MaternalCalculatorSection() {
                 </fieldset>
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <label htmlFor="calc-weight" className="block text-[12px] font-[500] text-[#0f172a]">
                     Berat Badan Sebelum Hamil (kg)
                   </label>
-                  <p className="melinda-caption mt-0.5">
-                    Masa promil atau nifas: isi berat badan saat ini.
-                  </p>
                   <div className="relative mt-1.5">
                     <input
                       id="calc-weight"
+                      aria-describedby="calc-weight-help"
                       type="number"
                       min="30"
                       max="200"
@@ -242,6 +241,9 @@ export function MaternalCalculatorSection() {
                       kg
                     </span>
                   </div>
+                  <p id="calc-weight-help" className="melinda-caption mt-1">
+                    Masa promil atau nifas: isi berat badan saat ini.
+                  </p>
                 </div>
 
                 <div>
