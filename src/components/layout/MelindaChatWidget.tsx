@@ -110,15 +110,14 @@ function resolveTopicFromText(question: string): TopicKey {
   return "kontak";
 }
 
-export function MelindaChatWidget() {
-  const launcherRef = useRef<HTMLButtonElement>(null);
+// Opened from the Chat Admission dialog; the parent owns `open` and returns focus on close.
+export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const composeInputRef = useRef<HTMLInputElement>(null);
   const logEndRef = useRef<HTMLDivElement>(null);
   const nextIdRef = useRef(1);
 
-  const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [phone, setPhone] = useState("");
@@ -146,10 +145,7 @@ export function MelindaChatWidget() {
     }
   }, [messages.length]);
 
-  const handleClose = () => {
-    setIsOpen(false);
-    launcherRef.current?.focus();
-  };
+  const handleClose = onClose;
 
   const pushTopicReply = (question: string, topicKey: TopicKey) => {
     const { answer, href, label } = TOPICS[topicKey];
@@ -192,27 +188,6 @@ export function MelindaChatWidget() {
 
   return (
     <>
-      <button
-        ref={launcherRef}
-        type="button"
-        data-melinda-chat-launcher
-        className={styles.launcher}
-        aria-haspopup="dialog"
-        aria-controls="melinda-chat"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(true)}
-      >
-        <img
-          src={LOGO_MARK_SRC}
-          width={362}
-          height={347}
-          alt=""
-          className={styles.launcherMark}
-          decoding="async"
-        />
-        <span className={styles.launcherLabel}>Chat dengan Melinda</span>
-      </button>
-
       <dialog
         ref={dialogRef}
         id="melinda-chat"
