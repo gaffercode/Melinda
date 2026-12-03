@@ -85,6 +85,7 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar above the fo
   const motion = read("src/components/home/useHomeHeroMotion.ts");
   const css = read("src/app/globals.css");
   const choreo = read("src/components/home/useHomepageScrollChoreography.ts");
+  const openingStage = read("src/components/home/choreography/openingStage.ts");
   const cueIdx = home.indexOf("data-hero-scroll-cue");
   const cardsIdx = home.indexOf("Aligned 2-Column Hero Cards Row");
   assert.ok(cueIdx !== -1, "scroll cue must exist");
@@ -95,7 +96,8 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar above the fo
   assert.match(motion, /scrollCueFadeEnd/);
   assert.match(motion, /\[data-hero-scroll-cue\]/);
   assert.match(css, /\[data-stage-sheet\][\s\S]*?pointer-events:\s*none;/, "pinned #counter-bar must not intercept clicks on hero shortcut tiles at y=0");
-  assert.match(choreo, /counterBar\.style\.pointerEvents/, "pinned #counter-bar must toggle pointer-events interactively during scroll");
+  assert.match(choreo, /registerOpeningStage/, "choreography hook must wire registerOpeningStage");
+  assert.match(openingStage, /counterBar\.style\.pointerEvents/, "pinned #counter-bar must toggle pointer-events interactively during scroll");
 });
 
 test("Homepage hero uses cinematic responsive height and subtle dark lighting veil over the inpatient room photo", () => {
