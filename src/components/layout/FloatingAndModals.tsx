@@ -32,8 +32,8 @@ export function FloatingAndModals() {
     HOSPITAL_BRANCHES[0].slug,
   );
   const [patientName, setPatientName] = useState("");
-  const [visitDate, setVisitDate] = useState(() => jakartaDateISO());
-  const [minDate, setMinDate] = useState(() => jakartaDateISO());
+  const [visitDate, setVisitDate] = useState("");
+  const [minDate, setMinDate] = useState("");
   const [payerType, setPayerType] = useState<"Pribadi" | "Asuransi AdMedika" | "BPJS Kesehatan">(
     "Pribadi",
   );
