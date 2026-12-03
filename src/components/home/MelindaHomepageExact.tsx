@@ -1743,7 +1743,7 @@ export function MelindaHomepageExact({
               </span>
             </h2>
             <p className="melinda-body mt-2.5">
-              Pilih topik kehamilan, persalinan, kesehatan anak, atau pemeriksaan kesehatan keluarga. Artikel dalam rubrik ini menunggu tinjauan medis.
+              Pilih topik kehamilan, persalinan, kesehatan anak, atau pemeriksaan kesehatan keluarga yang telah melalui tinjauan medis tim dokter RSIA Melinda.
             </p>
             <Link
               href="/berita?rubrik=jurnal#jurnal-kesehatan"
