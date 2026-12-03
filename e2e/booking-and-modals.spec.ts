@@ -105,11 +105,14 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
-    const launcher = page.locator("[data-melinda-chat-launcher]");
-    await launcher.click();
+    // The assistant has no floating launcher: it opens from the Chat Admission dialog.
+    const careButton = page.getByRole("button", { name: "Chat Admission", exact: true });
+    await careButton.click();
+    await page.locator("[data-melinda-chat-launcher]").click();
 
     const dialog = page.locator("#melinda-chat");
     await expect(dialog).toBeVisible();
+    await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeHidden();
 
     await dialog.locator("summary", { hasText: "Minta dihubungi" }).click();
 
@@ -143,10 +146,15 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const waHref = await waLink.getAttribute("href");
     expect(waHref).toMatch(/api\.whatsapp\.com/);
 
+    // Closing the assistant returns focus to the only floating button.
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(careButton).toBeFocused();
+
     assertCleanGuards(guards);
   });
 
-  test("@mobile-only opening screen touch skip over Melinda chat launcher does not trigger click-through", async ({
+  test("@mobile-only opening screen touch skip over the Chat Admission button does not trigger click-through", async ({
     page,
     baseURL,
   }) => {
@@ -159,13 +167,13 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const opening = page.locator('[data-home-opening="active"]');
     await expect(opening).toBeVisible();
 
-    const launcher = page.locator("[data-melinda-chat-launcher]");
+    const launcher = page.getByRole("button", { name: "Chat Admission", exact: true });
     const box = await launcher.boundingBox();
     expect(box).not.toBeNull();
     const cx = Math.round(box!.x + box!.width / 2);
     const cy = Math.round(box!.y + box!.height / 2);
 
-    const dialog = page.locator("#melinda-chat");
+    const dialog = page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" });
 
     // Case A: slow touch hold where overlay fades & unmounts before touchEnd.
     const cdp = await page.context().newCDPSession(page);

@@ -24,8 +24,13 @@ test("Chat dengan Melinda widget is migrated into the capsule, activated globall
   );
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 
-  // Activated globally via FloatingAndModals
-  assert.match(floatingSrc, /<MelindaChatWidget\s*\/>/);
+  // Mounted globally via FloatingAndModals and opened from the Chat Admission dialog
+  assert.match(floatingSrc, /<MelindaChatWidget\b/);
+  assert.match(floatingSrc, /data-melinda-chat-launcher\s+aria-haspopup="dialog"/);
+
+  // Absence guard: Chat Admission is the only floating button; the assistant has no floating launcher
+  assert.doesNotMatch(widgetSrc, /data-melinda-chat-launcher/);
+  assert.doesNotMatch(cssSrc, /\.launcher\b/);
 
   // Assets exist on disk
   assert.ok(
@@ -43,7 +48,6 @@ test("Chat dengan Melinda widget is migrated into the capsule, activated globall
 
   // Native <dialog>, launcher semantics, all 8 core navigation topics
   assert.match(widgetSrc, /<dialog[\s\S]*id="melinda-chat"/);
-  assert.match(widgetSrc, /aria-haspopup="dialog"/);
   assert.match(widgetSrc, /Chat dengan Melinda/);
   for (const route of [
     "/jadwal-dokter",

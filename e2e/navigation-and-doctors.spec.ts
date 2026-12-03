@@ -50,11 +50,6 @@ test.describe("Navigation, homepage reviews, and doctor discovery", () => {
       .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     expect(brandLogoLoaded).toBe(true);
 
-    const chatBadgeLoaded = await page
-      .locator('[data-melinda-chat-launcher] img[src*="logo-melinda-chat.png"]')
-      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
-    expect(chatBadgeLoaded).toBe(true);
-
     const heroTablist = page.getByRole("tablist", { name: "Filter pencarian beranda" });
     const allTab = heroTablist.getByRole("tab", { name: "Semua" });
     const doctorTab = heroTablist.getByRole("tab", { name: "Dokter" });

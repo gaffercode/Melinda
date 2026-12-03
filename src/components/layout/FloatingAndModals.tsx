@@ -41,6 +41,8 @@ export function FloatingAndModals() {
   const readyHeadingRef = useRef<HTMLHeadingElement>(null);
   const [loginPhone, setLoginPhone] = useState("");
   const [loginSent, setLoginSent] = useState(false);
+  const [isMelindaChatOpen, setMelindaChatOpen] = useState(false);
+  const careFabRef = useRef<HTMLButtonElement>(null);
 
   const activeDoctor =
     DOCTORS.find((d) => d.slug === (booking.doctorSlug || selectedDoctorSlug)) ?? DOCTORS[0];
@@ -76,12 +78,19 @@ export function FloatingAndModals() {
 
   return (
     <>
-      {/* FLOATING "Chat dengan Melinda" ANIMATED ASSISTANT WIDGET */}
-      <MelindaChatWidget />
+      {/* "Chat dengan Melinda" assistant: opened from the Chat Admission dialog, no floating launcher */}
+      <MelindaChatWidget
+        open={isMelindaChatOpen}
+        onClose={() => {
+          setMelindaChatOpen(false);
+          careFabRef.current?.focus({ preventScroll: true });
+        }}
+      />
 
-      {/* FLOATING "Chat Admission" BUTTON */}
+      {/* The only floating button: WhatsApp Admission is the primary channel */}
       <div className="fixed right-5 bottom-5 z-40">
         <button
+          ref={careFabRef}
           type="button"
           onClick={() => setCareModalOpen(true)}
           className="inline-flex items-center gap-2 rounded-full bg-[#067577] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(7,141,143,0.28)] transition hover:bg-[#055f61]"
@@ -481,6 +490,28 @@ export function FloatingAndModals() {
                 </p>
               </div>
               <ArrowRight className="h-4 w-4 text-[var(--text-accent)]" />
+            </button>
+
+            <button
+              type="button"
+              data-melinda-chat-launcher
+              aria-haspopup="dialog"
+              aria-controls="melinda-chat"
+              onClick={() => {
+                setCareModalOpen(false);
+                setMelindaChatOpen(true);
+              }}
+              className="flex w-full items-center justify-between bg-white p-4 text-left transition hover:bg-[#f6fbfb]"
+            >
+              <div>
+                <p className="text-[11px] font-[540] tracking-[0.08em] text-[#067577] uppercase">
+                  Asisten Virtual
+                </p>
+                <p className="mt-0.5 text-[14px] font-[500] text-[#0f172a]">
+                  Chat dengan Melinda
+                </p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#067577]" />
             </button>
           </div>
         </div>
