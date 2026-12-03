@@ -81,7 +81,7 @@ test("Capsule documents name healthcare/melindasite and the current design token
     assert.equal(stale.test(readFileSync(join(ROOT, rel), "utf8")), false, `Stale capsule name in ${rel}`);
   }
   const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
-  assert.ok(agents.includes("#078d8f") && agents.includes("#f97316") && agents.includes("Inter"));
+  assert.ok(agents.includes("#078d8f") && agents.includes("#f97316") && agents.includes("Plus Jakarta Sans"));
   assert.equal(/Nunito|Mulish|#1c2674|#ffcf00/.test(agents), false);
   const arch = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
   assert.equal(arch.includes("navigation.ts"), false);
@@ -106,4 +106,38 @@ test("Capsule documents describe the news feed and count the care packages corre
   assert.ok(doc("README.md").includes("MELINDAOS_NEWS_FEED_URL"));
   const { MCU_PACKAGES } = await import("../src/data/mcu.ts");
   assert.ok(doc("docs/data.md").includes(`${MCU_PACKAGES.length} clinical care packages`));
+});
+
+test("Active design documents reference the current typography and source of truth", () => {
+  const stale = /\bInter\b|#0b646b|#ee6225|Patient Stories/;
+  for (const rel of [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "docs/architecture.md",
+    "docs/easyui-component-mapping.md",
+  ]) {
+    const doc = readFileSync(join(ROOT, rel), "utf8");
+    assert.doesNotMatch(doc, stale, `Stale design or route reference in ${rel}`);
+    if (rel !== "docs/easyui-component-mapping.md") {
+      assert.ok(doc.includes("Plus Jakarta Sans"), `Missing current font in ${rel}`);
+    }
+  }
+  const architecture = readFileSync(join(ROOT, "docs/architecture.md"), "utf8");
+  assert.ok(architecture.includes("[src/app/globals.css](../src/app/globals.css)"));
+  assert.ok(architecture.includes("[src/app/layout.tsx](../src/app/layout.tsx)"));
+});
+
+test("UI snapshots are marked historical and the accordion link resolves to EasyUI", () => {
+  for (const rel of [
+    "docs/ui-audit.md",
+    "docs/ui-motion-and-visual-decisions.md",
+    "docs/ui-motion-polish.md",
+    "docs/easeui-component-inventory.md",
+  ]) {
+    const doc = readFileSync(join(ROOT, rel), "utf8");
+    assert.match(doc, /^(?:# [^\r\n]+\r?\n\r?\n)?> \*\*Historical Snapshot \(Superseded\)\*\*:/, `Missing historical banner in ${rel}`);
+  }
+  const inventory = readFileSync(join(ROOT, "docs/easeui-component-inventory.md"), "utf8");
+  assert.ok(!inventory.includes("../src/components/SmoothAccordion.tsx"));
+  assert.ok(inventory.includes("[SmoothAccordion.tsx](../src/components/easyui/SmoothAccordion.tsx)"));
 });

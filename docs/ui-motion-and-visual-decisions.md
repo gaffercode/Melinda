@@ -1,5 +1,7 @@
 # UI motion and visual decisions
 
+> **Historical Snapshot (Superseded)**: This document records an earlier audit. For the current design system, see [Architecture](./architecture.md#design-system--typography-ssot).
+
 The route list follows the production build. Every detail URL inherits its template decision unless specified below. Screenshots and automated reflow results are in `test-results/ui-audit/{before,after}`. Interaction and trace coverage is limited to the scenarios named in the audit report.
 
 | Template | Motion decision | Anatomy and 3D decision |

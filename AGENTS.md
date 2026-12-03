@@ -13,6 +13,6 @@ Read `.agents/HANDOFF.md` and `.agents/CONTEXT.md` first. This capsule is a 100%
 - Deploy Dry-Run: `node scripts/pnpm.mjs run deploy:dry-run`
 
 ## Design & Clinical Governance Rules
-- Preserve 1:1 clinical layout clarity. `src/app/globals.css` is the source of truth for design tokens: Melinda brand palette: Deep Teal primary `#078d8f` (teal text `#067577`), Neon Orange secondary `#f97316`, Soft Lavender lines `#e2e8f0`, Obsidian Black titles `#0f172a`, emergency red `#ff5c5d`, surfaces `#ffffff` and `#f6fbfb`, and Inter through `next/font`.
+- Preserve 1:1 clinical layout clarity. `src/app/globals.css` defines the design tokens. Use primary `#078d8f`, primary ink `#067577`, secondary `#f97316`, accessible accent text `#ce3e0b`, border lines `#e2e8f0`, title ink `#0f172a`, emergency red `#ff5c5d`, and surfaces `#ffffff`, `#f7fafb`, `#f0f6f8`, and `#f6fbfb`. `src/app/layout.tsx` loads Plus Jakarta Sans through `next/font` as `--font-plus-jakarta`.
 - Keep all health calculators and medical articles explicitly educational and non-diagnostic per SAFRS R3 boundaries.
 - Never commit real patient PII, credentials, or `.env` secrets.
