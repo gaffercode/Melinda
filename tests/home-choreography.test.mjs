@@ -115,14 +115,20 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
     "data-appointment-photo",
     "data-news-card",
     "data-accred-item",
-    "data-calc-card",
-    "data-calc-step",
-    "data-article-sidebar",
-    "data-article-card",
     "melinda-mask",
     "melinda-roll",
   ]) {
     assert.ok(home.includes(attr), `MelindaHomepageExact.tsx must wire ${attr}`);
+  }
+
+  const calcSection = read("src/components/home/sections/MaternalCalculatorSection.tsx");
+  for (const attr of ["data-calc-card", "data-calc-step"]) {
+    assert.ok(calcSection.includes(attr), `MaternalCalculatorSection.tsx must wire ${attr}`);
+  }
+
+  const journalSection = read("src/components/home/sections/HomepageJournalSection.tsx");
+  for (const attr of ["data-article-sidebar", "data-article-card"]) {
+    assert.ok(journalSection.includes(attr), `HomepageJournalSection.tsx must wire ${attr}`);
   }
 
   for (const attr of ["data-location-map", "data-reviews-panel", "data-rating-bar", "tabular-nums", "melinda-mask"]) {

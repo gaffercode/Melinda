@@ -29,6 +29,14 @@ test("All Siloam homepage sections & core route files are implemented", () => {
     join(ROOT, "src/components/home/MelindaHomepageExact.tsx"),
     "utf8",
   );
+  const calcSection = readFileSync(
+    join(ROOT, "src/components/home/sections/MaternalCalculatorSection.tsx"),
+    "utf8",
+  );
+  const journalSection = readFileSync(
+    join(ROOT, "src/components/home/sections/HomepageJournalSection.tsx"),
+    "utf8",
+  );
   for (const sectionId of [
     'id="homepage"',
     'id="counter-bar"',
@@ -36,12 +44,14 @@ test("All Siloam homepage sections & core route files are implemented", () => {
     'id="siloamServices"',
     'id="patientStories"',
     'id="makeAppointment"',
-    'id="healthCalculator"',
-    'id="articleHomepage"',
     'id="promoHomepage"',
   ]) {
     assert.ok(homepage.includes(sectionId), `Missing exact Siloam section ${sectionId}`);
   }
+  assert.ok(homepage.includes("<MaternalCalculatorSection"), "MelindaHomepageExact.tsx must compose <MaternalCalculatorSection");
+  assert.ok(homepage.includes("<HomepageJournalSection"), "MelindaHomepageExact.tsx must compose <HomepageJournalSection");
+  assert.ok(calcSection.includes('id="healthCalculator"'), 'Missing exact Siloam section id="healthCalculator"');
+  assert.ok(journalSection.includes('id="articleHomepage"'), 'Missing exact Siloam section id="articleHomepage"');
 
   for (const routeFile of [
     "src/app/page.tsx",
