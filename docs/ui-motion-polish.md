@@ -1,5 +1,7 @@
 # Melindasite motion polish
 
+> **Historical Snapshot (Superseded)**: This document records an earlier audit. For the current design system, see [Architecture](./architecture.md#design-system--typography-ssot).
+
 ## Baseline and scope
 
 The active untracked capsule at `D:/DEV/monorepo/projects/healthcare/melindasite` matched 222 source, asset, test, and configuration blobs in snapshot `1536090` with no mismatches. The subsequent UI audit commit `74886d1` is the comparison build at port 4350. The motion work starts from that commit on the isolated branch `codex/melindasite-motion-polish`. The candidate production build uses port 4352.

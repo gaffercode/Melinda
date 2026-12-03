@@ -1,5 +1,7 @@
 # RSIA Melinda DHAI Kediri UI audit
 
+> **Historical Snapshot (Superseded)**: This document records an earlier audit. For the current design system, see [Architecture](./architecture.md#design-system--typography-ssot).
+
 ## Source and scope
 
 The isolated UI working directory is `D:/DEV/Monorepo.worktrees/melindasite-ui-audit`, a standalone Git snapshot at `1536090` on `codex/melindasite-ui-audit`. It was copied from the user-selected untracked capsule `healthcare/melindasite` in the main checkout. The historical worktree at `eabdca3f` uses capsule ID `healthcare/melinda` and a different package name. Its `src` and `public` match the active source when end-of-line differences are ignored. The working snapshot includes the active capsule's lockfile, contract and source. It excludes local environment files, dependencies, caches and build artifacts.

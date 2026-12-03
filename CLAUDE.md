@@ -11,11 +11,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Run everything from the capsule root. `scripts/pnpm.mjs` only spawns `pnpm` with the capsule as `cwd`, so `node scripts/pnpm.mjs run <script>` and `pnpm run <script>` are equivalent.
 
 - `dev` serves on port 4350; `start` serves the production build on `127.0.0.1:4350`.
-- `lint` is `biome lint src scripts tests`. The Biome formatter is disabled, so there is no format step.
-- `test` is `node --test tests/*.test.mjs`. One file: `node --test tests/melinda-ssot-and-ui.test.mjs`. One case: `node --test --test-name-pattern="11 Gaffer" tests/*.test.mjs`.
+- `lint` runs `biome lint src scripts tests`. With PR #29, it runs `biome lint src scripts tests e2e playwright.config.ts`. The Biome formatter is disabled.
+- `pnpm run test` runs the fast, non-browser suite (`node --test tests/*.test.mjs`). One file: `node --test tests/melinda-ssot-and-ui.test.mjs`. One case: `node --test --test-name-pattern="11 Gaffer" tests/*.test.mjs`.
 - `deploy:dry-run` needs a finished `build`: it checks `.next/BUILD_ID` and scans `.next/static/**/*.js` for server-only variable names. It deploys nothing.
 - `check` runs lint, typecheck, test and build in that order.
-- Playwright is a dev dependency, but there is no Playwright config and no spec file, so no browser test runs from a script.
+- With PR #29, `pnpm run test:e2e` runs the Playwright browser suite defined by `playwright.config.ts` and `e2e/*.spec.ts`.
 
 If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `node_modules` was copied from another checkout and pnpm wants to rebuild it. The tools still run directly (`node --test tests/*.test.mjs`, `node_modules/.bin/biome lint src scripts tests`, `node_modules/.bin/tsc --noEmit`). A fresh install fixes it but deletes and recreates `node_modules`.
 
@@ -35,7 +35,7 @@ If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `nod
 - `TopBarAndHeader` derives the highlighted nav item from the pathname (`activeRouteKey`). A new top-level route must be added there or it will highlight nothing.
 - The homepage is one client component, `src/components/home/MelindaHomepageExact.tsx`. Its section ids are asserted by the tests.
 
-**Styling.** Tailwind CSS v4 with design tokens as CSS custom properties in `src/app/globals.css`: Deep Teal primary (`--primary: #078d8f`; teal text uses `--primary-ink: #067577`, which passes 4.5:1 on white), Neon Orange secondary (`--secondary: #f97316`), Soft Lavender lines (`#e2e8f0`), Obsidian Black titles (`--text-title: #0f172a`), and Inter loaded through `next/font`. Text uses the `.melinda-eyebrow`, `.melinda-h1`–`.melinda-h3`, `.melinda-lead`, `.melinda-body`, `.melinda-caption` and `.melinda-meta` classes, which live in `@layer components` so utilities can override their color. `src/components/easyui/` holds zero-dependency local adaptations of EasyUI components; import them from its `index.ts` (inventory in `docs/easyui-component-mapping.md`).
+**Styling.** Tailwind CSS v4 uses design tokens defined in `src/app/globals.css`. The palette uses primary `#078d8f`, primary ink `#067577`, secondary `#f97316`, accessible accent text `#ce3e0b`, border lines `#e2e8f0`, title ink `#0f172a`, and surfaces `#ffffff`, `#f7fafb`, `#f0f6f8`, and `#f6fbfb`. Plus Jakarta Sans is loaded through `next/font` as `--font-plus-jakarta` in `src/app/layout.tsx`. Text uses the `.melinda-eyebrow`, `.melinda-h1`–`.melinda-h3`, `.melinda-lead`, `.melinda-body`, `.melinda-caption` and `.melinda-meta` classes, which live in `@layer components` so utilities can override their color. `src/components/easyui/` holds zero-dependency local adaptations of EasyUI components; import them from its `index.ts` (inventory in `docs/easyui-component-mapping.md`).
 
 **Media.** `next.config.ts` sets `images.unoptimized`, components use plain `<img>`, and every asset named in `src` is a local file under `public/media/**`. The one exception is the cover of a news item from the feed, which may be a remote `https` image. A test fails when any `/media/…` string in `src` has no file on disk.
 
@@ -43,7 +43,9 @@ If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `nod
 
 ## What the tests pin
 
-Most tests read source files as text. `tests/news-feed.test.mjs` also runs the feed parser and reader in `src/lib/news-feed.ts`. No test renders a page. They assert:
+Most unit tests read source files as text. `tests/news-feed.test.mjs` also exercises the feed parser and reader in `src/lib/news-feed.ts`. With PR #29, `e2e/*.spec.ts` exercises rendered browser flows via `pnpm run test:e2e`.
+
+The unit suite pins the following:
 
 - exactly 11 clinician slugs in `src/data/doctors.ts`, in a fixed order, each with its exact name and `verificationStatus`, and that two retired doctors never appear;
 - the hospital identity strings in `src/data/hospitals.ts` and the 12 AdMedika partner codes in `src/data/articles.ts`;

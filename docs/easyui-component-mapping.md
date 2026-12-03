@@ -26,6 +26,6 @@
 - **Doctors** (`/cari-dokter`, `/dokter/[slug]`): `AnimatedTabs`, `ExpandableSearch`, `Breadcrumb`, `MagneticButton`.
 - **MCU & Packages** (`/mcu`, `/mcu/paket/[slug]`): `AnimatedTabs`, `ExpandableSearch`, `SpotlightCard`, `MagneticButton`, `Breadcrumb`.
 - **Facilities & Rooms** (`/rumah-sakit`, `/rumah-sakit/[slug]`): `AnimatedTabs`, `ExpandableSearch`, `SpotlightCard`, `Breadcrumb`.
-- **About Us** (`/tentang-kami`): `AnimatedNumber`, `InteractiveTimeline`, `Breadcrumb`.
+- **About Us** (`/tentang-kami`): `Breadcrumb`.
 - **FAQs & Contact** (`/faqs`, `/hubungi-kami`): `SmoothAccordion`, `SpotlightCard`, `Breadcrumb`.
-- **Fast Referral, BPJS, News, Articles, Patient Stories, Hay Melinda**: `Stepper`, `SpotlightCard`, `MagneticButton`, `Breadcrumb`, `ScrollProgressNav`.
+- **Fast Referral, BPJS, News, Articles, Hay Melinda**: `Stepper`, `SpotlightCard`, `MagneticButton`, `Breadcrumb`, `ScrollProgressNav`.
