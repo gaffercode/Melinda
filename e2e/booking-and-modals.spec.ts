@@ -146,4 +146,65 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
 
     assertCleanGuards(guards);
   });
+
+  test("@mobile-only opening screen touch skip over Melinda chat launcher does not trigger click-through", async ({
+    page,
+    baseURL,
+  }) => {
+    const resolvedBaseURL = requireBaseURL(baseURL);
+    const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+
+    const response = await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(200);
+
+    const opening = page.locator('[data-home-opening="active"]');
+    await expect(opening).toBeVisible();
+
+    const launcher = page.locator("[data-melinda-chat-launcher]");
+    const box = await launcher.boundingBox();
+    expect(box).not.toBeNull();
+    const cx = Math.round(box!.x + box!.width / 2);
+    const cy = Math.round(box!.y + box!.height / 2);
+
+    const dialog = page.locator("#melinda-chat");
+
+    // Case A: slow touch hold where overlay fades & unmounts before touchEnd.
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: cx, y: cy, id: 1 }],
+    });
+    await expect(opening).toBeHidden();
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await cdp.detach();
+
+    await page.waitForTimeout(150);
+    await expect(dialog).toBeHidden();
+    expect(new URL(page.url()).pathname).toBe("/");
+
+    await launcher.tap();
+    await expect(dialog).toBeVisible();
+
+    // Case B: quick touch tap skip, followed by genuine tap to open chat.
+    await page.waitForLoadState("load");
+    await page.evaluate(() => sessionStorage.removeItem("melindasite-opening-seen"));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(opening).toBeVisible();
+
+    await page.touchscreen.tap(cx, cy);
+    await expect(opening).toBeHidden();
+
+    await page.waitForTimeout(150);
+    await expect(dialog).toBeHidden();
+    expect(new URL(page.url()).pathname).toBe("/");
+
+    await launcher.tap();
+    await expect(dialog).toBeVisible();
+
+    await page.waitForLoadState("load");
+    assertCleanGuards(guards);
+  });
 });

@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { OPENING_SESSION_KEY } from "@/lib/opening-screen";
+import { consumeOpeningTapClick, OPENING_SESSION_KEY } from "@/lib/opening-screen";
 import styles from "./HomeOpeningScreen.module.css";
 import { MELINDA_REVEAL_RADIUS, MelindaMarkReveal } from "./MelindaMarkReveal";
 
@@ -43,24 +43,28 @@ export function HomeOpeningScreen() {
       if (!overlay || !logoSlot) return;
 
       // Record the visit immediately on playback start and take over cleanly from the pre-hydration curtain.
-      try {
-        sessionStorage.setItem(OPENING_SESSION_KEY, "1");
-      } catch {
-        // Storage may have become unavailable since the bootstrap check ran.
-      }
-      delete document.documentElement.dataset.opening;
+      const markSeen = () => {
+        try {
+          sessionStorage.setItem(OPENING_SESSION_KEY, "1");
+        } catch {
+          // Storage may have become unavailable since the bootstrap check ran.
+        }
+        delete document.documentElement.dataset.opening;
+      };
+      markSeen();
+
       const slot = logoSlot.getBoundingClientRect();
       const centerOffsetX = overlay.clientWidth / 2 - (slot.left + slot.width / 2);
       gsap.set(logoSlot, { x: centerOffsetX, scale: 1.42 });
 
+      let yielding = false;
+      let detachYieldListeners = () => {};
+
       const finish = () => setPhase("done");
       const release = () => {
-        try {
-          sessionStorage.setItem(OPENING_SESSION_KEY, "1");
-        } catch {
-          // Storage may have become unavailable since the opening started.
-        }
-        delete document.documentElement.dataset.opening;
+        yielding = true;
+        detachYieldListeners();
+        markSeen();
         overlay.style.pointerEvents = "none";
       };
 
@@ -94,14 +98,25 @@ export function HomeOpeningScreen() {
         .to('[data-opening="lockup"], [data-opening="footer"]', { opacity: 0, duration: 0.18 }, 1.88)
         .to(overlay, { opacity: 0, duration: 0.26, ease: "sine.inOut" }, 1.88);
 
-      let yielding = false;
-      const skip = contextSafe(() => {
+      const skip = contextSafe((event: Event) => {
         if (yielding) return;
         yielding = true;
+        detachYieldListeners();
         timeline.kill();
-        release();
+        if (event.type === "pointerdown" || event.type === "touchstart") {
+          consumeOpeningTapClick(event);
+          markSeen();
+        } else {
+          release();
+        }
         gsap.to(overlay, { opacity: 0, duration: 0.18, ease: "power1.out", onComplete: finish });
       });
+
+      detachYieldListeners = () => {
+        for (const event of YIELD_EVENTS) {
+          window.removeEventListener(event, skip, true);
+        }
+      };
 
       const restore = (event: PageTransitionEvent) => {
         if (!event.persisted) return;
@@ -117,9 +132,7 @@ export function HomeOpeningScreen() {
       }
       window.addEventListener("pageshow", restore);
       return () => {
-        for (const event of YIELD_EVENTS) {
-          window.removeEventListener(event, skip, true);
-        }
+        detachYieldListeners();
         window.removeEventListener("pageshow", restore);
       };
     },
