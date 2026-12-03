@@ -95,7 +95,7 @@ test("Zero 'Siloam' brand text leakage in SSOT data and public UI copy", () => {
     );
   }
 
-  // 2. Public UI TSX files: strip technical identifiers (CSS classes .siloam-*, preserved DOM section IDs, component symbol SiloamHomepageExact, and JSX comments) and verify 0 'siloam' remains
+  // 2. Public UI TSX files: strip technical identifiers (CSS classes .siloam-*, preserved DOM section IDs, and JSX comments) and verify 0 'siloam' remains
   const uiFiles = [
     ...walkFiles(join(ROOT, "src/app"), [".tsx"]),
     ...walkFiles(join(ROOT, "src/components"), [".tsx"]),
@@ -106,7 +106,6 @@ test("Zero 'Siloam' brand text leakage in SSOT data and public UI copy", () => {
     const sanitized = raw
       .replace(/\/\*[\s\S]*?\*\//g, "")
       .replace(/\/\/.*$/gm, "")
-      .replace(/SiloamHomepageExact/g, "")
       .replace(/siloam-(container|card|btn-gold|btn-primary|mysiloam-banner)/g, "")
       .replace(/id="(siloamCoes|siloamServices|mySiloamFooter)"/g, "");
 

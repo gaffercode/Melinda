@@ -26,7 +26,7 @@ test("SAFRS capsule contract & required documentation exist", () => {
 
 test("All Siloam homepage sections & core route files are implemented", () => {
   const homepage = readFileSync(
-    join(ROOT, "src/components/home/SiloamHomepageExact.tsx"),
+    join(ROOT, "src/components/home/MelindaHomepageExact.tsx"),
     "utf8",
   );
   for (const sectionId of [

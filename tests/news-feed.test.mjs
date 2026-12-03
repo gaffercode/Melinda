@@ -107,5 +107,5 @@ test("News wiring: strict feed on /berita, local fallback on the homepage", () =
   assert.ok(detail.includes("export const revalidate = 300") && detail.includes("notFound()"));
   assert.match(detail, /export async function generateStaticParams\(\)[^}]*await getNews\(\)/);
   assert.ok(read("src/app/berita/page.tsx").includes("export const revalidate = 300"));
-  assert.equal(/import \{[^}]*MELINDA_NEWS[^}]*\} from "@\/data\/news"/.test(read("src/components/home/SiloamHomepageExact.tsx")), false);
+  assert.equal(/import \{[^}]*MELINDA_NEWS[^}]*\} from "@\/data\/news"/.test(read("src/components/home/MelindaHomepageExact.tsx")), false);
 });

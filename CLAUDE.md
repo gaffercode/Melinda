@@ -33,13 +33,13 @@ If `pnpm run …` aborts with `ERR_PNPM_ABORTED_REMOVE_MODULES_DIR_NO_TTY`, `nod
 - The booking and "Daftar Online" flows are not real transactions. They collect a few fields in the browser and end in a prefilled WhatsApp link from `buildWhatsAppUrl` (`src/data/hospitals.ts`). No backend receives patient data; keep it that way unless Gaffer decides otherwise (SAFRS R3).
 - The locale toggle is client state. English copy is written inline in the components (`isEn ? … : …`); there is no i18n routing or message catalogue.
 - `TopBarAndHeader` derives the highlighted nav item from the pathname (`activeRouteKey`). A new top-level route must be added there or it will highlight nothing.
-- The homepage is one client component, `src/components/home/SiloamHomepageExact.tsx`. Its section ids are asserted by the tests.
+- The homepage is one client component, `src/components/home/MelindaHomepageExact.tsx`. Its section ids are asserted by the tests.
 
 **Styling.** Tailwind CSS v4 with design tokens as CSS custom properties in `src/app/globals.css`: Deep Teal primary (`--primary: #078d8f`; teal text uses `--primary-ink: #067577`, which passes 4.5:1 on white), Neon Orange secondary (`--secondary: #f97316`), Soft Lavender lines (`#e2e8f0`), Obsidian Black titles (`--text-title: #0f172a`), and Inter loaded through `next/font`. Text uses the `.melinda-eyebrow`, `.melinda-h1`–`.melinda-h3`, `.melinda-lead`, `.melinda-body`, `.melinda-caption` and `.melinda-meta` classes, which live in `@layer components` so utilities can override their color. `src/components/easyui/` holds zero-dependency local adaptations of EasyUI components; import them from its `index.ts` (inventory in `docs/easyui-component-mapping.md`).
 
 **Media.** `next.config.ts` sets `images.unoptimized`, components use plain `<img>`, and every asset named in `src` is a local file under `public/media/**`. The one exception is the cover of a news item from the feed, which may be a remote `https` image. A test fails when any `/media/…` string in `src` has no file on disk.
 
-**Legacy "Siloam" identifiers.** The site began as a layout study of another hospital portal. Technical names kept that word: the homepage component, the `.siloam-*` CSS classes and three section ids. No visitor-facing text may contain it. `tests/melinda-ssot-and-ui.test.mjs` strips an explicit allowlist of those identifiers and fails on any other occurrence, so a new identifier with that word needs an allowlist entry, and new copy must never use it.
+**Legacy "Siloam" identifiers.** The site began as a layout study of another hospital portal. The remaining technical names with that word are the `.siloam-*` CSS classes and three section ids. No visitor-facing text may contain it. `tests/melinda-ssot-and-ui.test.mjs` strips an explicit allowlist of those identifiers and fails on any other occurrence, so a new identifier with that word needs an allowlist entry, and new copy must never use it.
 
 ## What the tests pin
 

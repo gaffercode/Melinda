@@ -1,4 +1,4 @@
-import { SiloamHomepageExact } from "@/components/home/SiloamHomepageExact";
+import { MelindaHomepageExact } from "@/components/home/MelindaHomepageExact";
 import { getNewsOrLocal } from "@/lib/news";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -24,5 +24,5 @@ export default async function HomePage({
 
   const news = (await getNewsOrLocal()).slice(0, 4);
 
-  return <SiloamHomepageExact initialTab={initialTab} news={news} />;
+  return <MelindaHomepageExact initialTab={initialTab} news={news} />;
 }

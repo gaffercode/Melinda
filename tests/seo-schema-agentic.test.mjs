@@ -208,7 +208,7 @@ test("Wave D: Mobile CWV Three.js desktop-only guard, eager first doctor image, 
   const headerSrc = read("src/components/layout/TopBarAndHeader.tsx");
   assert.ok(headerSrc.includes('aria-label={isEn ? "EN - Switch language to Indonesian"'), "Language toggle must have descriptive aria-label matching visible text");
 
-  const homeSrc = read("src/components/home/SiloamHomepageExact.tsx");
+  const homeSrc = read("src/components/home/MelindaHomepageExact.tsx");
   assert.ok(homeSrc.includes("<fieldset"), "#healthCalculator selector rows must use semantic <fieldset>");
   assert.ok(homeSrc.includes("aria-pressed={active}"), "#healthCalculator buttons must expose aria-pressed");
 
