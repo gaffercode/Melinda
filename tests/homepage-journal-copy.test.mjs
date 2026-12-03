@@ -9,9 +9,15 @@ const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 
 test("F6: #articleHomepage copy reflects medically reviewed articles and retains journal CTA", () => {
   const homeSrc = read("src/components/home/MelindaHomepageExact.tsx");
-  const sectionMatch = homeSrc.match(/<section\s+id="articleHomepage"[\s\S]*?<\/section>/);
+  assert.ok(
+    homeSrc.includes("<HomepageJournalSection"),
+    "Expected <HomepageJournalSection wired in MelindaHomepageExact.tsx",
+  );
 
-  assert.ok(sectionMatch, "Expected #articleHomepage section in MelindaHomepageExact.tsx");
+  const journalSrc = read("src/components/home/sections/HomepageJournalSection.tsx");
+  const sectionMatch = journalSrc.match(/<section\s+id="articleHomepage"[\s\S]*?<\/section>/);
+
+  assert.ok(sectionMatch, "Expected #articleHomepage section in HomepageJournalSection.tsx");
   const articleSection = sectionMatch[0];
 
   assert.equal(

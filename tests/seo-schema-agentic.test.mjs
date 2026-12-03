@@ -209,8 +209,10 @@ test("Wave D: Mobile CWV Three.js desktop-only guard, eager first doctor image, 
   assert.ok(headerSrc.includes('aria-label={isEn ? "EN - Switch language to Indonesian"'), "Language toggle must have descriptive aria-label matching visible text");
 
   const homeSrc = read("src/components/home/MelindaHomepageExact.tsx");
-  assert.ok(homeSrc.includes("<fieldset"), "#healthCalculator selector rows must use semantic <fieldset>");
-  assert.ok(homeSrc.includes("aria-pressed={active}"), "#healthCalculator buttons must expose aria-pressed");
+  assert.ok(homeSrc.includes("<MaternalCalculatorSection"), "MelindaHomepageExact.tsx must wire <MaternalCalculatorSection");
+  const calcSrc = read("src/components/home/sections/MaternalCalculatorSection.tsx");
+  assert.ok(calcSrc.includes("<fieldset"), "#healthCalculator selector rows must use semantic <fieldset>");
+  assert.ok(calcSrc.includes("aria-pressed={active}"), "#healthCalculator buttons must expose aria-pressed");
 
   const modalSrc = read("src/components/layout/FloatingAndModals.tsx");
   assert.equal(modalSrc.includes('useState("2026-12-02")'), false, "Booking visitDate must not be hardcoded to 2026-12-02");
