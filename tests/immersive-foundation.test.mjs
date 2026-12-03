@@ -45,6 +45,38 @@ test("the stage tier degrades by motion preference, WebGL, Save-Data, width and 
   assert.equal(pickStageTier({ ...base, webgl: false }).particles, 0);
 });
 
+test("stage shaders expose the cursor, scroll and chapter uniforms the choreography drives", () => {
+  const fluid = read("src/webgl/shaders/fluid.ts");
+  for (const uniform of ["uTime", "uScroll", "uScrollVelocity", "uMouse", "uChapter", "uColorA", "uColorB", "uColorC", "uResolution"]) {
+    assert.match(fluid, new RegExp(`uniform \\w+ ${uniform};`), `fluid shader must declare ${uniform}`);
+  }
+  const orb = read("src/webgl/shaders/orb.ts");
+  assert.match(orb, /uniform float uFresnelPower;/);
+  assert.match(orb, /uniform float uHueShift;/);
+  assert.match(orb, /uniform float uVelocity;/);
+  const particles = read("src/webgl/scenes/particles.ts");
+  assert.match(particles, /new THREE\.InstancedMesh\(/);
+  assert.match(read("src/webgl/shaders/particles.ts"), /uniform vec3 uPointer;/);
+});
+
+test("the stage engine caps DPR, gates its loop and frees every GPU resource", () => {
+  const engine = read("src/webgl/engine.ts");
+  assert.match(engine, /Math\.min\(window\.devicePixelRatio, tier\.dpr\)/);
+  assert.match(engine, /createIdleGate\(/);
+  assert.match(engine, /setAnimationLoop\(null\)/);
+  assert.match(engine, /document\.hidden/);
+  assert.match(engine, /composer\?\.dispose\(\)/);
+  assert.match(engine, /renderer\.dispose\(\)/);
+  assert.match(engine, /renderer\.forceContextLoss\(\)/);
+  assert.match(engine, /UnrealBloomPass/);
+  assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
+  for (const scene of ["fluid", "orb", "particles"]) {
+    const src = read(`src/webgl/scenes/${scene}.ts`);
+    assert.match(src, /geometry\.dispose\(\)/, `${scene} must dispose its geometry`);
+    assert.match(src, /material\.dispose\(\)/, `${scene} must dispose its material`);
+  }
+});
+
 test("chapter poses blend linearly, clamp t, and keep a sane field of view", () => {
   const { hero, trust } = CHAPTERS;
   assert.deepEqual(blendPose(hero, trust, 0), hero);
