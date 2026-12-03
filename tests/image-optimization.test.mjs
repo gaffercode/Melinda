@@ -31,6 +31,15 @@ function collectReferencedMediaPaths() {
   return Array.from(refs).sort();
 }
 
+function readPngDimensions(buffer) {
+  assert.ok(buffer.length >= 24, "PNG buffer too short for IHDR header");
+  assert.equal(buffer.toString("ascii", 12, 16), "IHDR", "PNG missing IHDR chunk");
+  return {
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20),
+  };
+}
+
 function readWebpDimensions(buffer) {
   assert.equal(buffer.toString("ascii", 0, 4), "RIFF", "WebP must start with RIFF header");
   assert.equal(buffer.toString("ascii", 8, 12), "WEBP", "WebP must declare WEBP container");
@@ -96,13 +105,13 @@ test("bank-jatim.svg is optimized under 65 KB while preserving SVG structure and
   assert.ok(svg.includes("<svg") && svg.trimEnd().endsWith("</svg>"), "bank-jatim.svg must be valid SVG markup");
 });
 
-test("Brand PNG marks stay lightweight and preserve PNG binary magic bytes", () => {
+test("Brand PNG marks stay lightweight and preserve PNG binary magic bytes and exact dimensions", () => {
   const specs = [
-    { rel: "media/brand/logo-melinda-chat.png", maxBytes: 45 * 1024 },
-    { rel: "media/brand/lars-emblem.png", maxBytes: 50 * 1024 },
+    { rel: "media/brand/logo-melinda-chat.png", maxBytes: 45 * 1024, width: 362, height: 347 },
+    { rel: "media/brand/lars-emblem.png", maxBytes: 50 * 1024, width: 348, height: 304 },
   ];
 
-  for (const { rel, maxBytes } of specs) {
+  for (const { rel, maxBytes, width, height } of specs) {
     const absPath = path.join(PUBLIC_DIR, rel);
     assert.ok(fs.existsSync(absPath), `Missing ${rel}`);
     const buffer = fs.readFileSync(absPath);
@@ -114,7 +123,14 @@ test("Brand PNG marks stay lightweight and preserve PNG binary magic bytes", () 
       buffer.length >= PNG_MAGIC_BYTES.length &&
       PNG_MAGIC_BYTES.every((byte, idx) => buffer[idx] === byte);
     assert.ok(hasMagic, `${rel} does not start with PNG magic bytes`);
+    assert.deepEqual(readPngDimensions(buffer), { width, height }, `${rel} dimensions changed`);
   }
+});
+
+test("arssi.webp preserves exact 420x401 dimensions", () => {
+  const arssiPath = path.join(PUBLIC_DIR, "media/brand/arssi.webp");
+  assert.ok(fs.existsSync(arssiPath), "Missing public/media/brand/arssi.webp");
+  assert.deepEqual(readWebpDimensions(fs.readFileSync(arssiPath)), { width: 420, height: 401 });
 });
 
 test("melinda-medical-check-up.webp preserves exact 1672x941 dimensions for MelindaPortraitMotion", () => {

@@ -132,7 +132,7 @@ test("the white overlay carries the compact lockup without taking focus or block
   assert.doesNotMatch(screen, /<(?:a|button|form|input|select|textarea|h1)\b|tabIndex|contentEditable|CatSit|motion\/react|preventDefault/);
   for (const declaration of [
     "background: #ffffff;", "z-index: 9999;", "font-family: var(--font-sans);", "text-wrap: balance;",
-    "max-width: min(560px, calc(100vw - 32px));", "font-size: 12px;", "pointer-events: none;",
+    "max-width: min(560px, calc(100vw - 32px));", "font-size: 12px;", "pointer-events: auto;",
   ]) {
     assert.ok(styles.includes(declaration), declaration);
   }
@@ -142,6 +142,7 @@ test("the white overlay carries the compact lockup without taking focus or block
 test("the GSAP sequence yields on input, records completion, and tears down on history restoration", () => {
   const screen = homeComponent("HomeOpeningScreen.tsx");
   assert.match(screen, /useGSAP\(/);
+  assert.match(screen, /document\.documentElement\.dataset\.opening === "active"/);
   assert.match(screen, /window\.location\.pathname === "\/"/);
   assert.match(screen, /!window\.matchMedia\("\(prefers-reduced-motion: reduce\)"\)\.matches/);
   assert.match(screen, /sessionStorage\.getItem\(OPENING_SESSION_KEY\) !== "1"/);
@@ -149,7 +150,8 @@ test("the GSAP sequence yields on input, records completion, and tears down on h
   assert.match(screen, /getBoundingClientRect\(\)/);
   assert.match(screen, /x: centerOffsetX, scale: 1\.42/);
   assert.match(screen, /attr: \{ r: MELINDA_REVEAL_RADIUS \},[\s\S]*?autoRound: false,[\s\S]*?ease: "power4\.out"/);
-  assert.match(screen, /x: 0, scale: 1/);
+  assert.match(screen, /x: 0, scale: 1, duration: 0\.4, ease: "power3\.out" \}, 0\.94/);
+  assert.match(screen, /\[data-opening="brand-name"\], \[data-opening="brand-tagline"\][\s\S]*?1\.32/);
   assert.match(screen, /setItem\(OPENING_SESSION_KEY, "1"\)/);
   assert.match(screen, /style\.pointerEvents = "none"/);
   assert.match(screen, /timeline\.kill\(\)/);

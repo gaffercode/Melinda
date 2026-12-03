@@ -21,6 +21,7 @@ export function HomeOpeningScreen() {
     let shouldPlay = false;
     try {
       shouldPlay =
+        document.documentElement.dataset.opening === "active" &&
         window.location.pathname === "/" &&
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         sessionStorage.getItem(OPENING_SESSION_KEY) !== "1";
@@ -41,7 +42,12 @@ export function HomeOpeningScreen() {
       const logoSlot = logo.current;
       if (!overlay || !logoSlot) return;
 
-      // The mounted overlay is already opaque when it takes over from the pseudo-element.
+      // Record the visit immediately on playback start and take over cleanly from the pre-hydration curtain.
+      try {
+        sessionStorage.setItem(OPENING_SESSION_KEY, "1");
+      } catch {
+        // Storage may have become unavailable since the bootstrap check ran.
+      }
       delete document.documentElement.dataset.opening;
       const slot = logoSlot.getBoundingClientRect();
       const centerOffsetX = overlay.clientWidth / 2 - (slot.left + slot.width / 2);
@@ -76,17 +82,17 @@ export function HomeOpeningScreen() {
         .to(gleam, { x: 680, duration: 0.53, ease: "sine.inOut" }, 0.74)
         .to(gleam, { opacity: 1, duration: 0.13 }, 0.74)
         .to(gleam, { opacity: 0, duration: 0.13 }, 1.14)
-        .to(logoSlot, { x: 0, scale: 1, duration: 0.43, ease: "power2.inOut" }, 1.02)
+        .to(logoSlot, { x: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 0.94)
         .fromTo(
           '[data-opening="brand-name"], [data-opening="brand-tagline"]',
-          { opacity: 0, x: -8 },
-          { opacity: 1, x: 0, duration: 0.27, stagger: 0.07, ease: "power2.out" },
-          1.19,
+          { opacity: 0, x: 8 },
+          { opacity: 1, x: 0, duration: 0.28, stagger: 0.06, ease: "power2.out" },
+          1.32,
         )
-        .to('[data-opening="footer"]', { opacity: 1, duration: 0.23 }, 1.37)
-        .call(release, [], 1.8)
-        .to('[data-opening="lockup"], [data-opening="footer"]', { opacity: 0, duration: 0.16 }, 1.8)
-        .to(overlay, { opacity: 0, duration: 0.25, ease: "sine.inOut" }, 1.8);
+        .to('[data-opening="footer"]', { opacity: 1, duration: 0.22 }, 1.46)
+        .call(release, [], 1.88)
+        .to('[data-opening="lockup"], [data-opening="footer"]', { opacity: 0, duration: 0.18 }, 1.88)
+        .to(overlay, { opacity: 0, duration: 0.26, ease: "sine.inOut" }, 1.88);
 
       let yielding = false;
       const skip = contextSafe(() => {

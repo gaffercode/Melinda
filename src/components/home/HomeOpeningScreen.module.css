@@ -6,7 +6,7 @@
   place-items: center;
   background: #ffffff;
   overflow: clip;
-  pointer-events: none;
+  pointer-events: auto;
   font-family: var(--font-sans);
 }
 
@@ -20,6 +20,8 @@
 .logo {
   flex: none;
   width: clamp(56px, 14vw, 100px);
+  will-change: transform;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.06));
 }
 
 .logo svg {
