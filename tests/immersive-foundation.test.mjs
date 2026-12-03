@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import test from "node:test";
+import { createIdleGate, normalizeVelocity, shouldSmoothScroll } from "../src/lib/motion/policy.ts";
+import { pickStageTier } from "../src/webgl/tier.ts";
+import { blendPose, CHAPTER_ORDER, CHAPTERS } from "../src/webgl/chapters.ts";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+
+test("smooth scroll runs only for a fine pointer with motion allowed", () => {
+  assert.equal(shouldSmoothScroll({ reducedMotion: false, finePointer: true }), true);
+  assert.equal(shouldSmoothScroll({ reducedMotion: true, finePointer: true }), false);
+  assert.equal(shouldSmoothScroll({ reducedMotion: false, finePointer: false }), false);
+});
+
+test("scroll velocity is normalised to -1..1 with 60 px per frame as full speed", () => {
+  assert.equal(normalizeVelocity(120), 1);
+  assert.equal(normalizeVelocity(-30), -0.5);
+  assert.equal(normalizeVelocity(0), 0);
+  assert.equal(normalizeVelocity(Number.NaN), 0);
+});
+
+test("the idle gate turns idle after its timeout and wakes on poke", () => {
+  let now = 0;
+  const gate = createIdleGate(4000, () => now);
+  assert.equal(gate.isIdle(), false);
+  now = 4001;
+  assert.equal(gate.isIdle(), true);
+  gate.poke();
+  assert.equal(gate.isIdle(), false);
+  now = 8002;
+  assert.equal(gate.isIdle(), true);
+});
+
+test("the stage tier degrades by motion preference, WebGL, Save-Data, width and cores", () => {
+  const base = { reducedMotion: false, webgl: true, saveData: false, width: 1440, cores: 8 };
+  assert.equal(pickStageTier({ ...base, webgl: false }).tier, "off");
+  assert.equal(pickStageTier({ ...base, reducedMotion: true }).tier, "off");
+  assert.equal(pickStageTier({ ...base, saveData: true }).tier, "off");
+  assert.deepEqual(pickStageTier({ ...base, width: 390 }), { tier: "lite", particles: 300, composer: false, dpr: 2 });
+  assert.deepEqual(pickStageTier({ ...base, cores: 4 }), { tier: "lite", particles: 300, composer: false, dpr: 2 });
+  assert.deepEqual(pickStageTier(base), { tier: "full", particles: 1200, composer: true, dpr: 1.5 });
+  assert.equal(pickStageTier({ ...base, webgl: false }).particles, 0);
+});
+
+test("chapter poses blend linearly, clamp t, and keep a sane field of view", () => {
+  const { hero, trust } = CHAPTERS;
+  assert.deepEqual(blendPose(hero, trust, 0), hero);
+  assert.deepEqual(blendPose(hero, trust, 1), trust);
+  assert.deepEqual(blendPose(hero, trust, 2), trust);
+  assert.deepEqual(blendPose(hero, trust, -1), hero);
+  const mid = blendPose(hero, trust, 0.5);
+  assert.ok(Math.abs(mid.camera[2] - (hero.camera[2] + trust.camera[2]) / 2) < 1e-9);
+  assert.equal(CHAPTER_ORDER[0], "hero");
+  for (const name of CHAPTER_ORDER) {
+    const pose = CHAPTERS[name];
+    assert.ok(pose.fov >= 28 && pose.fov <= 60, `${name} fov ${pose.fov} out of range`);
+    assert.ok(pose.orb.visible >= 0 && pose.orb.visible <= 1, `${name} orb.visible out of range`);
+  }
+});
