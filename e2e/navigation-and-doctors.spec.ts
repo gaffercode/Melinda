@@ -193,4 +193,81 @@ test.describe("Navigation, homepage reviews, and doctor discovery", () => {
 
     assertCleanGuards(guards);
   });
+
+  test("homepage scroll choreography traverses key sections cleanly and honors reduced motion", async ({
+    page,
+    baseURL,
+  }) => {
+    const resolvedBaseURL = requireBaseURL(baseURL);
+    const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+
+    const sectionIds = [
+      "#counter-bar",
+      "#siloamCoes",
+      "#melindaDarkzone",
+      "#healthCalculator",
+      "#articleHomepage",
+    ] as const;
+
+    const navigation = await page.goto("/", { waitUntil: "load" });
+    expect(navigation?.status()).toBe(200);
+    await page.evaluate(async () => {
+      if (document.fonts) await document.fonts.ready;
+    });
+
+    const isWide = (page.viewportSize()?.width ?? 0) >= 1024;
+    if (isWide) {
+      await expect(page.locator("#heroStage")).toHaveAttribute("data-stage-mode", "pinned");
+      await expect(page.locator("#siloamCoes")).toHaveAttribute(
+        "data-showcase-mode",
+        "horizontal",
+      );
+
+      // Scrub past 35% of the pinned opening stage so #counter-bar rises and becomes interactive.
+      await page.evaluate(() => {
+        const heroStage = document.getElementById("heroStage");
+        const stageHeight = heroStage?.offsetHeight ?? window.innerHeight;
+        window.scrollTo({ top: Math.round(stageHeight * 1.45), left: 0, behavior: "instant" });
+      });
+      await expect
+        .poll(() =>
+          page
+            .locator("#counter-bar")
+            .evaluate((node) => window.getComputedStyle(node).pointerEvents),
+        )
+        .toBe("auto");
+    }
+
+    for (const selector of sectionIds) {
+      const section = page.locator(selector);
+      await section.evaluate((node) => {
+        node.scrollIntoView({ behavior: "instant", block: "center" });
+      });
+      await expect(section).toBeVisible();
+    }
+
+    assertCleanGuards(guards);
+
+    // Reduced-motion parity: all sections remain visible without pinning and with zero JS errors.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const reducedNav = await page.goto("/", { waitUntil: "load" });
+    expect(reducedNav?.status()).toBe(200);
+    await page.evaluate(async () => {
+      if (document.fonts) await document.fonts.ready;
+    });
+
+    await expect(page.locator("#heroStage")).not.toHaveAttribute("data-stage-mode", "pinned");
+    await expect(page.locator("#siloamCoes")).not.toHaveAttribute(
+      "data-showcase-mode",
+      "horizontal",
+    );
+
+    for (const selector of sectionIds) {
+      const section = page.locator(selector);
+      await section.scrollIntoViewIfNeeded();
+      await expect(section).toBeVisible();
+    }
+
+    assertCleanGuards(guards);
+  });
 });
