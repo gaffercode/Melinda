@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 
-export const DEFAULT_OG_IMAGE = "/media/brand/og-melinda.jpg";
+export const DEFAULT_OG_IMAGE = "/media/brand/og-melinda-v2.jpg";
 
 export interface PageSeoOptions {
   path: string;

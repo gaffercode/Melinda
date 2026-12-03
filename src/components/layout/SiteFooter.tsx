@@ -342,7 +342,15 @@ export function SiteFooter() {
         {/* 4. BOTTOM COPYRIGHT BAR */}
         <div className="bg-[var(--primary-dark)]">
           <div className="siloam-container flex flex-col items-center justify-between gap-2 py-4 text-[12px] text-white/90 sm:flex-row">
-            <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
+            <div className="space-y-0.5 text-center sm:text-left">
+              <p>© Hak Cipta 2026, {HOSPITAL_INFO.legalEntity} — {HOSPITAL_INFO.brandName}.</p>
+              <p lang="en" className="text-[11.5px] font-[430] leading-[1.45] text-white/85">
+                Designed &amp; Created by{" "}
+                <span className="font-[540] text-[#fff2e2]">dr. Ferdi Iskandar</span>
+                {" · "}
+                <span className="font-[500] text-white/95">Sentra Artificial Intelligence</span>
+              </p>
+            </div>
             <div className="flex items-center gap-4 font-[500] sm:mr-44">
               <Link href="/faqs" className="inline-flex min-h-[28px] items-center px-2 py-1.5 hover:underline">
                 Syarat &amp; Ketentuan
