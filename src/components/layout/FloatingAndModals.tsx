@@ -1,11 +1,12 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import type React from "react";
 import { useLayoutEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { MorphingIcon } from "@/components/easyui";
 import { DOCTORS } from "@/data/doctors";
-import { HOSPITAL_BRANCHES, HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+import { buildWhatsAppUrl, HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { usePortal } from "./PortalProvider";
 import { PortalDialog } from "./PortalDialog";
@@ -298,6 +299,19 @@ export function FloatingAndModals() {
                 </div>
               </div>
 
+              <p className="text-[12px] leading-relaxed text-[#475569]">
+                Zero Server PII: data hanya disusun lokal di peramban untuk diteruskan ke WhatsApp
+                Admission dan tidak disimpan di server situs web ini. Lihat{" "}
+                <Link
+                  href="/kebijakan-privasi"
+                  onClick={closeBooking}
+                  className="font-[520] text-[#067577] underline underline-offset-4 hover:text-[var(--text-accent)]"
+                >
+                  Kebijakan Privasi
+                </Link>
+                .
+              </p>
+
               <button
                 type="submit"
                 className="siloam-btn-gold flex h-11 w-full items-center justify-center gap-2 text-[13px]"
@@ -376,6 +390,18 @@ export function FloatingAndModals() {
                   className="mt-1.5 h-11 w-full rounded-lg border border-[#e2e8f0] px-3.5 text-base focus:border-[#078d8f] focus:outline-none sm:text-[13.5px]"
                 />
               </div>
+              <p className="text-[12px] leading-relaxed text-[#475569]">
+                Zero Server PII: nomor kontak hanya disusun lokal di peramban untuk membuka
+                WhatsApp Admission dan tidak disimpan di server situs web ini. Lihat{" "}
+                <Link
+                  href="/kebijakan-privasi"
+                  onClick={closeLogin}
+                  className="font-[520] text-[#067577] underline underline-offset-4 hover:text-[var(--text-accent)]"
+                >
+                  Kebijakan Privasi
+                </Link>
+                .
+              </p>
               <button type="submit" className="siloam-btn-primary h-11 w-full text-[13px]">
                 Lanjut ke Admission
               </button>

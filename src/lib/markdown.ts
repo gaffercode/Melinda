@@ -459,7 +459,7 @@ export function renderRouteMarkdown(
         `${HOSPITAL_INFO.brandName} (${HOSPITAL_INFO.legalEntity}) berkomitmen menjaga kerahasiaan data pribadi pengunjung situs web dan data rekam medis pasien sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) dan regulasi Kementerian Kesehatan RI.`,
         "",
         "## Prinsip Pengolahan Data Situs Web",
-        "- Formulir pendaftaran, rujukan cepat, dan fitur 'Minta dihubungi' pada widget chat menyusun pesan WhatsApp secara lokal di peramban pengguna tanpa menyimpan data klinis pasien pada server situs web publik ini.",
+        `- Tiga alur penerusan dari peramban ke WhatsApp resmi (${HOSPITAL_INFO.whatsappDisplay}) menerapkan Zero Server PII (tidak menyimpan data klinis pada server situs web publik ini): (1) formulir cadangan /rujukan-cepat mewajibkan data minimum/inisial pasien (tanpa nama lengkap, NIK, atau No. Rekam Medis) dan konfirmasi otorisasi perujuk sebelum membuka WhatsApp; (2) fitur 'Minta dihubungi' pada widget Chat dengan Melinda mewajibkan checkbox persetujuan eksplisit; dan (3) formulir pendaftaran poliklinik menyusun pesan secara lokal di peramban menuju WhatsApp Admission.`,
         "- Kerahasiaan rekam medis pasien dikelola terpisah pada sistem informasi rumah sakit (SIMRS) internal yang dilindungi kontrol akses berwenang.",
         `- Pertanyaan terkait pelindungan data pribadi dapat dikirim ke email resmi ${HOSPITAL_INFO.email} atau alamat ${HOSPITAL_INFO.address}.`,
         "",
@@ -486,17 +486,41 @@ export function renderRouteMarkdown(
     };
   }
 
-  if (clean === "/daftar-online" || clean === "/rujukan-cepat") {
+  if (clean === "/rujukan-cepat") {
     return {
       status: 200,
       body: [
-        `# ${clean.slice(1).replace(/-/g, " ").toUpperCase()} | ${HOSPITAL_INFO.brandName}`,
+        `# Rujukan Cepat Bidan & Faskes | ${HOSPITAL_INFO.brandName}`,
         "",
-        `Informasi layanan resmi ${HOSPITAL_INFO.brandName}, ${HOSPITAL_INFO.address}.`,
+        `Layanan koordinasi rujukan ibu hamil, bayi, anak, dan pasien spesialis ke ${HOSPITAL_INFO.brandName} (${HOSPITAL_INFO.address}).`,
+        "",
+        "## Jalur Utama Resmi",
+        `- **Lembar Rujukan Pasien (MelindaOS)**: ${HOSPITAL_INFO.referralSheetUrl} (tanpa login, dapat dicetak sebagai PDF).`,
+        `- **IGD 24 Jam (Gawat Darurat)**: ${HOSPITAL_INFO.admissionPhone} — segera telepon langsung untuk kondisi darurat mendesak.`,
+        "",
+        "## Jalur Cadangan (Pra-Notifikasi Ringkas via WhatsApp)",
+        `- **WhatsApp Resmi**: ${HOSPITAL_INFO.whatsappDisplay} (bukan pengganti lembar rujukan resmi maupun panggilan IGD 24 Jam, dan membuka WhatsApp bukan konfirmasi penerimaan rujukan).`,
+        "- **Prinsip Data Minimum & Zero Server PII**: formulir cadangan hanya menyusun pesan secara lokal di peramban tanpa menyimpan data di server situs web publik ini; perujuk wajib menggunakan inisial/kode pasien tanpa nama lengkap, NIK, No. Rekam Medis, atau alamat lengkap.",
+        "- **Konfirmasi Otorisasi Perujuk**: pengiriman melalui WhatsApp mewajibkan centang pernyataan bahwa pengirim adalah tenaga kesehatan/perujuk berwenang, pasien/keluarga telah diberi penjelasan sesuai prosedur rujukan RS (atau demi penyelamatan jiwa pada kondisi darurat), dan menyetujui pembukaan layanan pihak ketiga WhatsApp.",
+        `- **Kebijakan Privasi**: [${base}/kebijakan-privasi](${base}/kebijakan-privasi)`,
+        `- **Email Resmi**: ${HOSPITAL_INFO.email}`,
+        `- **Indeks Lengkap**: [${base}/llms.txt](${base}/llms.txt)`,
+        "",
+      ].join("\n"),
+    };
+  }
+
+  if (clean === "/daftar-online") {
+    return {
+      status: 200,
+      body: [
+        `# DAFTAR ONLINE | ${HOSPITAL_INFO.brandName}`,
+        "",
+        `Informasi layanan pendaftaran poliklinik resmi ${HOSPITAL_INFO.brandName}, ${HOSPITAL_INFO.address}.`,
         `- **IGD 24 Jam**: ${HOSPITAL_INFO.admissionPhone}`,
         `- **WhatsApp Pendaftaran**: ${HOSPITAL_INFO.whatsappDisplay}`,
         `- **Email Resmi**: ${HOSPITAL_INFO.email}`,
-        `- **Rujukan Cepat MelindaOS**: ${HOSPITAL_INFO.referralSheetUrl}`,
+        `- **Kebijakan Privasi**: [${base}/kebijakan-privasi](${base}/kebijakan-privasi)`,
         `- **Indeks Lengkap**: [${base}/llms.txt](${base}/llms.txt)`,
         "",
       ].join("\n"),
