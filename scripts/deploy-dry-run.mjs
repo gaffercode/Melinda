@@ -1,15 +1,14 @@
 #!/usr/bin/env node
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const BUILD = join(ROOT, ".next");
-const SERVER_ONLY = ["DATABASE_URL", "PRIVATE_KEY", "SECRET_KEY"];
+export const SERVER_ONLY = ["GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID", "MELINDAOS_NEWS_FEED_URL"];
 
-if (!existsSync(join(BUILD, "BUILD_ID"))) {
-  console.error("FAIL .next/BUILD_ID missing; run build first.");
-  process.exit(1);
+export function findLeaks(text, file) {
+  return SERVER_ONLY.filter((name) => text.includes(name)).map((name) => `${name} in ${file}`);
 }
 
 function walk(dir, out = []) {
@@ -22,14 +21,22 @@ function walk(dir, out = []) {
   return out;
 }
 
-const leaks = walk(join(BUILD, "static")).flatMap((file) => {
-  const text = readFileSync(file, "utf8");
-  return SERVER_ONLY.filter((name) => text.includes(name)).map((name) => `${name} in ${file}`);
-});
+function main() {
+  if (!existsSync(join(BUILD, "BUILD_ID"))) {
+    console.error("FAIL .next/BUILD_ID missing; run build first.");
+    process.exit(1);
+  }
 
-if (leaks.length > 0) {
-  for (const leak of leaks) console.error(`FAIL ${leak}`);
-  process.exit(1);
+  const leaks = walk(join(BUILD, "static")).flatMap((file) =>
+    findLeaks(readFileSync(file, "utf8"), file),
+  );
+
+  if (leaks.length > 0) {
+    for (const leak of leaks) console.error(`FAIL ${leak}`);
+    process.exit(1);
+  }
+
+  console.log("Deploy dry-run passed: Next.js production artifact verified, zero secret leaks.");
 }
 
-console.log("Deploy dry-run passed: Next.js production artifact verified, zero secret leaks.");
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
