@@ -5,11 +5,13 @@ export interface PublicGoogleReview {
   badgeLabel: string;
   avatarBg: string;
   serviceTag: string;
-  relativeTime: string;
+  relativeTime?: string;
   rating: number;
   comment: string;
   ownerReplied?: boolean;
 }
+
+export const CURATED_GOOGLE_RATING = 4.9;
 
 export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
   {
@@ -19,7 +21,6 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     badgeLabel: "Local Guide • Kediri",
     avatarBg: "#067577",
     serviceTag: "Persalinan SC ERACS & VIP",
-    relativeTime: "Baru saja • Minggu ini",
     rating: 5,
     comment:
       "Alhamdulillah pengalaman melahirkan metode ERACS di RSIA Melinda sangat menenangkan. Dokter Sp.OG, dokter anestesi, bidan, dan perawat sangat sabar mendampingi sampai proses menyusui hari pertama.",
@@ -29,10 +30,9 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     id: "rev-obgyn",
     authorInitials: "RD",
     authorLabel: "Tn. R. & Ny. D.",
-    badgeLabel: "Ulasan Terverifikasi",
+    badgeLabel: "Pengulas Google",
     avatarBg: "#f97316",
     serviceTag: "USG 4D & Poli Kandungan",
-    relativeTime: "4 hari lalu",
     rating: 5,
     comment:
       "Penjelasan dokter saat kontrol USG 4D detail dan tidak terburu-buru. Jadwal akhir pekan sangat membantu suami ikut mendampingi, ditambah resep bisa diantar ke rumah lewat Hay Melinda.",
@@ -45,7 +45,6 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     badgeLabel: "Local Guide • Kediri Raya",
     avatarBg: "#067577",
     serviceTag: "Poli Anak, Imunisasi & Laktasi",
-    relativeTime: "1 minggu lalu",
     rating: 5,
     comment:
       "Ruang tunggunya bersih, ramah anak, dan antrean tertata rapi lewat konfirmasi WhatsApp Admission. Konselor laktasi dan dokter spesialis anak sangat komunikatif menenangkan orang tua baru.",
@@ -55,13 +54,13 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     id: "rev-igd",
     authorInitials: "MK",
     authorLabel: "Tn. M. K.",
-    badgeLabel: "Ulasan Terverifikasi",
+    badgeLabel: "Pengulas Google",
     avatarBg: "#4a556b",
     serviceTag: "IGD 24 Jam & Penjaminan BPJS",
-    relativeTime: "2 minggu lalu",
     rating: 5,
     comment:
       "Saat istri mengalami keluhan darurat malam hari, tim IGD 24 jam sigap langsung menangani tanpa berbelit. Kamar perawatan bersih, ber-AC dingin, dan seluruh staf ramah seperti keluarga sendiri.",
+    ownerReplied: true,
   },
   {
     id: "rev-nipt",
@@ -70,9 +69,9 @@ export const FALLBACK_GOOGLE_REVIEWS: readonly PublicGoogleReview[] = [
     badgeLabel: "Local Guide • Jawa Timur",
     avatarBg: "#ea580c",
     serviceTag: "Skrining M-NIPT & PrimeCare MCU",
-    relativeTime: "1 bulan lalu",
     rating: 5,
     comment:
       "Konsultasi skrining kehamilan M-NIPT dan pemeriksaan kesehatan pra-kehamilan dijelaskan sangat runtut dan transparan. Pendaftaran cepat dan lokasi di Balowerti sangat strategis.",
+    ownerReplied: true,
   },
 ];
