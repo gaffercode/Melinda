@@ -53,7 +53,7 @@ export function TopBarAndHeader() {
   const pathname = usePathname();
   const previousPath = useRef(pathname);
   const router = useRouter();
-  const { locale, setLocale, setLoginOpen, setCareModalOpen } = usePortal();
+  const { setLoginOpen, setCareModalOpen } = usePortal();
 
   const [openMenu, setOpenMenu] = useState<MegaMenuKey | null>(null);
   const [renderedMenu, setRenderedMenu] = useState<MegaMenuKey | null>(null);
@@ -71,7 +71,6 @@ export function TopBarAndHeader() {
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | null>(null);
 
-  const isEn = locale === "en";
   const waAdmissionUrl = buildWhatsAppUrl(
     "Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan jadwal dokter dan informasi layanan.",
   );
@@ -323,7 +322,7 @@ export function TopBarAndHeader() {
                     : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
-                {isEn ? "Patients & Visitors" : "Pasien & Pengunjung"}
+                Pasien & Pengunjung
               </Link>
               <Link
                 href="/tentang-kami"
@@ -333,7 +332,7 @@ export function TopBarAndHeader() {
                     : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
-                {isEn ? "About & Leadership" : "Profil & Manajemen"}
+                Profil & Manajemen
               </Link>
               <Link
                 href="/berita"
@@ -343,7 +342,7 @@ export function TopBarAndHeader() {
                     : "font-[400] text-white/95 hover:text-white"
                 }`}
               >
-                {isEn ? "News & Health Education" : "Berita & Edukasi"}
+                Berita & Edukasi
               </Link>
             </div>
 
@@ -366,17 +365,8 @@ export function TopBarAndHeader() {
               >
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#ff5c5d]" aria-hidden="true" />
                 <span>
-                  {isEn ? (
-                    <>
-                      <span className="hidden sm:inline">24h Emergency </span>
-                      {HOSPITAL_INFO.admissionPhone}
-                    </>
-                  ) : (
-                    <>
-                      IGD <span className="hidden sm:inline">24 Jam </span>
-                      {HOSPITAL_INFO.admissionPhone}
-                    </>
-                  )}
+                  IGD <span className="hidden sm:inline">24 Jam </span>
+                  {HOSPITAL_INFO.admissionPhone}
                 </span>
               </a>
 
@@ -396,18 +386,7 @@ export function TopBarAndHeader() {
                 onClick={() => setLoginOpen(true)}
                 className="hidden items-center gap-1.5 rounded-full bg-[var(--text-accent)] px-3 py-1 text-[11.5px] font-[540] text-white shadow-[0_1px_6px_rgba(206,62,11,0.35)] transition hover:bg-[var(--brand-red-orange)] sm:inline-flex"
               >
-                <span>{isEn ? "Online Admission" : "Daftar Online"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setLocale(locale === "id" ? "en" : "id")}
-                className="inline-flex items-center gap-1 text-[12px] font-[460] text-white/95 transition hover:text-white"
-                title="Ubah Bahasa"
-                aria-label={isEn ? "EN - Switch language to Indonesian" : "ID - Ubah bahasa ke Bahasa Inggris"}
-              >
-                <span>{locale.toUpperCase()}</span>
-                <ChevronDown className="h-3 w-3 text-white/75" strokeWidth={1.6} />
+                <span>Daftar Online</span>
               </button>
             </div>
           </nav>
@@ -475,7 +454,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Find a Doctor" : "Jadwal Dokter"} />
+                <RollLabel text="Jadwal Dokter" />
               </Link>
 
               <button
@@ -494,7 +473,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Health Services" : "Layanan Kesehatan"} />
+                <RollLabel text="Layanan Kesehatan" />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -514,7 +493,7 @@ export function TopBarAndHeader() {
                   hoveredNav === "igd" ? "text-[#067577]" : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Admission & Emergency" : "Konsultasi & IGD"} />
+                <RollLabel text="Konsultasi & IGD" />
               </button>
 
               <button
@@ -531,7 +510,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Centers of Excellence" : "Pusat Unggulan"} />
+                <RollLabel text="Pusat Unggulan" />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -552,7 +531,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Rooms & Facilities" : "Kamar & Fasilitas"} />
+                <RollLabel text="Kamar & Fasilitas" />
               </Link>
 
               <button
@@ -571,7 +550,7 @@ export function TopBarAndHeader() {
                     : "text-[#58647a]"
                 }`}
               >
-                <RollLabel text={isEn ? "Information" : "Informasi"} />
+                <RollLabel text="Informasi" />
                 <ChevronDown
                   strokeWidth={1.6}
                   className={`h-3.5 w-3.5 shrink-0 text-[var(--text-accent)]/85 transition-transform duration-(--motion-standard) ease-(--motion-shift-ease) ${
@@ -594,7 +573,7 @@ export function TopBarAndHeader() {
                   type="text"
                   value={navSearch}
                   onChange={(e) => setNavSearch(e.target.value)}
-                  placeholder={isEn ? "Search RSIA Melinda" : "Cari di RSIA Melinda"}
+                  placeholder="Cari di RSIA Melinda"
                   aria-label="Cari di RSIA Melinda"
                   className="w-full bg-transparent text-[12.5px] font-[400] tracking-[0.006em] text-[#4a556b] placeholder:font-[380] placeholder:text-[#8b95a7] focus:outline-none min-w-0 text-ellipsis px-2.5 @min-[11rem]:pr-0 @min-[11rem]:pl-3.5 @max-[8rem]:hidden"
                 />
@@ -634,7 +613,6 @@ export function TopBarAndHeader() {
           <HeaderMegaMenuPanels
             openMenu={openMenu}
             renderedMenu={renderedMenu}
-            isEn={isEn}
             megaPanelRef={megaPanelRef}
             megaInnerRef={megaInnerRef}
             closeMegaMenuNow={closeMegaMenuNow}

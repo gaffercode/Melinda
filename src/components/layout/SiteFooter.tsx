@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton, Stepper } from "@/components/easyui";
-import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
+import { HOSPITAL_INFO, NICU_BED_COUNT, buildWhatsAppUrl } from "@/data/hospitals";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -221,7 +221,7 @@ export function SiteFooter() {
           </p>
           {expandedSeo ? (
             <p className="mt-3">
-              Didukung 42 tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, 20 Box Bayi, dan 2 Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu Dapur Sehat Jawa, foto bayi baru lahir, serta antar obat Hay Melinda.
+              Didukung {HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, {HOSPITAL_INFO.bedSummary.babyBoxes} Box Bayi, dan {NICU_BED_COUNT} Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu Dapur Sehat Jawa, foto bayi baru lahir, serta antar obat Hay Melinda.
             </p>
           ) : null}
           <button

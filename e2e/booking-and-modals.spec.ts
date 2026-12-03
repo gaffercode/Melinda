@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { assertCleanGuards, attachBrowserGuards, requireBaseURL } from "./helpers/portal";
 
 test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
-  test("@desktop-only doctor profile booking validates empty input and generates WA receipt", async ({
+  test("@desktop-only doctor profile booking validates empty input and hands off to WhatsApp", async ({
     page,
     baseURL,
   }) => {
@@ -17,18 +17,17 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const dialog = page.getByRole("dialog");
     await expect(dialog).toBeVisible();
 
-    await dialog.getByRole("button", { name: "Konfirmasi Pendaftaran" }).click();
+    await dialog.getByRole("button", { name: "Lanjutkan ke WhatsApp" }).click();
     const invalidCount = await dialog.locator("input:invalid").count();
     expect(invalidCount).toBeGreaterThan(0);
 
     await dialog.locator("#patient-name").fill("Pengunjung Uji");
-    await dialog.locator("#patient-phone").fill("080000000000");
-    await dialog.getByRole("button", { name: "Konfirmasi Pendaftaran" }).click();
+    await dialog.getByRole("button", { name: "Lanjutkan ke WhatsApp" }).click();
 
     await expect(
-      dialog.getByRole("heading", { name: "Pra-Registrasi Berhasil Tercatat" }),
+      dialog.getByRole("heading", { name: "Langkah Terakhir: Kirim ke WhatsApp Admission" }),
     ).toBeVisible();
-    await expect(dialog.getByRole("status")).toContainText(/MLD-2026-\d{4}/);
+    await expect(dialog.getByRole("status")).toContainText("Pendaftaran belum tercatat");
 
     const waLink = dialog.getByRole("link", { name: "Kirim ke WA Admission" });
     await expect(waLink).toBeVisible();

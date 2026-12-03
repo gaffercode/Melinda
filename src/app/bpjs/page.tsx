@@ -49,7 +49,7 @@ export default function BpjsAndInsurancePage() {
           path: "/bpjs",
           name: "BPJS Kesehatan & Mitra Asuransi RSIA Melinda DHAI Kediri",
           description:
-            "Panduan alur rujukan FKTP BPJS Kesehatan, IGD 24 jam tanpa rujukan, kamar KRIS BPJS, dan 24 mitra asuransi serta AdMedika di RSIA Melinda DHAI Kediri.",
+            `Panduan alur rujukan FKTP BPJS Kesehatan, IGD 24 jam tanpa rujukan, kamar KRIS BPJS, dan ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi serta AdMedika di RSIA Melinda DHAI Kediri.`,
         })}
       />
       <EditorialPageHeader
@@ -80,7 +80,7 @@ export default function BpjsAndInsurancePage() {
               Ya. {HOSPITAL_INFO.brandName} adalah fasilitas kesehatan rujukan tingkat lanjut (FKRTL)
               mitra resmi BPJS Kesehatan di Kota Kediri yang melayani poli spesialis dengan rujukan
               FKTP, gawat darurat IGD 24 jam tanpa surat rujukan di {HOSPITAL_INFO.admissionPhone},
-              persalinan, NICU, serta kamar rawat inap Kelas 3 standar KRIS bersama 24 mitra asuransi
+              persalinan, NICU, serta kamar rawat inap Kelas 3 standar KRIS bersama {HOSPITAL_INFO.privateInsurerCount} asuransi swasta &amp; korporasi
               dan jaringan AdMedika.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function BpjsAndInsurancePage() {
 
         <section>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="melinda-eyebrow">Mitra Utama &amp; +159 Asuransi Swasta</p>
+            <p className="melinda-eyebrow">Mitra Utama &amp; {HOSPITAL_INFO.privateInsurerCount} Asuransi Swasta</p>
             <span className="text-[12.5px] font-[520] text-[var(--text-accent)]">
               BPJS Kesehatan · Asuransi · TPA · Lab Klinik · PMI · Perbankan
             </span>

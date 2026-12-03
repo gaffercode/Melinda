@@ -1,7 +1,7 @@
 import { HEALTH_ARTICLES, HOSPITAL_FAQS } from "@/data/articles";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import type { DoctorRecord } from "@/data/doctors";
-import { HOSPITAL_BRANCHES, HOSPITAL_INFO, INPATIENT_ROOM_CLASSES } from "@/data/hospitals";
+import { HOSPITAL_BRANCHES, HOSPITAL_INFO, INPATIENT_ROOM_CLASSES, NICU_BED_COUNT } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { MELINDA_NEWS, type MelindaNewsItem } from "@/data/news";
 import { UNIT_CLINICAL_GUIDES } from "@/data/unit-guides";
@@ -45,8 +45,8 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
     "## When to Use This Site",
     "",
     `- [Jadwal Dokter](${base}/cari-dokter): Verified specialist schedules (OBGYN, Pediatrics, Internal Medicine, Anesthesiology, Lactation) in Kediri.`,
-    `- [NEST Persalinan & Perawatan Bayi](${base}/nest): 24-hour maternity, SC ERACS, NICU, and inpatient room options (42 beds, 2 NICU beds, 20 baby boxes).`,
-    `- [BPJS Kesehatan & Asuransi](${base}/bpjs): FKTP referral flow, emergency IGD without referral, and 24 insurance/AdMedika partners.`,
+    `- [NEST Persalinan & Perawatan Bayi](${base}/nest): 24-hour maternity, SC ERACS, NICU, and inpatient room options (${HOSPITAL_INFO.bedSummary.totalBeds} beds, ${NICU_BED_COUNT} NICU beds, ${HOSPITAL_INFO.bedSummary.babyBoxes} baby boxes).`,
+    `- [BPJS Kesehatan & Asuransi](${base}/bpjs): FKTP referral flow, emergency IGD without referral, and ${HOSPITAL_INFO.privateInsurerCount} private and corporate insurers (excluding BPJS) plus AdMedika.`,
     `- [Rujukan Cepat](${base}/rujukan-cepat): Fast referral for midwives, clinics, and puskesmas partners (no login required, direct sheet: ${HOSPITAL_INFO.referralSheetUrl}).`,
     `- [Hubungi Kami & IGD 24 Jam](${base}/hubungi-kami): Emergency hotline ${HOSPITAL_INFO.admissionPhone}, WhatsApp ${HOSPITAL_INFO.whatsappDisplay}, and official email ${HOSPITAL_INFO.email}.`,
     "",
@@ -85,7 +85,7 @@ function renderHomeMarkdown(doctors: readonly MarkdownDoctorSummary[], news: rea
   return [
     `# ${HOSPITAL_INFO.brandName}`,
     "",
-    `${HOSPITAL_INFO.brandName} adalah Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur, yang melayani kesehatan ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay}. Kapasitas ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk 2 bed NICU 24 jam dan 20 box bayi), IGD 24 jam (${HOSPITAL_INFO.admissionPhone}), serta menerima BPJS Kesehatan dan 24 mitra asuransi.`,
+    `${HOSPITAL_INFO.brandName} adalah Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur, yang melayani kesehatan ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay}. Kapasitas ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU 24 jam dan ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi), IGD 24 jam (${HOSPITAL_INFO.admissionPhone}), serta menerima BPJS Kesehatan dan ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi.`,
     "",
     "## Kontak & Lokasi Resmi",
     "",
@@ -147,7 +147,7 @@ export function renderRouteMarkdown(
         `- **Badan Hukum**: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham})`,
         `- **Direktur Utama**: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.tenure})`,
         `- **Akreditasi**: ${HOSPITAL_INFO.accreditation} · Kode RS Kemenkes ${HOSPITAL_INFO.kemenkesCode}`,
-        `- **Kapasitas**: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk 2 bed NICU intensif)`,
+        `- **Kapasitas**: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU intensif)`,
         `- **Alamat**: ${HOSPITAL_INFO.address}`,
         `- **Email**: ${HOSPITAL_INFO.email} · **IGD 24 Jam**: ${HOSPITAL_INFO.admissionPhone}`,
         "",
@@ -189,7 +189,7 @@ export function renderRouteMarkdown(
       body: [
         `# BPJS Kesehatan & Mitra Asuransi | ${HOSPITAL_INFO.brandName}`,
         "",
-        `${HOSPITAL_INFO.brandName} adalah fasilitas kesehatan rujukan tingkat lanjut (FKRTL) mitra resmi BPJS Kesehatan di Kota Kediri dan menerima 24 mitra asuransi swasta serta jaringan AdMedika.`,
+        `${HOSPITAL_INFO.brandName} adalah fasilitas kesehatan rujukan tingkat lanjut (FKRTL) mitra resmi BPJS Kesehatan di Kota Kediri dan menerima ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi (di luar BPJS) serta jaringan AdMedika.`,
         "",
         "## Alur Layanan BPJS Kesehatan",
         "1. Siapkan identitas diri (KTP/KIA) dan kartu JKN aktif atau Mobile JKN.",

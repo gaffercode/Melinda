@@ -108,6 +108,8 @@ export type MaternalScreeningBadge =
   | "Anjuran Konsultasi Poli"
   | "Segera Evaluasi Medis / IGD";
 
+export type DiastolicBpRange = "" | "<80" | "80-89" | "90-109" | ">=110";
+
 export interface MaternalScreeningInput {
   maternalStage: MaternalStage | "";
   warningSymptom: WarningSymptom | "";
@@ -115,11 +117,13 @@ export interface MaternalScreeningInput {
   height: string | number;
   gestationWindow: string;
   systolicBp: string;
+  diastolicBp: DiastolicBpRange;
 }
 
 export interface MaternalScreeningResult {
   badge: MaternalScreeningBadge;
-  bmi: string;
+  /** Null when weight or height is invalid; only urgent guidance is returned then. */
+  bmi: string | null;
   milestoneNote: string;
   actionNote: string;
 }
@@ -139,17 +143,27 @@ const MATERNAL_MILESTONE_MAP: Record<string, string> = {
 
 export function computeMaternalScreening(
   input: MaternalScreeningInput,
-): MaternalScreeningResult {
-  const w = Number(input.weight) || 60;
-  const h = (Number(input.height) || 160) / 100;
-  const bmiVal = w / (h * h);
+): MaternalScreeningResult | null {
+  if (!Object.hasOwn(MATERNAL_MILESTONE_MAP, input.gestationWindow)) return null;
+  if (input.systolicBp === "" || input.diastolicBp === "" || input.warningSymptom === "") {
+    return null;
+  }
 
-  const hasHighBp = input.systolicBp === "140-159" || input.systolicBp === ">=160";
-  const needsUrgentEval = input.warningSymptom === "Y" || input.systolicBp === ">=160";
+  const hasHighBp = input.systolicBp === "140-159" || input.diastolicBp === "90-109";
+  const needsUrgentEval =
+    input.warningSymptom === "Y" || input.systolicBp === ">=160" || input.diastolicBp === ">=110";
+
+  // Urgent guidance must never depend on the measurements being valid.
+  const w = Number(input.weight);
+  const heightCm = Number(input.height);
+  const measurementsValid =
+    Number.isFinite(w) && Number.isFinite(heightCm) && w >= 30 && w <= 200 && heightCm >= 120 && heightCm <= 210;
+  if (!measurementsValid && !needsUrgentEval) return null;
+  const bmiVal = measurementsValid ? w / (heightCm / 100) ** 2 : null;
 
   const badge: MaternalScreeningBadge = needsUrgentEval
     ? "Segera Evaluasi Medis / IGD"
-    : hasHighBp || bmiVal >= 30 || bmiVal < 18.5
+    : hasHighBp || (bmiVal !== null && (bmiVal >= 30 || bmiVal < 18.5))
       ? "Anjuran Konsultasi Poli"
       : "Edukasi Rutin";
 
@@ -161,8 +175,8 @@ export function computeMaternalScreening(
 
   return {
     badge,
-    bmi: bmiVal.toFixed(1),
-    milestoneNote: MATERNAL_MILESTONE_MAP[input.gestationWindow] ?? MATERNAL_MILESTONE_MAP.t2,
+    bmi: bmiVal === null ? null : bmiVal.toFixed(1),
+    milestoneNote: MATERNAL_MILESTONE_MAP[input.gestationWindow],
     actionNote,
   };
 }
