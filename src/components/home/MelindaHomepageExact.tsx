@@ -43,7 +43,7 @@ export function MelindaHomepageExact({
   initialTab?: HeroTab;
   news: readonly MelindaNewsItem[];
 }) {
-  const { locale, openDoctorBooking } = usePortal();
+  const { openDoctorBooking } = usePortal();
   const homeRef = useRef<HTMLDivElement | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
   useHomeHeroMotion(heroRef);
@@ -123,7 +123,7 @@ export function MelindaHomepageExact({
                 href="#counter-bar"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#dce8e9] bg-white/88 px-4 py-2 text-[12px] font-[500] text-[#067577] shadow-[0_2px_10px_rgba(15,23,42,0.06)] backdrop-blur-xs transition hover:border-[#078d8f] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#067577]"
               >
-                <span>{locale === "en" ? "Scroll to services" : "Gulir ke layanan"}</span>
+                <span>Gulir ke layanan</span>
                 <ChevronDown
                   className="h-3.5 w-3.5 text-[#f97316] motion-safe:animate-bounce"
                   aria-hidden="true"

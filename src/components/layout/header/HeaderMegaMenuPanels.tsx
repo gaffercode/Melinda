@@ -16,7 +16,6 @@ import {
 interface HeaderMegaMenuPanelsProps {
   openMenu: MegaMenuKey | null;
   renderedMenu: MegaMenuKey | null;
-  isEn: boolean;
   megaPanelRef: RefObject<HTMLDivElement | null>;
   megaInnerRef: RefObject<HTMLDivElement | null>;
   closeMegaMenuNow: () => void;
@@ -25,7 +24,6 @@ interface HeaderMegaMenuPanelsProps {
 export function HeaderMegaMenuPanels({
   openMenu,
   renderedMenu,
-  isEn,
   megaPanelRef,
   megaInnerRef,
   closeMegaMenuNow,
@@ -155,7 +153,7 @@ export function HeaderMegaMenuPanels({
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <p className="mt-1.5 text-[13.5px] font-[480] leading-[1.32] text-[#0f172a] transition-colors group-hover:text-[#067577]">
-                          {isEn ? coe.nameEn : coe.shortName}
+                          {coe.shortName}
                         </p>
                         <p className="mt-1.5 line-clamp-2 text-[11.5px] font-[400] leading-[1.52] text-[#64748b]">
                           {coe.summary}

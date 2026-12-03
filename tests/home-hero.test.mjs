@@ -20,7 +20,6 @@ test("Homepage hero renders the inpatient room maternity image with high-priorit
     /fetchPriority="high"/,
     /object-cover/,
     /kamar rawat inap RSIA Melinda DHAI Kediri/,
-    /inpatient room at RSIA Melinda DHAI Kediri/,
   ]) {
     assert.match(media, attr);
   }
@@ -92,7 +91,6 @@ test("Homepage hero includes a scroll indicator cue to #counter-bar above the fo
   assert.ok(cardsIdx !== -1 && cueIdx < cardsIdx, "scroll cue must sit above the hero cards row so it is visible above the fold at y=0");
   assert.match(home, /href="#counter-bar"/);
   assert.match(home, /Gulir ke layanan/);
-  assert.match(home, /Scroll to services/);
   assert.match(motion, /scrollCueFadeEnd/);
   assert.match(motion, /\[data-hero-scroll-cue\]/);
   assert.match(css, /\[data-stage-sheet\][\s\S]*?pointer-events:\s*none;/, "pinned #counter-bar must not intercept clicks on hero shortcut tiles at y=0");
