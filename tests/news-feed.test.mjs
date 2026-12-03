@@ -109,3 +109,329 @@ test("News wiring: strict feed on /berita, local fallback on the homepage", () =
   assert.ok(read("src/app/berita/page.tsx").includes("export const revalidate = 300"));
   assert.equal(/import \{[^}]*MELINDA_NEWS[^}]*\} from "@\/data\/news"/.test(read("src/components/home/MelindaHomepageExact.tsx")), false);
 });
+
+const { runNewsFeedPreflight } = await import("../scripts/preflight-news-feed.mjs");
+const { createServer } = await import("node:http");
+const { spawn } = await import("node:child_process");
+
+function runPreflightCli(args, envOverrides = {}) {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const env = { ...process.env };
+    delete env.MELINDAOS_NEWS_FEED_URL;
+    Object.assign(env, envOverrides);
+    const child = spawn(process.execPath, [join(ROOT, "scripts/preflight-news-feed.mjs"), ...args], {
+      cwd: ROOT,
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (chunk) => {
+      stdout += chunk.toString("utf8");
+    });
+    child.stderr.on("data", (chunk) => {
+      stderr += chunk.toString("utf8");
+    });
+    child.on("error", rejectPromise);
+    child.on("close", (code) => {
+      resolvePromise({ code, stdout, stderr });
+    });
+  });
+}
+
+test("runNewsFeedPreflight handles unset, whitespace, invalid URL, userinfo, and protocol validation", async () => {
+  assert.deepEqual(await runNewsFeedPreflight({ url: undefined }), {
+    ok: true,
+    status: "skip",
+    category: "unset",
+    itemsCount: 0,
+    elapsedMs: 0,
+    warnings: [],
+  });
+
+  assert.deepEqual(await runNewsFeedPreflight({ url: undefined, requireUrl: true }), {
+    ok: false,
+    status: "fail",
+    category: "missing_required_url",
+    itemsCount: 0,
+    elapsedMs: 0,
+    warnings: [],
+  });
+
+  assert.equal((await runNewsFeedPreflight({ url: "   \t\n  " })).category, "unset");
+  assert.equal(
+    (await runNewsFeedPreflight({ url: "   \t\n  ", requireUrl: true })).category,
+    "missing_required_url",
+  );
+
+  const badUrl = await runNewsFeedPreflight({ url: "not a valid url" });
+  assert.equal(badUrl.ok, false);
+  assert.equal(badUrl.category, "invalid_url");
+
+  const withUserinfo = await runNewsFeedPreflight({
+    url: "https://user:TOP_SECRET_LEAK_CANARY@contoh.example/api/public/news",
+  });
+  assert.equal(withUserinfo.ok, false);
+  assert.equal(withUserinfo.category, "userinfo_not_allowed");
+  assert.equal(JSON.stringify(withUserinfo).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const httpRemote = await runNewsFeedPreflight({ url: "http://contoh.example/api/public/news" });
+  assert.equal(httpRemote.ok, false);
+  assert.equal(httpRemote.category, "insecure_protocol");
+
+  const httpLocalDisallowed = await runNewsFeedPreflight({
+    url: "http://127.0.0.1:4350/api/public/news",
+    allowInsecureLocal: false,
+  });
+  assert.equal(httpLocalDisallowed.ok, false);
+  assert.equal(httpLocalDisallowed.category, "insecure_protocol");
+});
+
+test("runNewsFeedPreflight rejects 302 and opaque redirects with redirect: manual", async () => {
+  let receivedInit;
+  const redirect302 = await runNewsFeedPreflight({
+    url: "https://contoh.example/api/public/news",
+    fetchImpl: async (_url, init) => {
+      receivedInit = init;
+      return { status: 302, type: "basic", json: async () => fixture };
+    },
+  });
+  assert.equal(receivedInit.redirect, "manual");
+  assert.equal(receivedInit.cache, "no-store");
+  assert.equal(redirect302.ok, false);
+  assert.equal(redirect302.status, "fail");
+  assert.equal(redirect302.category, "redirect_not_allowed");
+
+  const opaque = await runNewsFeedPreflight({
+    url: "https://contoh.example/api/public/news",
+    fetchImpl: async () => ({ status: 0, type: "opaqueredirect", json: async () => fixture }),
+  });
+  assert.equal(opaque.ok, false);
+  assert.equal(opaque.category, "redirect_not_allowed");
+});
+
+test("runNewsFeedPreflight passes valid v1 feed and emits latency and empty-items warnings", async () => {
+  let tick = 0;
+  const fastTimes = [100, 350];
+  const pass = await runNewsFeedPreflight({
+    url: "https://contoh.example/api/public/news",
+    fetchImpl: async () => ({ status: 200, type: "basic", json: async () => fixture }),
+    nowMs: () => fastTimes[tick++] ?? 350,
+  });
+  assert.deepEqual(pass, {
+    ok: true,
+    status: "pass",
+    category: "ok",
+    itemsCount: 2,
+    elapsedMs: 250,
+    warnings: [],
+  });
+
+  let slowTick = 0;
+  const slowTimes = [100, 2750];
+  const slow = await runNewsFeedPreflight({
+    url: "https://contoh.example/api/public/news",
+    fetchImpl: async () => ({ status: 200, type: "basic", json: async () => fixture }),
+    nowMs: () => slowTimes[slowTick++] ?? 2750,
+  });
+  assert.equal(slow.ok, true);
+  assert.equal(slow.elapsedMs, 2650);
+  assert.deepEqual(slow.warnings, ["latency_near_timeout"]);
+
+  let emptyTick = 0;
+  const emptyTimes = [100, 200];
+  const emptyFeed = await runNewsFeedPreflight({
+    url: "https://contoh.example/api/public/news",
+    fetchImpl: async () => ({
+      status: 200,
+      type: "basic",
+      json: async () => ({ schemaVersion: 1, generatedAt: "2026-11-30T04:00:00Z", items: [] }),
+    }),
+    nowMs: () => emptyTimes[emptyTick++] ?? 200,
+  });
+  assert.equal(emptyFeed.ok, true);
+  assert.equal(emptyFeed.itemsCount, 0);
+  assert.deepEqual(emptyFeed.warnings, ["empty_feed_items_verify_canary"]);
+});
+
+test("runNewsFeedPreflight strictly redacts HTTP 503, malformed JSON with secret canary, contract violations, and timeouts", async () => {
+  const secretUrl = "https://contoh.example/TOP_SECRET_LEAK_CANARY/news";
+
+  const http503 = await runNewsFeedPreflight({
+    url: secretUrl,
+    fetchImpl: async () => ({ status: 503, type: "basic", json: async () => ({ secret: "TOP_SECRET_LEAK_CANARY" }) }),
+  });
+  assert.equal(http503.ok, false);
+  assert.equal(http503.category, "http_status_503");
+  assert.equal(JSON.stringify(http503).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const malformed = await runNewsFeedPreflight({
+    url: secretUrl,
+    fetchImpl: async () => ({
+      status: 200,
+      type: "basic",
+      json: async () => JSON.parse("TOP_SECRET_LEAK_CANARY"),
+    }),
+  });
+  assert.equal(malformed.ok, false);
+  assert.equal(malformed.category, "invalid_json");
+  assert.equal(JSON.stringify(malformed).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const badContract = await runNewsFeedPreflight({
+    url: secretUrl,
+    fetchImpl: async () => ({
+      status: 200,
+      type: "basic",
+      json: async () => ({ schemaVersion: 99, generatedAt: "2026-11-30T04:00:00Z", items: [] }),
+    }),
+  });
+  assert.equal(badContract.ok, false);
+  assert.equal(badContract.category, "invalid_contract:schemaVersion");
+  assert.equal(JSON.stringify(badContract).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const timedOut = await runNewsFeedPreflight({
+    url: secretUrl,
+    timeoutMs: 40,
+    fetchImpl: async () => new Promise(() => {}),
+  });
+  assert.equal(timedOut.ok, false);
+  assert.equal(timedOut.category, "timeout");
+  assert.equal(JSON.stringify(timedOut).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const networkErr = await runNewsFeedPreflight({
+    url: secretUrl,
+    fetchImpl: async () => {
+      throw new TypeError("fetch failed: TOP_SECRET_LEAK_CANARY");
+    },
+  });
+  assert.equal(networkErr.ok, false);
+  assert.equal(networkErr.category, "network_error");
+  assert.equal(JSON.stringify(networkErr).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const spoofedContractErr = await runNewsFeedPreflight({
+    url: secretUrl,
+    fetchImpl: async () => {
+      throw new Error("news_feed_invalid: items[0].TOP_SECRET_LEAK_CANARY");
+    },
+  });
+  assert.equal(spoofedContractErr.ok, false);
+  assert.equal(spoofedContractErr.category, "network_error");
+  assert.equal(JSON.stringify(spoofedContractErr).includes("TOP_SECRET_LEAK_CANARY"), false);
+
+  const overflowTimeout = await runNewsFeedPreflight({
+    url: secretUrl,
+    timeoutMs: 2_147_483_648,
+    fetchImpl: async () => ({ status: 200, type: "basic", json: async () => fixture }),
+  });
+  assert.equal(overflowTimeout.ok, false);
+  assert.equal(overflowTimeout.category, "invalid_args");
+});
+
+function assertSingleLine(output, pattern, label) {
+  assert.equal(output.includes("MODULE_TYPELESS_PACKAGE_JSON"), false, `${label} must not emit Node module warning`);
+  assert.equal(output.includes("file://"), false, `${label} must not leak local file URLs`);
+  assert.ok(output.endsWith("\n"), `${label} must end with a single newline`);
+  const lines = output.slice(0, -1).replace(/\r$/, "").split(/\r?\n/);
+  assert.equal(lines.length, 1, `${label} must be strictly one line, got: ${JSON.stringify(output)}`);
+  assert.match(lines[0], pattern, `${label} did not match expected one-line contract`);
+}
+
+test("preflight-news-feed CLI enforces strict one-line stdout/stderr contract with zero warnings", async () => {
+  const skipRun = await runPreflightCli([]);
+  assert.equal(skipRun.code, 0);
+  assert.equal(skipRun.stderr, "");
+  assertSingleLine(
+    skipRun.stdout,
+    /^preflight:news status=skip category=unset items=0 elapsedMs=0$/,
+    "optional skip stdout",
+  );
+
+  const missingReleaseRun = await runPreflightCli(["--require-url"]);
+  assert.equal(missingReleaseRun.code, 1);
+  assert.equal(missingReleaseRun.stdout, "");
+  assertSingleLine(
+    missingReleaseRun.stderr,
+    /^preflight:news status=fail category=missing_required_url items=0 elapsedMs=0 runbook=docs\/news-feed-runbook\.md$/,
+    "release missing URL stderr",
+  );
+
+  let mode = "ok";
+  const server = createServer((_req, res) => {
+    if (mode === "redirect") {
+      res.writeHead(302, { Location: "https://contoh.example/news" });
+      res.end();
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(fixture));
+  });
+
+  await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+  try {
+    const address = server.address();
+    const feedUrl = `http://127.0.0.1:${address.port}/api/public/news?token=TOP_SECRET_LEAK_CANARY`;
+
+    const passRun = await runPreflightCli(["--require-url", "--allow-insecure-local"], {
+      MELINDAOS_NEWS_FEED_URL: feedUrl,
+    });
+    assert.equal(passRun.code, 0, passRun.stderr);
+    assert.equal(passRun.stderr, "");
+    assertSingleLine(
+      passRun.stdout,
+      /^preflight:news status=pass category=ok items=2 elapsedMs=\d+$/,
+      "live pass stdout",
+    );
+    assert.equal(passRun.stdout.includes("TOP_SECRET_LEAK_CANARY"), false);
+    assert.equal(passRun.stdout.includes("127.0.0.1"), false);
+
+    mode = "redirect";
+    const redirectRun = await runPreflightCli(["--require-url", "--allow-insecure-local"], {
+      MELINDAOS_NEWS_FEED_URL: feedUrl,
+    });
+    assert.equal(redirectRun.code, 1);
+    assert.equal(redirectRun.stdout, "");
+    assertSingleLine(
+      redirectRun.stderr,
+      /^preflight:news status=fail category=redirect_not_allowed items=0 elapsedMs=\d+ runbook=docs\/news-feed-runbook\.md$/,
+      "redirect failure stderr",
+    );
+    assert.equal(redirectRun.stderr.includes("TOP_SECRET_LEAK_CANARY"), false);
+    assert.equal(redirectRun.stderr.includes("127.0.0.1"), false);
+
+    const badArgRun = await runPreflightCli(["--unknown-flag"]);
+    assert.equal(badArgRun.code, 2);
+    assert.equal(badArgRun.stdout, "");
+    assertSingleLine(
+      badArgRun.stderr,
+      /^preflight:news status=fail category=invalid_args runbook=docs\/news-feed-runbook\.md$/,
+      "invalid args stderr",
+    );
+
+    const overflowArgRun = await runPreflightCli(["--require-url", "--allow-insecure-local", "--timeout-ms", "2147483648"], {
+      MELINDAOS_NEWS_FEED_URL: feedUrl,
+    });
+    assert.equal(overflowArgRun.code, 2);
+    assert.equal(overflowArgRun.stdout, "");
+    assert.equal(overflowArgRun.stderr.includes("TimeoutOverflowWarning"), false);
+    assertSingleLine(
+      overflowArgRun.stderr,
+      /^preflight:news status=fail category=invalid_args runbook=docs\/news-feed-runbook\.md$/,
+      "overflow timeout args stderr",
+    );
+  } finally {
+    await new Promise((resolveClose) => server.close(resolveClose));
+  }
+});
+
+test("/berita error boundary provides patient-friendly server-refresh recovery without brand or domain leaks", () => {
+  const errPage = read("src/app/berita/error.tsx");
+  assert.ok(errPage.includes('"use client"'));
+  assert.ok(errPage.includes("retry"));
+  assert.ok(errPage.includes("router.refresh()"));
+  assert.ok(errPage.includes("reset"));
+  assert.ok(errPage.includes("HOSPITAL_INFO.admissionTelHref"));
+  assert.ok(errPage.includes("HOSPITAL_INFO.admissionPhone"));
+  assert.ok(errPage.includes('href="/"'));
+  assert.equal(/siloam/i.test(errPage), false);
+  assert.equal(errPage.includes("melindaos.app"), false);
+});
