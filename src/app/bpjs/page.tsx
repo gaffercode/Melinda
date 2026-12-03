@@ -126,7 +126,7 @@ export default function BpjsAndInsurancePage() {
                 <img
                   src={src}
                   alt={name}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className={`${bpjsClass} h-auto w-auto object-contain`}
                 />

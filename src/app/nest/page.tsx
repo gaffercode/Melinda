@@ -177,6 +177,7 @@ export default function NestMaternityPage() {
               <img
                 src="/media/facilities/eracs.webp"
                 alt="Layanan Persalinan Nyaman SC ERACS RSIA Melinda DHAI Kediri"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover object-center lg:h-full lg:min-h-[360px] lg:aspect-auto"
               />
             </div>
@@ -258,6 +259,7 @@ export default function NestMaternityPage() {
                     src={room.photo}
                     alt={room.name}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>

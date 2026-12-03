@@ -138,6 +138,7 @@ export function SiteFooter() {
                   <img
                     src="/media/brand/logo-rujukan-cepat.png"
                     alt="Logo Rujukan Cepat RSIA Melinda DHAI"
+                    decoding="async"
                     className="h-12 w-auto object-contain sm:h-14"
                   />
                   <span className="hidden h-9 w-px bg-[#dceaea] sm:inline-block" />

@@ -1,0 +1,65 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  overflow: clip;
+  pointer-events: none;
+  font-family: var(--font-sans);
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  max-width: min(560px, calc(100vw - 32px));
+}
+
+.logo {
+  flex: none;
+  width: clamp(56px, 14vw, 100px);
+}
+
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brand {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.brandName {
+  margin: 0;
+  color: var(--text-title);
+  font-size: clamp(20px, 4.6vw, 34px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  opacity: 0;
+}
+
+.tagline {
+  margin: 5px 0 0;
+  color: var(--text-body);
+  font-size: clamp(13px, 2.2vw, 16px);
+  line-height: 1.45;
+  opacity: 0;
+}
+
+.footer {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: max(20px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: var(--text-body);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+}

@@ -26,6 +26,7 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
               src={pkg.image}
               alt={pkg.title}
               loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full object-cover"
             />
           </Link>

@@ -81,6 +81,7 @@ export function HospitalDirectoryClient({
                     src={hosp.image}
                     alt={hosp.name}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </Link>
@@ -152,6 +153,7 @@ export function HospitalDirectoryClient({
                     src={room.photo}
                     alt={room.name}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
@@ -193,6 +195,7 @@ export function HospitalDirectoryClient({
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
+                  decoding="async"
                   style={img.objectPosition ? { objectPosition: img.objectPosition } : undefined}
                   className="aspect-[16/10] w-full object-cover"
                 />

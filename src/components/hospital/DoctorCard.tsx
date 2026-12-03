@@ -114,6 +114,7 @@ export function DoctorCard({
                   src={doctor.photo}
                   alt={doctor.name}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full scale-[1.08] object-cover object-[50%_14%]"
                 />
               </div>
