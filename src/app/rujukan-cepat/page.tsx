@@ -31,7 +31,8 @@ export default function RujukanCepatPage() {
       <div className="siloam-container mt-4">
         <section className="flex flex-wrap items-center justify-between gap-5 rounded-xl border border-[#cde2e4] bg-[#f6fbfb] p-5 sm:p-6">
           <div>
-            <h2 className="melinda-h2">Lembar Rujukan Pasien</h2>
+            <p className="melinda-eyebrow text-[var(--text-accent)]">Jalur Utama Resmi</p>
+            <h2 className="melinda-h2 mt-1">Jalur Utama Resmi — Lembar Rujukan Pasien</h2>
             <p className="melinda-body mt-1">Isi lembar rujukan tanpa akun dan cetak salinannya sebagai PDF bila diperlukan.</p>
           </div>
           <a
@@ -45,7 +46,9 @@ export default function RujukanCepatPage() {
           </a>
         </section>
 
-        <p className="melinda-caption mt-10">Gunakan formulir berikut jika tim perujuk perlu memberi kabar melalui WhatsApp.</p>
+        <p className="melinda-caption mt-10">
+          Jalur Cadangan (Pra-Notifikasi Ringkas via WhatsApp) — bukan pengganti lembar rujukan resmi maupun panggilan IGD 24 Jam.
+        </p>
         <div className="mt-3">
           <FastReferralClient />
         </div>
