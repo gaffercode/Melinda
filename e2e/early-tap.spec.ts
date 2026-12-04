@@ -48,6 +48,42 @@ test.describe("Taps before hydration", () => {
     assertCleanGuards(guards);
   });
 
+  test("@desktop-only a tap on Konsultasi & IGD before hydration opens the Chat Admission dialog", async ({
+    page,
+    baseURL,
+  }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await delayScripts(page);
+    await page.goto("/tentang-kami", { waitUntil: "domcontentloaded" });
+
+    await page.locator("header").getByRole("button", { name: "Konsultasi & IGD" }).click();
+    expect(await reactListening(page)).toBe(false);
+
+    await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeVisible({ timeout: 15_000 });
+    assertCleanGuards(guards);
+  });
+
+  test("a tap under the homepage opening curtain is not replayed as an admission tap", async ({
+    page,
+    baseURL,
+  }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await delayScripts(page);
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    // The curtain hides the page but lets taps through; the visitor cannot aim at the button.
+    expect(await page.evaluate(() => document.documentElement.dataset.opening)).toBe("active");
+    await page.getByRole("button", { name: "Chat Admission", exact: true }).click();
+    expect(await reactListening(page)).toBe(false);
+
+    // Wait for React, then for the opening to play out.
+    await expect.poll(() => reactListening(page), { timeout: 15_000 }).toBe(true);
+    await expect(page.locator("[data-home-opening]")).toHaveCount(0, { timeout: 15_000 });
+    await page.waitForTimeout(500);
+    await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeHidden();
+    assertCleanGuards(guards);
+  });
+
   test("a tap after hydration opens the dialog exactly once", async ({ page, baseURL }) => {
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
     await page.goto("/tentang-kami", { waitUntil: "load" });
