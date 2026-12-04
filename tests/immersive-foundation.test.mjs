@@ -87,6 +87,7 @@ test("micro-interactions respect fine pointers, reduced motion, phone links and 
   assert.match(micro, /split\.revert\(\)/);
   assert.match(micro, /revertOnUpdate: true/);
   assert.match(micro, /getBoundingClientRect\(\)\.top > window\.innerHeight/, "headings in the first viewport are never split");
+  assert.match(micro, /\.filter\(\(el\) => !el\.querySelector\(FOCUSABLE\)\)/, "aria-hidden line wrappers must never hold focusable content");
   assert.doesNotMatch(micro, /opacity: 0|autoAlpha: 0/, "kinetic type must not hide server-painted text");
 
   const css = read("src/app/globals.css");

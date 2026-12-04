@@ -325,23 +325,23 @@ export function SiteFooter() {
                   <span aria-hidden="true" className="text-white/40">·</span>
                   <span>{HOSPITAL_INFO.skMenkumham}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-[500] leading-[1.4] text-white/95">
-                  <span className="mr-1 font-[430] text-white/85">Regulasi:</span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-[500] leading-[1.4] text-white">
+                  <span className="mr-1 font-[430] text-white">Regulasi:</span>
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     UU No. 17/2023 tentang Kesehatan
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     UU No. 27/2022 (UU PDP)
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     Permenkes No. 24/2022 (RME)
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     Standar KRIS BPJS Kesehatan
                   </span>
                 </div>
               </div>
-              <p className="max-w-md text-[11.5px] font-[410] leading-[1.55] text-white/85 lg:text-right">
+              <p className="max-w-md text-[11.5px] font-[410] leading-[1.55] text-white lg:text-right">
                 Informasi kesehatan pada situs ini bersifat edukatif dan tidak menggantikan konsultasi, diagnosis, atau penanganan medis langsung oleh dokter.
               </p>
             </div>

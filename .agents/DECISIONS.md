@@ -288,3 +288,25 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
 ## 2026-12-04 — One floating button: WhatsApp Admission first
 - **Context**: A design audit of the live site found that the floating "Chat dengan Melinda" launcher (145×102 px on mobile, 145×145 px on desktop) sat beside the "Chat Admission" pill, covered content on every route, and intercepted taps on the left of the `/cari-dokter` search input.
 - **Decision (Gaffer; SAFRS Tier R1, no new dependency, no data flow change)**: WhatsApp Admission is the primary channel, so "Chat Admission" is the only floating button. The Melinda assistant is kept, including its consent-gated "Minta dihubungi" flow described in `/kebijakan-privasi`, and opens from a "Chat dengan Melinda" row inside the Chat Admission dialog. `FloatingAndModals` owns its open state and returns focus to the floating button on close. The launcher markup, its CSS and the greeting animation are removed; a unit test guards against a floating launcher coming back.
+
+## 2026-12-04 — Immersive motion layer: Lenis, one persistent WebGL stage, kinetic type
+- **Context**: Gaffer asked for an agency-level (Awwwards/FWA) immersive redesign driven by Three.js and GSAP. Gaffer approved `lenis@1.3.27` as the only new dependency and a tiered scope: the ambient layer on every route, and storytelling on `/`, `/tentang-kami` and `/pusat-unggulan` only. Task and emergency pages stay calm.
+- **Decision (SAFRS Tier R1; copy, roster, identity facts, routes and section ids unchanged)**:
+  - **Scrolling**: `MotionProvider` replaces `SmoothScrollProvider`. Lenis runs on `gsap.ticker` (`autoRaf: false`), feeds `ScrollTrigger.update` and `scrollTelemetry`, and is enabled only for a fine pointer with motion allowed. It stops while any `<dialog open>` exists, and nested scrollers (dialogs, `[data-lenis-prevent]`) keep native scrolling.
+  - **One WebGL stage**: `StageCanvas` is fixed (`inset: 0`, `z-index: 0`, no pointer events) behind a `z-index: 1` app shell. It replaces the hero, director and about canvases.
+    - **Shaders**: an fbm domain-warp fluid with cursor glow, scroll velocity and chapter uniforms, in brand tokens; a fresnel thin-film iridescent orb; and an InstancedMesh dot field that parts around the pointer.
+    - **Post-processing**: the full tier only adds a high-threshold bloom and a vignette/grain pass.
+    - **Tiers** (`pickStageTier`):
+      - `off` for reduced motion, no WebGL or Save-Data, which shows the CSS gradient only;
+      - `lite` for widths up to 1023 px or 4 cores or fewer;
+      - `full` otherwise.
+    - **Limits**: DPR is capped at 2 (1.5 with the composer). The loop sleeps after 4 s of rest and while the tab is hidden. `dispose()` frees every GPU resource.
+  - **Chapters**: sections opt in with `data-stage-chapter`. The camera, fov and uniforms blend between poses from scrubbed ScrollTriggers (`scrub: 1.5`). Reading content keeps solid white surfaces, and the canvas shows only through window bands: the homepage darkzone, the `/tentang-kami` hero and the `/pusat-unggulan` header (`EditorialPageHeader stageChapter`). Axe cannot judge text over a canvas, so fluid intensity behind text stays low.
+  - **Curtain footer removed**: it needed an opaque `<main>`, which would hide the stage on desktop. The footer is back in normal flow. With it in view at every width, two low-contrast footer texts (regulation chips, legal note) were raised to full white.
+  - **Pins**: none added. The homepage keeps its 3 pins and `/tentang-kami` its 1. Pinned storytelling (hero stage, horizontal COE gallery, director documentary, story track) already meets the brief, and the audit measured CLS from pins.
+  - **Micro-interactions** (`MicroInteractions`, opt-in by attribute):
+    - a cursor ring for fine pointers, with the native cursor kept;
+    - `data-magnetic` CTAs that move 12 px at most, with `tel:` links excluded;
+    - `data-kinetic` headings revealed line by line through a mask with SplitText, plus a velocity skew. Headings in the first viewport or holding focusable content are never split.
+  - **Clip-path**: used only on media-sized elements (news and journal images). A full-viewport clip-path stays banned (2026-12-02).
+  - **Tests**: the pins for the deleted canvases, the old provider and the curtain footer were re-pointed on purpose to the stage invariants (lazy engine import, DPR cap, dispose, mobile lite tier).

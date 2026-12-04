@@ -14,6 +14,7 @@ const FINE_MOTION = "(pointer: fine) and (prefers-reduced-motion: no-preference)
 const MOTION = "(prefers-reduced-motion: no-preference)";
 const INTERACTIVE = "a[href], button, [role='button'], summary, label";
 const TEXT_FIELD = "input, textarea, select, [contenteditable='true']";
+const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
 // Phone links (IGD, admission) never drift away from the pointer.
 const NOT_MAGNETIC = 'a[href^="tel:"]';
 const MAGNET_STRENGTH = 0.3;
@@ -98,10 +99,13 @@ export function MicroInteractions() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        // Headings already on screen at mount keep their server-painted text untouched.
+        // Headings already on screen at mount keep their server-painted text untouched, and
+        // headings that hold a link or button are skipped: SplitText marks its line wrappers
+        // aria-hidden, which must never contain focusable content.
         const headings = gsap.utils
           .toArray<HTMLElement>("[data-kinetic]")
-          .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+          .filter((el) => el.getBoundingClientRect().top > window.innerHeight)
+          .filter((el) => !el.querySelector(FOCUSABLE));
         const splits = headings.map((heading) =>
           SplitText.create(heading, {
             type: "lines",
