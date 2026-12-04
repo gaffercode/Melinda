@@ -1,8 +1,16 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Early-tap fix merged into monorepo `main` as `52dcb2f6`; not released. #40 is live.)
+Last updated: 2026-12-04 (Early-tap fix plus its release-gate fix merged into monorepo `main` as `e3b184a5`; release in progress. #40 is live.)
 
 ## Current state
+- **2026-12-04 (Release gate for the early-tap fix, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-early-tap-clear` (`39774ca3`), base `5d14d83a`. Tier R1. Merged into monorepo `main` as `e3b184a5` (no-ff).**
+  - **What changed:** the release gate found two minor issues, both now fixed (details in `.agents/DECISIONS.md`, "Release gate for the early-tap fix").
+    - A later tap elsewhere now cancels a kept early tap, so a late dialog cannot take focus from what the visitor is doing.
+    - The curtain test now waits for the opening overlay to appear and go.
+  - **Superseded:** the first release branch (`3e7d692`, split `22538c0f`) was never pushed.
+  - **Verification:**
+    - On the branch: `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0, full E2E 80/80 over two runs (Edge, GPU). The throttled SwiftShader suite passes 40/40 with no retries. The new tests fail before the fix, and the curtain test fails 4/4 without the curtain guard.
+    - On `main` after the merge: the capsule equals `39774ca3`. Lint, typecheck and unit 157/157 exit 0.
 - **2026-12-04 (Early taps and the CI flake, Gaffer: "Ya, perbaiki", then "Ya, merge"). Branch `fix/melindasite-early-tap` (`6ba6ce4f`, `b311c327`), base `194b76b1`. Tier R1. Merged into monorepo `main` as `52dcb2f6` (no-ff). Not pushed or released.**
   - **What changed** (details in `.agents/DECISIONS.md`, "Admission taps before hydration are replayed"):
     - An inline `<head>` script (`src/lib/early-tap.ts`) keeps the last tap on an opt-in `[data-early-tap]` button that has not hydrated. `EarlyTapReplay` replays it once after hydration. This covers the Chat Admission button, the header "Daftar Online" and the header "Konsultasi & IGD".
