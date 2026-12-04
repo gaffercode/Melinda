@@ -1,8 +1,29 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Scroll-jank fix merged into `main` as `070c18de`; cursor ring removed as `c6c2ffa3`; immersive redesign `1f6d62e3`; none of the three released. Single floating button LIVE via `gaffercode/Melinda#38`)
+Last updated: 2026-12-04 (Immersive layer, cursor-ring removal and scroll-jank fix LIVE via `gaffercode/Melinda#39`, merge `2264fc91`, Tier R2)
 
 ## Current state
+- **2026-12-04 (Release #39, Gaffer: "Ya, rilis", then "Merge, fix nanti"). Tier R2 because of `lenis@1.3.27`; the correction is in `.agents/DECISIONS.md` (Release entry). LIVE.**
+  - **Split:** subtree split `split/melindasite-immersive` `92b44b1a`. Its tree `d1daae03` equals the capsule at monorepo `d120a33a`, and it extends the #38 split `89850534`.
+  - **Release branch:** fresh clone, `release/immersive-20261204` `d9e33d2`. It differs from the split only in the GitHub-only `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (189 files), typecheck, test 150/150, build 70/70 and dry-run all exit 0. LFS media are smudged and there are no token patterns.
+  - **Release gate:** 7 agents, each finding refuted by a second agent.
+    - Secrets/PII: none.
+    - Standalone: clean.
+    - SAFRS: R2 (lenis).
+    - Motion review: nothing blocking; the precompile limitation below is the one minor confirmed item.
+  - **PR https://github.com/gaffercode/Melinda/pull/39:** `verify`, `e2e`, Vercel and Devin Review green. The Vercel preview had the stage `ready` under the `vercel.json` CSP; its only console error was the preview-only `vercel.live` toolbar, blocked by CSP.
+  - **Merge:** `2264fc91` (08:13Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
+  - **Live smoke:** 58/58 sitemap URLs return 200. The stage is `ready` and Lenis is on at `/` and `/tentang-kami`. No console errors. No `cursor-ring` in the HTML.
+  - **Follow-ups Gaffer deferred ("fix nanti"), all confirmed in code (details in DECISIONS, Release entry):**
+    1. The orb shader can still compile mid-scroll on the full tier after a boot at an orb-hidden pose. Compile with `composer.readBuffer` bound.
+    2. Devin: the phone/tablet lite stage never boots, and there is no telemetry for a coarse pointer, because the `gsap.matchMedia` conditions lack an always-matching key.
+    3. Devin: Lenis `anchors: true` fights the homepage "Gulir ke layanan" cue on desktop.
+    4. Devin: after a tier change, the stage cannot restart because `forceContextLoss` runs on the reused canvas.
+    5. The `StageCanvas` comments are stale about when the stage boots.
+  - **Cleanup, which needs Gaffer's approval:**
+    - the worktree `melindasite-immersive`;
+    - the monorepo branches `feat/melindasite-immersive-redesign`, `fix/melindasite-no-cursor-ring`, `fix/melindasite-scroll-jank` and `split/melindasite-immersive`;
+    - the GitHub branch `release/immersive-20261204`.
 - **2026-12-04 (Scroll jank, Gaffer: "selalu ada patah patah"), branch `fix/melindasite-scroll-jank` (`2e06b948`), base `c6c2ffa3`. Tier R1. Merged into monorepo `main` as `070c18de` (no-ff, Gaffer: "Ya, merge"). Not pushed or released.**
   - **Root causes (each measured on a real GPU with wheel injection; reasons in `.agents/DECISIONS.md`, "Scroll jank: three root causes"):**
     - `MotionProvider` called `lenis.resize()` on every ScrollTrigger refresh, which reset Lenis' target and dropped pending wheel input. It now calls `lenis.dimensions.resize()`. Before: 98 px per notch with a sawtooth. After: 118 px per notch with no dips.
