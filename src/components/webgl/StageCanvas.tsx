@@ -19,23 +19,23 @@ const chapterIndex = (el: HTMLElement): number =>
 
 /**
  * The one WebGL canvas behind every route (fixed, inset 0, z-index 0, no pointer events).
- * The initial HTML paints a CSS gradient. three.js loads only when the tier allows it and a
- * transparent [data-stage-window] section first scrolls into view, and the engine renders
- * only while such a window is visible: elsewhere solid reading surfaces cover the canvas.
+ * The initial HTML paints a CSS gradient. When the tier allows it and the route has a transparent
+ * [data-stage-window] section, three.js loads at load + idle, and the engine renders only while
+ * such a window is visible: elsewhere solid reading surfaces cover the canvas.
  * Sections drive camera chapters with data-stage-chapter.
  */
 export function StageCanvas() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<StageHandle | null>(null);
   const requestBootRef = useRef<() => void>(() => {});
   const pathname = usePathname();
 
   useEffect(() => {
     // gsap.matchMedia re-runs this when reduced motion or the mobile breakpoint changes
-    // mid-session: the old stage is disposed and the right tier (or none) takes over.
+    // mid-session: the old stage is disposed and the right tier (or none) takes over. It runs a
+    // callback only while one condition matches, so `always` covers a phone with motion allowed.
     const mm = gsap.matchMedia();
-    mm.add({ reduce: "(prefers-reduced-motion: reduce)", wide: "(min-width: 1024px)" }, (context) => {
+    mm.add({ always: "all", reduce: "(prefers-reduced-motion: reduce)", wide: "(min-width: 1024px)" }, (context) => {
       const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
       const tier = pickStageTier({
         reducedMotion: context.conditions?.reduce === true,
@@ -50,23 +50,32 @@ export function StageCanvas() {
       let requested = false;
       let idleId = 0;
       let timeoutId = 0;
+      let canvas: HTMLCanvasElement | null = null;
 
       const boot = async () => {
         const { createStage } = await import("@/webgl/engine");
-        const canvas = canvasRef.current;
-        if (cancelled || !canvas) return;
+        const root = rootRef.current;
+        if (cancelled || !root) return;
+        // A fresh canvas per stage: dispose() forces context loss, so a canvas is never reused.
+        canvas = document.createElement("canvas");
+        canvas.className = "stage-canvas";
+        root.append(canvas);
         try {
           stageRef.current = createStage(canvas, tier);
-          rootRef.current?.setAttribute("data-state", "ready");
+          // Commit the new canvas' opacity 0 first, so data-state="ready" fades it in.
+          canvas.getBoundingClientRect();
+          root.setAttribute("data-state", "ready");
         } catch {
           // No usable WebGL context: the CSS gradient stays as the backdrop.
+          canvas.remove();
+          canvas = null;
         }
       };
       const schedule = () => {
         if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(() => void boot(), { timeout: 2000 });
         else timeoutId = window.setTimeout(() => void boot(), 600);
       };
-      // Boot once, after load + idle, and only when a stage window has actually been seen.
+      // Boot once per tier, after load + idle.
       requestBootRef.current = () => {
         if (requested) return;
         requested = true;
@@ -99,6 +108,8 @@ export function StageCanvas() {
         window.removeEventListener("resize", onResize);
         stageRef.current?.dispose();
         stageRef.current = null;
+        canvas?.remove();
+        canvas = null;
         rootRef.current?.setAttribute("data-state", "idle");
       };
     });
@@ -157,8 +168,6 @@ export function StageCanvas() {
   );
 
   return (
-    <div ref={rootRef} className="stage-root" aria-hidden="true" data-state="idle">
-      <canvas ref={canvasRef} className="stage-canvas" />
-    </div>
+    <div ref={rootRef} className="stage-root" aria-hidden="true" data-state="idle" />
   );
 }

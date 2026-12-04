@@ -1,8 +1,51 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Scroll-jank fix merged into `main` as `070c18de`; cursor ring removed as `c6c2ffa3`; immersive redesign `1f6d62e3`; none of the three released. Single floating button LIVE via `gaffercode/Melinda#38`)
+Last updated: 2026-12-04 (Release-gate fix merged into monorepo `main` as `530a76d5`; release of the follow-ups in progress)
 
 ## Current state
+- **2026-12-04 (Release gate for the follow-ups, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-settle` (`209c9b32`, `0ee71917`), base `efd8922f`. Tier R1. Merged into monorepo `main` as `530a76d5` (no-ff).**
+  - **Why:** the read-only release gate found that the hash-link `settle()` (immediate `scrollTo`) made Lenis drop the native jump's scroll event, so the next wheel notch pulled the page back (524 → 223 px). It now uses the public `lenis.stop()` + `lenis.start()`. The first release branch (`e741754`, split `44578d2d`) was never pushed and is superseded. Details are in `.agents/DECISIONS.md` ("Release gate for the #39 follow-ups").
+  - **Verification control change (Gaffer approved with the merge):** the unit presence regex on the old `settle()` body was replaced by the e2e test "keyboard scrolling during wheel inertia wins over Lenis" and an absence guard.
+  - **Verification on the branch:**
+    - `check` exit 0 (lint 190 files, unit 151/151, build 70/70), `deploy:dry-run` exit 0, full E2E 60/60 over two runs (Edge, GPU).
+    - Stage spec under a CI-like run (Edge with `--disable-gpu --use-angle=swiftshader`, 4x CPU throttle, 2 workers): 12/12. The full-tier shader test took about 33 s of its 90 s budget.
+    - Negative proofs: the hash test fails on the old settle, the keyboard test fails without the keydown settle (360 px, not 0), and the shader test fails without the composer-target precompile.
+  - **On `main` after the merge:** capsule tree equals `0ee71917`; lint, typecheck and unit 151/151 exit 0.
+  - **Open:** scrollbar-press settling has no behavioural test. Not yet run on Linux CI.
+- **2026-12-04 (Release #39 follow-ups, Gaffer: "Ya, kerjakan", then "Ya, merge"). Branch `fix/melindasite-stage-followups` (`b916ca00`..`18efe1c0`), base `0ac79460`. Tier R1. Merged into monorepo `main` as `4826680e` (no-ff). Not pushed or released.**
+  - **Fixed:** all five follow-ups listed under Release #39 below. Decisions, measurements and the regression caught in review are in `.agents/DECISIONS.md` ("Release #39 follow-ups fixed").
+  - **Verification control change (Gaffer approved with the merge):** two presence regexes on the `gsap.matchMedia` conditions left `tests/immersive-foundation.test.mjs`, per `docs/testing.md`. The behaviour is now covered by `e2e/stage-and-scroll.spec.ts`, which runs outside `check`; absence guards remain in the unit test.
+  - **Verification:**
+    - On the branch: `check` exit 0 (unit 151/151, build 70/70), `deploy:dry-run` exit 0, E2E 29/29 and 87/87 with `--repeat-each=3` (`PLAYWRIGHT_CHANNEL=msedge`). The new spec fails 4/6 on the released build.
+    - On `main` after the merge: the capsule tree equals `18efe1c0`; lint (190 files), typecheck and unit 151/151 exit 0. The build was not rerun on `main` because its `.next` was serving the preview on port 4350.
+  - **Open:**
+    - The new spec has never run on Linux CI with bundled Chromium.
+    - Phones now run the lite stage: about 300–600 ms more idle-boot long tasks on a 4x-throttled desktop, with no added work during scroll. Not measured on a real phone.
+    - Pre-existing: COE prev/next is ignored during wheel inertia; no shader precompile after a WebGL context restore.
+  - **Next steps (each needs Gaffer's approval):**
+    - Release to `gaffercode/Melinda`: a new subtree split extending `92b44b1a`, then a PR.
+    - Cleanup: add `fix/melindasite-stage-followups` to the list under Release #39.
+- **2026-12-04 (Release #39, Gaffer: "Ya, rilis", then "Merge, fix nanti"). Tier R2 because of `lenis@1.3.27`; the correction is in `.agents/DECISIONS.md` (Release entry). LIVE.**
+  - **Split:** subtree split `split/melindasite-immersive` `92b44b1a`. Its tree `d1daae03` equals the capsule at monorepo `d120a33a`, and it extends the #38 split `89850534`.
+  - **Release branch:** fresh clone, `release/immersive-20261204` `d9e33d2`. It differs from the split only in the GitHub-only `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (189 files), typecheck, test 150/150, build 70/70 and dry-run all exit 0. LFS media are smudged and there are no token patterns.
+  - **Release gate:** 7 agents, each finding refuted by a second agent.
+    - Secrets/PII: none.
+    - Standalone: clean.
+    - SAFRS: R2 (lenis).
+    - Motion review: nothing blocking; the precompile limitation below is the one minor confirmed item.
+  - **PR https://github.com/gaffercode/Melinda/pull/39:** `verify`, `e2e`, Vercel and Devin Review green. The Vercel preview had the stage `ready` under the `vercel.json` CSP; its only console error was the preview-only `vercel.live` toolbar, blocked by CSP.
+  - **Merge:** `2264fc91` (08:13Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
+  - **Live smoke:** 58/58 sitemap URLs return 200. The stage is `ready` and Lenis is on at `/` and `/tentang-kami`. No console errors. No `cursor-ring` in the HTML.
+  - **Follow-ups Gaffer deferred ("fix nanti"), all confirmed in code (details in DECISIONS, Release entry). All five are fixed on `main` (`4826680e`, entry above), not yet released:**
+    1. The orb shader can still compile mid-scroll on the full tier after a boot at an orb-hidden pose. Compile with `composer.readBuffer` bound.
+    2. Devin: the phone/tablet lite stage never boots, and there is no telemetry for a coarse pointer, because the `gsap.matchMedia` conditions lack an always-matching key.
+    3. Devin: Lenis `anchors: true` fights the homepage "Gulir ke layanan" cue on desktop.
+    4. Devin: after a tier change, the stage cannot restart because `forceContextLoss` runs on the reused canvas.
+    5. The `StageCanvas` comments are stale about when the stage boots.
+  - **Cleanup, which needs Gaffer's approval:**
+    - the worktree `melindasite-immersive`;
+    - the monorepo branches `feat/melindasite-immersive-redesign`, `fix/melindasite-no-cursor-ring`, `fix/melindasite-scroll-jank` and `split/melindasite-immersive`;
+    - the GitHub branch `release/immersive-20261204`.
 - **2026-12-04 (Scroll jank, Gaffer: "selalu ada patah patah"), branch `fix/melindasite-scroll-jank` (`2e06b948`), base `c6c2ffa3`. Tier R1. Merged into monorepo `main` as `070c18de` (no-ff, Gaffer: "Ya, merge"). Not pushed or released.**
   - **Root causes (each measured on a real GPU with wheel injection; reasons in `.agents/DECISIONS.md`, "Scroll jank: three root causes"):**
     - `MotionProvider` called `lenis.resize()` on every ScrollTrigger refresh, which reset Lenis' target and dropped pending wheel input. It now calls `lenis.dimensions.resize()`. Before: 98 px per notch with a sawtooth. After: 118 px per notch with no dips.
