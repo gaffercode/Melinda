@@ -1,8 +1,20 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Immersive redesign merged into monorepo `main` as `1f6d62e3`, not released; single floating button LIVE via `gaffercode/Melinda#38`)
+Last updated: 2026-12-04 (Scroll-jank fix merged into `main` as `070c18de`; cursor ring removed as `c6c2ffa3`; immersive redesign `1f6d62e3`; none of the three released. Single floating button LIVE via `gaffercode/Melinda#38`)
 
 ## Current state
+- **2026-12-04 (Scroll jank, Gaffer: "selalu ada patah patah"), branch `fix/melindasite-scroll-jank` (`2e06b948`), base `c6c2ffa3`. Tier R1. Merged into monorepo `main` as `070c18de` (no-ff, Gaffer: "Ya, merge"). Not pushed or released.**
+  - **Root causes (each measured on a real GPU with wheel injection; reasons in `.agents/DECISIONS.md`, "Scroll jank: three root causes"):**
+    - `MotionProvider` called `lenis.resize()` on every ScrollTrigger refresh, which reset Lenis' target and dropped pending wheel input. It now calls `lenis.dimensions.resize()`. Before: 98 px per notch with a sawtooth. After: 118 px per notch with no dips.
+    - The WebGL stage booted when the first stage window entered view, mid-scroll, causing a 142–174 ms long task. It now boots at load plus idle on any route with a `[data-stage-window]`, and `engine.ts` precompiles shaders with `renderer.compile`. Long tasks during scroll: 0.
+    - The homepage ran `ScrollTrigger.refresh()` on every lazy image load, causing 30–139 ms hitches. This was pre-existing; loading every image moves no layout, so the per-image refresh was removed. The `fonts.ready` and `load` refreshes stay.
+  - **Guard:** `tests/immersive-foundation.test.mjs`, "scrolling never pays for a ScrollTrigger refresh per lazy image or resets Lenis' target".
+  - **Verification:** on the branch, `check` exit 0 and E2E 23/23 (`PLAYWRIGHT_PORT=4362`). On `main` after the merge, `check` exit 0 (lint 189 files, typecheck, unit 150/150, build 70/70) and `deploy:dry-run` exit 0.
+  - **Open:** 67–140 ms hitches without script time remain at counter-bar, siloamServices, the patientStories pin, promo and accreditation. The old site shows the same hitches; the likely cause is image decode or raster. This is an optional follow-up.
+- **2026-12-04 (Cursor ring removed, Gaffer: "I dont liek the bubble in curso"), merged into `main` as `c6c2ffa3`.** The native cursor and the magnetic CTAs are kept.
+- **Next steps (each needs Gaffer's approval):**
+  - Release `main` (immersive + cursor + jank) to `gaffercode/Melinda` by subtree split and PR.
+  - Clean up the worktree `melindasite-immersive` and the branches `feat/melindasite-immersive-redesign`, `fix/melindasite-no-cursor-ring` and `fix/melindasite-scroll-jank`.
 - **2026-12-04 (Immersive motion layer), worktree `D:\DEV\Monorepo.worktrees\melindasite-immersive`, branch `feat/melindasite-immersive-redesign` (`59a4c939`), base `b326328a`. Tier R1. Merged into monorepo `main` as `1f6d62e3` (no-ff, Gaffer: "Merge"). Not pushed or released.**
   - **On `main` after the merge:**
     - The capsule needed `pnpm install --frozen-lockfile` to add lenis; the lockfile is unchanged.
