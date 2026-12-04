@@ -31,6 +31,24 @@ const expectLiveStage = async (page: Page) => {
     .toEqual({ state: "ready", canvases: 1, live: true });
 };
 
+// CI runners report 2-4 cores, which picks the lite tier. Tests about the full tier (orb, bloom
+// composer) or a full/lite change report 8 cores so CI exercises that tier too.
+const reportEightCores = () => {
+  Object.defineProperty(Navigator.prototype, "hardwareConcurrency", { get: () => 8 });
+};
+
+// Wait until the page stops moving and lazy images finish, so a reload aborts no request.
+const settleScroll = async (page: Page) => {
+  await expect
+    .poll(async () => {
+      const before = await page.evaluate(() => window.scrollY);
+      await page.waitForTimeout(200);
+      return (await page.evaluate(() => window.scrollY)) === before;
+    })
+    .toBe(true);
+  await page.waitForLoadState("networkidle");
+};
+
 // Queue wheel input so Lenis is still easing when the next action runs.
 const wheelThenAct = async (page: Page, notches: number, act: () => Promise<void>) => {
   await page.mouse.move(700, 450);
@@ -48,14 +66,22 @@ test.describe("WebGL stage and smooth scroll", () => {
   });
 
   test("@desktop-only a tier change rebuilds the stage on a fresh, live canvas", async ({ page, baseURL }) => {
+    test.slow();
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await page.addInitScript(reportEightCores);
     await page.goto("/tentang-kami", { waitUntil: "load" });
     test.skip(!(await hasWebGL2(page)), "no WebGL2 in this browser");
     await expectLiveStage(page);
-    await page.setViewportSize({ width: 900, height: 900 });
-    await expectLiveStage(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expectLiveStage(page);
+    // Full tier -> lite -> full. Mark each canvas, so the poll only passes once a new one is live.
+    for (const width of [900, 1440]) {
+      await page.evaluate(() => {
+        const canvas = document.querySelector<HTMLCanvasElement>(".stage-root canvas");
+        if (canvas) canvas.dataset.stale = "1";
+      });
+      await page.setViewportSize({ width, height: 900 });
+      await expectLiveStage(page);
+      expect(await page.locator(".stage-root canvas[data-stale]").count()).toBe(0);
+    }
     assertCleanGuards(guards);
   });
 
@@ -78,6 +104,21 @@ test.describe("WebGL stage and smooth scroll", () => {
     await wheelThenAct(page, 3, () => cue.evaluate((link: HTMLAnchorElement) => link.click()));
     await page.waitForTimeout(1500);
     expect(Math.abs((await landing()) - atRest)).toBeLessThan(40);
+
+    // Lenis must have followed the jump: the next notch scrolls on from the target, not back.
+    const landedAt = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(landedAt);
+    assertCleanGuards(guards);
+  });
+
+  test("@desktop-only keyboard scrolling during wheel inertia wins over Lenis", async ({ page, baseURL }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await page.goto("/tentang-kami", { waitUntil: "load" });
+    await wheelThenAct(page, 3, () => page.keyboard.press("Home"));
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
     assertCleanGuards(guards);
   });
 
@@ -93,6 +134,7 @@ test.describe("WebGL stage and smooth scroll", () => {
     await page.goto("/", { waitUntil: "load" });
     await page.locator(cueSelector).evaluate((link: HTMLAnchorElement) => link.click());
     await expect.poll(pastHero, { timeout: 5_000 }).toBe(true);
+    await settleScroll(page);
 
     await page.reload({ waitUntil: "load" });
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -107,8 +149,10 @@ test.describe("WebGL stage and smooth scroll", () => {
     page,
     baseURL,
   }) => {
+    test.slow();
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
     await page.addInitScript(skipOpening);
+    await page.addInitScript(reportEightCores);
     await page.addInitScript(() => {
       const links: number[] = [];
       (window as Window & { __links?: number[] }).__links = links;

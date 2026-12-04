@@ -78,8 +78,13 @@ function startLenis(): () => void {
   gsap.ticker.add(raf);
 
   // Keyboard and scrollbar scrolling win immediately: settle Lenis where the page is now.
+  // stop() + start() drops the inertia and re-reads the scroll position. An immediate scrollTo
+  // would also swallow the next native scroll event, so Lenis missed a hash jump and the next
+  // wheel notch eased back from the old position.
   const settle = () => {
-    if (lenis.isScrolling) lenis.scrollTo(window.scrollY, { immediate: true });
+    if (!lenis.isScrolling) return;
+    lenis.stop();
+    lenis.start();
   };
   const onKeyDown = (event: KeyboardEvent) => {
     if (NAV_KEYS.has(event.key)) settle();

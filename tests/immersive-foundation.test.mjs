@@ -82,7 +82,6 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   assert.match(stage, /scrub: 1\.5, refreshPriority: -1/);
   const motion = read("src/components/layout/MotionProvider.tsx");
   assert.match(motion, /gsap\.ticker\.remove\(decay\);\s*decaying = false;/, "the native-scroll decay ticker detaches at rest");
-  assert.match(motion, /lenis\.scrollTo\(window\.scrollY, \{ immediate: true \}\)/, "keyboard and scrollbar scrolling cancel Lenis inertia");
   assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
   for (const scene of ["fluid", "orb", "particles"]) {
     const src = read(`src/webgl/scenes/${scene}.ts`);
@@ -176,6 +175,8 @@ test("release #39 follow-ups stay fixed (absence guards; behaviour in e2e/stage-
   const engine = read("src/webgl/engine.ts");
   // Lenis' anchor handler ignores defaultPrevented and fought page handlers that own their link.
   assert.doesNotMatch(motion, /anchors: true/);
+  // An immediate scrollTo swallows the next native scroll event, so Lenis missed the hash jump.
+  assert.doesNotMatch(motion, /scrollTo\(window\.scrollY, \{ immediate: true \}\)/);
   // dispose() forces context loss, so React must never own (and a rebuilt stage never reuse) the canvas.
   assert.doesNotMatch(stage, /<canvas /);
   assert.doesNotMatch(stage, /only when a stage window has actually been seen|first scrolls into view/, "comments must match the idle boot");
