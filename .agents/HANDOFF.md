@@ -1,8 +1,26 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Release-gate fix merged into monorepo `main` as `530a76d5`; release of the follow-ups in progress)
+Last updated: 2026-12-04 (Release #39 follow-ups and the release-gate fix LIVE via `gaffercode/Melinda#40`, merge `7f8c30c`, Tier R1)
 
 ## Current state
+- **2026-12-04 (Release #40, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
+  - **Split:** `split/melindasite-followups-v2` `6521316d`, which extends the #39 split `92b44b1a`. Its tree equals the capsule at monorepo `8e094158`.
+  - **Release branch:** `release/melindasite-followups-20261204` `707ef20`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (190 files), typecheck, test 151/151, build 70/70 and dry-run exit 0. Full E2E 30/30 (Edge). LFS media are smudged, and the changed files contain no token patterns.
+  - **PR https://github.com/gaffercode/Melinda/pull/40:** `verify`, `e2e`, Vercel and Devin Review ("No Issues Found") are green. On Linux CI all 7 stage tests ran (none skipped) and passed.
+  - **Merge:** `7f8c30c` (12:00:45Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
+  - **Live smoke:**
+    - Sitemap: 58/58 URLs return 200.
+    - Stage: `ready` with 1 live canvas at `/` and `/tentang-kami`, on desktop 1440 and on a 390 px phone. No console errors.
+    - Desktop hash link during inertia: lands at 524 px, and the next notch moves forward to 643 px.
+  - **Open:**
+    1. **Chat Admission / Melinda chat tests: pre-existing hydration race.** `booking-and-modals.spec.ts:98` was flaky on CI here on both projects, and on the post-#39 `main` push on desktop. Under SwiftShader with 4x CPU throttle, the chat-dialog tests fail 15/16 on the #39 build and 16/16 on this release, so this release does not make it worse. In the snapshot, "Chat Admission" holds focus but no dialog opened: the click lands before hydration. This may also drop early taps for real visitors on slow phones. Needs a test fix (wait for hydration) and a product decision on early taps.
+    2. **Shader test budget on CI.** The full-tier shader test took 1.2 min on CI against its 90 s `test.slow()` budget. Raise it with `test.setTimeout`, or shorten the wheel loop.
+    3. Settling on a scrollbar press has no behavioural test.
+    4. **Pre-existing:** COE prev/next is ignored during inertia, and shaders are not precompiled after a context restore.
+  - **Cleanup (needs Gaffer's approval):**
+    - Monorepo branches: `split/melindasite-followups` (stale, never pushed), `split/melindasite-followups-v2`, `fix/melindasite-stage-followups`, `fix/melindasite-hash-settle`, and the #39 branches listed below.
+    - GitHub branch `release/melindasite-followups-20261204`.
+    - Worktree `melindasite-immersive`.
 - **2026-12-04 (Release gate for the follow-ups, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-settle` (`209c9b32`, `0ee71917`), base `efd8922f`. Tier R1. Merged into monorepo `main` as `530a76d5` (no-ff).**
   - **Why:** the read-only release gate found that the hash-link `settle()` (immediate `scrollTo`) made Lenis drop the native jump's scroll event, so the next wheel notch pulled the page back (524 → 223 px). It now uses the public `lenis.stop()` + `lenis.start()`. The first release branch (`e741754`, split `44578d2d`) was never pushed and is superseded. Details are in `.agents/DECISIONS.md` ("Release gate for the #39 follow-ups").
   - **Verification control change (Gaffer approved with the merge):** the unit presence regex on the old `settle()` body was replaced by the e2e test "keyboard scrolling during wheel inertia wins over Lenis" and an absence guard.
