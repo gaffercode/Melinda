@@ -92,6 +92,7 @@ export function FloatingAndModals() {
         <button
           ref={careFabRef}
           type="button"
+          data-early-tap
           onClick={() => setCareModalOpen(true)}
           className="inline-flex items-center gap-2 rounded-full bg-[#067577] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(7,141,143,0.28)] transition hover:bg-[#055f61]"
         >

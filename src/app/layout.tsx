@@ -5,6 +5,7 @@ import { HOSPITAL_INFO } from "@/data/hospitals";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildHospitalAndWebsiteGraph } from "@/lib/schema";
 import { OPENING_INIT_SCRIPT } from "@/lib/opening-screen";
+import { EARLY_TAP_SCRIPT } from "@/lib/early-tap";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { MotionProvider } from "@/components/layout/MotionProvider";
@@ -13,6 +14,7 @@ import { MicroInteractions } from "@/components/motion/MicroInteractions";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
+import { EarlyTapReplay } from "@/components/layout/EarlyTapReplay";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -78,6 +80,12 @@ export default function RootLayout({
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static anti-FOUC flag from src/lib/opening-screen.ts
           dangerouslySetInnerHTML={{ __html: OPENING_INIT_SCRIPT }}
         />
+        <script
+          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+          suppressHydrationWarning
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static early-tap keeper from src/lib/early-tap.ts
+          dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }}
+        />
       </head>
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <JsonLd data={buildHospitalAndWebsiteGraph()} />
@@ -94,6 +102,7 @@ export default function RootLayout({
             <SiteFooter />
             <FloatingAndModals />
           </div>
+          <EarlyTapReplay />
         </PortalProvider>
       </body>
     </html>
