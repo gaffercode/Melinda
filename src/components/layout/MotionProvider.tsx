@@ -52,7 +52,9 @@ function startLenis(): () => void {
     lerp: 0.085,
     smoothWheel: true,
     syncTouch: false,
-    anchors: true,
+    // Hash links stay native: Lenis' anchor handler ignores defaultPrevented, so it fought page
+    // handlers that own their link (the homepage scroll cue tweens into its pin).
+    anchors: false,
     allowNestedScroll: true,
     stopInertiaOnNavigate: true,
     // Scrollable regions inside dialogs and widgets keep their own native scrolling.
@@ -126,7 +128,9 @@ export function MotionProvider() {
   useEffect(() => {
     gsap.ticker.lagSmoothing(0);
     const mm = gsap.matchMedia();
-    mm.add({ fine: "(pointer: fine)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+    // gsap runs a matchMedia callback only while one condition matches; `always` keeps it running
+    // on a coarse pointer with motion allowed, which matches neither `fine` nor `reduce`.
+    mm.add({ always: "all", fine: "(pointer: fine)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
       const smooth = shouldSmoothScroll({
         reducedMotion: context.conditions?.reduce === true,
         finePointer: context.conditions?.fine === true,
