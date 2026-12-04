@@ -145,7 +145,7 @@ export function PusatUnggulanShowcase({
 
                 {/* Swiss Content & Ruled List */}
                 <div className="p-6 sm:p-7">
-                  <h2 className="melinda-h2">
+                  <h2 className="melinda-h2" data-kinetic>
                     <Link
                       href={detailHref}
                       className="transition-colors group-hover:text-[#067577]"

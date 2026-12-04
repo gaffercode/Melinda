@@ -77,6 +77,28 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   }
 });
 
+test("micro-interactions respect fine pointers, reduced motion, phone links and server-painted text", () => {
+  const micro = read("src/components/motion/MicroInteractions.tsx");
+  assert.match(micro, /\(pointer: fine\) and \(prefers-reduced-motion: no-preference\)/);
+  assert.match(micro, /NOT_MAGNETIC = 'a\[href\^="tel:"\]'/);
+  assert.match(micro, /MAGNET_MAX_PX = 12/);
+  assert.match(micro, /SplitText\.create\(/);
+  assert.match(micro, /mask: "lines"/);
+  assert.match(micro, /split\.revert\(\)/);
+  assert.match(micro, /revertOnUpdate: true/);
+  assert.match(micro, /getBoundingClientRect\(\)\.top > window\.innerHeight/, "headings in the first viewport are never split");
+  assert.doesNotMatch(micro, /opacity: 0|autoAlpha: 0/, "kinetic type must not hide server-painted text");
+
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.cursor-ring\s*\{[\s\S]*?pointer-events:\s*none;/);
+  assert.doesNotMatch(css, /cursor:\s*none/, "the native cursor always stays visible");
+
+  assert.match(read("src/components/easyui/MagneticButton.tsx"), /data-magnetic/);
+  assert.equal((read("src/components/home/MelindaHomepageExact.tsx").match(/data-magnetic/g) ?? []).length, 2);
+  assert.equal((read("src/app/tentang-kami/page.tsx").match(/data-kinetic/g) ?? []).length, 7);
+  assert.match(read("src/app/layout.tsx"), /<MicroInteractions \/>/);
+});
+
 test("chapter poses blend linearly, clamp t, and keep a sane field of view", () => {
   const { hero, trust } = CHAPTERS;
   assert.deepEqual(blendPose(hero, trust, 0), hero);

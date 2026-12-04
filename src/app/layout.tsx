@@ -9,6 +9,7 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { StageCanvas } from "@/components/webgl/StageCanvas";
+import { MicroInteractions } from "@/components/motion/MicroInteractions";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
@@ -83,6 +84,7 @@ export default function RootLayout({
         <PortalProvider>
           <MotionProvider />
           <StageCanvas />
+          <MicroInteractions />
           {/* The shell sits on z-index 1 above the fixed WebGL stage (z-index 0). */}
           <div className="relative z-[1] flex min-h-screen flex-1 flex-col">
             <a className="skip-link" href="#main-content">Lewati ke konten utama</a>

@@ -92,7 +92,7 @@ export function MelindaHomepageExact({
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
             <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
-              <Link className="patient-hero-link patient-hero-link-accent" href="/cari-dokter">
+              <Link className="patient-hero-link patient-hero-link-accent" href="/cari-dokter" data-magnetic>
                 <span className="melinda-roll">
                   <span className="melinda-roll-in">
                     <span>Cari dokter</span>
@@ -100,7 +100,7 @@ export function MelindaHomepageExact({
                   </span>
                 </span>
               </Link>
-              <Link className="patient-hero-link" href="/pusat-unggulan">
+              <Link className="patient-hero-link" href="/pusat-unggulan" data-magnetic>
                 <span className="melinda-roll">
                   <span className="melinda-roll-in">
                     <span>Layanan</span>

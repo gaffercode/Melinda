@@ -27,7 +27,7 @@ export function MagneticButton({
   disabled?: boolean;
 }) {
   return (
-    <div className="motion-magnetic inline-flex">
+    <div className="motion-magnetic inline-flex" data-magnetic>
       {href ? (
         external ? (
           <a
