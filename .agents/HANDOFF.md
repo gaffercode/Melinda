@@ -1,8 +1,20 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Release #39 follow-ups and the release-gate fix LIVE via `gaffercode/Melinda#40`, merge `7f8c30c`, Tier R1)
+Last updated: 2026-12-04 (Early-tap fix merged into monorepo `main` as `52dcb2f6`; not released. #40 is live.)
 
 ## Current state
+- **2026-12-04 (Early taps and the CI flake, Gaffer: "Ya, perbaiki", then "Ya, merge"). Branch `fix/melindasite-early-tap` (`6ba6ce4f`, `b311c327`), base `194b76b1`. Tier R1. Merged into monorepo `main` as `52dcb2f6` (no-ff). Not pushed or released.**
+  - **What changed** (details in `.agents/DECISIONS.md`, "Admission taps before hydration are replayed"):
+    - An inline `<head>` script (`src/lib/early-tap.ts`) keeps the last tap on an opt-in `[data-early-tap]` button that has not hydrated. `EarlyTapReplay` replays it once after hydration. This covers the Chat Admission button, the header "Daftar Online" and the header "Konsultasi & IGD".
+    - Taps under the homepage opening curtain are not kept.
+    - The tests that are not about the opening use `skipOpening` (`e2e/helpers/portal.ts`).
+    - The full-tier shader test has a 180 s budget.
+  - **Verification control change (Gaffer approved with the merge):** `skipOpening` is used by three booking tests and the mobile drawer test.
+  - **Verification:**
+    - On the branch: `check` exit 0 (lint 194 files, unit 156/156, build 70/70), `deploy:dry-run` exit 0, full E2E 76/76 over two runs (Edge, GPU). The whole suite passes 76/76 under SwiftShader with 4x throttle and no retries. Before, the chat tests failed 16/16.
+    - On `main` after the merge: the capsule equals `b311c327` apart from this HANDOFF. Lint, typecheck and unit 156/156 exit 0.
+  - **Next (needs Gaffer's approval):** release to `gaffercode/Melinda`: a subtree split that extends `6521316d`, then a PR. This is the first run of `e2e/early-tap.spec.ts` on Linux CI.
+  - **Open:** settling on a scrollbar press has no behavioural test. COE prev/next is ignored during inertia. Shaders are not precompiled after a context restore.
 - **2026-12-04 (Release #40, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
   - **Split:** `split/melindasite-followups-v2` `6521316d`, which extends the #39 split `92b44b1a`. Its tree equals the capsule at monorepo `8e094158`.
   - **Release branch:** `release/melindasite-followups-20261204` `707ef20`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (190 files), typecheck, test 151/151, build 70/70 and dry-run exit 0. Full E2E 30/30 (Edge). LFS media are smudged, and the changed files contain no token patterns.
