@@ -23,6 +23,9 @@ test("/tentang-kami keeps the deep-link anchors, the verbatim welcome and the ap
 test("the hero is a transparent window onto the persistent stage, which loads three on demand", () => {
   const css = read("src/components/about/AboutPage.module.css");
   assert.match(css, /\.hero\s*\{[\s\S]*?background-color:\s*transparent;/);
+  const page = read("src/app/tentang-kami/page.tsx");
+  assert.match(page, /<section data-stage-chapter="about" className=\{styles\.hero\}/);
+  assert.match(page, /<\/section>\n[^\n]*solid surface[^\n]*\n\s*<div className="bg-white">/, "reading content after the hero stays on a white surface");
   const stage = read("src/components/webgl/StageCanvas.tsx");
   assert.match(stage, /import\("@\/webgl\/engine"\)/);
   assert.doesNotMatch(stage, /^import .* from "three"/m, "three must not be in the initial bundle");

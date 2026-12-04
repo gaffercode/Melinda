@@ -14,8 +14,9 @@ export const metadata = buildPageMetadata({
 
 export default function PusatUnggulanPage() {
   return (
-    <div className="min-h-screen bg-white pb-20 sm:pb-24">
+    <div className="min-h-screen pb-20 sm:pb-24">
       <EditorialPageHeader
+        stageChapter="units"
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Pusat Layanan Unggulan" }]}
         eyebrow="01 — 08 · Pusat Layanan Unggulan"
         title="Pusat Layanan Unggulan"

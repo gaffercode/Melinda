@@ -112,14 +112,14 @@ function ChapterBody({ blocks }: { blocks: readonly StoryBlock[] }) {
 
 export default function TentangKamiPage() {
   return (
-    <div className="bg-white">
+    <div>
       <JsonLd
         data={buildBreadcrumbSchema([
           { label: "Beranda", href: "/" },
           { label: "Tentang Kami" },
         ])}
       />
-      <section className={styles.hero} aria-labelledby="tentang-judul">
+      <section data-stage-chapter="about" className={styles.hero} aria-labelledby="tentang-judul">
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
           <div className={`mt-5 ${styles.heroText}`}>
@@ -154,6 +154,8 @@ export default function TentangKamiPage() {
           </div>
         </div>
       </section>
+      {/* Reading content stays on a solid surface; only the hero is a window onto the stage. */}
+      <div className="bg-white">
 
       <AboutChoreography>
 
@@ -468,6 +470,7 @@ export default function TentangKamiPage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
