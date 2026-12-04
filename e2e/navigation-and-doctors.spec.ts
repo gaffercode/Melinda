@@ -5,6 +5,7 @@ import {
   assertVisibleImagesLoaded,
   attachBrowserGuards,
   requireBaseURL,
+  skipOpening,
 } from "./helpers/portal";
 
 interface ReviewsPayload {
@@ -108,6 +109,7 @@ test.describe("Navigation, homepage reviews, and doctor discovery", () => {
   }) => {
     const resolvedBaseURL = requireBaseURL(baseURL);
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+    await page.addInitScript(skipOpening);
 
     const navigation = await page.goto("/", { waitUntil: "load" });
     expect(navigation?.status()).toBe(200);

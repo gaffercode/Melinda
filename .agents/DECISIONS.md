@@ -377,3 +377,20 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - The citations in the Release #39 tier correction now name the monorepo-side files.
 - **Verification control change**: the unit presence regex on the old `settle()` body was removed. Keyboard settling is now a behavioural e2e test ("keyboard scrolling during wheel inertia wins over Lenis"). Without the keydown settle it fails: `Home` during inertia ends at 360 px, not 0. An absence guard keeps the immediate `scrollTo` out of `MotionProvider`.
 - **Evidence**: `check` exit 0 (lint 190 files, unit 151/151, build 70/70), `deploy:dry-run` exit 0, full E2E 60/60 (two runs, Edge on the GPU). The stage spec passes 14/14 twice under a CI-like run (Edge with `--disable-gpu --use-angle=swiftshader`, 2 workers). The full-tier shader test takes about 30 s there, inside its 90 s `test.slow()` budget.
+
+## 2026-12-04 — Admission taps before hydration are replayed; e2e flows skip the homepage opening
+- **Context**: Gaffer: "Ya, perbaiki". On CI, `booking-and-modals.spec.ts:98` (Melinda chat) was flaky on the post-#39 `main` push and on #40. Under SwiftShader with 4x CPU throttle, the chat-dialog tests failed 15/16 on the #39 build and 16/16 on #40.
+- **Root cause (measured)**: the homepage opening, not hydration. At `load` on `/` the opening was still `active`. Playwright waited for its curtain to clear, and its click then landed while the opening played. That tap skips the opening, and `consumeOpeningTapClick` swallows the trailing click, as designed. Visitors are not affected, because the curtain hides the buttons. The mobile drawer test failed the same way under throttle (3/3).
+- **A separate real defect, found while testing the first hypothesis**: until React attaches its root listener, a tap on a server-rendered button reaches no handler and is lost. Holding the JS chunks back reproduces this on every viewport: Chat Admission and Daftar Online tapped before React opened nothing (3/3). Once React listens, it hydrates the target synchronously and handles the tap itself.
+- **Decisions (Tier R1; no dependency, data, route or CSP change; the CSP already allows inline scripts)**:
+  1. `src/lib/early-tap.ts` adds an inline `<head>` script, following the `OPENING_INIT_SCRIPT` pattern. Until React listens (a `__reactContainer` key on `document`), it keeps the last tap on an opt-in `[data-early-tap]` element, then removes its listener. `EarlyTapReplay` in the layout replays that tap once after hydration. The opt-in covers the three admission entry points: the Chat Admission button, the header "Daftar Online" and the header "Konsultasi & IGD". All three only open a dialog, so a replay cannot toggle anything twice.
+  2. The tests that are not about the opening now call `page.addInitScript(skipOpening)` (`e2e/helpers/portal.ts`): three booking tests on `/` and the mobile drawer test.
+  3. The full-tier shader test now uses `test.setTimeout(180_000)`. It took 1.2 min on CI against the old 90 s `test.slow()` budget.
+- **Evidence**:
+  - The hydration probe on `/` (SwiftShader, 4x throttle) placed the click after the curtain cleared, with React already listening.
+  - Measured after `load`, the Chat Admission button had its handler after 0.3–2 s on both #39 and #40. The stage boot is not involved: its canvas appears after hydration.
+  - `e2e/early-tap.spec.ts` fails 3/3 before the change and passes 10/10 after.
+  - Unit: `tests/early-tap.test.mjs` exercises the script in a VM and the replay, 154/154 total.
+  - The whole E2E suite passes 35/35 under SwiftShader with 4x throttle, 2 workers and no retries. Before, the chat tests failed 16/16 under the same conditions.
+  - `check` exit 0, `deploy:dry-run` exit 0, and full E2E 70/70 over two runs (Edge, GPU).
+- **Not changed**: the other `/` tests (reviews, tablist, reflow and the a11y smoke) passed under throttle and keep the opening.
