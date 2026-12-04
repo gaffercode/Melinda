@@ -46,6 +46,10 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
   if (tier.tier === "full") scenes.push(createOrb());
   if (tier.particles > 0) scenes.push(createParticles(tier.particles));
   for (const s of scenes) scene.add(s.object);
+  // Compile every program now, at boot (idle time), including the orb that starts hidden, so
+  // no shader ever compiles on the first frame it becomes visible mid-scroll.
+  for (const s of scenes) s.object.visible = true;
+  renderer.compile(scene, camera);
 
   let composer: EffectComposer | null = null;
   let bloom: UnrealBloomPass | null = null;

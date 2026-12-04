@@ -73,7 +73,9 @@ export function StageCanvas() {
         if (document.readyState === "complete") schedule();
         else window.addEventListener("load", schedule, { once: true });
       };
-      if (stageState.windowsInView > 0) requestBootRef.current();
+      // Boot at load + idle on any route that has a stage window, before the visitor scrolls to
+      // it: booting when the window entered the viewport froze the scroll for ~150 ms.
+      if (document.querySelector("[data-stage-window]")) requestBootRef.current();
 
       const onPointer = (event: PointerEvent) => {
         stageState.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -118,12 +120,10 @@ export function StageCanvas() {
           else visible.delete(entry.target);
         }
         stageState.windowsInView = visible.size;
-        if (visible.size > 0) {
-          requestBootRef.current();
-          wake();
-        }
+        if (visible.size > 0) wake();
       });
       for (const el of windows) observer.observe(el);
+      if (windows.length > 0) requestBootRef.current();
 
       const markers = gsap.utils
         .toArray<HTMLElement>("[data-stage-chapter]")

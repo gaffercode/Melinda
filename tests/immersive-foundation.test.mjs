@@ -153,3 +153,21 @@ test("stage windows sit only where the canvas is meant to show, and overlays kee
   const shell = layout.slice(layout.indexOf('className="relative z-[1]'), layout.indexOf("</PortalProvider>"));
   assert.match(shell, /<FloatingAndModals \/>\s*<\/div>/, "the floating button stays inside the z-index 1 shell, below the header's drawer and menus");
 });
+
+test("scrolling never pays for a ScrollTrigger refresh per lazy image or resets Lenis' target", () => {
+  // Measured 2026-12-04: loading all 21 (1440 px) / 30 (390 px) lazy homepage images changes no
+  // section top, pin spacer or document height, yet each load ran ScrollTrigger.refresh()
+  // mid-scroll (30-139 ms frames). fonts.ready and window load still refresh once.
+  const hook = read("src/components/home/useHomepageScrollChoreography.ts");
+  assert.doesNotMatch(hook, /img\.addEventListener\("load", refresh/);
+  assert.match(hook, /window\.addEventListener\("load", onLoad, \{ once: true \}\)/);
+  assert.match(hook, /document\.fonts\?\.ready\.then/);
+  // lenis.resize() also resets targetScroll and drops pending wheel input; re-measure only.
+  const motion = read("src/components/layout/MotionProvider.tsx");
+  assert.match(motion, /const onRefresh = \(\) => lenis\.dimensions\.resize\(\);/);
+  assert.doesNotMatch(motion, /=> lenis\.resize\(\)|^\s*lenis\.resize\(\);/m, "lenis.resize() must not run on refresh");
+  // The stage boots at idle on window routes, not when a window scrolls into view.
+  const stage = read("src/components/webgl/StageCanvas.tsx");
+  assert.match(stage, /if \(document\.querySelector\("\[data-stage-window\]"\)\) requestBootRef\.current\(\);/);
+  assert.match(read("src/webgl/engine.ts"), /renderer\.compile\(scene, camera\);/);
+});

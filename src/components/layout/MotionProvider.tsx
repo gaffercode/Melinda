@@ -98,8 +98,11 @@ function startLenis(): () => void {
   dialogObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
   syncDialogs();
 
-  // Pins and late images change the document height; keep Lenis' limit in step.
-  const onRefresh = () => lenis.resize();
+  // Pins and late images change the document height; re-measure Lenis' limit without
+  // touching its target. lenis.resize() would also reset targetScroll to the current scroll and
+  // drop every pending wheel delta: with a ScrollTrigger refresh per lazy image load mid-scroll,
+  // that made the scroll stall and surge (measured: ~1,000 px of wheel input lost per page).
+  const onRefresh = () => lenis.dimensions.resize();
   ScrollTrigger.addEventListener("refresh", onRefresh);
 
   return () => {

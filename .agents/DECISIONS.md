@@ -323,3 +323,12 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - **Tier selection**: the stage tier and Lenis follow `gsap.matchMedia`, so changes mid-session are honoured.
   - **Floating button**: it moved inside the `z-index: 1` shell, under the header's `z-50` drawer and menus.
 - **Cursor ring removed (Gaffer, 2026-12-04: "I don't like the bubble in cursor")**: the custom cursor ring and its states are gone, and the native cursor is the only cursor. Magnetic CTAs (`data-magnetic`) and kinetic headings stay.
+
+## 2026-12-04 — Scroll jank: three root causes, measured and fixed
+- **Context**: Gaffer reported that ScrollTrigger scrolling felt choppy ("selalu ada patah patah") after the immersive merge. The investigation used Playwright with msedge on a real GPU (AMD RX 6750 XT, ANGLE D3D11) at 1440 px and 165 Hz, comparing the new build with the pre-redesign live site and isolating one variable per run.
+- **Root causes and fixes**:
+  1. **`lenis.resize()` on every ScrollTrigger refresh reset Lenis' target to the current scroll.** Every pending wheel delta was dropped, so speed fell to near zero and surged back in a sawtooth, and about 1,000 px of wheel input per page was lost. It now calls `lenis.dimensions.resize()`, which re-measures without touching the target. Result: 118 px per notch with no dips, the same as the old site (98 px per notch and 5–8 dips before).
+  2. **The WebGL engine booted when the first stage window entered the viewport**, so the chunk evaluation plus shader compile froze the scroll for 142–174 ms. It now boots at load + idle on any route that has a stage window, and `renderer.compile` precompiles every program, including the orb that starts hidden. Rendering is still gated on a visible window. Long tasks during scroll went from 1 to 0.
+  3. **The homepage choreography ran `ScrollTrigger.refresh()` on every lazy image load** (pre-existing), costing 30–139 ms per load mid-scroll. Loading all 21 (1440 px) / 30 (390 px) lazy images changes no section top, pin spacer or page height, so the per-image refresh is removed. `fonts.ready` and window `load` still refresh.
+- **Result**: frames over 25 ms went from 11–14 to 9–12, p99 is 24 ms in 2 of 3 runs (old site 30–36 ms), and all wheel input arrives. The remaining hitches (67–140 ms, around large images and the director pin) have no script time and equal the old site; they are a follow-up, not a regression.
+- **Guard**: `tests/immersive-foundation.test.mjs` pins all three fixes.
