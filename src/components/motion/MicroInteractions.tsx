@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -12,8 +11,6 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 const FINE_MOTION = "(pointer: fine) and (prefers-reduced-motion: no-preference)";
 const MOTION = "(prefers-reduced-motion: no-preference)";
-const INTERACTIVE = "a[href], button, [role='button'], summary, label";
-const TEXT_FIELD = "input, textarea, select, [contenteditable='true']";
 const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
 // Phone links (IGD, admission) never drift away from the pointer.
 const NOT_MAGNETIC = 'a[href^="tel:"]';
@@ -28,26 +25,18 @@ type Pull = { x: gsap.QuickToFunc; y: gsap.QuickToFunc };
 
 /**
  * Site-wide micro-interactions, all opt-in by attribute so pages stay plain markup:
- * - a cursor ring that follows a fine pointer (the native cursor stays visible);
  * - `data-magnetic` elements lean toward the pointer (max 12 px) and settle back;
  * - `data-kinetic` headings below the first viewport reveal line by line behind a mask
  *   and skew slightly with scroll velocity.
  * Reduced motion and touch get none of it; the server-rendered text is never hidden.
  */
 export function MicroInteractions() {
-  const ringRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(FINE_MOTION, () => {
-      const ring = ringRef.current;
-      if (!ring) return;
       const root = document.documentElement;
-      root.dataset.cursor = "on";
-      gsap.set(ring, { xPercent: -50, yPercent: -50 });
-      const toX = gsap.quickTo(ring, "x", { duration: 0.35, ease: "power3.out" });
-      const toY = gsap.quickTo(ring, "y", { duration: 0.35, ease: "power3.out" });
 
       // One reusable quickTo pair per magnetic element: pointer moves never create new tweens.
       const pulls = new Map<HTMLElement, Pull>();
@@ -77,10 +66,7 @@ export function MicroInteractions() {
       };
 
       const onMove = (event: PointerEvent) => {
-        toX(event.clientX);
-        toY(event.clientY);
         const target = event.target instanceof Element ? event.target : null;
-        ring.dataset.state = target?.closest(TEXT_FIELD) ? "text" : target?.closest(INTERACTIVE) ? "link" : "default";
 
         const candidate = target?.closest<HTMLElement>("[data-magnetic]") ?? null;
         const next = candidate && !candidate.matches(NOT_MAGNETIC) && !candidate.querySelector(NOT_MAGNETIC) ? candidate : null;
@@ -95,10 +81,7 @@ export function MicroInteractions() {
           pull.y(clampMagnet((event.clientY - (rest.top + rest.height / 2)) * MAGNET_STRENGTH));
         }
       };
-      const onLeave = () => {
-        ring.dataset.state = "hidden";
-        release();
-      };
+      const onLeave = release;
 
       window.addEventListener("pointermove", onMove, { passive: true });
       root.addEventListener("pointerleave", onLeave);
@@ -110,7 +93,6 @@ export function MicroInteractions() {
           gsap.set(el, { x: 0, y: 0 });
         }
         pulls.clear();
-        delete root.dataset.cursor;
       };
     });
   });
@@ -165,5 +147,5 @@ export function MicroInteractions() {
     { dependencies: [pathname], revertOnUpdate: true },
   );
 
-  return <div ref={ringRef} className="cursor-ring" aria-hidden="true" data-state="hidden" />;
+  return null;
 }

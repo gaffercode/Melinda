@@ -342,41 +342,6 @@
   opacity: 1;
 }
 
-/* Cursor ring (fine pointer + motion only). GSAP moves the element; the ring itself only
-   scales and fades, so every state change stays on the compositor. */
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  width: 30px;
-  height: 30px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--motion-standard) var(--motion-ease);
-}
-
-.cursor-ring::after {
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--primary);
-  border-radius: 9999px;
-  content: "";
-  transition:
-    transform var(--motion-panel) var(--motion-ease),
-    background-color var(--motion-panel) var(--motion-ease);
-}
-
-html[data-cursor="on"] .cursor-ring[data-state="default"],
-html[data-cursor="on"] .cursor-ring[data-state="link"] {
-  opacity: 1;
-}
-
-.cursor-ring[data-state="link"]::after {
-  background-color: rgb(7 141 143 / 0.08);
-  transform: scale(1.7);
-}
-
 :where(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;

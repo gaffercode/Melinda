@@ -322,3 +322,4 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - **Lenis**: navigation keys and a scrollbar press cancel its inertia with `scrollTo(scrollY, { immediate: true })`.
   - **Tier selection**: the stage tier and Lenis follow `gsap.matchMedia`, so changes mid-session are honoured.
   - **Floating button**: it moved inside the `z-index: 1` shell, under the header's `z-50` drawer and menus.
+- **Cursor ring removed (Gaffer, 2026-12-04: "I don't like the bubble in cursor")**: the custom cursor ring and its states are gone, and the native cursor is the only cursor. Magnetic CTAs (`data-magnetic`) and kinetic headings stay.

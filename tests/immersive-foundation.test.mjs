@@ -112,7 +112,9 @@ test("micro-interactions respect fine pointers, reduced motion, phone links and 
   assert.doesNotMatch(micro, /opacity: 0|autoAlpha: 0/, "kinetic type must not hide server-painted text");
 
   const css = read("src/app/globals.css");
-  assert.match(css, /\.cursor-ring\s*\{[\s\S]*?pointer-events:\s*none;/);
+  // Gaffer, 2026-12-04: no custom cursor ring; only the native cursor.
+  assert.doesNotMatch(css, /cursor-ring/);
+  assert.doesNotMatch(micro, /cursor-ring|dataset\.cursor/);
   assert.doesNotMatch(css, /cursor:\s*none/, "the native cursor always stays visible");
 
   assert.match(read("src/components/easyui/MagneticButton.tsx"), /data-magnetic/);
