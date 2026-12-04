@@ -58,8 +58,9 @@ test("PR21: Homepage below-the-fold images lazy-load, AboutHeroCanvas skips mobi
     "Below-the-fold homepage images must explicitly declare loading=\"lazy\"",
   );
 
-  const aboutCanvas = read("src/components/about/AboutHeroCanvas.tsx");
-  assert.match(aboutCanvas, /max-width:\s*1023px/, "AboutHeroCanvas must skip Three.js boot on mobile viewports");
+  // Mobile gets the light stage tier (fluid + 300 dots, no post-processing), never the full one.
+  const tier = read("src/webgl/tier.ts");
+  assert.match(tier, /env\.width <= 1023/, "phones and tablets must fall back to the lite stage tier");
 
   const footerSrc = read("src/components/layout/SiteFooter.tsx");
   assert.match(

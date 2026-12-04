@@ -6,7 +6,6 @@ import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react
 import { SpotlightCard } from "@/components/easyui";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import type { MelindaNewsItem } from "@/data/news";
-import { DirectorAmbientCanvas } from "@/components/home/DirectorAmbientCanvas";
 import { HomeHeroMedia } from "@/components/home/HomeHeroMedia";
 import { HomeOpeningScreen } from "@/components/home/HomeOpeningScreen";
 import { MelindaLocationAndReviews } from "@/components/home/MelindaLocationAndReviews";
@@ -64,7 +63,7 @@ export function MelindaHomepageExact({
           hero foreground lifts away and #counter-bar rises at 78% -> 100% over it.
           Mobile & reduced-motion: clean normal vertical flow with zero pin.
          ===================================================================== */}
-      <div id="heroStage" data-hero-stage className="relative bg-white">
+      <div id="heroStage" data-hero-stage data-stage-chapter="hero" className="relative bg-white">
         {/* SECTION 1: HERO (#homepage) */}
         <section
           ref={heroRef}
@@ -93,7 +92,7 @@ export function MelindaHomepageExact({
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3" data-hero-reveal>
             <nav aria-label="Akses cepat rumah sakit" className="flex flex-wrap gap-2">
-              <Link className="patient-hero-link patient-hero-link-accent" href="/cari-dokter">
+              <Link className="patient-hero-link patient-hero-link-accent" href="/cari-dokter" data-magnetic>
                 <span className="melinda-roll">
                   <span className="melinda-roll-in">
                     <span>Cari dokter</span>
@@ -101,7 +100,7 @@ export function MelindaHomepageExact({
                   </span>
                 </span>
               </Link>
-              <Link className="patient-hero-link" href="/pusat-unggulan">
+              <Link className="patient-hero-link" href="/pusat-unggulan" data-magnetic>
                 <span className="melinda-roll">
                   <span className="melinda-roll-in">
                     <span>Layanan</span>
@@ -203,6 +202,7 @@ export function MelindaHomepageExact({
            ===================================================================== */}
         <section
           id="counter-bar"
+          data-stage-chapter="trust"
           data-stage-sheet
           className="relative z-20 border-b border-[#e2e8f0] bg-white py-7 sm:py-8"
         >
@@ -336,7 +336,7 @@ export function MelindaHomepageExact({
           Belooussoff #collection pattern: all 6 plates mounted in one GPU track,
           scrubbed with focal grow + internal image counter-parallax (0 React re-renders).
          ===================================================================== */}
-      <section id="siloamCoes" className="overflow-hidden border-b border-[#e2e8f0] bg-white py-10 lg:py-9">
+      <section id="siloamCoes" data-stage-chapter="track" data-stage-window className="overflow-hidden border-b border-[#e2e8f0] bg-transparent py-10 lg:py-9">
         <div className="siloam-container">
           <div
             data-coe-rule
@@ -495,7 +495,7 @@ export function MelindaHomepageExact({
           SHARED #melindaDarkzone — Zero-Paint GPU Alpha Veil Morph (#f7fafb -> #0f172a)
           Wraps Section 4 (#siloamServices) + Section 5 (#patientStories) with zero seam.
          ===================================================================== */}
-      <div id="melindaDarkzone" data-darkzone className="relative bg-[#f7fafb]">
+      <div id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" data-stage-window className="relative bg-transparent">
         <div
           data-darkzone-veil
           aria-hidden="true"
@@ -571,9 +571,9 @@ export function MelindaHomepageExact({
          ===================================================================== */}
       <section
         id="patientStories"
+        data-stage-chapter="stories"
         className="relative z-10 flex min-h-[540px] w-full items-center overflow-hidden bg-transparent lg:min-h-[min(740px,calc(100svh-var(--site-header-height,104px)))]"
       >
-        <DirectorAmbientCanvas />
         <img
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}
@@ -685,7 +685,7 @@ export function MelindaHomepageExact({
       {/* =====================================================================
           SECTION 6: PENDAFTARAN POLIKLINIK (#makeAppointment)
          ===================================================================== */}
-      <section id="makeAppointment" className="bg-white py-16">
+      <section id="makeAppointment" data-stage-chapter="calm" data-stage-window className="bg-transparent py-16">
         <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="melinda-eyebrow text-[var(--text-accent)]">Pendaftaran &amp; Konfirmasi</p>
@@ -874,8 +874,10 @@ export function MelindaHomepageExact({
 
       <section
         id="accreditation-network"
+        data-stage-chapter="footer"
+        data-stage-window
         aria-labelledby="accreditation-network-title"
-        className="border-t border-[var(--swiss-line)] bg-white py-8 sm:py-10"
+        className="border-t border-[var(--swiss-line)] bg-transparent py-8 sm:py-10"
       >
         <div className="siloam-container text-center">
           <h2 id="accreditation-network-title" className="melinda-caption font-semibold">

@@ -1,9 +1,81 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Single floating button on branch `fix/melindasite-single-fab`, not merged; audit fixes M0-M3 LIVE via `gaffercode/Melinda#37`)
+Last updated: 2026-12-04 (Scroll-jank fix merged into `main` as `070c18de`; cursor ring removed as `c6c2ffa3`; immersive redesign `1f6d62e3`; none of the three released. Single floating button LIVE via `gaffercode/Melinda#38`)
 
 ## Current state
-- **2026-12-04 (Design audit + single floating button), worktree `D:\DEV\Monorepo.worktrees\melindasite-single-fab`, branch `fix/melindasite-single-fab`, base `ef98a534`. Tier R1. Not merged, not pushed.**
+- **2026-12-04 (Scroll jank, Gaffer: "selalu ada patah patah"), branch `fix/melindasite-scroll-jank` (`2e06b948`), base `c6c2ffa3`. Tier R1. Merged into monorepo `main` as `070c18de` (no-ff, Gaffer: "Ya, merge"). Not pushed or released.**
+  - **Root causes (each measured on a real GPU with wheel injection; reasons in `.agents/DECISIONS.md`, "Scroll jank: three root causes"):**
+    - `MotionProvider` called `lenis.resize()` on every ScrollTrigger refresh, which reset Lenis' target and dropped pending wheel input. It now calls `lenis.dimensions.resize()`. Before: 98 px per notch with a sawtooth. After: 118 px per notch with no dips.
+    - The WebGL stage booted when the first stage window entered view, mid-scroll, causing a 142–174 ms long task. It now boots at load plus idle on any route with a `[data-stage-window]`, and `engine.ts` precompiles shaders with `renderer.compile`. Long tasks during scroll: 0.
+    - The homepage ran `ScrollTrigger.refresh()` on every lazy image load, causing 30–139 ms hitches. This was pre-existing; loading every image moves no layout, so the per-image refresh was removed. The `fonts.ready` and `load` refreshes stay.
+  - **Guard:** `tests/immersive-foundation.test.mjs`, "scrolling never pays for a ScrollTrigger refresh per lazy image or resets Lenis' target".
+  - **Verification:** on the branch, `check` exit 0 and E2E 23/23 (`PLAYWRIGHT_PORT=4362`). On `main` after the merge, `check` exit 0 (lint 189 files, typecheck, unit 150/150, build 70/70) and `deploy:dry-run` exit 0.
+  - **Open:** 67–140 ms hitches without script time remain at counter-bar, siloamServices, the patientStories pin, promo and accreditation. The old site shows the same hitches; the likely cause is image decode or raster. This is an optional follow-up.
+- **2026-12-04 (Cursor ring removed, Gaffer: "I dont liek the bubble in curso"), merged into `main` as `c6c2ffa3`.** The native cursor and the magnetic CTAs are kept.
+- **Next steps (each needs Gaffer's approval):**
+  - Release `main` (immersive + cursor + jank) to `gaffercode/Melinda` by subtree split and PR.
+  - Clean up the worktree `melindasite-immersive` and the branches `feat/melindasite-immersive-redesign`, `fix/melindasite-no-cursor-ring` and `fix/melindasite-scroll-jank`.
+- **2026-12-04 (Immersive motion layer), worktree `D:\DEV\Monorepo.worktrees\melindasite-immersive`, branch `feat/melindasite-immersive-redesign` (`59a4c939`), base `b326328a`. Tier R1. Merged into monorepo `main` as `1f6d62e3` (no-ff, Gaffer: "Merge"). Not pushed or released.**
+  - **On `main` after the merge:**
+    - The capsule needed `pnpm install --frozen-lockfile` to add lenis; the lockfile is unchanged.
+    - `check` exit 0 (lint 189 files, typecheck, unit 149/149, build 70/70), `deploy:dry-run` exit 0.
+    - Release to `gaffercode/Melinda` (subtree split, PR, merge) still needs Gaffer's approval.
+  - **Scope (Gaffer):** "Redesign … standar agensi internasional", `lenis@1.3.27` approved, tiered scope. Decisions and reasons are in `.agents/DECISIONS.md` (2026-12-04, "Immersive motion layer"). Plan (git-ignored, worktree only): `docs/superpowers/plans/2026-12-04-melindasite-immersive-redesign.md`.
+  - **Commits:**
+    - `4ca70e9d`: policy, tier and chapters;
+    - `5da287dd`: Lenis `MotionProvider`;
+    - `2bff0b73`: WebGL engine and shaders;
+    - `b6a610ba`: `StageCanvas` replaces 3 canvases, curtain footer removed;
+    - `9fd1f1ae`: homepage chapters, darkzone window, media clip reveals;
+    - `a976d0ed`: about and units windows;
+    - `236fc525`: cursor, magnetic, kinetic type;
+    - `59b9d1d4`: a11y and contrast fixes plus the DECISIONS entry.
+  - **Verification on the branch:**
+    - `pnpm run check` exit 0 (lint 189 files, typecheck, unit 148/148, build 70/70), `deploy:dry-run` exit 0, E2E 23/23 (`PLAYWRIGHT_CHANNEL=msedge`).
+    - Local `next start`:
+      - the stage boots (`data-state="ready"`), Lenis is active and the console is clean;
+      - magnetic CTA moves 12 px and springs back;
+      - the cursor ring switches to the `link` state;
+      - Lenis stops while a dialog is open and resumes after Escape;
+      - client navigation `/` → `/tentang-kami` → back works;
+      - SplitText keeps `aria-label`.
+    - Reduced motion: 0 shifts, 0 pin spacers, no Lenis, no WebGL, no cursor, no split.
+    - Axe on `/`, `/pusat-unggulan`, `/cari-dokter` and `/tentang-kami` at 390 and 1440: no new violations. The `aria-hidden-focus` regression is fixed. The only remainders are the pre-existing `/tentang-kami` scrub-words contrast and one footer node, fixed in `59b9d1d4` but not re-audited.
+    - LCP and overflow: no overflow; inner-page LCP 0.12–0.16 s; homepage 0.46 s at 1440. Homepage desktop lab CLS is unchanged (existing pins).
+  - **Review fixes (multi-lens workflow, stopped early; perf and WebGL lenses finished, 4 perf findings upheld by both skeptics, 3 WebGL findings checked by hand):**
+    - The stage renders only while a `[data-stage-window]` section is visible (IntersectionObserver), and boots on the first such window. `/cari-dokter` never loads three.
+    - Bloom threshold is 0.96: 0.85 sat below the `#f7fafb` surface and washed the page out.
+    - A route change cuts straight to the new chapter (`stageState.cut`) and wakes the engine.
+    - WebGL context restore is handled.
+    - The lite tier uses DPR 1.
+    - The skew and native-scroll decay tickers do no work at rest.
+    - Gates: `check` exit 0 (unit 148/148, build 70/70), dry-run exit 0, E2E 23/23.
+  - **Review round 2** (lifecycle, a11y and brief; 39 agents; 14 findings upheld by both skeptics, 4 refuted): all 14 fixed. See DECISIONS 2026-12-04 "Review round 2".
+    - Gates: `check` exit 0 (unit 149/149, build 70/70), dry-run exit 0, E2E 23/23.
+    - Runtime checks:
+      - worst-case window contrast is 4.85–5.17:1;
+      - PageDown right after a wheel moves the page at once (585 to 1372 in 250 ms);
+      - the stage boots on the COE window;
+      - the magnets still work.
+  - **Open items:**
+    - Visual tuning of fluid colour and intensity needs Gaffer's eye (it reads slightly grey-teal in the windows).
+    - More `EditorialPageHeader` routes could opt into `stageChapter`.
+    - Field CWV after release.
+    - Merge and release need Gaffer's approval.
+- **2026-12-04 (Design audit + single floating button), worktree `D:\DEV\Monorepo.worktrees\melindasite-single-fab`, branch `fix/melindasite-single-fab` (`dbb8c78c`), base `ef98a534`. Tier R1. LIVE.**
+  - **Release (Gaffer: "Ya, merge & rilis"):**
+    - Merged into monorepo `main` as `ea9d8a4d` (no-ff); on `main`, typecheck 0 and unit 138/138.
+    - Subtree split `split/melindasite-single-fab` `89850534`: tree `aaad964c` equals the capsule on `main`, and it extends the #37 split `dbab8604`, so a plain `--no-ff` merge onto GitHub `main` was clean. The only GitHub-only differences remain `README.md` and `vercel.json`.
+    - Fresh clone `release/single-fab-20261204` `4dc252a`: frozen install, lint, typecheck, test 138/138, build 70/70 and dry-run all exit 0; no token patterns.
+    - PR https://github.com/gaffercode/Melinda/pull/38: `verify`, `e2e` and Vercel green. Devin Review: "No Issues Found", no inline comments.
+    - Merged as `1e72aee` (23:25Z) with the full SHA in `--match-head-commit` (a short SHA is rejected). Vercel Production `success`.
+  - **Live smoke check:**
+    - 58/58 sitemap URLs 200.
+    - At 390 and 1440, the only fixed button is "Chat Admission" (146×43).
+    - The `/cari-dokter` input receives taps at 10/50/90%.
+    - The assistant opens from the Admission dialog, and Escape returns focus to "Chat Admission".
+  - **Process note:** `gh event listen` returns HTTP 403 on this account, so CI was read with `gh pr checks` on request.
+  - **Cleanup (Gaffer: "Ya, hapus"):** deleted the worktree, branch `fix/melindasite-single-fab` (`dbb8c78c`), `split/melindasite-single-fab` (`89850534`) and GitHub branch `release/single-fab-20261204` (`4dc252a`). All were first checked to be contained in monorepo `main` or GitHub `main`.
   - **Audit:** read-only UI/UX audit of live `melinda.co.id`. The report is in git-ignored `docs/superpowers/audits/2026-12-04-design-audit.md`, with evidence in `2026-12-04-evidence/`; both exist on the main checkout only.
   - **P0 found:** the "Chat dengan Melinda" launcher (145×102 px at 390) covered content and intercepted taps on the `/cari-dokter` search input.
   - **Fix (Gaffer: WhatsApp Admission is the primary channel):** "Chat Admission" is now the only floating button. The assistant keeps its dialog and its "Minta dihubungi" consent flow, and opens from a "Chat dengan Melinda" row in the Chat Admission dialog. Closing it returns focus to the floating button. The launcher markup and 120 lines of launcher CSS are removed.

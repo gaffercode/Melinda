@@ -1,7 +1,6 @@
 "use client";
 
 import { preload } from "react-dom";
-import { HomeHeroCanvas } from "@/components/home/HomeHeroCanvas";
 
 export const HERO_IMAGE = {
   src: "/media/hero/maternity-hero.webp",
@@ -38,9 +37,6 @@ export function HomeHeroMedia() {
             className="h-full w-full object-cover object-[46%_62%] contrast-[1.03] saturate-[1.04] sm:object-[44%_72%] lg:object-[48%_74%]"
           />
         </div>
-      </div>
-      <div data-hero-canvas className="absolute inset-0">
-        <HomeHeroCanvas />
       </div>
       {/* 640 px and up: subtle top lighting veil + extended bottom dissolve melting cleanly into #ffffff. */}
       <div

@@ -110,11 +110,8 @@ export function useHomepageScrollChoreography({
 
       const onLoad = () => ScrollTrigger.refresh();
       window.addEventListener("load", onLoad, { once: true });
-
-      const pendingImages = [...el.querySelectorAll("img")].filter((img) => !img.complete);
-      for (const img of pendingImages) {
-        img.addEventListener("load", refresh, { once: true });
-      }
+      // No refresh per lazy image: every homepage image sits in a reserved box (loading all of
+      // them moves no section, pin or page height), while each refresh mid-scroll cost 30-139 ms.
 
       const cueLink = el.querySelector<HTMLAnchorElement>(
         '[data-hero-scroll-cue] a[href="#counter-bar"]',
@@ -147,9 +144,6 @@ export function useHomepageScrollChoreography({
         unmounted = true;
         window.removeEventListener("load", onLoad);
         cueLink?.removeEventListener("click", handleCueClick);
-        for (const img of pendingImages) {
-          img.removeEventListener("load", refresh);
-        }
         stageTriggerRef.current = null;
         coeTriggerRef.current = null;
         motion.revert();

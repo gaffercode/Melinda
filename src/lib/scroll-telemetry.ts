@@ -9,4 +9,6 @@ export const scrollTelemetry = {
   progress: 0,
   /** Opening Belooussoff hero-stage pin progress (0..1) while backdrop stays locked still. */
   stageProgress: 0,
+  /** True while Lenis drives the window scroll (fine pointer, motion allowed). */
+  lenisActive: false,
 };

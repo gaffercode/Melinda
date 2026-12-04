@@ -7,7 +7,9 @@ import { buildHospitalAndWebsiteGraph } from "@/lib/schema";
 import { OPENING_INIT_SCRIPT } from "@/lib/opening-screen";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { PortalProvider } from "@/components/layout/PortalProvider";
-import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { MotionProvider } from "@/components/layout/MotionProvider";
+import { StageCanvas } from "@/components/webgl/StageCanvas";
+import { MicroInteractions } from "@/components/motion/MicroInteractions";
 import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
@@ -80,12 +82,18 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white font-sans text-[#525c73] antialiased">
         <JsonLd data={buildHospitalAndWebsiteGraph()} />
         <PortalProvider>
-          <SmoothScrollProvider />
-          <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
-          <TopBarAndHeader />
-          <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
-          <SiteFooter />
-          <FloatingAndModals />
+          <MotionProvider />
+          <StageCanvas />
+          <MicroInteractions />
+          {/* The shell sits on z-index 1 above the fixed WebGL stage (z-index 0). The floating
+              button lives inside it so its z-40 stays below the header's z-50 drawer and menus. */}
+          <div className="relative z-[1] flex min-h-screen flex-1 flex-col">
+            <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
+            <TopBarAndHeader />
+            <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
+            <SiteFooter />
+            <FloatingAndModals />
+          </div>
         </PortalProvider>
       </body>
     </html>

@@ -11,7 +11,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
 test("Header, smooth scroll inertia, and reading progress hairline use GPU GSAP ScrollTrigger without scroll-frame React re-renders", () => {
   const header = read("src/components/layout/TopBarAndHeader.tsx");
   const progress = read("src/components/easyui/ScrollProgressNav.tsx");
-  const smooth = read("src/components/layout/SmoothScrollProvider.tsx");
+  const smooth = read("src/components/layout/MotionProvider.tsx");
   const layout = read("src/app/layout.tsx");
 
   assert.match(header, /gsap\.registerPlugin\(useGSAP, ScrollTrigger\)/);
@@ -28,11 +28,18 @@ test("Header, smooth scroll inertia, and reading progress hairline use GPU GSAP 
   assert.doesNotMatch(progress, /useState\(/, "ScrollProgressNav must drive scaleX directly via GSAP without per-frame setState");
   assert.doesNotMatch(progress, /biome-ignore|eslint-disable|@ts-|markers: true/);
 
+  // Gaffer, 2026-12-04: Lenis replaces the hand-rolled wheel smoother; it runs on gsap.ticker.
+  assert.match(smooth, /new Lenis\(/);
+  assert.match(smooth, /autoRaf: false/);
+  assert.match(smooth, /lenis\.on\("scroll", ScrollTrigger\.update\)/);
+  assert.match(smooth, /gsap\.ticker\.add\(raf\)/);
   assert.match(smooth, /gsap\.ticker\.lagSmoothing\(0\)/);
-  assert.match(smooth, /ScrollTrigger\.update\(\)/);
-  assert.match(smooth, /prefers-reduced-motion: no-preference/);
+  assert.match(smooth, /allowNestedScroll: true/);
+  assert.match(smooth, /shouldSmoothScroll\(/);
   assert.match(smooth, /dialog\[open\]/);
-  assert.match(layout, /<SmoothScrollProvider \/>/);
+  assert.match(smooth, /lenis\.destroy\(\)/);
+  assert.match(layout, /<MotionProvider \/>/);
+  assert.throws(() => read("src/components/layout/SmoothScrollProvider.tsx"), /ENOENT/);
 });
 
 test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal track, single-parent darkzone morph, documentary pin + wipe, and ScrollTrigger.sort()", () => {
@@ -151,7 +158,6 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
   assert.doesNotMatch(home, /visibleCoeCards/, "all 6 COE plates must stay mounted inside the GPU track");
   for (const attr of [
     "useHomepageScrollChoreography",
-    "DirectorAmbientCanvas",
     "data-hero-stage",
     "data-hero-foreground",
     "data-stage-sheet",
@@ -199,28 +205,54 @@ test("Homepage Belooussoff choreography runs a zero-rerender 6-plate horizontal 
 
   assert.match(footer, /gsap\.registerPlugin\(useGSAP, ScrollTrigger\)/);
   assert.match(footer, /prefers-reduced-motion: no-preference/);
-  assert.match(footer, /footerCurtain/);
+  assert.doesNotMatch(footer, /footerCurtain/, "the curtain footer is replaced by the stage's footer chapter");
   assert.match(footer, /data-referral-rule/);
 });
 
-test("Three.js GLSL hero silk shader and director ambient canvas cap DPR, read scrollTelemetry, and dispose all GPU resources", () => {
-  const heroCanvas = read("src/components/home/HomeHeroCanvas.tsx");
-  const directorCanvas = read("src/components/home/DirectorAmbientCanvas.tsx");
+test("Homepage sections drive the stage camera through seven chapters without adding pins", () => {
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
+  const chapters = [...home.matchAll(/data-stage-chapter="([a-z]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, ["hero", "trust", "track", "darkzone", "stories", "calm", "footer"]);
+  assert.match(home, /id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" data-stage-window className="relative bg-transparent"/,
+    "the darkzone is a window onto the stage; its GPU veil dims the fluid");
 
-  assert.match(heroCanvas, /scrollTelemetry/);
-  assert.match(heroCanvas, /stageProgress/);
-  assert.match(heroCanvas, /silkFragmentShader/);
-  assert.match(heroCanvas, /silkGeometry\.dispose\(\)/);
-  assert.match(heroCanvas, /silkMaterial\.dispose\(\)/);
-
-  assert.match(directorCanvas, /import\("three"\)/);
-  assert.match(directorCanvas, /Math\.min\(window\.devicePixelRatio, 2\)/);
-  assert.match(directorCanvas, /prefers-reduced-motion: reduce/);
-  assert.match(directorCanvas, /scrollTelemetry/);
-  for (const call of ["geometry.dispose()", "material.dispose()", "renderer.dispose()", "renderer.forceContextLoss()", "setAnimationLoop(null)"]) {
-    assert.ok(directorCanvas.includes(call), `DirectorAmbientCanvas teardown must call ${call}`);
+  const lower = read("src/components/home/choreography/lowerSections.ts");
+  assert.match(lower, /clipPath: "inset\(12% 8% 12% 8% round 20px\)"/);
+  for (const selector of ['"#promoHomepage [data-news-card] img"', '"#articleHomepage [data-article-card] img"']) {
+    assert.ok(lower.includes(`mediaReveal(${selector}`), `${selector} must use the media-sized clip reveal`);
   }
-  assert.doesNotMatch(directorCanvas, /biome-ignore|eslint-disable|@ts-/);
+
+  // Three homepage pins exist (hero stage, COE track, director documentary); the redesign adds none.
+  const sources = ["openingStage", "coeHorizontalTrack", "darkzoneAndDirector", "lowerSections", "shared"].map((m) =>
+    read(`src/components/home/choreography/${m}.ts`),
+  );
+  const pins = sources.join("\n").match(/pin: (true|[a-zA-Z.]+)/g) ?? [];
+  assert.ok(pins.length <= 3, `homepage must keep at most 3 pins, found ${pins.length}`);
+});
+
+// Gaffer, 2026-12-04: one persistent WebGL stage replaces the hero, director and about canvases.
+test("The persistent WebGL stage loads three late, reads scrollTelemetry, caps DPR and disposes all GPU resources", () => {
+  const stage = read("src/components/webgl/StageCanvas.tsx");
+  const engine = read("src/webgl/engine.ts");
+  const layout = read("src/app/layout.tsx");
+
+  assert.match(layout, /<StageCanvas \/>/);
+  assert.match(layout, /relative z-\[1\]/, "the app shell must sit above the fixed stage");
+  assert.match(stage, /import\("@\/webgl\/engine"\)/);
+  assert.doesNotMatch(stage, /^import .* from "three"/m, "three must not enter the initial bundle");
+  assert.match(stage, /requestIdleCallback/);
+  assert.match(stage, /prefers-reduced-motion: reduce/);
+  assert.match(stage, /aria-hidden="true"/);
+  assert.match(stage, /revertOnUpdate: true/);
+  assert.match(engine, /scrollTelemetry/);
+  assert.match(engine, /Math\.min\(window\.devicePixelRatio, tier\.dpr\)/);
+  for (const call of ["s.dispose()", "renderer.dispose()", "renderer.forceContextLoss()", "setAnimationLoop(null)"]) {
+    assert.ok(engine.includes(call), `stage teardown must call ${call}`);
+  }
+  for (const gone of ["src/components/home/HomeHeroCanvas.tsx", "src/components/home/DirectorAmbientCanvas.tsx", "src/components/about/AboutHeroCanvas.tsx"]) {
+    assert.throws(() => read(gone), /ENOENT/, `${gone} must stay replaced by the persistent stage`);
+  }
+  assert.doesNotMatch(stage + engine, /biome-ignore|eslint-disable|@ts-/);
 });
 
 test("Typography and editorial motion tokens enforce balanced headings, pretty wrapping, .melinda-roll, .melinda-mask, and curtain footer", () => {
@@ -231,6 +263,8 @@ test("Typography and editorial motion tokens enforce balanced headings, pretty w
   assert.match(css, /\.melinda-roll\s*\{/);
   assert.match(css, /cubic-bezier\(0\.76,\s*0,\s*0\.24,\s*1\)/);
   assert.match(css, /\.melinda-mask\s*\{/);
-  assert.match(css, /data-footer-curtain="active"/);
+  // The fixed curtain footer needed an opaque <main>, which would hide the persistent stage.
+  assert.doesNotMatch(css, /data-footer-curtain/);
+  assert.match(css, /\.stage-root\s*\{[\s\S]*?position:\s*fixed;[\s\S]*?pointer-events:\s*none;/);
   assert.doesNotMatch(css, /\.siloam-card\s*\{|\.siloam-mysiloam-banner\s*\{/, "dead legacy CSS classes must stay removed");
 });
