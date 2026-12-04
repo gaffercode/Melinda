@@ -13,8 +13,11 @@ Last updated: 2026-12-04 (Release #39 follow-ups and the release-gate fix LIVE v
     - Stage: `ready` with 1 live canvas at `/` and `/tentang-kami`, on desktop 1440 and on a 390 px phone. No console errors.
     - Desktop hash link during inertia: lands at 524 px, and the next notch moves forward to 643 px.
   - **Open:**
-    1. **Chat Admission / Melinda chat tests: pre-existing hydration race.** `booking-and-modals.spec.ts:98` was flaky on CI here on both projects, and on the post-#39 `main` push on desktop. Under SwiftShader with 4x CPU throttle, the chat-dialog tests fail 15/16 on the #39 build and 16/16 on this release, so this release does not make it worse. In the snapshot, "Chat Admission" holds focus but no dialog opened: the click lands before hydration. This may also drop early taps for real visitors on slow phones. Needs a test fix (wait for hydration) and a product decision on early taps.
-    2. **Shader test budget on CI.** The full-tier shader test took 1.2 min on CI against its 90 s `test.slow()` budget. Raise it with `test.setTimeout`, or shorten the wheel loop.
+    1. **Chat Admission / Melinda chat tests were flaky on CI.** `booking-and-modals.spec.ts:98` flaked here on both projects, and on desktop on the post-#39 `main` push.
+       - Under SwiftShader with 4x CPU throttle, the chat-dialog tests fail 15/16 on the #39 build and 16/16 on #40, so #40 did not make it worse.
+       - Corrected diagnosis (measured on branch `fix/melindasite-early-tap`; see that branch's DECISIONS entry): the test's click on `/` was taken by the homepage opening overlay that mounted during hydration. It was not lost to hydration itself.
+       - That branch also fixes a real loss of early taps on admission buttons. Not merged yet.
+    2. **Shader test budget on CI.** The full-tier shader test took 1.2 min on CI against its 90 s `test.slow()` budget. Fixed on `fix/melindasite-early-tap` (`test.setTimeout(180_000)`); not merged yet.
     3. Settling on a scrollbar press has no behavioural test.
     4. **Pre-existing:** COE prev/next is ignored during inertia, and shaders are not precompiled after a context restore.
   - **Cleanup (needs Gaffer's approval):**
