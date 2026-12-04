@@ -213,7 +213,7 @@ test("Homepage sections drive the stage camera through seven chapters without ad
   const home = read("src/components/home/MelindaHomepageExact.tsx");
   const chapters = [...home.matchAll(/data-stage-chapter="([a-z]+)"/g)].map((m) => m[1]);
   assert.deepEqual(chapters, ["hero", "trust", "track", "darkzone", "stories", "calm", "footer"]);
-  assert.match(home, /id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" className="relative bg-transparent"/,
+  assert.match(home, /id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" data-stage-window className="relative bg-transparent"/,
     "the darkzone is a window onto the stage; its GPU veil dims the fluid");
 
   const lower = read("src/components/home/choreography/lowerSections.ts");

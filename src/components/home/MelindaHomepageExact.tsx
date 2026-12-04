@@ -495,7 +495,7 @@ export function MelindaHomepageExact({
           SHARED #melindaDarkzone — Zero-Paint GPU Alpha Veil Morph (#f7fafb -> #0f172a)
           Wraps Section 4 (#siloamServices) + Section 5 (#patientStories) with zero seam.
          ===================================================================== */}
-      <div id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" className="relative bg-transparent">
+      <div id="melindaDarkzone" data-darkzone data-stage-chapter="darkzone" data-stage-window className="relative bg-transparent">
         <div
           data-darkzone-veil
           aria-hidden="true"

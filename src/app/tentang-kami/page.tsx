@@ -119,7 +119,7 @@ export default function TentangKamiPage() {
           { label: "Tentang Kami" },
         ])}
       />
-      <section data-stage-chapter="about" className={styles.hero} aria-labelledby="tentang-judul">
+      <section data-stage-chapter="about" data-stage-window className={styles.hero} aria-labelledby="tentang-judul">
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
           <div className={`mt-5 ${styles.heroText}`}>

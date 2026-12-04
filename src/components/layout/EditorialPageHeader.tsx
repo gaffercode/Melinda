@@ -32,7 +32,7 @@ export function EditorialPageHeader({
       ? "bg-white"
       : "bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white";
   return (
-    <header data-stage-chapter={stageChapter} className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${surface}`}>
+    <header data-stage-chapter={stageChapter} data-stage-window={stageChapter ? "" : undefined} className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${surface}`}>
       <JsonLd data={buildBreadcrumbSchema(crumbs)} />
       <div className="siloam-container relative z-10">
         <Breadcrumb items={crumbs} />

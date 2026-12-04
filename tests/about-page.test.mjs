@@ -24,7 +24,7 @@ test("the hero is a transparent window onto the persistent stage, which loads th
   const css = read("src/components/about/AboutPage.module.css");
   assert.match(css, /\.hero\s*\{[\s\S]*?background-color:\s*transparent;/);
   const page = read("src/app/tentang-kami/page.tsx");
-  assert.match(page, /<section data-stage-chapter="about" className=\{styles\.hero\}/);
+  assert.match(page, /<section data-stage-chapter="about" data-stage-window className=\{styles\.hero\}/);
   assert.match(page, /<\/section>\n[^\n]*solid surface[^\n]*\n\s*<div className="bg-white">/, "reading content after the hero stays on a white surface");
   const stage = read("src/components/webgl/StageCanvas.tsx");
   assert.match(stage, /import\("@\/webgl\/engine"\)/);

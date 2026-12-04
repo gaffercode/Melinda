@@ -19,13 +19,16 @@ const chapterIndex = (el: HTMLElement): number =>
 
 /**
  * The one WebGL canvas behind every route (fixed, inset 0, z-index 0, no pointer events).
- * The initial HTML paints a CSS gradient; three.js loads only after `load` + idle and only
- * when the tier allows it. Sections opt into camera chapters with data-stage-chapter.
+ * The initial HTML paints a CSS gradient. three.js loads only when the tier allows it and a
+ * transparent [data-stage-window] section first scrolls into view, and the engine renders
+ * only while such a window is visible: elsewhere solid reading surfaces cover the canvas.
+ * Sections drive camera chapters with data-stage-chapter.
  */
 export function StageCanvas() {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<StageHandle | null>(null);
+  const requestBootRef = useRef<() => void>(() => {});
   const pathname = usePathname();
 
   useEffect(() => {
@@ -40,6 +43,7 @@ export function StageCanvas() {
     if (tier.tier === "off") return;
 
     let cancelled = false;
+    let requested = false;
     let idleId = 0;
     let timeoutId = 0;
 
@@ -58,8 +62,14 @@ export function StageCanvas() {
       if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(() => void boot(), { timeout: 2000 });
       else timeoutId = window.setTimeout(() => void boot(), 600);
     };
-    if (document.readyState === "complete") schedule();
-    else window.addEventListener("load", schedule, { once: true });
+    // Boot once, after load + idle, and only when a stage window has actually been seen.
+    requestBootRef.current = () => {
+      if (requested) return;
+      requested = true;
+      if (document.readyState === "complete") schedule();
+      else window.addEventListener("load", schedule, { once: true });
+    };
+    if (stageState.windowsInView > 0) requestBootRef.current();
 
     const onPointer = (event: PointerEvent) => {
       stageState.pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -74,6 +84,7 @@ export function StageCanvas() {
 
     return () => {
       cancelled = true;
+      requestBootRef.current = () => {};
       window.removeEventListener("load", schedule);
       if (idleId) window.cancelIdleCallback(idleId);
       if (timeoutId) window.clearTimeout(timeoutId);
@@ -85,20 +96,35 @@ export function StageCanvas() {
     };
   }, []);
 
-  // Rebuild the chapter triggers for every route; useGSAP reverts the previous page's set.
+  // Per route: window visibility, a hard cut to the page's first chapter, and the scrubbed
+  // chapter triggers. useGSAP reverts the previous page's set on every pathname change.
   useGSAP(
     () => {
+      const wake = () => stageRef.current?.wake();
+
+      const windows = gsap.utils.toArray<HTMLElement>("[data-stage-window]");
+      const visible = new Set<Element>();
+      stageState.windowsInView = 0;
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        stageState.windowsInView = visible.size;
+        if (visible.size > 0) {
+          requestBootRef.current();
+          wake();
+        }
+      });
+      for (const el of windows) observer.observe(el);
+
       const markers = gsap.utils
         .toArray<HTMLElement>("[data-stage-chapter]")
         .filter((el) => chapterIndex(el) >= 0);
-      const wake = () => stageRef.current?.wake();
+      stageState.chapter = markers.length > 0 ? chapterIndex(markers[0]) : CALM_INDEX;
+      stageState.cut += 1;
+      wake();
 
-      if (markers.length === 0) {
-        gsap.to(stageState, { chapter: CALM_INDEX, duration: 1.2, ease: "power2.out", overwrite: true, onUpdate: wake });
-        return;
-      }
-
-      stageState.chapter = chapterIndex(markers[0]);
       markers.forEach((el, i) => {
         if (i === 0) return;
         gsap.fromTo(
@@ -113,6 +139,11 @@ export function StageCanvas() {
           },
         );
       });
+
+      return () => {
+        observer.disconnect();
+        stageState.windowsInView = 0;
+      };
     },
     { dependencies: [pathname], revertOnUpdate: true },
   );

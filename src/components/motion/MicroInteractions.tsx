@@ -123,8 +123,12 @@ export function MicroInteractions() {
         );
 
         const skewers = headings.map((heading) => gsap.quickTo(heading, "skewY", { duration: 0.45, ease: "power3.out" }));
+        let lastSkew = 0;
         const tick = () => {
           const skew = clampSkew(scrollTelemetry.velocity * SKEW_MAX_DEG);
+          // At rest the target stays 0, so idle frames write nothing.
+          if (Math.abs(skew - lastSkew) < 0.01) return;
+          lastSkew = skew;
           for (const set of skewers) set(skew);
         };
         if (skewers.length > 0) gsap.ticker.add(tick);

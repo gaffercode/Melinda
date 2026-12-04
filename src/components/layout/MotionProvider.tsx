@@ -24,21 +24,30 @@ export function MotionProvider() {
     gsap.ticker.lagSmoothing(0);
 
     if (!shouldSmoothScroll({ reducedMotion, finePointer })) {
-      // Native scroll: measure velocity for the stage, decay it on the ticker.
+      // Native scroll: measure velocity for the stage and decay it on the ticker, which is
+      // attached only while there is velocity left to decay.
       let lastY = window.scrollY;
+      let decaying = false;
+      const decay = () => {
+        scrollTelemetry.velocity *= 0.9;
+        if (Math.abs(scrollTelemetry.velocity) < 0.001) {
+          scrollTelemetry.velocity = 0;
+          gsap.ticker.remove(decay);
+          decaying = false;
+        }
+      };
       const onScroll = () => {
         const y = window.scrollY;
         scrollTelemetry.velocity = normalizeVelocity(y - lastY);
         const max = maxScroll();
         scrollTelemetry.progress = max > 0 ? y / max : 0;
         lastY = y;
-      };
-      const decay = () => {
-        scrollTelemetry.velocity *= 0.9;
-        if (Math.abs(scrollTelemetry.velocity) < 0.001) scrollTelemetry.velocity = 0;
+        if (!decaying) {
+          decaying = true;
+          gsap.ticker.add(decay);
+        }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
-      gsap.ticker.add(decay);
       return () => {
         window.removeEventListener("scroll", onScroll);
         gsap.ticker.remove(decay);

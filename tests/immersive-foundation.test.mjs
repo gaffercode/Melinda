@@ -39,8 +39,8 @@ test("the stage tier degrades by motion preference, WebGL, Save-Data, width and 
   assert.equal(pickStageTier({ ...base, webgl: false }).tier, "off");
   assert.equal(pickStageTier({ ...base, reducedMotion: true }).tier, "off");
   assert.equal(pickStageTier({ ...base, saveData: true }).tier, "off");
-  assert.deepEqual(pickStageTier({ ...base, width: 390 }), { tier: "lite", particles: 300, composer: false, dpr: 2 });
-  assert.deepEqual(pickStageTier({ ...base, cores: 4 }), { tier: "lite", particles: 300, composer: false, dpr: 2 });
+  assert.deepEqual(pickStageTier({ ...base, width: 390 }), { tier: "lite", particles: 300, composer: false, dpr: 1 });
+  assert.deepEqual(pickStageTier({ ...base, cores: 4 }), { tier: "lite", particles: 300, composer: false, dpr: 1 });
   assert.deepEqual(pickStageTier(base), { tier: "full", particles: 1200, composer: true, dpr: 1.5 });
   assert.equal(pickStageTier({ ...base, webgl: false }).particles, 0);
 });
@@ -68,7 +68,16 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   assert.match(engine, /composer\?\.dispose\(\)/);
   assert.match(engine, /renderer\.dispose\(\)/);
   assert.match(engine, /renderer\.forceContextLoss\(\)/);
-  assert.match(engine, /UnrealBloomPass/);
+  assert.match(engine, /new UnrealBloomPass\(.*, 0\.96\);/, "bloom threshold must clear the #f7fafb page surface");
+  assert.match(engine, /stageState\.windowsInView === 0/, "the engine sleeps while solid surfaces cover the canvas");
+  assert.match(engine, /stageState\.cut !== lastCut/, "a route change cuts to the new chapter");
+  assert.match(engine, /webglcontextrestored/);
+  const stage = read("src/components/webgl/StageCanvas.tsx");
+  assert.match(stage, /new IntersectionObserver\(/);
+  assert.match(stage, /\[data-stage-window\]/);
+  assert.match(stage, /stageState\.cut \+= 1/);
+  const motion = read("src/components/layout/MotionProvider.tsx");
+  assert.match(motion, /gsap\.ticker\.remove\(decay\);\s*decaying = false;/, "the native-scroll decay ticker detaches at rest");
   assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
   for (const scene of ["fluid", "orb", "particles"]) {
     const src = read(`src/webgl/scenes/${scene}.ts`);
@@ -84,6 +93,7 @@ test("micro-interactions respect fine pointers, reduced motion, phone links and 
   assert.match(micro, /MAGNET_MAX_PX = 12/);
   assert.match(micro, /SplitText\.create\(/);
   assert.match(micro, /mask: "lines"/);
+  assert.match(micro, /Math\.abs\(skew - lastSkew\) < 0\.01\) return;/, "idle frames must not write skew");
   assert.match(micro, /split\.revert\(\)/);
   assert.match(micro, /revertOnUpdate: true/);
   assert.match(micro, /getBoundingClientRect\(\)\.top > window\.innerHeight/, "headings in the first viewport are never split");

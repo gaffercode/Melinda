@@ -53,8 +53,9 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
   if (tier.composer) {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    // High threshold: only the orb's bright rim blooms, the light page never washes out.
-    bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.35, 0.4, 0.85);
+    // The page surface (#f7fafb) sits near 0.95 luminance, so the threshold must clear it:
+    // only the cursor glow's hot spot blooms and the light page never washes out.
+    bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.3, 0.4, 0.96);
     composer.addPass(bloom);
     grade = new ShaderPass(vignetteGrainShader);
     composer.addPass(grade);
@@ -77,11 +78,18 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
   };
   let running = false;
   let lost = false;
+  let lastCut = stageState.cut;
 
   const tick = () => {
     // Cap the step so a long sleep never jumps the fluid forward.
     frame.time += Math.min(clock.getDelta(), 1 / 30);
-    frame.chapter += (stageState.chapter - frame.chapter) * 0.06;
+    if (stageState.cut !== lastCut) {
+      // New route: jump to its chapter instead of sweeping through unrelated poses.
+      lastCut = stageState.cut;
+      frame.chapter = stageState.chapter;
+    } else {
+      frame.chapter += (stageState.chapter - frame.chapter) * 0.06;
+    }
     frame.pose = poseAt(frame.chapter);
     frame.velocity = scrollTelemetry.velocity;
     frame.progress = scrollTelemetry.progress;
@@ -106,7 +114,8 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
 
     const settled = Math.abs(stageState.chapter - frame.chapter) < 0.002 && scrollTelemetry.velocity === 0;
     if (!settled) gate.poke();
-    if (gate.isIdle() || document.hidden) sleep();
+    // Asleep when nothing moves, the tab is hidden, or solid surfaces cover the whole canvas.
+    if (gate.isIdle() || document.hidden || stageState.windowsInView === 0) sleep();
   };
 
   function sleep() {
@@ -117,7 +126,7 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
 
   function wake() {
     gate.poke();
-    if (running || lost || document.hidden) return;
+    if (running || lost || document.hidden || stageState.windowsInView === 0) return;
     running = true;
     clock.getDelta();
     renderer.setAnimationLoop(tick);
@@ -143,12 +152,18 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
     else wake();
   };
   const onContextLost = (event: Event) => {
+    // preventDefault lets the browser restore the context; three re-initialises its state.
     event.preventDefault();
     lost = true;
     sleep();
   };
+  const onContextRestored = () => {
+    lost = false;
+    resize();
+  };
   document.addEventListener("visibilitychange", onVisibility);
   canvas.addEventListener("webglcontextlost", onContextLost);
+  canvas.addEventListener("webglcontextrestored", onContextRestored);
 
   resize();
 
@@ -159,6 +174,7 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
       sleep();
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
       for (const s of scenes) s.dispose();
       for (const pass of composer?.passes ?? []) pass.dispose();
       composer?.dispose();

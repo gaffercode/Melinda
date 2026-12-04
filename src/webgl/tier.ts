@@ -19,8 +19,9 @@ export interface StageEnv {
 }
 
 const OFF: StageTier = { tier: "off", particles: 0, composer: false, dpr: 1 };
-const LITE: StageTier = { tier: "lite", particles: 300, composer: false, dpr: 2 };
-// The composer renders several full-screen passes, so the full tier caps DPR lower.
+// Phones and small CPUs shade the fewest pixels: the soft fluid needs no retina resolution.
+const LITE: StageTier = { tier: "lite", particles: 300, composer: false, dpr: 1 };
+// The composer renders several full-screen passes, so the full tier stays below the global cap of 2.
 const FULL: StageTier = { tier: "full", particles: 1200, composer: true, dpr: 1.5 };
 
 export function pickStageTier(env: StageEnv): StageTier {

@@ -26,8 +26,18 @@ Last updated: 2026-12-04 (Immersive redesign on branch `feat/melindasite-immersi
     - Reduced motion: 0 shifts, 0 pin spacers, no Lenis, no WebGL, no cursor, no split.
     - Axe on `/`, `/pusat-unggulan`, `/cari-dokter` and `/tentang-kami` at 390 and 1440: no new violations. The `aria-hidden-focus` regression is fixed. The only remainders are the pre-existing `/tentang-kami` scrub-words contrast and one footer node, fixed in `59b9d1d4` but not re-audited.
     - LCP and overflow: no overflow; inner-page LCP 0.12–0.16 s; homepage 0.46 s at 1440. Homepage desktop lab CLS is unchanged (existing pins).
+  - **Review fixes (multi-lens workflow, stopped early; perf and WebGL lenses finished, 4 perf findings upheld by both skeptics, 3 WebGL findings checked by hand):**
+    - The stage renders only while a `[data-stage-window]` section is visible (IntersectionObserver), and boots on the first such window. `/cari-dokter` never loads three.
+    - Bloom threshold is 0.96: 0.85 sat below the `#f7fafb` surface and washed the page out.
+    - A route change cuts straight to the new chapter (`stageState.cut`) and wakes the engine.
+    - WebGL context restore is handled.
+    - The lite tier uses DPR 1.
+    - The skew and native-scroll decay tickers do no work at rest.
+    - Gates: `check` exit 0 (unit 148/148, build 70/70), dry-run exit 0, E2E 23/23.
+    - The lifecycle, a11y and brief lenses did not finish.
   - **Open items:**
     - Visual tuning of fluid colour and intensity needs Gaffer's eye (it reads slightly grey-teal in the windows).
+    - On the `/tentang-kami` hero the orb overlaps the address column.
     - More `EditorialPageHeader` routes could opt into `stageChapter`.
     - Field CWV after release.
     - Merge and release need Gaffer's approval.
