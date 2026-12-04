@@ -341,3 +341,23 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   2. Lenis `anchors: true` handles every same-page hash click on `window` without checking `defaultPrevented`. On a pinned desktop it competes with the homepage "Gulir ke layanan" cue tween, which targets 84 % of the hero pin, so the cue can land short of the partner sheet.
   3. `engine.dispose()` calls `renderer.forceContextLoss()`, but `StageCanvas` reuses the same `<canvas>` when a tier change rebuilds the stage (resizing across 1024 px, or toggling reduced motion). The rebuilt stage then has no usable context until reload. The gradient backdrop stays readable.
   - The `StageCanvas` comments still say the stage boots only after a window has scrolled into view. Since the scroll-jank fix, it boots at load + idle on any route with a window.
+
+## 2026-12-04 — Release #39 follow-ups fixed: stage on every viewport, native hash links, fresh canvas, composer-target precompile
+- **Context**: Gaffer: "Ya, kerjakan" for the four follow-ups in the Release entry above. An adversarial review of the first fix (4 lenses, each finding put to two skeptics) found two defects in it, both fixed here.
+  - **Major:** with `anchors: false`, a same-page hash link clicked during wheel inertia was pulled back by Lenis.
+  - **Minor:** the canvas popped in instead of fading in.
+- **Decisions (Tier R1; no dependency, data or route change)**:
+  1. **Every viewport gets a stage.** `StageCanvas` and `MotionProvider` add `always: "all"` to their `gsap.matchMedia` conditions. A key named `all` is special-cased by gsap but never stored in `conditions`, so the first unrelated media change would re-run the context; a real always-true query avoids that. Phones and tablets now boot the lite stage (`tier.ts` already selected LITE below 1024 px), and a coarse pointer gets native scroll telemetry. One consequence was rejected as a defect: kinetic-heading skew now reaches touch visitors, which was the original design.
+  2. **Hash links are native.** Lenis runs with `anchors: false`, and a capture-phase click listener settles Lenis (`scrollTo(scrollY, { immediate: true })`) before any same-page hash link or page handler acts. This covers the homepage cue tween and the `/jurnal-kesehatan` TOC.
+  3. **Fresh canvas per stage.** `StageCanvas` creates and removes the canvas itself, because `dispose()` forces context loss. Before setting `data-state="ready"`, it forces style resolution (`getBoundingClientRect`) so the 900 ms fade runs.
+  4. **Precompile for the render target.** `engine.ts` compiles after the composer exists, with `composer.readBuffer` bound on the full tier.
+- **Evidence**: msedge on the real GPU, comparing the released build with this branch.
+  - Stage on a 390 px phone: `idle`, now `ready`.
+  - Homepage cue from idle: stopped at 36 px, now reaches 1636 px.
+  - 1440 → 900 → 1440: the context was lost, now it stays live.
+  - Shader links during a scroll into the darkzone after a boot in the COE track: 1, now 0.
+  - Canvas opacity fades 0 → 1 over about 700 ms, the same as released.
+  - Wheel advance: 118 px per notch on both builds.
+  - With the settle listener disabled, the hash and cue tests fail (the target ends 280 px off).
+- **Tests**: following `docs/testing.md`, behaviour lives in `e2e/stage-and-scroll.spec.ts`. It has 6 tests: 4 fail on the released build, and all pass three times in a row here. The unit test keeps only absence guards. The two presence regexes on the `mm.add` conditions were removed, because the e2e covers them behaviourally.
+- **Left open (pre-existing; split 1:1 by the skeptics)**: after a browser-driven context restore, the stage does not re-run the precompile.

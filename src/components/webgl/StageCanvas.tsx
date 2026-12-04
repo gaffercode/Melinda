@@ -62,6 +62,8 @@ export function StageCanvas() {
         root.append(canvas);
         try {
           stageRef.current = createStage(canvas, tier);
+          // Commit the new canvas' opacity 0 first, so data-state="ready" fades it in.
+          canvas.getBoundingClientRect();
           root.setAttribute("data-state", "ready");
         } catch {
           // No usable WebGL context: the CSS gradient stays as the backdrop.

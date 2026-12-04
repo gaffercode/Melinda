@@ -88,8 +88,17 @@ function startLenis(): () => void {
     // A press beyond the layout width lands on the page scrollbar.
     if (event.clientX >= document.documentElement.clientWidth) settle();
   };
+  // Same-page hash links jump natively (anchors: false). Settle first, in the capture phase before
+  // any page handler, or the wheel inertia still running pulls the page back from the target.
+  const onClickCapture = (event: MouseEvent) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href*='#']") : null;
+    if (!link) return;
+    const url = new URL(link.href);
+    if (url.hash && url.origin === window.location.origin && url.pathname === window.location.pathname) settle();
+  };
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("click", onClickCapture, { capture: true });
 
   // A modal <dialog> must freeze the page behind it; resume when the last one closes.
   const syncDialogs = () => {
@@ -112,6 +121,7 @@ function startLenis(): () => void {
     dialogObserver.disconnect();
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("click", onClickCapture, { capture: true });
     gsap.ticker.remove(raf);
     lenis.destroy();
     scrollTelemetry.lenisActive = false;

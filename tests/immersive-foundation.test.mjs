@@ -79,11 +79,9 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   assert.match(stage, /new IntersectionObserver\(/);
   assert.match(stage, /\[data-stage-window\]/);
   assert.match(stage, /stageState\.cut \+= 1/);
-  assert.match(stage, /mm\.add\(\{ always: "all", reduce: "\(prefers-reduced-motion: reduce\)", wide: "\(min-width: 1024px\)" \}/, "the tier follows gsap.matchMedia on every viewport");
   assert.match(stage, /scrub: 1\.5, refreshPriority: -1/);
   const motion = read("src/components/layout/MotionProvider.tsx");
   assert.match(motion, /gsap\.ticker\.remove\(decay\);\s*decaying = false;/, "the native-scroll decay ticker detaches at rest");
-  assert.match(motion, /mm\.add\(\{ always: "all", fine: "\(pointer: fine\)", reduce: "\(prefers-reduced-motion: reduce\)" \}/, "Lenis or native telemetry follows gsap.matchMedia on every device");
   assert.match(motion, /lenis\.scrollTo\(window\.scrollY, \{ immediate: true \}\)/, "keyboard and scrollbar scrolling cancel Lenis inertia");
   assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
   for (const scene of ["fluid", "orb", "particles"]) {
@@ -172,25 +170,15 @@ test("scrolling never pays for a ScrollTrigger refresh per lazy image or resets 
   assert.match(read("src/webgl/engine.ts"), /renderer\.compile\(scene, camera\);/);
 });
 
-test("release #39 follow-ups: every viewport gets a stage, hash links stay native, a rebuilt stage gets a fresh canvas", () => {
-  // gsap.matchMedia().add(conditions, fn) runs fn only while at least one condition matches. Without
-  // an always-true key, a phone with motion allowed matched neither { reduce, wide } nor
-  // { fine, reduce }: no lite stage and no scroll telemetry (Devin, gaffercode/Melinda#39).
+test("release #39 follow-ups stay fixed (absence guards; behaviour in e2e/stage-and-scroll.spec.ts)", () => {
   const stage = read("src/components/webgl/StageCanvas.tsx");
   const motion = read("src/components/layout/MotionProvider.tsx");
-  assert.equal((stage.match(/always: "all"/g) ?? []).length, 1);
-  assert.equal((motion.match(/always: "all"/g) ?? []).length, 1);
-  // Lenis' anchor handler ignores defaultPrevented and fought the homepage scroll cue's own tween.
-  assert.match(motion, /anchors: false,/);
-  assert.doesNotMatch(motion, /anchors: true/);
-  // dispose() forces context loss, so a canvas is never reused: each stage lifecycle gets its own.
-  assert.match(stage, /document\.createElement\("canvas"\)/);
-  assert.match(stage, /canvas\.remove\(\);/);
-  assert.doesNotMatch(stage, /<canvas /, "React must not own the canvas a disposed stage has lost");
-  assert.doesNotMatch(stage, /only when a stage window has actually been seen|first scrolls into view/, "comments must match the idle boot");
-  // Programs compile against the target they render into: the composer's linear read buffer on the
-  // full tier, the screen on the lite tier.
   const engine = read("src/webgl/engine.ts");
-  assert.match(engine, /renderer\.setRenderTarget\(composer \? composer\.readBuffer : null\);\s*renderer\.compile\(scene, camera\);\s*renderer\.setRenderTarget\(null\);/);
-  assert.ok(engine.indexOf("renderer.compile(") > engine.indexOf("new EffectComposer("), "compile after the composer exists");
+  // Lenis' anchor handler ignores defaultPrevented and fought page handlers that own their link.
+  assert.doesNotMatch(motion, /anchors: true/);
+  // dispose() forces context loss, so React must never own (and a rebuilt stage never reuse) the canvas.
+  assert.doesNotMatch(stage, /<canvas /);
+  assert.doesNotMatch(stage, /only when a stage window has actually been seen|first scrolls into view/, "comments must match the idle boot");
+  // Compiling before the composer exists builds the screen variant, which the full tier never uses.
+  assert.doesNotMatch(engine, /renderer\.compile\(scene, camera\);[\s\S]*new EffectComposer\(/);
 });
