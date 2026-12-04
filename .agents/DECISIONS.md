@@ -310,3 +310,15 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
     - `data-kinetic` headings revealed line by line through a mask with SplitText, plus a velocity skew. Headings in the first viewport or holding focusable content are never split.
   - **Clip-path**: used only on media-sized elements (news and journal images). A full-viewport clip-path stays banned (2026-12-02).
   - **Tests**: the pins for the deleted canvases, the old provider and the curtain footer were re-pointed on purpose to the stage invariants (lazy engine import, DPR cap, dispose, mobile lite tier).
+- **Review round 2 (2026-12-04; lifecycle, a11y and brief lenses, 14 findings upheld by two skeptics each, all fixed)**:
+  - **Contrast behind text**: the fluid's mix with the page surface is capped at 0.24, so the background stays near luminance 0.77. Measured over real pixels, the worst-case contrast for `#525c73` body text is 4.85–5.17:1 on the about hero and units header (2.05:1 before).
+  - **Orb**: it stays faint where text sits (darkzone 0.2, about 0.25).
+  - **Bloom**: it now has something to bloom. The orb rim is HDR (`col * (1 + uGlow * fresnel)`), the only thing above the 0.96 threshold on the light page.
+  - **Homepage windows**: the COE track, darkzone, appointment and accreditation bands are windows, so the track, darkzone, calm and footer viewpoints are visible. All cards keep solid surfaces.
+  - **`/pusat-unggulan`**: only the header is a window, and the unit grid and gutters sit on white. Its link-holding headings are not kinetic.
+  - **Magnets**: each uses one `quickTo` pair, with no per-move tweens in the session-long context, so detached pages are no longer retained.
+  - **Kinetic headings**: measured in document coordinates (client navigation from a scrolled page), with `refreshPriority: -1` on kinetic and chapter triggers so page pins are counted.
+  - **Canvas**: `resize()` draws a frame, so a covered canvas never shows black.
+  - **Lenis**: navigation keys and a scrollbar press cancel its inertia with `scrollTo(scrollY, { immediate: true })`.
+  - **Tier selection**: the stage tier and Lenis follow `gsap.matchMedia`, so changes mid-session are honoured.
+  - **Floating button**: it moved inside the `z-index: 1` shell, under the header's `z-50` drawer and menus.

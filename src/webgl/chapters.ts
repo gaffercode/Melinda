@@ -65,7 +65,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, 0, 0],
     fov: 34,
     fluid: { intensity: 0.25, warp: 0.35, hue: 0.32 },
-    orb: { visible: 1, scale: 0.62 },
+    orb: { visible: 0.2, scale: 0.62 },
     particles: { spread: 0.8, opacity: 0.9 },
   },
   stories: {
@@ -97,7 +97,7 @@ export const CHAPTERS: Record<ChapterName, ChapterPose> = {
     lookAt: [0, 0.1, 0],
     fov: 40,
     fluid: { intensity: 0.6, warp: 0.45, hue: 0.06 },
-    orb: { visible: 0.6, scale: 0.55 },
+    orb: { visible: 0.25, scale: 0.55 },
     particles: { spread: 1.2, opacity: 0.5 },
   },
   units: {

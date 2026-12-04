@@ -85,14 +85,15 @@ export default function RootLayout({
           <MotionProvider />
           <StageCanvas />
           <MicroInteractions />
-          {/* The shell sits on z-index 1 above the fixed WebGL stage (z-index 0). */}
+          {/* The shell sits on z-index 1 above the fixed WebGL stage (z-index 0). The floating
+              button lives inside it so its z-40 stays below the header's z-50 drawer and menus. */}
           <div className="relative z-[1] flex min-h-screen flex-1 flex-col">
             <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
             <TopBarAndHeader />
             <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">{children}</main>
             <SiteFooter />
+            <FloatingAndModals />
           </div>
-          <FloatingAndModals />
         </PortalProvider>
       </body>
     </html>

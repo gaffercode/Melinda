@@ -17,6 +17,7 @@ export function createOrb(): StageScene {
       uHueShift: { value: 0 },
       uVisible: { value: 0 },
       uTint: { value: new THREE.Color("#067577") },
+      uGlow: { value: 1.4 },
     },
   });
   const mesh = new THREE.Mesh(geometry, material);

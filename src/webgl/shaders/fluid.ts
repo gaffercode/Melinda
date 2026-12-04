@@ -66,7 +66,9 @@ void main() {
   col = mix(col, uColorC, clamp(length(r) * 0.42 + uHue, 0.0, 1.0) * 0.35);
   col += glow * 0.16 * uColorA;
 
-  vec3 outColor = mix(uBase, col, clamp(uIntensity * (0.35 + 0.65 * f) + glow * 0.12, 0.0, 1.0));
+  // Capped at 0.24: the background stays near luminance 0.77, so #525c73 body text keeps AA
+  // contrast (about 5.5:1) on every transparent stage window.
+  vec3 outColor = mix(uBase, col, clamp(uIntensity * (0.35 + 0.65 * f) + glow * 0.12, 0.0, 0.24));
   gl_FragColor = vec4(outColor, 1.0);
   #include <colorspace_fragment>
 }

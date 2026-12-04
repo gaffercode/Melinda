@@ -32,6 +32,7 @@ uniform float uHueShift;
 uniform float uVelocity;
 uniform float uVisible;
 uniform vec3 uTint;
+uniform float uGlow;
 varying vec3 vViewNormal;
 varying vec3 vViewPos;
 varying float vDisplace;
@@ -43,7 +44,8 @@ void main() {
   vec3 iridescent = 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + film));
   vec3 col = mix(uTint, iridescent, 0.55 * fresnel + 0.15);
   float alpha = (fresnel * 0.85 + 0.06) * uVisible;
-  gl_FragColor = vec4(col, alpha);
+  // HDR rim: only this exceeds the bloom threshold on the light page.
+  gl_FragColor = vec4(col * (1.0 + uGlow * fresnel), alpha);
   #include <colorspace_fragment>
 }
 `;

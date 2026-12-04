@@ -24,10 +24,12 @@ const SKEW_MAX_DEG = 4;
 const clampMagnet = gsap.utils.clamp(-MAGNET_MAX_PX, MAGNET_MAX_PX);
 const clampSkew = gsap.utils.clamp(-SKEW_MAX_DEG, SKEW_MAX_DEG);
 
+type Pull = { x: gsap.QuickToFunc; y: gsap.QuickToFunc };
+
 /**
  * Site-wide micro-interactions, all opt-in by attribute so pages stay plain markup:
  * - a cursor ring that follows a fine pointer (the native cursor stays visible);
- * - `data-magnetic` elements lean toward the pointer (max 12 px) and spring back;
+ * - `data-magnetic` elements lean toward the pointer (max 12 px) and settle back;
  * - `data-kinetic` headings below the first viewport reveal line by line behind a mask
  *   and skew slightly with scroll velocity.
  * Reduced motion and touch get none of it; the server-rendered text is never hidden.
@@ -36,27 +38,45 @@ export function MicroInteractions() {
   const ringRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  useGSAP((_context, contextSafe) => {
+  useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(FINE_MOTION, () => {
       const ring = ringRef.current;
-      if (!ring || !contextSafe) return;
+      if (!ring) return;
       const root = document.documentElement;
       root.dataset.cursor = "on";
       gsap.set(ring, { xPercent: -50, yPercent: -50 });
       const toX = gsap.quickTo(ring, "x", { duration: 0.35, ease: "power3.out" });
       const toY = gsap.quickTo(ring, "y", { duration: 0.35, ease: "power3.out" });
 
+      // One reusable quickTo pair per magnetic element: pointer moves never create new tweens.
+      const pulls = new Map<HTMLElement, Pull>();
+      const pullFor = (el: HTMLElement): Pull => {
+        let pull = pulls.get(el);
+        if (!pull) {
+          for (const known of pulls.keys()) if (!known.isConnected) pulls.delete(known);
+          pull = {
+            x: gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" }),
+            y: gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" }),
+          };
+          pulls.set(el, pull);
+        }
+        return pull;
+      };
+
       let magnet: HTMLElement | null = null;
       let rest: DOMRect | null = null;
-
       const release = () => {
-        if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+        if (magnet) {
+          const pull = pullFor(magnet);
+          pull.x(0);
+          pull.y(0);
+        }
         magnet = null;
         rest = null;
       };
 
-      const onMove = contextSafe((event: PointerEvent) => {
+      const onMove = (event: PointerEvent) => {
         toX(event.clientX);
         toY(event.clientY);
         const target = event.target instanceof Element ? event.target : null;
@@ -70,25 +90,26 @@ export function MicroInteractions() {
           rest = next ? next.getBoundingClientRect() : null;
         }
         if (magnet && rest) {
-          gsap.to(magnet, {
-            x: clampMagnet((event.clientX - (rest.left + rest.width / 2)) * MAGNET_STRENGTH),
-            y: clampMagnet((event.clientY - (rest.top + rest.height / 2)) * MAGNET_STRENGTH),
-            duration: 0.3,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
+          const pull = pullFor(magnet);
+          pull.x(clampMagnet((event.clientX - (rest.left + rest.width / 2)) * MAGNET_STRENGTH));
+          pull.y(clampMagnet((event.clientY - (rest.top + rest.height / 2)) * MAGNET_STRENGTH));
         }
-      });
-      const onLeave = contextSafe(() => {
+      };
+      const onLeave = () => {
         ring.dataset.state = "hidden";
         release();
-      });
+      };
 
       window.addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
+      root.addEventListener("pointerleave", onLeave);
       return () => {
         window.removeEventListener("pointermove", onMove);
-        document.documentElement.removeEventListener("pointerleave", onLeave);
+        root.removeEventListener("pointerleave", onLeave);
+        for (const el of pulls.keys()) {
+          gsap.killTweensOf(el, "x,y");
+          gsap.set(el, { x: 0, y: 0 });
+        }
+        pulls.clear();
         delete root.dataset.cursor;
       };
     });
@@ -99,12 +120,13 @@ export function MicroInteractions() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION, () => {
-        // Headings already on screen at mount keep their server-painted text untouched, and
-        // headings that hold a link or button are skipped: SplitText marks its line wrappers
-        // aria-hidden, which must never contain focusable content.
+        // Measured in document coordinates, so a client navigation from a scrolled page (before
+        // Next resets the scroll) still treats first-viewport headings as on screen and leaves
+        // their server-painted text untouched. Headings holding a link or button are skipped:
+        // SplitText marks its line wrappers aria-hidden, which must never contain focusable content.
         const headings = gsap.utils
           .toArray<HTMLElement>("[data-kinetic]")
-          .filter((el) => el.getBoundingClientRect().top > window.innerHeight)
+          .filter((el) => el.getBoundingClientRect().top + window.scrollY > window.innerHeight)
           .filter((el) => !el.querySelector(FOCUSABLE));
         const splits = headings.map((heading) =>
           SplitText.create(heading, {
@@ -117,7 +139,8 @@ export function MicroInteractions() {
                 duration: 0.9,
                 stagger: 0.08,
                 ease: "power3.out",
-                scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+                // Negative priority: refreshed after page pins so their spacing is counted.
+                scrollTrigger: { trigger: heading, start: "top 88%", once: true, refreshPriority: -1 },
               }),
           }),
         );

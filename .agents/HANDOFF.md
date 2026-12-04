@@ -34,10 +34,15 @@ Last updated: 2026-12-04 (Immersive redesign on branch `feat/melindasite-immersi
     - The lite tier uses DPR 1.
     - The skew and native-scroll decay tickers do no work at rest.
     - Gates: `check` exit 0 (unit 148/148, build 70/70), dry-run exit 0, E2E 23/23.
-    - The lifecycle, a11y and brief lenses did not finish.
+  - **Review round 2** (lifecycle, a11y and brief; 39 agents; 14 findings upheld by both skeptics, 4 refuted): all 14 fixed. See DECISIONS 2026-12-04 "Review round 2".
+    - Gates: `check` exit 0 (unit 149/149, build 70/70), dry-run exit 0, E2E 23/23.
+    - Runtime checks:
+      - worst-case window contrast is 4.85–5.17:1;
+      - PageDown right after a wheel moves the page at once (585 to 1372 in 250 ms);
+      - the stage boots on the COE window;
+      - the magnets still work.
   - **Open items:**
     - Visual tuning of fluid colour and intensity needs Gaffer's eye (it reads slightly grey-teal in the windows).
-    - On the `/tentang-kami` hero the orb overlaps the address column.
     - More `EditorialPageHeader` routes could opt into `stageChapter`.
     - Field CWV after release.
     - Merge and release need Gaffer's approval.

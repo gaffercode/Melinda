@@ -72,12 +72,19 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   assert.match(engine, /stageState\.windowsInView === 0/, "the engine sleeps while solid surfaces cover the canvas");
   assert.match(engine, /stageState\.cut !== lastCut/, "a route change cuts to the new chapter");
   assert.match(engine, /webglcontextrestored/);
+  assert.match(engine, /if \(!lost\) draw\(0\);/, "resize draws a frame so a covered canvas never shows black");
+  assert.match(read("src/webgl/shaders/fluid.ts"), /0\.0, 0\.24\)\);/, "the fluid mix is capped to keep AA contrast behind text");
+  assert.match(read("src/webgl/shaders/orb.ts"), /col \* \(1\.0 \+ uGlow \* fresnel\)/, "only the HDR orb rim reaches the bloom threshold");
   const stage = read("src/components/webgl/StageCanvas.tsx");
   assert.match(stage, /new IntersectionObserver\(/);
   assert.match(stage, /\[data-stage-window\]/);
   assert.match(stage, /stageState\.cut \+= 1/);
+  assert.match(stage, /mm\.add\(\{ reduce: "\(prefers-reduced-motion: reduce\)", wide: "\(min-width: 1024px\)" \}/, "the tier follows gsap.matchMedia");
+  assert.match(stage, /scrub: 1\.5, refreshPriority: -1/);
   const motion = read("src/components/layout/MotionProvider.tsx");
   assert.match(motion, /gsap\.ticker\.remove\(decay\);\s*decaying = false;/, "the native-scroll decay ticker detaches at rest");
+  assert.match(motion, /mm\.add\(\{ fine: "\(pointer: fine\)", reduce: "\(prefers-reduced-motion: reduce\)" \}/, "Lenis follows gsap.matchMedia");
+  assert.match(motion, /lenis\.scrollTo\(window\.scrollY, \{ immediate: true \}\)/, "keyboard and scrollbar scrolling cancel Lenis inertia");
   assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
   for (const scene of ["fluid", "orb", "particles"]) {
     const src = read(`src/webgl/scenes/${scene}.ts`);
@@ -96,7 +103,11 @@ test("micro-interactions respect fine pointers, reduced motion, phone links and 
   assert.match(micro, /Math\.abs\(skew - lastSkew\) < 0\.01\) return;/, "idle frames must not write skew");
   assert.match(micro, /split\.revert\(\)/);
   assert.match(micro, /revertOnUpdate: true/);
-  assert.match(micro, /getBoundingClientRect\(\)\.top > window\.innerHeight/, "headings in the first viewport are never split");
+  assert.match(micro, /getBoundingClientRect\(\)\.top \+ window\.scrollY > window\.innerHeight/, "first-viewport headings are measured in document coordinates and never split");
+  assert.match(micro, /refreshPriority: -1/, "kinetic reveals refresh after page pins");
+  assert.match(micro, /pull\.x\(clampMagnet/, "magnets reuse one quickTo pair per element");
+  assert.doesNotMatch(micro, /gsap\.to\(magnet/, "pointer moves must not create a tween per event");
+  assert.doesNotMatch(micro, /contextSafe/, "pointer handlers must not add tweens to the session-long context");
   assert.match(micro, /\.filter\(\(el\) => !el\.querySelector\(FOCUSABLE\)\)/, "aria-hidden line wrappers must never hold focusable content");
   assert.doesNotMatch(micro, /opacity: 0|autoAlpha: 0/, "kinetic type must not hide server-painted text");
 
@@ -124,4 +135,19 @@ test("chapter poses blend linearly, clamp t, and keep a sane field of view", () 
     assert.ok(pose.fov >= 28 && pose.fov <= 60, `${name} fov ${pose.fov} out of range`);
     assert.ok(pose.orb.visible >= 0 && pose.orb.visible <= 1, `${name} orb.visible out of range`);
   }
+});
+
+test("stage windows sit only where the canvas is meant to show, and overlays keep their stacking order", () => {
+  const home = read("src/components/home/MelindaHomepageExact.tsx");
+  const windows = [...home.matchAll(/id="(\w[\w-]*)"[^>]*?data-stage-window|data-stage-window[^>]*?id="(\w[\w-]*)"/g)];
+  assert.equal((home.match(/data-stage-window/g) ?? []).length, 4, "homepage windows: COE track, darkzone, appointment, accreditation");
+  assert.ok(windows.length >= 3);
+
+  const page = read("src/app/pusat-unggulan/page.tsx");
+  assert.match(page, /<div className="bg-white pb-20 sm:pb-24">\s*<PusatUnggulanShowcase/, "the unit grid and its gutters sit on white");
+  assert.doesNotMatch(read("src/components/hospital/PusatUnggulanShowcase.tsx"), /data-kinetic/, "unit headings hold links, so they are never split");
+
+  const layout = read("src/app/layout.tsx");
+  const shell = layout.slice(layout.indexOf('className="relative z-[1]'), layout.indexOf("</PortalProvider>"));
+  assert.match(shell, /<FloatingAndModals \/>\s*<\/div>/, "the floating button stays inside the z-index 1 shell, below the header's drawer and menus");
 });

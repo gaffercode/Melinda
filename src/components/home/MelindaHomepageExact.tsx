@@ -336,7 +336,7 @@ export function MelindaHomepageExact({
           Belooussoff #collection pattern: all 6 plates mounted in one GPU track,
           scrubbed with focal grow + internal image counter-parallax (0 React re-renders).
          ===================================================================== */}
-      <section id="siloamCoes" data-stage-chapter="track" className="overflow-hidden border-b border-[#e2e8f0] bg-white py-10 lg:py-9">
+      <section id="siloamCoes" data-stage-chapter="track" data-stage-window className="overflow-hidden border-b border-[#e2e8f0] bg-transparent py-10 lg:py-9">
         <div className="siloam-container">
           <div
             data-coe-rule
@@ -685,7 +685,7 @@ export function MelindaHomepageExact({
       {/* =====================================================================
           SECTION 6: PENDAFTARAN POLIKLINIK (#makeAppointment)
          ===================================================================== */}
-      <section id="makeAppointment" data-stage-chapter="calm" className="bg-white py-16">
+      <section id="makeAppointment" data-stage-chapter="calm" data-stage-window className="bg-transparent py-16">
         <div className="siloam-container grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="melinda-eyebrow text-[var(--text-accent)]">Pendaftaran &amp; Konfirmasi</p>
@@ -875,8 +875,9 @@ export function MelindaHomepageExact({
       <section
         id="accreditation-network"
         data-stage-chapter="footer"
+        data-stage-window
         aria-labelledby="accreditation-network-title"
-        className="border-t border-[var(--swiss-line)] bg-white py-8 sm:py-10"
+        className="border-t border-[var(--swiss-line)] bg-transparent py-8 sm:py-10"
       >
         <div className="siloam-container text-center">
           <h2 id="accreditation-network-title" className="melinda-caption font-semibold">

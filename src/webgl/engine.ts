@@ -80,9 +80,9 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
   let lost = false;
   let lastCut = stageState.cut;
 
-  const tick = () => {
-    // Cap the step so a long sleep never jumps the fluid forward.
-    frame.time += Math.min(clock.getDelta(), 1 / 30);
+  /** Update every scene from the shared state and draw one frame. */
+  const draw = (dt: number) => {
+    frame.time += dt;
     if (stageState.cut !== lastCut) {
       // New route: jump to its chapter instead of sweeping through unrelated poses.
       lastCut = stageState.cut;
@@ -111,7 +111,11 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
     if (grade) grade.uniforms.uTime.value = frame.time;
     if (composer) composer.render();
     else renderer.render(scene, camera);
+  };
 
+  const tick = () => {
+    // Cap the step so a long sleep never jumps the fluid forward.
+    draw(Math.min(clock.getDelta(), 1 / 30));
     const settled = Math.abs(stageState.chapter - frame.chapter) < 0.002 && scrollTelemetry.velocity === 0;
     if (!settled) gate.poke();
     // Asleep when nothing moves, the tab is hidden, or solid surfaces cover the whole canvas.
@@ -144,6 +148,8 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
       bloom?.setSize(Math.round((width * pr) / 2), Math.round((height * pr) / 2));
     }
     for (const s of scenes) s.resize?.(width * pr, height * pr);
+    // setSize clears the drawing buffer; draw now so a covered canvas never shows black when a window scrolls in.
+    if (!lost) draw(0);
     wake();
   }
 

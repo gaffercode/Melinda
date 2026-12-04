@@ -14,7 +14,7 @@ export const metadata = buildPageMetadata({
 
 export default function PusatUnggulanPage() {
   return (
-    <div className="min-h-screen pb-20 sm:pb-24">
+    <div className="min-h-screen">
       <EditorialPageHeader
         stageChapter="units"
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Pusat Layanan Unggulan" }]}
@@ -38,7 +38,10 @@ export default function PusatUnggulanPage() {
       />
 
       {/* SWISS STYLE ORTHOGONAL GRID MATRIX WITH 8 DESCRIPTION-MATCHED CLINICAL MOTION SPECIMENS */}
-      <PusatUnggulanShowcase items={CENTERS_OF_EXCELLENCE} />
+      {/* Only the header is a stage window; the unit grid and its gutters sit on white. */}
+      <div className="bg-white pb-20 sm:pb-24">
+        <PusatUnggulanShowcase items={CENTERS_OF_EXCELLENCE} />
+      </div>
     </div>
   );
 }
