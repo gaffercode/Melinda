@@ -1,8 +1,36 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Single floating button LIVE: monorepo `main` `ea9d8a4d`, `gaffercode/Melinda#38` merged `1e72aee`)
+Last updated: 2026-12-04 (Immersive redesign on branch `feat/melindasite-immersive-redesign`, not merged; single floating button LIVE via `gaffercode/Melinda#38`)
 
 ## Current state
+- **2026-12-04 (Immersive motion layer), worktree `D:\DEV\Monorepo.worktrees\melindasite-immersive`, branch `feat/melindasite-immersive-redesign`, base `b326328a`. Tier R1. Not merged, not pushed.**
+  - **Scope (Gaffer):** "Redesign … standar agensi internasional", `lenis@1.3.27` approved, tiered scope. Decisions and reasons are in `.agents/DECISIONS.md` (2026-12-04, "Immersive motion layer"). Plan (git-ignored, worktree only): `docs/superpowers/plans/2026-12-04-melindasite-immersive-redesign.md`.
+  - **Commits:**
+    - `4ca70e9d`: policy, tier and chapters;
+    - `5da287dd`: Lenis `MotionProvider`;
+    - `2bff0b73`: WebGL engine and shaders;
+    - `b6a610ba`: `StageCanvas` replaces 3 canvases, curtain footer removed;
+    - `9fd1f1ae`: homepage chapters, darkzone window, media clip reveals;
+    - `a976d0ed`: about and units windows;
+    - `236fc525`: cursor, magnetic, kinetic type;
+    - `59b9d1d4`: a11y and contrast fixes plus the DECISIONS entry.
+  - **Verification on the branch:**
+    - `pnpm run check` exit 0 (lint 189 files, typecheck, unit 148/148, build 70/70), `deploy:dry-run` exit 0, E2E 23/23 (`PLAYWRIGHT_CHANNEL=msedge`).
+    - Local `next start`:
+      - the stage boots (`data-state="ready"`), Lenis is active and the console is clean;
+      - magnetic CTA moves 12 px and springs back;
+      - the cursor ring switches to the `link` state;
+      - Lenis stops while a dialog is open and resumes after Escape;
+      - client navigation `/` → `/tentang-kami` → back works;
+      - SplitText keeps `aria-label`.
+    - Reduced motion: 0 shifts, 0 pin spacers, no Lenis, no WebGL, no cursor, no split.
+    - Axe on `/`, `/pusat-unggulan`, `/cari-dokter` and `/tentang-kami` at 390 and 1440: no new violations. The `aria-hidden-focus` regression is fixed. The only remainders are the pre-existing `/tentang-kami` scrub-words contrast and one footer node, fixed in `59b9d1d4` but not re-audited.
+    - LCP and overflow: no overflow; inner-page LCP 0.12–0.16 s; homepage 0.46 s at 1440. Homepage desktop lab CLS is unchanged (existing pins).
+  - **Open items:**
+    - Visual tuning of fluid colour and intensity needs Gaffer's eye (it reads slightly grey-teal in the windows).
+    - More `EditorialPageHeader` routes could opt into `stageChapter`.
+    - Field CWV after release.
+    - Merge and release need Gaffer's approval.
 - **2026-12-04 (Design audit + single floating button), worktree `D:\DEV\Monorepo.worktrees\melindasite-single-fab`, branch `fix/melindasite-single-fab` (`dbb8c78c`), base `ef98a534`. Tier R1. LIVE.**
   - **Release (Gaffer: "Ya, merge & rilis"):**
     - Merged into monorepo `main` as `ea9d8a4d` (no-ff); on `main`, typecheck 0 and unit 138/138.
