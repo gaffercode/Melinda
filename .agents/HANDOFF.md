@@ -1,9 +1,13 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Immersive redesign on branch `feat/melindasite-immersive-redesign`, not merged; single floating button LIVE via `gaffercode/Melinda#38`)
+Last updated: 2026-12-04 (Immersive redesign merged into monorepo `main` as `1f6d62e3`, not released; single floating button LIVE via `gaffercode/Melinda#38`)
 
 ## Current state
-- **2026-12-04 (Immersive motion layer), worktree `D:\DEV\Monorepo.worktrees\melindasite-immersive`, branch `feat/melindasite-immersive-redesign`, base `b326328a`. Tier R1. Not merged, not pushed.**
+- **2026-12-04 (Immersive motion layer), worktree `D:\DEV\Monorepo.worktrees\melindasite-immersive`, branch `feat/melindasite-immersive-redesign` (`59a4c939`), base `b326328a`. Tier R1. Merged into monorepo `main` as `1f6d62e3` (no-ff, Gaffer: "Merge"). Not pushed or released.**
+  - **On `main` after the merge:**
+    - The capsule needed `pnpm install --frozen-lockfile` to add lenis; the lockfile is unchanged.
+    - `check` exit 0 (lint 189 files, typecheck, unit 149/149, build 70/70), `deploy:dry-run` exit 0.
+    - Release to `gaffercode/Melinda` (subtree split, PR, merge) still needs Gaffer's approval.
   - **Scope (Gaffer):** "Redesign … standar agensi internasional", `lenis@1.3.27` approved, tiered scope. Decisions and reasons are in `.agents/DECISIONS.md` (2026-12-04, "Immersive motion layer"). Plan (git-ignored, worktree only): `docs/superpowers/plans/2026-12-04-melindasite-immersive-redesign.md`.
   - **Commits:**
     - `4ca70e9d`: policy, tier and chapters;
