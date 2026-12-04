@@ -1,8 +1,21 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Immersive layer, cursor-ring removal and scroll-jank fix LIVE via `gaffercode/Melinda#39`, merge `2264fc91`, Tier R2)
+Last updated: 2026-12-04 (Release #39 follow-ups merged into monorepo `main` as `4826680e`; not released)
 
 ## Current state
+- **2026-12-04 (Release #39 follow-ups, Gaffer: "Ya, kerjakan", then "Ya, merge"). Branch `fix/melindasite-stage-followups` (`b916ca00`..`18efe1c0`), base `0ac79460`. Tier R1. Merged into monorepo `main` as `4826680e` (no-ff). Not pushed or released.**
+  - **Fixed:** all five follow-ups listed under Release #39 below. Decisions, measurements and the regression caught in review are in `.agents/DECISIONS.md` ("Release #39 follow-ups fixed").
+  - **Verification control change (Gaffer approved with the merge):** two presence regexes on the `gsap.matchMedia` conditions left `tests/immersive-foundation.test.mjs`, per `docs/testing.md`. The behaviour is now covered by `e2e/stage-and-scroll.spec.ts`, which runs outside `check`; absence guards remain in the unit test.
+  - **Verification:**
+    - On the branch: `check` exit 0 (unit 151/151, build 70/70), `deploy:dry-run` exit 0, E2E 29/29 and 87/87 with `--repeat-each=3` (`PLAYWRIGHT_CHANNEL=msedge`). The new spec fails 4/6 on the released build.
+    - On `main` after the merge: the capsule tree equals `18efe1c0`; lint (190 files), typecheck and unit 151/151 exit 0. The build was not rerun on `main` because its `.next` was serving the preview on port 4350.
+  - **Open:**
+    - The new spec has never run on Linux CI with bundled Chromium.
+    - Phones now run the lite stage: about 300–600 ms more idle-boot long tasks on a 4x-throttled desktop, with no added work during scroll. Not measured on a real phone.
+    - Pre-existing: COE prev/next is ignored during wheel inertia; no shader precompile after a WebGL context restore.
+  - **Next steps (each needs Gaffer's approval):**
+    - Release to `gaffercode/Melinda`: a new subtree split extending `92b44b1a`, then a PR.
+    - Cleanup: add `fix/melindasite-stage-followups` to the list under Release #39.
 - **2026-12-04 (Release #39, Gaffer: "Ya, rilis", then "Merge, fix nanti"). Tier R2 because of `lenis@1.3.27`; the correction is in `.agents/DECISIONS.md` (Release entry). LIVE.**
   - **Split:** subtree split `split/melindasite-immersive` `92b44b1a`. Its tree `d1daae03` equals the capsule at monorepo `d120a33a`, and it extends the #38 split `89850534`.
   - **Release branch:** fresh clone, `release/immersive-20261204` `d9e33d2`. It differs from the split only in the GitHub-only `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (189 files), typecheck, test 150/150, build 70/70 and dry-run all exit 0. LFS media are smudged and there are no token patterns.
@@ -14,7 +27,7 @@ Last updated: 2026-12-04 (Immersive layer, cursor-ring removal and scroll-jank f
   - **PR https://github.com/gaffercode/Melinda/pull/39:** `verify`, `e2e`, Vercel and Devin Review green. The Vercel preview had the stage `ready` under the `vercel.json` CSP; its only console error was the preview-only `vercel.live` toolbar, blocked by CSP.
   - **Merge:** `2264fc91` (08:13Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
   - **Live smoke:** 58/58 sitemap URLs return 200. The stage is `ready` and Lenis is on at `/` and `/tentang-kami`. No console errors. No `cursor-ring` in the HTML.
-  - **Follow-ups Gaffer deferred ("fix nanti"), all confirmed in code (details in DECISIONS, Release entry):**
+  - **Follow-ups Gaffer deferred ("fix nanti"), all confirmed in code (details in DECISIONS, Release entry). All five are fixed on `main` (`4826680e`, entry above), not yet released:**
     1. The orb shader can still compile mid-scroll on the full tier after a boot at an orb-hidden pose. Compile with `composer.readBuffer` bound.
     2. Devin: the phone/tablet lite stage never boots, and there is no telemetry for a coarse pointer, because the `gsap.matchMedia` conditions lack an always-matching key.
     3. Devin: Lenis `anchors: true` fights the homepage "Gulir ke layanan" cue on desktop.
