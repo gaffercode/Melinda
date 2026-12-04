@@ -405,3 +405,14 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - **Throttled suite:** the whole E2E suite passes 76/76 (two runs) under SwiftShader with 4x throttle, 2 workers and no retries. Before, the chat tests failed 16/16 under the same conditions.
   - **Gates:** `check` exit 0, `deploy:dry-run` exit 0, full E2E 76/76 over two runs (Edge, GPU).
 - **Not changed**: the other `/` tests (reviews, tablist, reflow and the a11y smoke) passed under throttle and keep the opening.
+
+## 2026-12-04 — Release gate for the early-tap fix: a later tap cancels the kept one
+- **Context**: Gaffer: "Ya, rilis". The read-only release gate (4 lenses, each finding put to two skeptics) cleared secrets/PII, standalone and SAFRS (R1). It found no blocker or major issue. Two minor findings were each upheld by at least one skeptic. The release branch (`3e7d692`, split `22538c0f`) was not pushed.
+- **Fixed**:
+  1. **A kept tap is cancelled by a later tap elsewhere.** Before, a kept tap survived any later tap. For example, a visitor taps Chat Admission, sees nothing, and starts typing in the doctor search. The dialog then opened at hydration and took focus. Now every tap outside the curtain sets the kept tap to the tapped opt-in button, or clears it.
+  2. **The curtain test now waits for the opening overlay to appear before it waits for it to go.** Before, it could pass before the hydration commit ran the replay. With the curtain guard removed, the test now fails 4/4 on both projects.
+- **Evidence**:
+  - The new unit test and the new e2e test ("a tap elsewhere after an early admission tap cancels its replay") fail before the change, on both projects.
+  - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
+  - Full E2E 80/80 over two runs (Edge, GPU).
+  - The whole suite passes 40/40 under SwiftShader with 4x throttle and no retries.

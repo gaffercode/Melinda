@@ -3,8 +3,9 @@
 // and in about a quarter of measured taps even after it, until that button itself hydrates.
 // The inline script keeps the last tap on an opt-in [data-early-tap] button that React has not
 // hydrated yet, and the layout replays it once after hydration. The opt-in buttons only open a
-// dialog, so a tap React also handled is harmless to replay. While the homepage opening curtain
-// covers the page, a tap is not aimed at a button and is not kept.
+// dialog, so a tap React also handled is harmless to replay. Any later tap elsewhere drops the
+// kept one: the visitor has moved on, and a late dialog would pull focus from what they do now.
+// While the homepage opening curtain covers the page, a tap is not aimed at a button and is not kept.
 
 export const EARLY_TAP_ATTRIBUTE = "data-early-tap";
 
@@ -25,9 +26,8 @@ export const EARLY_TAP_SCRIPT = `
       }
       if (document.documentElement.hasAttribute("data-opening")) return;
       const target = event.target instanceof Element ? event.target.closest("[${EARLY_TAP_ATTRIBUTE}]") : null;
-      if (target && !Object.keys(target).some((key) => key.startsWith("__reactProps"))) {
-        window.__melindaEarlyTap = target;
-      }
+      const unhydrated = target && !Object.keys(target).some((key) => key.startsWith("__reactProps"));
+      window.__melindaEarlyTap = unhydrated ? target : undefined;
     };
     document.addEventListener("click", onClick, true);
   } catch {}

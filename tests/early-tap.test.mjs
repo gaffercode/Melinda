@@ -57,6 +57,13 @@ test("the last tap inside an opt-in button React has not hydrated is kept", () =
   assert.equal(window.__melindaEarlyTap, button, "a tap on a child resolves to the opt-in button");
 });
 
+test("a later tap anywhere else drops the kept tap: the visitor has moved on", () => {
+  const { window, click } = boot();
+  click(new FakeElement([EARLY_TAP_ATTRIBUTE]));
+  click(new FakeElement());
+  assert.equal(window.__melindaEarlyTap, undefined);
+});
+
 test("a tap on a button React has hydrated is left to React", () => {
   const { window, click } = boot();
   const button = new FakeElement([EARLY_TAP_ATTRIBUTE]);

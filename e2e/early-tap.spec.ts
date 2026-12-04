@@ -76,10 +76,30 @@ test.describe("Taps before hydration", () => {
     await page.getByRole("button", { name: "Chat Admission", exact: true }).click();
     expect(await reactListening(page)).toBe(false);
 
-    // Wait for React, then for the opening to play out.
-    await expect.poll(() => reactListening(page), { timeout: 15_000 }).toBe(true);
+    // The overlay mounts in the hydration commit, the same commit that runs the replay. Wait for
+    // it to appear and play out, so a wrongly kept tap would have opened the dialog by then.
+    await expect(page.locator("[data-home-opening]")).toHaveCount(1, { timeout: 15_000 });
     await expect(page.locator("[data-home-opening]")).toHaveCount(0, { timeout: 15_000 });
-    await page.waitForTimeout(500);
+    await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeHidden();
+    assertCleanGuards(guards);
+  });
+
+  test("a tap elsewhere after an early admission tap cancels its replay", async ({ page, baseURL }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await delayScripts(page);
+    await page.goto("/tentang-kami", { waitUntil: "domcontentloaded" });
+
+    await page.getByRole("button", { name: "Chat Admission", exact: true }).click();
+    // The visitor gives up and taps the page heading instead.
+    await page.locator("main h1").first().click();
+    expect(await reactListening(page)).toBe(false);
+
+    await expect.poll(() => reactListening(page), { timeout: 15_000 }).toBe(true);
+    await expect
+      .poll(() => page.evaluate(() => (window as Window & { __melindaEarlyTapDone?: boolean }).__melindaEarlyTapDone), {
+        timeout: 15_000,
+      })
+      .toBe(true);
     await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeHidden();
     assertCleanGuards(guards);
   });
