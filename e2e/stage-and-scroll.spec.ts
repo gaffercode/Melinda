@@ -79,8 +79,8 @@ test.describe("WebGL stage and smooth scroll", () => {
         if (canvas) canvas.dataset.stale = "1";
       });
       await page.setViewportSize({ width, height: 900 });
+      await expect(page.locator(".stage-root canvas[data-stale]")).toHaveCount(0, { timeout: 15_000 });
       await expectLiveStage(page);
-      expect(await page.locator(".stage-root canvas[data-stale]").count()).toBe(0);
     }
     assertCleanGuards(guards);
   });
