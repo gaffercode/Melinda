@@ -1,8 +1,17 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Release #39 follow-ups merged into monorepo `main` as `4826680e`; not released)
+Last updated: 2026-12-04 (Release-gate fix merged into monorepo `main` as `530a76d5`; release of the follow-ups in progress)
 
 ## Current state
+- **2026-12-04 (Release gate for the follow-ups, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-settle` (`209c9b32`, `0ee71917`), base `efd8922f`. Tier R1. Merged into monorepo `main` as `530a76d5` (no-ff).**
+  - **Why:** the read-only release gate found that the hash-link `settle()` (immediate `scrollTo`) made Lenis drop the native jump's scroll event, so the next wheel notch pulled the page back (524 → 223 px). It now uses the public `lenis.stop()` + `lenis.start()`. The first release branch (`e741754`, split `44578d2d`) was never pushed and is superseded. Details are in `.agents/DECISIONS.md` ("Release gate for the #39 follow-ups").
+  - **Verification control change (Gaffer approved with the merge):** the unit presence regex on the old `settle()` body was replaced by the e2e test "keyboard scrolling during wheel inertia wins over Lenis" and an absence guard.
+  - **Verification on the branch:**
+    - `check` exit 0 (lint 190 files, unit 151/151, build 70/70), `deploy:dry-run` exit 0, full E2E 60/60 over two runs (Edge, GPU).
+    - Stage spec under a CI-like run (Edge with `--disable-gpu --use-angle=swiftshader`, 4x CPU throttle, 2 workers): 12/12. The full-tier shader test took about 33 s of its 90 s budget.
+    - Negative proofs: the hash test fails on the old settle, the keyboard test fails without the keydown settle (360 px, not 0), and the shader test fails without the composer-target precompile.
+  - **On `main` after the merge:** capsule tree equals `0ee71917`; lint, typecheck and unit 151/151 exit 0.
+  - **Open:** scrollbar-press settling has no behavioural test. Not yet run on Linux CI.
 - **2026-12-04 (Release #39 follow-ups, Gaffer: "Ya, kerjakan", then "Ya, merge"). Branch `fix/melindasite-stage-followups` (`b916ca00`..`18efe1c0`), base `0ac79460`. Tier R1. Merged into monorepo `main` as `4826680e` (no-ff). Not pushed or released.**
   - **Fixed:** all five follow-ups listed under Release #39 below. Decisions, measurements and the regression caught in review are in `.agents/DECISIONS.md` ("Release #39 follow-ups fixed").
   - **Verification control change (Gaffer approved with the merge):** two presence regexes on the `gsap.matchMedia` conditions left `tests/immersive-foundation.test.mjs`, per `docs/testing.md`. The behaviour is now covered by `e2e/stage-and-scroll.spec.ts`, which runs outside `check`; absence guards remain in the unit test.
