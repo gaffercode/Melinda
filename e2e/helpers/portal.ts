@@ -28,6 +28,17 @@ export interface BrowserGuards {
   assertCleanGuards: () => void;
 }
 
+/**
+ * Init script for tests that are not about the homepage opening. While the opening plays, a tap
+ * skips it and its click is swallowed by design, so a test that clicks right after `load` on a
+ * slow runner would lose that click. Pass to `page.addInitScript` before `goto`.
+ */
+export const skipOpening = () => {
+  try {
+    sessionStorage.setItem("melindasite-opening-seen", "1");
+  } catch {}
+};
+
 export function requireBaseURL(baseURL: string | undefined): string {
   if (!baseURL) {
     throw new Error("Playwright baseURL is required for E2E tests.");

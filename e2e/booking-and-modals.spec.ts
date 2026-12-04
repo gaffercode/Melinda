@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { assertCleanGuards, attachBrowserGuards, requireBaseURL } from "./helpers/portal";
+import { assertCleanGuards, attachBrowserGuards, requireBaseURL, skipOpening } from "./helpers/portal";
 
 test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
   test("@desktop-only doctor profile booking validates empty input and hands off to WhatsApp", async ({
@@ -43,6 +43,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
   }) => {
     const resolvedBaseURL = requireBaseURL(baseURL);
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+    await page.addInitScript(skipOpening);
 
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
@@ -70,6 +71,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
   }) => {
     const resolvedBaseURL = requireBaseURL(baseURL);
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+    await page.addInitScript(skipOpening);
 
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
@@ -101,6 +103,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
   }) => {
     const resolvedBaseURL = requireBaseURL(baseURL);
     const guards = await attachBrowserGuards(page, { baseURL: resolvedBaseURL });
+    await page.addInitScript(skipOpening);
 
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);

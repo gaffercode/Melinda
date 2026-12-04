@@ -1,15 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
-import { assertCleanGuards, attachBrowserGuards, requireBaseURL } from "./helpers/portal";
+import { assertCleanGuards, attachBrowserGuards, requireBaseURL, skipOpening } from "./helpers/portal";
 
 // Follow-ups from gaffercode/Melinda#39: the stage boots on every viewport and survives a tier
 // change, same-page hash links land on their target even mid-inertia, and no shader compiles
 // mid-scroll after the stage booted at a pose that hides the orb.
-
-const skipOpening = () => {
-  try {
-    sessionStorage.setItem("melindasite-opening-seen", "1");
-  } catch {}
-};
 
 const hasWebGL2 = (page: Page) =>
   page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null);
@@ -149,7 +143,8 @@ test.describe("WebGL stage and smooth scroll", () => {
     page,
     baseURL,
   }) => {
-    test.slow();
+    // The full tier renders bloom in software on CI: this took 1.2 min there (2026-12-04).
+    test.setTimeout(180_000);
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
     await page.addInitScript(skipOpening);
     await page.addInitScript(reportEightCores);
