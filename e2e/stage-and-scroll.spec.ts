@@ -64,13 +64,20 @@ test.describe("WebGL stage and smooth scroll", () => {
     baseURL,
   }) => {
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
-    await page.goto("/tentang-kami", { waitUntil: "load" });
     const cue = page.locator('a[href="#sambutan"]').first();
+    const landing = () => page.locator("#sambutan").evaluate((node) => node.getBoundingClientRect().top);
+
+    // Reference: the same click from rest (the target sits below the header's scroll margin).
+    await page.goto("/tentang-kami", { waitUntil: "load" });
+    await cue.evaluate((link: HTMLAnchorElement) => link.click());
+    await page.waitForTimeout(1500);
+    const atRest = await landing();
+
+    await page.goto("/tentang-kami", { waitUntil: "load" });
     await expect(cue).toBeVisible();
     await wheelThenAct(page, 3, () => cue.evaluate((link: HTMLAnchorElement) => link.click()));
     await page.waitForTimeout(1500);
-    const top = await page.locator("#sambutan").evaluate((node) => node.getBoundingClientRect().top);
-    expect(Math.abs(top)).toBeLessThan(200);
+    expect(Math.abs((await landing()) - atRest)).toBeLessThan(40);
     assertCleanGuards(guards);
   });
 

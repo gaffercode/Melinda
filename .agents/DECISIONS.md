@@ -361,3 +361,8 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - With the settle listener disabled, the hash and cue tests fail (the target ends 280 px off).
 - **Tests**: following `docs/testing.md`, behaviour lives in `e2e/stage-and-scroll.spec.ts`. It has 6 tests: 4 fail on the released build, and all pass three times in a row here. The unit test keeps only absence guards. The two presence regexes on the `mm.add` conditions were removed, because the e2e covers them behaviourally.
 - **Left open (pre-existing; split 1:1 by the skeptics)**: after a browser-driven context restore, the stage does not re-run the precompile.
+- **Phone cost**: profiled at 390 px with 4x CPU throttle on the homepage, 3 runs each, released build vs this branch.
+  - Long tasks at load + idle: 571 / 973 / 775 ms total, now 1193 / 1544 / 626 ms. That is about 300–600 ms more, from booting the lite stage.
+  - Scripted scroll: no long tasks either way. p95 frame gap 18–42 ms, now 24–30 ms.
+  - Phones now pay the stage boot once at idle, not during scroll. If field data shows worse interaction latency on phones, return `pickStageTier` to off below a width or core threshold.
+- **Known, pre-existing, not changed**: the COE "Berikutnya"/"Sebelumnya" buttons are ignored during wheel inertia on both builds (403 px advance from rest, 240 px during inertia). `scrollToCoeSlide` uses an `autoKill` tween that Lenis' inertia writes cancel, and it is not a hash link, so the settle listener does not cover it.
