@@ -25,6 +25,13 @@ Real-browser end-to-end tests live in `e2e/` and are configured via `playwright.
 ### Project Split & Coverage
 - **`desktop-chromium` (`1440x900`)**: Excludes `@mobile-only` tests. Covers homepage reviews/images/tablist keyboard switching, desktop mega-menu (`Pusat Unggulan`), `Ctrl+K` Command Menu navigation, doctor search & MCU empty-state reset, doctor profile booking validation and WhatsApp hand-off, header `Daftar Online` modal, `Chat Admission` focus trap, `#melinda-chat` consent/validation paths, `/rujukan-cepat` privacy gate, and skip-link/FAQ/contact smoke checks.
 - **`mobile-chromium` (`390x844`, `hasTouch: true`, `isMobile: true`)**: Excludes `@desktop-only` tests. Covers mobile navigation drawer open/`inert` close restoration, 320px reflow checks across all 7 patient entry routes (`/`, `/cari-dokter`, `/jadwal-dokter`, `/mcu`, `/hubungi-kami`, `/bpjs`, `/rujukan-cepat`) inspecting interactive controls against both viewport edges and clipping ancestors (`overflow-x: hidden`/`clip`, `contain: paint`, and nested horizontal scrollers), plus shared patient flows.
+- **WebGL stage and smooth scroll (`e2e/stage-and-scroll.spec.ts`)**:
+  - Both projects: the stage boots on a window route with one live canvas. These tests skip when the browser has no WebGL2.
+  - Desktop:
+    - A tier change rebuilds the stage on a fresh canvas.
+    - During wheel inertia, a same-page hash link lands and the next wheel notch continues from the target; the homepage scroll cue lands; and `Home` reaches the top.
+    - No shader links mid-scroll after a boot inside the COE track.
+    - The tier-change and shader tests report 8 cores. CI runners have 2–4, which would pick the lite tier, and these two tests need the full tier.
 - **Browser Guards (`e2e/helpers/portal.ts`)**: Every scenario blocks non-same-origin outbound requests, asserts zero `pageerror`, `console.error`, `requestfailed`, same-origin HTTP >= 400 responses, non-GET server mutations, or PII token leakage (covering URL paths, percent- and form-encoded `+` queries, request bodies, headers, and all synthetic form inputs including the referral summary).
 
 ### Standalone E2E CI & Legacy Scripts

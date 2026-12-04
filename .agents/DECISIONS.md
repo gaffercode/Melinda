@@ -332,3 +332,48 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   3. **The homepage choreography ran `ScrollTrigger.refresh()` on every lazy image load** (pre-existing), costing 30–139 ms per load mid-scroll. Loading all 21 (1440 px) / 30 (390 px) lazy images changes no section top, pin spacer or page height, so the per-image refresh is removed. `fonts.ready` and window `load` still refresh.
 - **Result**: frames over 25 ms went from 11–14 to 9–12, p99 is 24 ms in 2 of 3 runs (old site 30–36 ms), and all wheel input arrives. The remaining hitches (67–140 ms, around large images and the director pin) have no script time and equal the old site; they are a follow-up, not a regression.
 - **Guard**: `tests/immersive-foundation.test.mjs` pins all three fixes.
+
+## 2026-12-04 — Release of the immersive layer (gaffercode/Melinda#39): tier corrected to R2, known follow-ups
+- **Tier correction**: the immersive work was recorded as Tier R1, but `lenis@1.3.27` changes `package.json` and `pnpm-lock.yaml`. Those paths match `**/package.json` and `**/pnpm-lock.yaml` in the monorepo's `.safrs/sensitive-paths.json` (minimum R2), and the monorepo root `AGENTS.md` classes dependency changes as R2. The release is therefore **R2**. Gaffer approved the dependency (entry above) and reviewed and approved the release merge ("Merge, fix nanti"). The two earlier entries keep their wording; this entry supersedes their tier label.
+- **Precompile is partial**: on the full tier, `renderer.compile(scene, camera)` runs without a render target, so it builds the sRGB-output program variants. Frames render through the composer's linear read buffer, so those variants are never used. When the stage boots at a pose where the orb is hidden (for example, a reload while scrolled to the COE track), the orb's real program still compiles mid-scroll the first time the orb appears. Planned fix: compile with `composer.readBuffer` bound, and verify by booting at an orb-hidden pose.
+- **Devin Review findings, confirmed against the library sources and accepted as follow-ups (Gaffer: "fix nanti")**:
+  1. `gsap.matchMedia().add(conditions, fn)` runs `fn` only when at least one condition matches (gsap `MatchMedia.add`; an `all` key always matches). `StageCanvas` registers `{ reduce, wide }` and `MotionProvider` registers `{ fine, reduce }`. So on a phone or tablet narrower than 1024 px with motion allowed, the lite stage never boots, and a coarse pointer gets no native scroll telemetry. The CSS gradient backdrop shows instead, so nothing breaks.
+  2. Lenis `anchors: true` handles every same-page hash click on `window` without checking `defaultPrevented`. On a pinned desktop it competes with the homepage "Gulir ke layanan" cue tween, which targets 84 % of the hero pin, so the cue can land short of the partner sheet.
+  3. `engine.dispose()` calls `renderer.forceContextLoss()`, but `StageCanvas` reuses the same `<canvas>` when a tier change rebuilds the stage (resizing across 1024 px, or toggling reduced motion). The rebuilt stage then has no usable context until reload. The gradient backdrop stays readable.
+  - The `StageCanvas` comments still say the stage boots only after a window has scrolled into view. Since the scroll-jank fix, it boots at load + idle on any route with a window.
+
+## 2026-12-04 — Release #39 follow-ups fixed: stage on every viewport, native hash links, fresh canvas, composer-target precompile
+- **Context**: Gaffer: "Ya, kerjakan" for the four follow-ups in the Release entry above. An adversarial review of the first fix (4 lenses, each finding put to two skeptics) found two defects in it, both fixed here.
+  - **Major:** with `anchors: false`, a same-page hash link clicked during wheel inertia was pulled back by Lenis.
+  - **Minor:** the canvas popped in instead of fading in.
+- **Decisions (Tier R1; no dependency, data or route change)**:
+  1. **Every viewport gets a stage.** `StageCanvas` and `MotionProvider` add `always: "all"` to their `gsap.matchMedia` conditions. A key named `all` is special-cased by gsap but never stored in `conditions`, so the first unrelated media change would re-run the context; a real always-true query avoids that. Phones and tablets now boot the lite stage (`tier.ts` already selected LITE below 1024 px), and a coarse pointer gets native scroll telemetry. One consequence was rejected as a defect: kinetic-heading skew now reaches touch visitors, which was the original design.
+  2. **Hash links are native.** Lenis runs with `anchors: false`, and a capture-phase click listener settles Lenis (`scrollTo(scrollY, { immediate: true })`) before any same-page hash link or page handler acts. This covers the homepage cue tween and the `/jurnal-kesehatan` TOC.
+  3. **Fresh canvas per stage.** `StageCanvas` creates and removes the canvas itself, because `dispose()` forces context loss. Before setting `data-state="ready"`, it forces style resolution (`getBoundingClientRect`) so the 900 ms fade runs.
+  4. **Precompile for the render target.** `engine.ts` compiles after the composer exists, with `composer.readBuffer` bound on the full tier.
+- **Evidence**: msedge on the real GPU, comparing the released build with this branch.
+  - Stage on a 390 px phone: `idle`, now `ready`.
+  - Homepage cue from idle: stopped at 36 px, now reaches 1636 px.
+  - 1440 → 900 → 1440: the context was lost, now it stays live.
+  - Shader links during a scroll into the darkzone after a boot in the COE track: 1, now 0.
+  - Canvas opacity fades 0 → 1 over about 700 ms, the same as released.
+  - Wheel advance: 118 px per notch on both builds.
+  - With the settle listener disabled, the hash and cue tests fail (the target ends 280 px off).
+- **Tests**: following `docs/testing.md`, behaviour lives in `e2e/stage-and-scroll.spec.ts`. It has 6 tests: 4 fail on the released build, and all pass three times in a row here. The unit test keeps only absence guards. The two presence regexes on the `mm.add` conditions were removed, because the e2e covers them behaviourally.
+- **Left open (pre-existing; split 1:1 by the skeptics)**: after a browser-driven context restore, the stage does not re-run the precompile.
+- **Phone cost**: profiled at 390 px with 4x CPU throttle on the homepage, 3 runs each, released build vs this branch.
+  - Long tasks at load + idle: 571 / 973 / 775 ms total, now 1193 / 1544 / 626 ms. That is about 300–600 ms more, from booting the lite stage.
+  - Scripted scroll: no long tasks either way. p95 frame gap 18–42 ms, now 24–30 ms.
+  - Phones now pay the stage boot once at idle, not during scroll. If field data shows worse interaction latency on phones, return `pickStageTier` to off below a width or core threshold.
+- **Known, pre-existing, not changed**: the COE "Berikutnya"/"Sebelumnya" buttons are ignored during wheel inertia on both builds (403 px advance from rest, 240 px during inertia). `scrollToCoeSlide` uses an `autoKill` tween that Lenis' inertia writes cancel, and it is not a hash link, so the settle listener does not cover it.
+
+## 2026-12-04 — Release gate for the #39 follow-ups: Lenis settle without swallowing the next scroll event
+- **Context**: Gaffer: "Ya, rilis". The read-only release gate (5 lenses, each finding put to two skeptics) cleared secrets/PII, standalone and SAFRS (R1). It confirmed one major defect in the follow-ups and three minor items. The release branch was not pushed.
+- **Major, reproduced and fixed**: `settle()` called `lenis.scrollTo(scrollY, { immediate: true })`, which also arms Lenis' `preventNextNativeScrollEvent`. The native hash jump's single scroll event was then dropped, so Lenis kept the pre-click position, and the next wheel notch eased back to it. Measured on `/tentang-kami`: the page landed at 524 px, and one notch down took it to 223 px (3/3 runs). `settle()` now calls `lenis.stop()` then `lenis.start()`. Both are public and reset the inertia and position without arming that flag; `reset()` itself is private in the typings. Keyboard and scrollbar settling use the same path.
+- **Minor, fixed in `e2e/stage-and-scroll.spec.ts`**:
+  - GitHub runners report 2–4 cores, which picks the lite tier, so the composer-precompile and tier-change tests passed there without exercising the full tier. Both now report 8 cores and run with `test.slow()`. With the precompile disabled, the shader test fails under SwiftShader (1 link mid-scroll).
+  - The tier-change test marks the old canvas, so it can no longer pass on the stage that existed before the resize.
+  - The homepage cue test waits for the scroll to settle and the network to go idle before reloading, so a lazy image is not aborted.
+  - The citations in the Release #39 tier correction now name the monorepo-side files.
+- **Verification control change**: the unit presence regex on the old `settle()` body was removed. Keyboard settling is now a behavioural e2e test ("keyboard scrolling during wheel inertia wins over Lenis"). Without the keydown settle it fails: `Home` during inertia ends at 360 px, not 0. An absence guard keeps the immediate `scrollTo` out of `MotionProvider`.
+- **Evidence**: `check` exit 0 (lint 190 files, unit 151/151, build 70/70), `deploy:dry-run` exit 0, full E2E 60/60 (two runs, Edge on the GPU). The stage spec passes 14/14 twice under a CI-like run (Edge with `--disable-gpu --use-angle=swiftshader`, 2 workers). The full-tier shader test takes about 30 s there, inside its 90 s `test.slow()` budget.

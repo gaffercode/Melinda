@@ -52,7 +52,9 @@ function startLenis(): () => void {
     lerp: 0.085,
     smoothWheel: true,
     syncTouch: false,
-    anchors: true,
+    // Hash links stay native: Lenis' anchor handler ignores defaultPrevented, so it fought page
+    // handlers that own their link (the homepage scroll cue tweens into its pin).
+    anchors: false,
     allowNestedScroll: true,
     stopInertiaOnNavigate: true,
     // Scrollable regions inside dialogs and widgets keep their own native scrolling.
@@ -76,8 +78,13 @@ function startLenis(): () => void {
   gsap.ticker.add(raf);
 
   // Keyboard and scrollbar scrolling win immediately: settle Lenis where the page is now.
+  // stop() + start() drops the inertia and re-reads the scroll position. An immediate scrollTo
+  // would also swallow the next native scroll event, so Lenis missed a hash jump and the next
+  // wheel notch eased back from the old position.
   const settle = () => {
-    if (lenis.isScrolling) lenis.scrollTo(window.scrollY, { immediate: true });
+    if (!lenis.isScrolling) return;
+    lenis.stop();
+    lenis.start();
   };
   const onKeyDown = (event: KeyboardEvent) => {
     if (NAV_KEYS.has(event.key)) settle();
@@ -86,8 +93,17 @@ function startLenis(): () => void {
     // A press beyond the layout width lands on the page scrollbar.
     if (event.clientX >= document.documentElement.clientWidth) settle();
   };
+  // Same-page hash links jump natively (anchors: false). Settle first, in the capture phase before
+  // any page handler, or the wheel inertia still running pulls the page back from the target.
+  const onClickCapture = (event: MouseEvent) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href*='#']") : null;
+    if (!link) return;
+    const url = new URL(link.href);
+    if (url.hash && url.origin === window.location.origin && url.pathname === window.location.pathname) settle();
+  };
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("click", onClickCapture, { capture: true });
 
   // A modal <dialog> must freeze the page behind it; resume when the last one closes.
   const syncDialogs = () => {
@@ -110,6 +126,7 @@ function startLenis(): () => void {
     dialogObserver.disconnect();
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("click", onClickCapture, { capture: true });
     gsap.ticker.remove(raf);
     lenis.destroy();
     scrollTelemetry.lenisActive = false;
@@ -126,7 +143,9 @@ export function MotionProvider() {
   useEffect(() => {
     gsap.ticker.lagSmoothing(0);
     const mm = gsap.matchMedia();
-    mm.add({ fine: "(pointer: fine)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
+    // gsap runs a matchMedia callback only while one condition matches; `always` keeps it running
+    // on a coarse pointer with motion allowed, which matches neither `fine` nor `reduce`.
+    mm.add({ always: "all", fine: "(pointer: fine)", reduce: "(prefers-reduced-motion: reduce)" }, (context) => {
       const smooth = shouldSmoothScroll({
         reducedMotion: context.conditions?.reduce === true,
         finePointer: context.conditions?.fine === true,

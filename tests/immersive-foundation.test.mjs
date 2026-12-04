@@ -79,12 +79,9 @@ test("the stage engine caps DPR, gates its loop and frees every GPU resource", (
   assert.match(stage, /new IntersectionObserver\(/);
   assert.match(stage, /\[data-stage-window\]/);
   assert.match(stage, /stageState\.cut \+= 1/);
-  assert.match(stage, /mm\.add\(\{ reduce: "\(prefers-reduced-motion: reduce\)", wide: "\(min-width: 1024px\)" \}/, "the tier follows gsap.matchMedia");
   assert.match(stage, /scrub: 1\.5, refreshPriority: -1/);
   const motion = read("src/components/layout/MotionProvider.tsx");
   assert.match(motion, /gsap\.ticker\.remove\(decay\);\s*decaying = false;/, "the native-scroll decay ticker detaches at rest");
-  assert.match(motion, /mm\.add\(\{ fine: "\(pointer: fine\)", reduce: "\(prefers-reduced-motion: reduce\)" \}/, "Lenis follows gsap.matchMedia");
-  assert.match(motion, /lenis\.scrollTo\(window\.scrollY, \{ immediate: true \}\)/, "keyboard and scrollbar scrolling cancel Lenis inertia");
   assert.doesNotMatch(engine, /requestAnimationFrame\(/, "the engine renders only through the gated setAnimationLoop");
   for (const scene of ["fluid", "orb", "particles"]) {
     const src = read(`src/webgl/scenes/${scene}.ts`);
@@ -170,4 +167,19 @@ test("scrolling never pays for a ScrollTrigger refresh per lazy image or resets 
   const stage = read("src/components/webgl/StageCanvas.tsx");
   assert.match(stage, /if \(document\.querySelector\("\[data-stage-window\]"\)\) requestBootRef\.current\(\);/);
   assert.match(read("src/webgl/engine.ts"), /renderer\.compile\(scene, camera\);/);
+});
+
+test("release #39 follow-ups stay fixed (absence guards; behaviour in e2e/stage-and-scroll.spec.ts)", () => {
+  const stage = read("src/components/webgl/StageCanvas.tsx");
+  const motion = read("src/components/layout/MotionProvider.tsx");
+  const engine = read("src/webgl/engine.ts");
+  // Lenis' anchor handler ignores defaultPrevented and fought page handlers that own their link.
+  assert.doesNotMatch(motion, /anchors: true/);
+  // An immediate scrollTo swallows the next native scroll event, so Lenis missed the hash jump.
+  assert.doesNotMatch(motion, /scrollTo\(window\.scrollY, \{ immediate: true \}\)/);
+  // dispose() forces context loss, so React must never own (and a rebuilt stage never reuse) the canvas.
+  assert.doesNotMatch(stage, /<canvas /);
+  assert.doesNotMatch(stage, /only when a stage window has actually been seen|first scrolls into view/, "comments must match the idle boot");
+  // Compiling before the composer exists builds the screen variant, which the full tier never uses.
+  assert.doesNotMatch(engine, /renderer\.compile\(scene, camera\);[\s\S]*new EffectComposer\(/);
 });

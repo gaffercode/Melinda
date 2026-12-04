@@ -46,10 +46,6 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
   if (tier.tier === "full") scenes.push(createOrb());
   if (tier.particles > 0) scenes.push(createParticles(tier.particles));
   for (const s of scenes) scene.add(s.object);
-  // Compile every program now, at boot (idle time), including the orb that starts hidden, so
-  // no shader ever compiles on the first frame it becomes visible mid-scroll.
-  for (const s of scenes) s.object.visible = true;
-  renderer.compile(scene, camera);
 
   let composer: EffectComposer | null = null;
   let bloom: UnrealBloomPass | null = null;
@@ -65,6 +61,15 @@ export function createStage(canvas: HTMLCanvasElement, tier: StageTier): StageHa
     composer.addPass(grade);
     composer.addPass(new OutputPass());
   }
+
+  // Compile every program now, at boot (idle time), including the orb that starts hidden, so no
+  // shader compiles on the first frame it becomes visible mid-scroll. The output colour space is
+  // part of the program key, so compile against the target the scene renders into: the
+  // composer's linear read buffer on the full tier, the screen on the lite tier.
+  for (const s of scenes) s.object.visible = true;
+  renderer.setRenderTarget(composer ? composer.readBuffer : null);
+  renderer.compile(scene, camera);
+  renderer.setRenderTarget(null);
 
   const gate = createIdleGate(IDLE_MS, () => performance.now());
   const clock = new THREE.Clock();
