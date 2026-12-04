@@ -1,8 +1,49 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Release-gate fix merged into monorepo `main` as `530a76d5`; release of the follow-ups in progress)
+Last updated: 2026-12-04 (Early-tap fix plus its release-gate fix merged into monorepo `main` as `e3b184a5`; release in progress. #40 is live.)
 
 ## Current state
+- **2026-12-04 (Release gate for the early-tap fix, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-early-tap-clear` (`39774ca3`), base `5d14d83a`. Tier R1. Merged into monorepo `main` as `e3b184a5` (no-ff).**
+  - **What changed:** the release gate found two minor issues, both now fixed (details in `.agents/DECISIONS.md`, "Release gate for the early-tap fix").
+    - A later tap elsewhere now cancels a kept early tap, so a late dialog cannot take focus from what the visitor is doing.
+    - The curtain test now waits for the opening overlay to appear and go.
+  - **Superseded:** the first release branch (`3e7d692`, split `22538c0f`) was never pushed.
+  - **Verification:**
+    - On the branch: `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0, full E2E 80/80 over two runs (Edge, GPU). The throttled SwiftShader suite passes 40/40 with no retries. The new tests fail before the fix, and the curtain test fails 4/4 without the curtain guard.
+    - On `main` after the merge: the capsule equals `39774ca3`. Lint, typecheck and unit 157/157 exit 0.
+- **2026-12-04 (Early taps and the CI flake, Gaffer: "Ya, perbaiki", then "Ya, merge"). Branch `fix/melindasite-early-tap` (`6ba6ce4f`, `b311c327`), base `194b76b1`. Tier R1. Merged into monorepo `main` as `52dcb2f6` (no-ff). Not pushed or released.**
+  - **What changed** (details in `.agents/DECISIONS.md`, "Admission taps before hydration are replayed"):
+    - An inline `<head>` script (`src/lib/early-tap.ts`) keeps the last tap on an opt-in `[data-early-tap]` button that has not hydrated. `EarlyTapReplay` replays it once after hydration. This covers the Chat Admission button, the header "Daftar Online" and the header "Konsultasi & IGD".
+    - Taps under the homepage opening curtain are not kept.
+    - The tests that are not about the opening use `skipOpening` (`e2e/helpers/portal.ts`).
+    - The full-tier shader test has a 180 s budget.
+  - **Verification control change (Gaffer approved with the merge):** `skipOpening` is used by three booking tests and the mobile drawer test.
+  - **Verification:**
+    - On the branch: `check` exit 0 (lint 194 files, unit 156/156, build 70/70), `deploy:dry-run` exit 0, full E2E 76/76 over two runs (Edge, GPU). The whole suite passes 76/76 under SwiftShader with 4x throttle and no retries. Before, the chat tests failed 16/16.
+    - On `main` after the merge: the capsule equals `b311c327` apart from this HANDOFF. Lint, typecheck and unit 156/156 exit 0.
+  - **Next (needs Gaffer's approval):** release to `gaffercode/Melinda`: a subtree split that extends `6521316d`, then a PR. This is the first run of `e2e/early-tap.spec.ts` on Linux CI.
+  - **Open:** settling on a scrollbar press has no behavioural test. COE prev/next is ignored during inertia. Shaders are not precompiled after a context restore.
+- **2026-12-04 (Release #40, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
+  - **Split:** `split/melindasite-followups-v2` `6521316d`, which extends the #39 split `92b44b1a`. Its tree equals the capsule at monorepo `8e094158`.
+  - **Release branch:** `release/melindasite-followups-20261204` `707ef20`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (190 files), typecheck, test 151/151, build 70/70 and dry-run exit 0. Full E2E 30/30 (Edge). LFS media are smudged, and the changed files contain no token patterns.
+  - **PR https://github.com/gaffercode/Melinda/pull/40:** `verify`, `e2e`, Vercel and Devin Review ("No Issues Found") are green. On Linux CI all 7 stage tests ran (none skipped) and passed.
+  - **Merge:** `7f8c30c` (12:00:45Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
+  - **Live smoke:**
+    - Sitemap: 58/58 URLs return 200.
+    - Stage: `ready` with 1 live canvas at `/` and `/tentang-kami`, on desktop 1440 and on a 390 px phone. No console errors.
+    - Desktop hash link during inertia: lands at 524 px, and the next notch moves forward to 643 px.
+  - **Open:**
+    1. **Chat Admission / Melinda chat tests were flaky on CI.** `booking-and-modals.spec.ts:98` flaked here on both projects, and on desktop on the post-#39 `main` push.
+       - Under SwiftShader with 4x CPU throttle, the chat-dialog tests fail 15/16 on the #39 build and 16/16 on #40, so #40 did not make it worse.
+       - Corrected diagnosis (measured on branch `fix/melindasite-early-tap`; see that branch's DECISIONS entry): the test's click on `/` was taken by the homepage opening overlay that mounted during hydration. It was not lost to hydration itself.
+       - That branch also fixes a real loss of early taps on admission buttons. Not merged yet.
+    2. **Shader test budget on CI.** The full-tier shader test took 1.2 min on CI against its 90 s `test.slow()` budget. Fixed on `fix/melindasite-early-tap` (`test.setTimeout(180_000)`); not merged yet.
+    3. Settling on a scrollbar press has no behavioural test.
+    4. **Pre-existing:** COE prev/next is ignored during inertia, and shaders are not precompiled after a context restore.
+  - **Cleanup (needs Gaffer's approval):**
+    - Monorepo branches: `split/melindasite-followups` (stale, never pushed), `split/melindasite-followups-v2`, `fix/melindasite-stage-followups`, `fix/melindasite-hash-settle`, and the #39 branches listed below.
+    - GitHub branch `release/melindasite-followups-20261204`.
+    - Worktree `melindasite-immersive`.
 - **2026-12-04 (Release gate for the follow-ups, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-settle` (`209c9b32`, `0ee71917`), base `efd8922f`. Tier R1. Merged into monorepo `main` as `530a76d5` (no-ff).**
   - **Why:** the read-only release gate found that the hash-link `settle()` (immediate `scrollTo`) made Lenis drop the native jump's scroll event, so the next wheel notch pulled the page back (524 → 223 px). It now uses the public `lenis.stop()` + `lenis.start()`. The first release branch (`e741754`, split `44578d2d`) was never pushed and is superseded. Details are in `.agents/DECISIONS.md` ("Release gate for the #39 follow-ups").
   - **Verification control change (Gaffer approved with the merge):** the unit presence regex on the old `settle()` body was replaced by the e2e test "keyboard scrolling during wheel inertia wins over Lenis" and an absence guard.

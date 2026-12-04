@@ -383,6 +383,7 @@ export function TopBarAndHeader() {
 
               <button
                 type="button"
+                data-early-tap
                 onClick={() => setLoginOpen(true)}
                 className="hidden items-center gap-1.5 rounded-full bg-[var(--text-accent)] px-3 py-1 text-[11.5px] font-[540] text-white shadow-[0_1px_6px_rgba(206,62,11,0.35)] transition hover:bg-[var(--brand-red-orange)] sm:inline-flex"
               >
@@ -487,6 +488,7 @@ export function TopBarAndHeader() {
                   navItemRefs.current.igd = el;
                 }}
                 type="button"
+                data-early-tap
                 onMouseEnter={() => handleDirectNavHover("igd")}
                 onClick={() => setCareModalOpen(true)}
                 className={`${navItemBaseClass} ${
