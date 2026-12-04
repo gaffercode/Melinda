@@ -2,6 +2,7 @@ import type React from "react";
 import { Breadcrumb, type EasyBreadcrumbItem } from "@/components/easyui";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema } from "@/lib/schema";
+import type { ChapterName } from "@/webgl/chapters";
 
 export type EditorialCrumb = EasyBreadcrumbItem;
 
@@ -13,6 +14,7 @@ export function EditorialPageHeader({
   descriptionVariant = "lead",
   aside,
   whiteBackground = false,
+  stageChapter,
 }: {
   crumbs: readonly EditorialCrumb[];
   eyebrow?: string;
@@ -21,9 +23,16 @@ export function EditorialPageHeader({
   descriptionVariant?: "lead" | "body";
   aside?: React.ReactNode;
   whiteBackground?: boolean;
+  /** Makes the header a transparent window onto the WebGL stage at this chapter. */
+  stageChapter?: ChapterName;
 }) {
+  const surface = stageChapter
+    ? "bg-transparent"
+    : whiteBackground
+      ? "bg-white"
+      : "bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white";
   return (
-    <header className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${whiteBackground ? "bg-white" : "bg-gradient-to-b from-[#f4fafa] via-[#fbfefe] to-white"}`}>
+    <header data-stage-chapter={stageChapter} data-stage-window={stageChapter ? "" : undefined} className={`relative pt-6 pb-8 sm:pt-9 sm:pb-10 ${surface}`}>
       <JsonLd data={buildBreadcrumbSchema(crumbs)} />
       <div className="siloam-container relative z-10">
         <Breadcrumb items={crumbs} />

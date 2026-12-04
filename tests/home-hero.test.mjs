@@ -26,15 +26,10 @@ test("Homepage hero renders the inpatient room maternity image with high-priorit
   assert.doesNotMatch(media, /<video\b/, "hero uses the still inpatient room photograph instead of video");
 });
 
-test("Homepage hero canvas caps the pixel ratio, loads Three.js late and disposes everything", () => {
-  const canvas = read("src/components/home/HomeHeroCanvas.tsx");
-  assert.match(canvas, /Math\.min\(window\.devicePixelRatio, 2\)/);
-  assert.match(canvas, /import\("three"\)/);
-  assert.match(canvas, /requestIdleCallback/);
-  assert.match(canvas, /prefers-reduced-motion: reduce/);
-  for (const call of ["geometry.dispose()", "material.dispose()", "renderer.dispose()", "renderer.forceContextLoss()", "setAnimationLoop(null)"]) {
-    assert.ok(canvas.includes(call), `teardown must call ${call}`);
-  }
+test("Homepage hero has no canvas of its own: the persistent stage draws behind it", () => {
+  const media = read("src/components/home/HomeHeroMedia.tsx");
+  assert.doesNotMatch(media, /HeroCanvas|data-hero-canvas/);
+  assert.match(read("src/components/webgl/StageCanvas.tsx"), /requestIdleCallback/);
 });
 
 test("Homepage hero motion is scoped, honours reduced motion and never hides server-painted copy", () => {
@@ -48,7 +43,7 @@ test("Homepage hero motion is scoped, honours reduced motion and never hides ser
   assert.match(home, /<HomeHeroMedia \/>/);
   assert.match(home, /useHomeHeroMotion\(heroRef\)/);
   assert.ok(home.includes('id="homepage"'));
-  for (const file of ["src/components/home/HomeHeroMedia.tsx", "src/components/home/HomeHeroCanvas.tsx", "src/components/home/useHomeHeroMotion.ts"]) {
+  for (const file of ["src/components/home/HomeHeroMedia.tsx", "src/components/home/useHomeHeroMotion.ts"]) {
     assert.doesNotMatch(read(file), /biome-ignore|eslint-disable|@ts-|markers: true/);
   }
 });

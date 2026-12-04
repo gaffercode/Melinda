@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AboutChoreography } from "@/components/about/AboutChoreography";
-import { AboutHeroCanvas } from "@/components/about/AboutHeroCanvas";
 import styles from "@/components/about/AboutPage.module.css";
 import { OrgChart } from "@/components/about/OrgChart";
 import { Breadcrumb } from "@/components/easyui";
@@ -113,15 +112,14 @@ function ChapterBody({ blocks }: { blocks: readonly StoryBlock[] }) {
 
 export default function TentangKamiPage() {
   return (
-    <div className="bg-white">
+    <div>
       <JsonLd
         data={buildBreadcrumbSchema([
           { label: "Beranda", href: "/" },
           { label: "Tentang Kami" },
         ])}
       />
-      <section className={styles.hero} aria-labelledby="tentang-judul">
-        <AboutHeroCanvas />
+      <section data-stage-chapter="about" data-stage-window className={styles.hero} aria-labelledby="tentang-judul">
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
           <div className={`mt-5 ${styles.heroText}`}>
@@ -156,6 +154,8 @@ export default function TentangKamiPage() {
           </div>
         </div>
       </section>
+      {/* Reading content stays on a solid surface; only the hero is a window onto the stage. */}
+      <div className="bg-white">
 
       <AboutChoreography>
 
@@ -165,7 +165,7 @@ export default function TentangKamiPage() {
             {/* Verbatim Director Welcome Message (DO NOT ALTER COPY) */}
             <section id="sambutan" className={styles.pairCol} aria-labelledby="sambutan-judul">
               <p className="melinda-eyebrow">Dari pimpinan</p>
-              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5">Sambutan Direktur Utama</h2>
+              <h2 id="sambutan-judul" className="melinda-h2 mt-1.5" data-kinetic>Sambutan Direktur Utama</h2>
               <div className={`mt-6 ${styles.signatory}`}>
                 <div className={styles.portraitFrame}>
                   <img
@@ -222,7 +222,7 @@ export default function TentangKamiPage() {
             {/* "The Story of Melinda" (Gaffer, 2026-12-01), verbatim from MELINDA_STORY. */}
             <section id="sejarah" className={styles.pairCol} aria-labelledby="sejarah-judul">
               <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
-              <h2 id="sejarah-judul" className="melinda-h2 mt-1.5">Awal Berdirinya RSIA Melinda DHAI</h2>
+              <h2 id="sejarah-judul" className="melinda-h2 mt-1.5" data-kinetic>Awal Berdirinya RSIA Melinda DHAI</h2>
               <p className="melinda-lead mt-3">{MELINDA_STORY.subtitle}</p>
               <p className="melinda-caption mt-1">{MELINDA_STORY.scope}</p>
 
@@ -258,7 +258,7 @@ export default function TentangKamiPage() {
         <section className={styles.journey} aria-labelledby="perjalanan-judul" data-journey>
           <div className="siloam-container">
             <p className="melinda-eyebrow">{MELINDA_STORY.title}</p>
-            <h2 id="perjalanan-judul" className="melinda-h2 mt-1.5">Perkembangan RSIA Melinda sejak 2011</h2>
+            <h2 id="perjalanan-judul" className="melinda-h2 mt-1.5" data-kinetic>Perkembangan RSIA Melinda sejak 2011</h2>
           </div>
           <div className="siloam-container mt-8" data-journey-frame>
             <div className={styles.journeyTrack} data-journey-track>
@@ -287,7 +287,7 @@ export default function TentangKamiPage() {
         <section id="visi-misi" className={styles.chapter} aria-labelledby="visi-judul">
           <div className="siloam-container">
             <p className="melinda-eyebrow">Arah pelayanan</p>
-            <h2 id="visi-judul" className="melinda-h2 mt-1.5">Visi &amp; Misi</h2>
+            <h2 id="visi-judul" className="melinda-h2 mt-1.5" data-kinetic>Visi &amp; Misi</h2>
             <div className={`mt-6 ${styles.split}`}>
               <div>
                 <h3 className="melinda-h3">Visi</h3>
@@ -350,7 +350,7 @@ export default function TentangKamiPage() {
           <div className={`siloam-container ${styles.split}`}>
             <div>
               <p className="melinda-eyebrow">Pedoman perilaku</p>
-              <h2 id="janji-judul" className="melinda-h2 mt-1.5">{SERVICE_PROMISE.title}</h2>
+              <h2 id="janji-judul" className="melinda-h2 mt-1.5" data-kinetic>{SERVICE_PROMISE.title}</h2>
               <p className="melinda-lead mt-3">{SERVICE_PROMISE.intro}</p>
             </div>
             <ul className={styles.promises}>
@@ -380,7 +380,7 @@ export default function TentangKamiPage() {
         <section id="manajemen" className={styles.chapter} aria-labelledby="manajemen-judul">
           <div className="siloam-container">
             <p className="melinda-eyebrow">Manajemen &amp; Komite Medik</p>
-            <h2 id="manajemen-judul" className="melinda-h2 mt-1.5">Dewan Komisaris, Direksi &amp; Komite Medik</h2>
+            <h2 id="manajemen-judul" className="melinda-h2 mt-1.5" data-kinetic>Dewan Komisaris, Direksi &amp; Komite Medik</h2>
 
             <div className="mt-6">
               <OrgChart root={GOVERNANCE_CHART} caption="Dewan Komisaris, Direksi & Komite Medik RSIA Melinda DHAI Kediri" />
@@ -456,7 +456,7 @@ export default function TentangKamiPage() {
 
       <section className={styles.closing} aria-labelledby="kunjungan-judul">
         <div className="siloam-container">
-          <h2 id="kunjungan-judul" className="melinda-h2 text-white">Jadwal dan kontak rumah sakit</h2>
+          <h2 id="kunjungan-judul" className="melinda-h2 text-white" data-kinetic>Jadwal dan kontak rumah sakit</h2>
           <p className="melinda-lead mt-3 max-w-[44ch] text-white/85">
             Lihat jadwal praktik sebelum datang ke {HOSPITAL_INFO.address}.
             Untuk konfirmasi, hubungi pendaftaran di {HOSPITAL_INFO.admissionPhone}.
@@ -470,6 +470,7 @@ export default function TentangKamiPage() {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }

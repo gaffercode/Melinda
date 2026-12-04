@@ -288,3 +288,47 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
 ## 2026-12-04 — One floating button: WhatsApp Admission first
 - **Context**: A design audit of the live site found that the floating "Chat dengan Melinda" launcher (145×102 px on mobile, 145×145 px on desktop) sat beside the "Chat Admission" pill, covered content on every route, and intercepted taps on the left of the `/cari-dokter` search input.
 - **Decision (Gaffer; SAFRS Tier R1, no new dependency, no data flow change)**: WhatsApp Admission is the primary channel, so "Chat Admission" is the only floating button. The Melinda assistant is kept, including its consent-gated "Minta dihubungi" flow described in `/kebijakan-privasi`, and opens from a "Chat dengan Melinda" row inside the Chat Admission dialog. `FloatingAndModals` owns its open state and returns focus to the floating button on close. The launcher markup, its CSS and the greeting animation are removed; a unit test guards against a floating launcher coming back.
+
+## 2026-12-04 — Immersive motion layer: Lenis, one persistent WebGL stage, kinetic type
+- **Context**: Gaffer asked for an agency-level (Awwwards/FWA) immersive redesign driven by Three.js and GSAP. Gaffer approved `lenis@1.3.27` as the only new dependency and a tiered scope: the ambient layer on every route, and storytelling on `/`, `/tentang-kami` and `/pusat-unggulan` only. Task and emergency pages stay calm.
+- **Decision (SAFRS Tier R1; copy, roster, identity facts, routes and section ids unchanged)**:
+  - **Scrolling**: `MotionProvider` replaces `SmoothScrollProvider`. Lenis runs on `gsap.ticker` (`autoRaf: false`), feeds `ScrollTrigger.update` and `scrollTelemetry`, and is enabled only for a fine pointer with motion allowed. It stops while any `<dialog open>` exists, and nested scrollers (dialogs, `[data-lenis-prevent]`) keep native scrolling.
+  - **One WebGL stage**: `StageCanvas` is fixed (`inset: 0`, `z-index: 0`, no pointer events) behind a `z-index: 1` app shell. It replaces the hero, director and about canvases.
+    - **Shaders**: an fbm domain-warp fluid with cursor glow, scroll velocity and chapter uniforms, in brand tokens; a fresnel thin-film iridescent orb; and an InstancedMesh dot field that parts around the pointer.
+    - **Post-processing**: the full tier only adds a high-threshold bloom and a vignette/grain pass.
+    - **Tiers** (`pickStageTier`):
+      - `off` for reduced motion, no WebGL or Save-Data, which shows the CSS gradient only;
+      - `lite` for widths up to 1023 px or 4 cores or fewer;
+      - `full` otherwise.
+    - **Limits**: DPR is capped at 2 (1.5 with the composer). The loop sleeps after 4 s of rest and while the tab is hidden. `dispose()` frees every GPU resource.
+  - **Chapters**: sections opt in with `data-stage-chapter`. The camera, fov and uniforms blend between poses from scrubbed ScrollTriggers (`scrub: 1.5`). Reading content keeps solid white surfaces, and the canvas shows only through window bands: the homepage darkzone, the `/tentang-kami` hero and the `/pusat-unggulan` header (`EditorialPageHeader stageChapter`). Axe cannot judge text over a canvas, so fluid intensity behind text stays low.
+  - **Curtain footer removed**: it needed an opaque `<main>`, which would hide the stage on desktop. The footer is back in normal flow. With it in view at every width, two low-contrast footer texts (regulation chips, legal note) were raised to full white.
+  - **Pins**: none added. The homepage keeps its 3 pins and `/tentang-kami` its 1. Pinned storytelling (hero stage, horizontal COE gallery, director documentary, story track) already meets the brief, and the audit measured CLS from pins.
+  - **Micro-interactions** (`MicroInteractions`, opt-in by attribute):
+    - a cursor ring for fine pointers, with the native cursor kept;
+    - `data-magnetic` CTAs that move 12 px at most, with `tel:` links excluded;
+    - `data-kinetic` headings revealed line by line through a mask with SplitText, plus a velocity skew. Headings in the first viewport or holding focusable content are never split.
+  - **Clip-path**: used only on media-sized elements (news and journal images). A full-viewport clip-path stays banned (2026-12-02).
+  - **Tests**: the pins for the deleted canvases, the old provider and the curtain footer were re-pointed on purpose to the stage invariants (lazy engine import, DPR cap, dispose, mobile lite tier).
+- **Review round 2 (2026-12-04; lifecycle, a11y and brief lenses, 14 findings upheld by two skeptics each, all fixed)**:
+  - **Contrast behind text**: the fluid's mix with the page surface is capped at 0.24, so the background stays near luminance 0.77. Measured over real pixels, the worst-case contrast for `#525c73` body text is 4.85–5.17:1 on the about hero and units header (2.05:1 before).
+  - **Orb**: it stays faint where text sits (darkzone 0.2, about 0.25).
+  - **Bloom**: it now has something to bloom. The orb rim is HDR (`col * (1 + uGlow * fresnel)`), the only thing above the 0.96 threshold on the light page.
+  - **Homepage windows**: the COE track, darkzone, appointment and accreditation bands are windows, so the track, darkzone, calm and footer viewpoints are visible. All cards keep solid surfaces.
+  - **`/pusat-unggulan`**: only the header is a window, and the unit grid and gutters sit on white. Its link-holding headings are not kinetic.
+  - **Magnets**: each uses one `quickTo` pair, with no per-move tweens in the session-long context, so detached pages are no longer retained.
+  - **Kinetic headings**: measured in document coordinates (client navigation from a scrolled page), with `refreshPriority: -1` on kinetic and chapter triggers so page pins are counted.
+  - **Canvas**: `resize()` draws a frame, so a covered canvas never shows black.
+  - **Lenis**: navigation keys and a scrollbar press cancel its inertia with `scrollTo(scrollY, { immediate: true })`.
+  - **Tier selection**: the stage tier and Lenis follow `gsap.matchMedia`, so changes mid-session are honoured.
+  - **Floating button**: it moved inside the `z-index: 1` shell, under the header's `z-50` drawer and menus.
+- **Cursor ring removed (Gaffer, 2026-12-04: "I don't like the bubble in cursor")**: the custom cursor ring and its states are gone, and the native cursor is the only cursor. Magnetic CTAs (`data-magnetic`) and kinetic headings stay.
+
+## 2026-12-04 — Scroll jank: three root causes, measured and fixed
+- **Context**: Gaffer reported that ScrollTrigger scrolling felt choppy ("selalu ada patah patah") after the immersive merge. The investigation used Playwright with msedge on a real GPU (AMD RX 6750 XT, ANGLE D3D11) at 1440 px and 165 Hz, comparing the new build with the pre-redesign live site and isolating one variable per run.
+- **Root causes and fixes**:
+  1. **`lenis.resize()` on every ScrollTrigger refresh reset Lenis' target to the current scroll.** Every pending wheel delta was dropped, so speed fell to near zero and surged back in a sawtooth, and about 1,000 px of wheel input per page was lost. It now calls `lenis.dimensions.resize()`, which re-measures without touching the target. Result: 118 px per notch with no dips, the same as the old site (98 px per notch and 5–8 dips before).
+  2. **The WebGL engine booted when the first stage window entered the viewport**, so the chunk evaluation plus shader compile froze the scroll for 142–174 ms. It now boots at load + idle on any route that has a stage window, and `renderer.compile` precompiles every program, including the orb that starts hidden. Rendering is still gated on a visible window. Long tasks during scroll went from 1 to 0.
+  3. **The homepage choreography ran `ScrollTrigger.refresh()` on every lazy image load** (pre-existing), costing 30–139 ms per load mid-scroll. Loading all 21 (1440 px) / 30 (390 px) lazy images changes no section top, pin spacer or page height, so the per-image refresh is removed. `fonts.ready` and window `load` still refresh.
+- **Result**: frames over 25 ms went from 11–14 to 9–12, p99 is 24 ms in 2 of 3 runs (old site 30–36 ms), and all wheel input arrives. The remaining hitches (67–140 ms, around large images and the director pin) have no script time and equal the old site; they are a follow-up, not a regression.
+- **Guard**: `tests/immersive-foundation.test.mjs` pins all three fixes.

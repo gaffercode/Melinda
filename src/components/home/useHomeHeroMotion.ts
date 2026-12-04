@@ -13,7 +13,6 @@ export const HERO_MOTION = {
   settle: { duration: 1.8, ease: "power2.out" },
   reveal: { y: 18, duration: 0.7, stagger: 0.08, ease: "power3.out" },
   parallaxYPercent: 4,
-  canvasFadeEnd: 0.7,
   scrollCueFadeEnd: 0.18,
 } as const;
 
@@ -61,16 +60,6 @@ export function useHomeHeroMotion(scope: RefObject<HTMLElement | null>) {
                 trigger: scope.current,
                 start: "top top",
                 end: "bottom top",
-                scrub: true,
-              },
-            });
-            gsap.to("[data-hero-canvas]", {
-              autoAlpha: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: scope.current,
-                start: "top top",
-                end: `${HERO_MOTION.canvasFadeEnd * 100}% top`,
                 scrub: true,
               },
             });

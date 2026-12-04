@@ -46,3 +46,13 @@ test("Pusat Unggulan mounts bespoke description-matched GSAP clinical motion for
     assert.doesNotMatch(read(file), /biome-ignore|eslint-disable|@ts-|markers: true/);
   }
 });
+
+test("Pusat Unggulan header is a window onto the stage while the unit cells stay solid", () => {
+  const page = readFileSync(join(ROOT, "src/app/pusat-unggulan/page.tsx"), "utf8");
+  const header = readFileSync(join(ROOT, "src/components/layout/EditorialPageHeader.tsx"), "utf8");
+  const showcase = readFileSync(join(ROOT, "src/components/hospital/PusatUnggulanShowcase.tsx"), "utf8");
+  assert.match(page, /stageChapter="units"/);
+  assert.doesNotMatch(page, /min-h-screen bg-white/);
+  assert.match(header, /data-stage-chapter=\{stageChapter\}/);
+  assert.match(showcase, /border-r border-b border-\[#e2e8f0\] bg-white/, "unit cells keep a solid reading surface");
+});

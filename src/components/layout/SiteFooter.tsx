@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -31,43 +31,7 @@ const REFERRAL_STEPS = [
 
 export function SiteFooter() {
   const [expandedSeo, setExpandedSeo] = useState(false);
-  const curtainFooterRef = useRef<HTMLElement | null>(null);
   const referralRef = useRef<HTMLElement | null>(null);
-
-  // Belooussoff desktop curtain-reveal footer: activates on desktop (>= 1024px) for the
-  // deep teal <footer> band (~375px), lifting #mySiloamFooter + SEO strip cleanly above it.
-  useEffect(() => {
-    const footerEl = curtainFooterRef.current;
-    if (!footerEl) return;
-
-    const root = document.documentElement;
-    const syncCurtain = () => {
-      const wide = window.matchMedia("(min-width: 1024px)").matches;
-      const allowMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
-      const h = Math.round(footerEl.getBoundingClientRect().height);
-      const fits = h > 0 && h <= window.innerHeight * 0.8;
-
-      if (wide && allowMotion && fits) {
-        root.style.setProperty("--site-footer-height", `${h}px`);
-        root.dataset.footerCurtain = "active";
-      } else {
-        delete root.dataset.footerCurtain;
-        root.style.removeProperty("--site-footer-height");
-      }
-      ScrollTrigger.refresh();
-    };
-
-    syncCurtain();
-    const observer = new ResizeObserver(syncCurtain);
-    observer.observe(footerEl);
-    window.addEventListener("resize", syncCurtain, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", syncCurtain);
-      delete root.dataset.footerCurtain;
-      root.style.removeProperty("--site-footer-height");
-    };
-  }, []);
 
   useGSAP(
     () => {
@@ -237,7 +201,7 @@ export function SiteFooter() {
       </div>
 
       {/* 3. FOOTER COLUMNS (#078d8f + Melinda Red-Orange signature seam) */}
-      <footer ref={curtainFooterRef} data-curtain-footer className="bg-[var(--primary-ink)] text-white">
+      <footer className="bg-[var(--primary-ink)] text-white">
         <div
           aria-hidden="true"
           className="h-[3px] w-full bg-gradient-to-r from-[#ce3e0b] via-[#f97316] to-[#ff7229]"
@@ -361,23 +325,23 @@ export function SiteFooter() {
                   <span aria-hidden="true" className="text-white/40">·</span>
                   <span>{HOSPITAL_INFO.skMenkumham}</span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-[500] leading-[1.4] text-white/95">
-                  <span className="mr-1 font-[430] text-white/85">Regulasi:</span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-[500] leading-[1.4] text-white">
+                  <span className="mr-1 font-[430] text-white">Regulasi:</span>
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     UU No. 17/2023 tentang Kesehatan
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     UU No. 27/2022 (UU PDP)
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     Permenkes No. 24/2022 (RME)
                   </span>
-                  <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5">
+                  <span className="rounded border border-white/40 px-2 py-0.5">
                     Standar KRIS BPJS Kesehatan
                   </span>
                 </div>
               </div>
-              <p className="max-w-md text-[11.5px] font-[410] leading-[1.55] text-white/85 lg:text-right">
+              <p className="max-w-md text-[11.5px] font-[410] leading-[1.55] text-white lg:text-right">
                 Informasi kesehatan pada situs ini bersifat edukatif dan tidak menggantikan konsultasi, diagnosis, atau penanganan medis langsung oleh dokter.
               </p>
             </div>
