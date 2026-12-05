@@ -416,3 +416,23 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
   - Full E2E 80/80 over two runs (Edge, GPU).
   - The whole suite passes 40/40 under SwiftShader with 4x throttle and no retries.
+
+## 2026-12-05 — Lenis re-reads the position after every same-page hash jump
+- **Context**: Gaffer: "Ya, selidiki". On #41's CI, `stage-and-scroll.spec.ts:82` failed once on desktop and passed on retry. The page landed at 524 px correctly, but the next notch went to 479 px, which is the pre-click position (about 359 px) plus 120. The code has been live since #40.
+- **Root cause (reproduced)**:
+  - When Lenis' own easing completes, `lenis.mjs` calls `reset()` and then `preventNextNativeScrollEvent()`. That flag is cleared only in the next `requestAnimationFrame`.
+  - A hash click in that same frame finds `isScrolling` already false, so `settle()` does nothing. The native jump's single scroll event then arrives in the next frame's scroll steps, before the flag clears, and Lenis drops it.
+  - Lenis keeps the pre-click position, and the next wheel notch eases back from it.
+  - A timing sweep (clicks every 25 ms from 400 to 1800 ms after three notches) hit the window once, at 1250 ms, with exactly CI's numbers (524 → 479).
+  - A deterministic test clicks in the frame where `scrollY` first reaches the 360 px end of the easing. It failed 5/5 before the fix.
+- **Decision (Tier R1)**:
+  - After `settle()`, the capture-phase click handler schedules `setTimeout(0)`. That runs after the click's default action, the jump. It then calls the public `lenis.stop()` and `lenis.start()`, which re-read the position without arming that flag.
+  - It skips the re-read when a page handler called `preventDefault` (the homepage scroll cue tweens on its own) or when Lenis is stopped for a modal dialog.
+  - The timer is cleared on teardown. `settle()` stays, so inertia still stops before the jump.
+- **Evidence**:
+  - The deterministic test fails 5/5 before the fix and passes after.
+  - The sweep pulls back 0 of 57 times after the fix, against 1 of 57 before.
+  - The desktop stage spec passes 35/35 (5 repeats).
+  - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
+  - Full E2E 82/82 over two runs (Edge, GPU).
+  - The whole suite passes 82/82 (two runs) under SwiftShader with 4x throttle and no retries.

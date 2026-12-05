@@ -95,11 +95,23 @@ function startLenis(): () => void {
   };
   // Same-page hash links jump natively (anchors: false). Settle first, in the capture phase before
   // any page handler, or the wheel inertia still running pulls the page back from the target.
+  // Then re-read the position once the browser has jumped (the jump is the click's default action,
+  // after every listener). A click in the frame where Lenis' own easing completes lands while Lenis
+  // ignores the next native scroll event, the jump's, so it would ease the next notch back.
+  let resyncTimer = 0;
   const onClickCapture = (event: MouseEvent) => {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href*='#']") : null;
     if (!link) return;
     const url = new URL(link.href);
-    if (url.hash && url.origin === window.location.origin && url.pathname === window.location.pathname) settle();
+    if (!url.hash || url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+    settle();
+    window.clearTimeout(resyncTimer);
+    resyncTimer = window.setTimeout(() => {
+      // A page handler that took the link over scrolls itself; a modal dialog keeps Lenis stopped.
+      if (event.defaultPrevented || lenis.isStopped) return;
+      lenis.stop();
+      lenis.start();
+    }, 0);
   };
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -127,6 +139,7 @@ function startLenis(): () => void {
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("pointerdown", onPointerDown);
     window.removeEventListener("click", onClickCapture, { capture: true });
+    window.clearTimeout(resyncTimer);
     gsap.ticker.remove(raf);
     lenis.destroy();
     scrollTelemetry.lenisActive = false;

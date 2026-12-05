@@ -107,6 +107,37 @@ test.describe("WebGL stage and smooth scroll", () => {
     assertCleanGuards(guards);
   });
 
+  test("@desktop-only a hash link clicked in the frame Lenis' easing ends still lands, and the next notch goes on", async ({
+    page,
+    baseURL,
+  }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await page.goto("/tentang-kami", { waitUntil: "load" });
+    await page.mouse.move(700, 450);
+    for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 120);
+    // Three notches from the top ease to 360 px. Click in the frame that first reaches it: Lenis'
+    // easing completes there and ignores the next native scroll event, the hash jump's own.
+    const clickedAt = await page.evaluate(
+      () =>
+        new Promise<number>((resolve) => {
+          const watch = () => {
+            if (window.scrollY >= 360) {
+              document.querySelector<HTMLAnchorElement>('a[href="#sambutan"]')?.click();
+              resolve(window.scrollY);
+            } else requestAnimationFrame(watch);
+          };
+          requestAnimationFrame(watch);
+        }),
+    );
+    expect(clickedAt).toBeGreaterThan(400);
+    await page.waitForTimeout(1200);
+    const landedAt = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 120);
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(landedAt);
+    assertCleanGuards(guards);
+  });
+
   test("@desktop-only keyboard scrolling during wheel inertia wins over Lenis", async ({ page, baseURL }) => {
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
     await page.goto("/tentang-kami", { waitUntil: "load" });
