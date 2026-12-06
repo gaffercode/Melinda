@@ -13,6 +13,8 @@ test("Melinda 3D widget obeys Tier R1 dependency, separation, WebGL1-only, and a
   const launcherSrc = read("src/components/layout/MelindaLivingLauncher.tsx");
   const portraitSrc = read("src/components/layout/Melinda3dPortrait.tsx");
   const shaderSrc = read("src/lib/melinda-3d-shader.ts");
+  const orbSrc = read("src/components/layout/MelindaOrb.tsx");
+  const orbShaderSrc = read("src/lib/melinda-orb-shader.ts");
   const pkg = JSON.parse(read("package.json"));
 
   // Absence guards: zero extra runtime animation/3D packages (SAFRS Tier R1)
@@ -26,6 +28,8 @@ test("Melinda 3D widget obeys Tier R1 dependency, separation, WebGL1-only, and a
     ["MelindaLivingLauncher.tsx", launcherSrc],
     ["Melinda3dPortrait.tsx", portraitSrc],
     ["melinda-3d-shader.ts", shaderSrc],
+    ["MelindaOrb.tsx", orbSrc],
+    ["melinda-orb-shader.ts", orbShaderSrc],
   ]) {
     assert.doesNotMatch(src, /from\s+["']three["']/, `${name} must not import three eagerly`);
     assert.doesNotMatch(src, /getContext\(\s*["']webgl2["']/, `${name} must stay WebGL1-only`);
