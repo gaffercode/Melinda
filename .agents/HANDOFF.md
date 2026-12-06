@@ -1,8 +1,23 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Early-tap fix LIVE via `gaffercode/Melinda#41`, merge `a659fa3`, Tier R1)
+Last updated: 2026-12-06 (Lenis hash-jump fix merged into monorepo `main` as `8708a2c6`; release in progress. #41 is live.)
 
 ## Current state
+- **2026-12-06 (Lenis hash race, Gaffer: "Ya, selidiki", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-resync` (`f745e29e`, `f0d2cfc3`), base `578f4239`. Tier R1. Merged into monorepo `main` as `8708a2c6` (no-ff).**
+  - **Root cause** (details in `.agents/DECISIONS.md`, "Lenis re-reads the position after every same-page hash jump"):
+    - When Lenis' own easing completes, it ignores the next native scroll event.
+    - A same-page hash click in that frame loses the jump: Lenis keeps the old position, and the next notch pulls the page back (524 → 479 px). This was the #41 CI flake.
+    - The same race hits a `next/link` to the current page (footer, mega menu).
+    - The race has been live since #40.
+  - **Fix:** after a same-page hash click, the handler waits for the jump's own scroll event and then re-reads the position with `lenis.stop()` + `lenis.start()`.
+  - **Verification:**
+    - On the branch:
+      - The deterministic completion-frame test fails before the fix on both link kinds.
+      - The timing sweep pulls back 0/57 times, against 1/57 before.
+      - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
+      - Full E2E 84/84 (Edge, GPU), and 84/84 under SwiftShader with 4x throttle and no retries.
+    - On `main` after the merge: lint, typecheck and unit 157/157 exit 0.
+  - **Not covered:** Firefox and Safari were not run. A hash link inside an open dialog has no behavioural test.
 - **2026-12-04 (Release #41, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
   - **Split:** `split/melindasite-early-tap-v2` `e617dc95`, which extends the #40 split `6521316d`. Its tree equals the capsule at monorepo `c42e3589`.
   - **Release branch:** `release/melindasite-early-tap-v2-20261204` `9036032`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (194 files), typecheck, test 157/157, build 70/70 and dry-run exit 0. Full E2E 40/40 (Edge). The changed files contain no token patterns.
