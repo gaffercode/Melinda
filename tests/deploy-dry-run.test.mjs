@@ -11,6 +11,8 @@ test("SERVER_ONLY lists the env names this site keeps on the server", () => {
     "GOOGLE_PLACES_API_KEY",
     "GOOGLE_PLACE_ID",
     "MELINDAOS_NEWS_FEED_URL",
+    "MELINDAOS_MCP_URL",
+    "MELINDAOS_MCP_TOKEN",
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
   ]);

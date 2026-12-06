@@ -53,6 +53,7 @@ test("Melinda 3D widget obeys Tier R1 dependency, separation, WebGL1-only, and a
     "Retired MelindaPortraitMotion.tsx must be removed",
   );
   assert.doesNotMatch(widgetSrc, /MelindaPortraitMotion/);
+  assert.doesNotMatch(widgetSrc, /Jangan tulis NIK\/No\. RM/);
 
   // Asset integrity on disk
   for (const rel of [

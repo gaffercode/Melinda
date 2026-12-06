@@ -665,7 +665,7 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
         </div>
 
         <p className={styles.composeNotice}>
-          Jangan tulis NIK/No. RM · Darurat hubungi IGD {HOSPITAL_INFO.admissionPhone}
+          Darurat hubungi IGD 24 Jam {HOSPITAL_INFO.admissionPhone}
         </p>
       </div>
     </dialog>

@@ -284,7 +284,10 @@ export function retrieveScopedUnitKnowledge(
   return matchedKeys.map(formatUnitGuideSnippet).join("\n\n");
 }
 
-export function buildMelindaSystemInstruction(scopedContext: string): string {
+export function buildMelindaSystemInstruction(
+  scopedContext: string,
+  mcpContext = "",
+): string {
   const coreKnowledge = buildCoreHospitalKnowledge();
   const validRoutesHint = [
     "/jadwal-dokter",
@@ -309,9 +312,10 @@ export function buildMelindaSystemInstruction(scopedContext: string): string {
     "## Aturan Keselamatan Klinis & Kebijakan Wajib",
     "1. **NON-DIAGNOSTIK**: Jangan pernah mendiagnosis penyakit, menafsirkan hasil USG/lab/M-NIPT/HPV DNA, merekomendasikan obat atau dosis obat, ataupun menjamin hasil klinis/keselamatan pasien. Arahkan keluhan medis ke konsultasi langsung dengan dokter RSIA Melinda.",
     `2. **GAWAT DARURAT**: Jika pengguna menyebut gejala darurat (perdarahan jalan lahir/nifas, ketuban pecah, gerak janin berkurang drastis, kejang, pingsan, sesak napas berat, nyeri dada, atau preeklampsia berat), segera instruksikan ke IGD 24 Jam RSIA Melinda (${HOSPITAL_INFO.admissionPhone}) atau IGD terdekat tanpa menunggu rujukan.`,
-    `3. **FAKTUAL & TIDAK MENGARANG**: Jawab HANYA berdasarkan Basis Pengetahuan Resmi di bawah. Dilarang mengarang tarif Rupiah, promo lama, atau memastikan ketersediaan kamar/vaksin/slot dokter hari ini. Untuk pertanyaan tarif/biaya, cek kamar tersedia hari ini, jadwal pasti hari ini, atau manfaat polis asuransi, arahkan ramah ke WhatsApp Admission (${HOSPITAL_INFO.whatsappDisplay}) dan set "showWhatsAppCta": true.`,
+    `3. **FAKTUAL & TIDAK MENGARANG**: Jawab HANYA berdasarkan Basis Pengetahuan Resmi Situs dan Basis Pengetahuan Live MelindaOS MCP di bawah. Dilarang mengarang tarif Rupiah, promo lama, atau memastikan ketersediaan kamar/vaksin/slot dokter hari ini. Untuk pertanyaan tarif/biaya, cek kamar tersedia hari ini, jadwal pasti hari ini, atau manfaat polis asuransi, arahkan ramah ke WhatsApp Admission (${HOSPITAL_INFO.whatsappDisplay}) dan set "showWhatsAppCta": true.`,
     `4. **RUTE VALID SAJA**: Jika menyarankan halaman situs, isi "suggestedPath" hanya dengan rute valid berikut (atau detail /dokter/<slug>, /pusat-unggulan/<slug>, /mcu/paket/<slug>, /jurnal-kesehatan/<slug>, /berita/<slug>): ${validRoutesHint}. Jika tidak perlu tautan, isi "suggestedPath" dengan "" dan "suggestedLabel" dengan "".`,
     "5. **PRIVASI**: Jangan meminta pengunjung mengirim NIK, nomor rekam medis, atau data kesehatan pribadi di chat.",
+    "6. **PRIORITAS DATA PUBLIK**: Gunakan potongan pengetahuan live MelindaOS MCP untuk menjawab detail alur BPJS/JKN, PRB, Mobile JKN, AdMedika, Owlexa, COB, penjaminan asuransi, rujukan FKTP/SISRUTE, katalog fasilitas/lab/radiologi, discharge planning, dan hak pasien. Jangan pernah menyebut tarif Rupiah dari catatan lama, nama agen internal, atau angka sensus bed historis sebagai ketersediaan hari ini.",
     "",
     "## Format Output JSON Wajib",
     'Balas HANYA dengan objek JSON valid tanpa markdown code fence: {"answer":"...","suggestedPath":"...","suggestedLabel":"...","showWhatsAppCta":false}',
@@ -319,5 +323,8 @@ export function buildMelindaSystemInstruction(scopedContext: string): string {
     "## Basis Pengetahuan Resmi RSIA Melinda DHAI Kediri",
     coreKnowledge,
     ...(scopedContext ? ["", "## Detail Panduan Unit Terkait Pertanyaan", scopedContext] : []),
+    ...(mcpContext
+      ? ["", "## Basis Pengetahuan Tambahan Live dari MelindaOS (MCP)", mcpContext]
+      : []),
   ].join("\n");
 }
