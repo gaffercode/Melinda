@@ -15,6 +15,8 @@ import { TopBarAndHeader } from "@/components/layout/TopBarAndHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAndModals } from "@/components/layout/FloatingAndModals";
 import { EarlyTapReplay } from "@/components/layout/EarlyTapReplay";
+import { SiteTelemetry } from "@/components/analytics/SiteTelemetry";
+import { parseGaMeasurementId } from "@/lib/analytics";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -115,6 +117,10 @@ export default function RootLayout({
           </div>
           <EarlyTapReplay />
         </PortalProvider>
+        <SiteTelemetry
+          gaMeasurementId={parseGaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID)}
+          enableVercelTelemetry={process.env.VERCEL === "1"}
+        />
       </body>
     </html>
   );

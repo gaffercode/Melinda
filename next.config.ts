@@ -37,17 +37,26 @@ const nextConfig: NextConfig = {
             value: [
               "default-src 'self'",
               isProd
-                ? "script-src 'self' 'unsafe-inline'"
-                : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com"
+                : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
               "img-src 'self' data: blob: https:",
-              "connect-src 'self' https://melindaos.app https://places.googleapis.com",
+              "connect-src 'self' https://melindaos.app https://places.googleapis.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://vitals.vercel-insights.com",
               "object-src 'none'",
               "frame-ancestors 'self'",
               "base-uri 'self'",
               "form-action 'self' https://api.whatsapp.com https://melindaos.app",
             ].join("; "),
+          },
+        ],
+      },
+      {
+        source: "/media/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
           },
         ],
       },

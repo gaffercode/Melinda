@@ -467,7 +467,16 @@ test("SEO/GEO Audit Pass: entity disambiguation, linked E-E-A-T graph, 13/13 gui
   }
 
   // 7. Clean technical headers, contact NAP, zero <h4> in header mega menu, and 0 <img> missing width/height
-  assert.ok(read("next.config.ts").includes("poweredByHeader: false"), "next.config.ts must disable X-Powered-By header");
+  const nextCfgSrc = read("next.config.ts");
+  assert.ok(nextCfgSrc.includes("poweredByHeader: false"), "next.config.ts must disable X-Powered-By header");
+  assert.ok(
+    nextCfgSrc.includes('source: "/media/:path*"') && nextCfgSrc.includes("max-age=604800"),
+    "next.config.ts must configure 7-day Cache-Control for /media/* assets",
+  );
+  assert.ok(
+    read("src/components/home/sections/HomepageJournalSection.tsx").includes("alt={`Ilustrasi"),
+    "Homepage journal cards must pass descriptive visual alt text to BlogBanner",
+  );
   assert.ok(read("src/app/hubungi-kami/page.tsx").includes("HOSPITAL_INFO.email"), "/hubungi-kami must display official email");
   assert.doesNotMatch(read("src/components/layout/header/HeaderMegaMenuPanels.tsx"), /<h4\b/, "HeaderMegaMenuPanels must not skip to <h4>");
 
@@ -489,4 +498,86 @@ test("SEO/GEO Audit Pass: entity disambiguation, linked E-E-A-T graph, 13/13 gui
   };
   walkTsx("src");
   assert.deepEqual(missingImgDims, [], `Found <img> tags missing width/height in: ${missingImgDims.join(", ")}`);
+});
+
+test("Analytics, Vercel Telemetry & IndexNow: Zero-PII GA4 conversion classifier, strict CSP & privacy parity, Vercel prod gating, and protected IndexNow endpoint", async () => {
+  const {
+    parseGaMeasurementId,
+    sanitizeAnalyticsPath,
+    classifyConversionClick,
+  } = await import("../src/lib/analytics.ts");
+  const {
+    isValidIndexNowKey,
+    verifyBearerToken,
+    sanitizeIndexNowUrls,
+    buildIndexNowPayload,
+  } = await import("../src/lib/indexnow.ts");
+  const { SERVER_ONLY } = await import("../scripts/deploy-dry-run.mjs");
+
+  // 1. GA4 Measurement ID validation & Zero-PII path sanitization
+  assert.equal(parseGaMeasurementId("G-ABCD123456"), "G-ABCD123456");
+  assert.equal(parseGaMeasurementId("  G-9XYZ8877  "), "G-9XYZ8877");
+  assert.equal(parseGaMeasurementId("G-123';alert(1)//"), null);
+  assert.equal(parseGaMeasurementId(""), null);
+  assert.equal(sanitizeAnalyticsPath("/cari-dokter?q=NamaPasien&nik=123#top"), "/cari-dokter");
+
+  // 2. Conversion click classification (Zero PII, hospital endpoints only)
+  assert.equal(classifyConversionClick({ href: "tel:+62354691016" }), "click_igd_24jam");
+  assert.equal(
+    classifyConversionClick({ href: "https://api.whatsapp.com/send?phone=628113650101&text=NamaPasienRahasia" }),
+    "click_whatsapp_admission",
+  );
+  assert.equal(classifyConversionClick({ href: "https://melindaos.app/rujukan" }), "click_rujukan_cepat");
+  assert.equal(classifyConversionClick({ href: "/rujukan-cepat" }), "click_rujukan_cepat");
+  assert.equal(classifyConversionClick({ href: "/daftar-online" }), "click_daftar_online");
+  assert.equal(classifyConversionClick({ hasBookingTrigger: true }), "click_daftar_online");
+  assert.equal(classifyConversionClick({ hasMelindaLauncher: true }), "open_melinda_chat");
+  assert.equal(classifyConversionClick({ href: "https://api.whatsapp.com/send?phone=628000000000" }), null);
+
+  // 3. IndexNow key, bearer verification, and same-host URL guard
+  assert.equal(isValidIndexNowKey("a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"), true);
+  assert.equal(isValidIndexNowKey("short"), false);
+  assert.equal(isValidIndexNowKey("bad key with spaces"), false);
+
+  assert.equal(verifyBearerToken("Bearer secret-token-123", "secret-token-123"), true);
+  assert.equal(verifyBearerToken("Bearer wrong-token-123", "secret-token-123"), false);
+  assert.equal(verifyBearerToken("Basic secret-token-123", "secret-token-123"), false);
+  assert.equal(verifyBearerToken(null, "secret-token-123"), false);
+
+  const sanitized = sanitizeIndexNowUrls([
+    "https://melinda.co.id/",
+    "https://melinda.co.id/tentang-kami#sambutan",
+    "/cari-dokter",
+    "/cari-dokter",
+    "https://melinda.co.id/api/melinda-chat",
+    "https://evil.example.com/phish",
+  ]);
+  assert.deepEqual(sanitized, [
+    "https://melinda.co.id",
+    "https://melinda.co.id/tentang-kami",
+    "https://melinda.co.id/cari-dokter",
+  ]);
+
+  const payload = buildIndexNowPayload("a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6", ["/nest"]);
+  assert.equal(payload.host, "melinda.co.id");
+  assert.equal(payload.keyLocation, "https://melinda.co.id/indexnow-key.txt");
+  assert.deepEqual(payload.urlList, ["https://melinda.co.id/nest"]);
+
+  // 4. Wiring, CSP, Privacy UU PDP disclosure, and server-only secret guards
+  assert.ok(SERVER_ONLY.includes("INDEXNOW_KEY") && SERVER_ONLY.includes("INDEXNOW_ADMIN_TOKEN"));
+  assert.ok(existsSync(join(ROOT, "src/app/indexnow-key.txt/route.ts")));
+  assert.ok(existsSync(join(ROOT, "src/app/api/indexnow/route.ts")));
+  assert.ok(read("src/app/layout.tsx").includes("<SiteTelemetry"));
+  assert.ok(read("src/app/layout.tsx").includes('process.env.VERCEL === "1"'));
+
+  const nextCfg = read("next.config.ts");
+  assert.ok(nextCfg.includes("https://www.googletagmanager.com"), "CSP must allow GA4 loader");
+  assert.ok(nextCfg.includes("https://www.google-analytics.com"), "CSP must allow GA4 collection");
+  assert.ok(nextCfg.includes("https://vitals.vercel-insights.com"), "CSP must allow Vercel Speed Insights");
+
+  const privacySrc = read("src/app/kebijakan-privasi/page.tsx");
+  assert.ok(privacySrc.includes("Google Analytics 4") && privacySrc.includes("Vercel Web Analytics"));
+  const telemetrySrc = read("src/components/analytics/SiteTelemetry.tsx");
+  assert.ok(telemetrySrc.includes("allow_ad_personalization_signals:false"), "GA4 must disable ad personalization");
+  assert.ok(telemetrySrc.includes("allow_google_signals:false"), "GA4 must disable Google Signals");
 });

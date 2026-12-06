@@ -13,6 +13,8 @@ export const SERVER_ONLY = [
   "MELINDAOS_MCP_TOKEN",
   "GEMINI_API_KEY",
   "GEMINI_MODEL",
+  "INDEXNOW_KEY",
+  "INDEXNOW_ADMIN_TOKEN",
 ];
 
 export function findLeaks(text, file) {

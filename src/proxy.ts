@@ -7,6 +7,7 @@ const BYPASS_EXACT = new Set([
   "/sitemap.xml",
   "/llms.txt",
   "/llms-full.txt",
+  "/indexnow-key.txt",
   "/favicon.ico",
   "/site.webmanifest",
   "/privacy",

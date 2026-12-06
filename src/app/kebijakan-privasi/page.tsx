@@ -38,9 +38,10 @@ const PRIVACY_SECTIONS = [
   },
   {
     id: "layanan-pihak-ketiga",
-    title: "4. Tautan Eksternal dan Layanan Pihak Ketiga",
+    title: "4. Tautan Eksternal, Analitik Agregat & Layanan Pihak Ketiga",
     paragraphs: [
       "Situs ini memuat tautan menuju layanan pihak ketiga yang relevan seperti WhatsApp, Google Maps, Portal Rujukan MelindaOS, dan akun media sosial resmi RSIA Melinda. Saat Anda berpindah ke layanan tersebut, kebijakan privasi masing-masing penyedia layanan berlaku.",
+      "Untuk menjaga kecepatan akses dan meningkatkan mutu informasi layanan, situs ini dapat menggunakan pengukuran analitik agregat non-iklan (Google Analytics 4 dengan personalisasi iklan dinonaktifkan serta Vercel Web Analytics dan Speed Insights tanpa cookie iklan) guna mencatat performa halaman dan jumlah klik tombol layanan umum (IGD 24 Jam, WhatsApp Admission, Pendaftaran Online, Rujukan Cepat, dan Chat Melinda). Pengukuran tersebut tidak pernah mengirimkan nama, NIK, nomor telepon, isi formulir, maupun data klinis pasien.",
       "Kami tidak memasang pelacak iklan lintas situs dan tidak menjual atau memperdagangkan data pengunjung kepada pihak mana pun.",
     ],
   },
@@ -69,7 +70,7 @@ export default function KebijakanPrivasiPage() {
 
       <div className="siloam-container mt-8 max-w-3xl space-y-10">
         <p className="melinda-meta border-b border-[#e5f1f2] pb-4">
-          Terakhir diperbarui: 3 Desember 2026 · Email resmi:{" "}
+          Terakhir diperbarui: <time dateTime="2026-12-06">6 Desember 2026</time> · Email resmi:{" "}
           <a href={`mailto:${HOSPITAL_INFO.email}`} className="text-[#067577] underline decoration-[#067577]/40 underline-offset-4 hover:text-[var(--text-accent)]">
             {HOSPITAL_INFO.email}
           </a>

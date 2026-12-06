@@ -15,6 +15,8 @@ test("SERVER_ONLY lists the env names this site keeps on the server", () => {
     "MELINDAOS_MCP_TOKEN",
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
+    "INDEXNOW_KEY",
+    "INDEXNOW_ADMIN_TOKEN",
   ]);
 });
 
