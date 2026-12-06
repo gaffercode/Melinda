@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Route, test } from "@playwright/test";
 import { assertCleanGuards, attachBrowserGuards, requireBaseURL, skipOpening } from "./helpers/portal";
 
 test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
@@ -153,6 +153,105 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(careButton).toBeFocused();
+
+    assertCleanGuards(guards);
+  });
+
+  test("Melinda chat widget handles AI replies, emergency IGD intercept, and offline fallback cleanly", async ({
+    page,
+    baseURL,
+  }) => {
+    const resolvedBaseURL = requireBaseURL(baseURL);
+    const guards = await attachBrowserGuards(page, {
+      baseURL: resolvedBaseURL,
+      allowedSameOriginPostPaths: ["/api/melinda-chat"],
+    });
+    await page.addInitScript(skipOpening);
+
+    const response = await page.goto("/", { waitUntil: "load" });
+    expect(response?.status()).toBe(200);
+
+    const careButton = page.getByRole("button", { name: "Chat Admission", exact: true });
+    await careButton.click();
+    await page.locator("[data-melinda-chat-launcher]").click();
+
+    const dialog = page.locator("#melinda-chat");
+    await expect(dialog).toBeVisible();
+
+    const messageInput = dialog.locator('input[name="message"]');
+    const sendButton = dialog.getByRole("button", { name: "Kirim" });
+
+    // (a) Mocked Gemini response with verified internal link and WhatsApp CTA
+    const mockHandler = async (route: Route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          answer:
+            "dr. Dibya Arfianda, Sp.OG praktik Senin, Kamis, Jumat pukul 18.30–20.00 WIB. Konfirmasi jadwal melalui WA Admission.",
+          mode: "gemini",
+          isEmergency: false,
+          link: { href: "/dokter/dibya-arfianda", label: "Lihat Profil dr. Dibya" },
+          showWhatsAppCta: true,
+        }),
+      });
+    };
+    await page.route("**/api/melinda-chat", mockHandler);
+
+    await messageInput.fill("Kapan jadwal dr. Dibya?");
+    await sendButton.click();
+
+    await expect(dialog.getByText(/dr\. Dibya Arfianda, Sp\.OG praktik/)).toBeVisible();
+    await expect(dialog.getByRole("link", { name: "Lihat Profil dr. Dibya" })).toHaveAttribute(
+      "href",
+      "/dokter/dibya-arfianda",
+    );
+    await expect(dialog.getByRole("link", { name: "WhatsApp Admission" })).toBeVisible();
+
+    // (b) Emergency red-flag intercept without calling Gemini (client & server)
+    await page.unroute("**/api/melinda-chat", mockHandler);
+
+    await messageInput.fill("Ibu hamil ketuban pecah warna hijau dan kontraksi");
+    await sendButton.click();
+
+    const emergencyBubbles = dialog.locator('[data-emergency="true"]');
+    await expect(emergencyBubbles).toHaveCount(1);
+    await expect(
+      emergencyBubbles.last().getByRole("link", { name: /Telepon IGD 0354-691016/ }),
+    ).toHaveAttribute("href", "tel:+62354691016");
+
+    // Offline emergency handling still renders IGD tel CTA when /api/melinda-chat is unreachable
+    const offlineHandler = async (route: Route) => {
+      await route.abort("failed");
+    };
+    await page.route("**/api/melinda-chat", offlineHandler);
+
+    await messageInput.fill("Anak saya kejang");
+    await sendButton.click();
+
+    await expect(emergencyBubbles).toHaveCount(2);
+    await expect(
+      emergencyBubbles.last().getByRole("link", { name: /Telepon IGD 0354-691016/ }),
+    ).toHaveAttribute("href", "tel:+62354691016");
+    await page.unroute("**/api/melinda-chat", offlineHandler);
+
+    // Server-side API still returns emergency over PII/rate-limit
+    const emergencyApiResponse = await page.request.post(`${resolvedBaseURL}/api/melinda-chat`, {
+      data: { message: "Anak saya kejang, hubungi saya di (+62) 812-3456-7890" },
+    });
+    expect(emergencyApiResponse.status()).toBe(200);
+    const emergencyApiBody = await emergencyApiResponse.json();
+    expect(emergencyApiBody.mode).toBe("emergency");
+    expect(emergencyApiBody.isEmergency).toBe(true);
+    expect(emergencyApiBody.emergencyTelHref).toBe("tel:+62354691016");
+
+    // (c) Real server offline fallback when GEMINI_API_KEY is empty
+    await messageInput.fill("Apa layanan medical check-up?");
+    await sendButton.click();
+
+    await expect(
+      dialog.getByRole("link", { name: "Lihat Paket Medical Check-Up" }),
+    ).toHaveAttribute("href", "/mcu");
 
     assertCleanGuards(guards);
   });

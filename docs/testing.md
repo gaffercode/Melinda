@@ -29,7 +29,7 @@ Real-browser end-to-end tests live in `e2e/` and are configured via `playwright.
   - Both projects: the stage boots on a window route with one live canvas. These tests skip when the browser has no WebGL2.
   - Desktop:
     - A tier change rebuilds the stage on a fresh canvas.
-    - During wheel inertia, a same-page hash link lands and the next wheel notch continues from the target; the homepage scroll cue lands; and `Home` reaches the top.
+    - During wheel inertia, a same-page hash link lands and the next wheel notch continues from the target, also for a click in the very frame where Lenis' easing completes, for both a plain hash link and a `next/link` to the current page; the homepage scroll cue lands; and `Home` reaches the top.
     - No shader links mid-scroll after a boot inside the COE track.
     - The tier-change and shader tests report 8 cores. CI runners have 2–4, which would pick the lite tier, and these two tests need the full tier.
 - **Taps before hydration (`e2e/early-tap.spec.ts`)**: The spec holds the JS chunks back and taps an admission button before React listens: Chat Admission on both projects, and Daftar Online and Konsultasi & IGD on desktop. It expects the dialog once React is ready. A tap under the homepage opening curtain is not replayed, a later tap elsewhere cancels the replay, and a tap after hydration opens the dialog exactly once.
