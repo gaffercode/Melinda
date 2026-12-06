@@ -118,8 +118,15 @@ test("buildMcpSearchQuery skips short greetings, trims conversational fillers, a
   );
   assert.equal(
     buildMcpSearchQuery("Kalau pakai AdMedika?", ["Saya mau daftar persalinan ERACS"]),
-    "daftar persalinan ERACS pakai AdMedika",
+    "pakai AdMedika daftar persalinan ERACS",
   );
+  const longPrev =
+    "Mohon jelaskan alur pendaftaran persalinan ERACS pasien baru persyaratan dokumen jadwal konsultasi dokter kandungan proses masuk rawat inap kamar VIP";
+  const qAdmedika = buildMcpSearchQuery("Kalau pakai AdMedika?", [longPrev]);
+  const qOwlexa = buildMcpSearchQuery("Kalau pakai Owlexa?", [longPrev]);
+  assert.match(qAdmedika, /\bAdMedika\b/);
+  assert.match(qOwlexa, /\bOwlexa\b/);
+  assert.notEqual(qAdmedika, qOwlexa);
 });
 
 test("retrieveMelindaOsMcpContext sends JSON-RPC 2.0 cari_dokumen, filters unsafe docs, caches hits, and degrades safely on failure", async () => {

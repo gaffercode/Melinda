@@ -224,7 +224,7 @@ export function buildMcpSearchQuery(
   if (cleanMsg.length < 36 && recentUserTurns.length > 0) {
     const prev = recentUserTurns[recentUserTurns.length - 1]?.replace(/\s+/g, " ").trim() ?? "";
     if (prev && !PURE_GREETING_PATTERN.test(prev)) {
-      combined = `${prev} ${cleanMsg}`;
+      combined = `${cleanMsg} ${prev}`;
     }
   }
   return compactKeywords(combined).slice(0, 180);
