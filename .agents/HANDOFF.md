@@ -1,9 +1,15 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-06 (SEO & GEO Hardening Pass completed on `feat/melindasite-seo-geo`; prior PR #43, #44, #45 all LIVE on `https://melinda.co.id`.)
+Last updated: 2026-12-06 (Media cache + Zero-PII GA4 + Vercel Analytics/Speed Insights + IndexNow ready on `feat/melindasite-media-cache`; prior SEO/GEO PR #46 `7b26ad69` LIVE on `https://melinda.co.id`.)
 
 ## Current state
-- **2026-12-06 (Comprehensive SEO & GEO Audit & Hardening Pass), worktree `D:\DEV\Monorepo.worktrees\melindasite-seo-geo`, branch `feat/melindasite-seo-geo`, base `ca498f85`. Tier R1 (zero new dependencies).**
+- **2026-12-06 (Media Cache, GA4 Conversions, Vercel Telemetry & IndexNow), worktree `D:\DEV\Monorepo.worktrees\melindasite-media-cache`, branch `feat/melindasite-media-cache`, base `423a0cae`. Tier R2 (`@vercel/analytics@2.0.1`, `@vercel/speed-insights@2.1.1`, 0 audit vulns).**
+  - **What changed** (details in `.agents/DECISIONS.md`):
+    1. Added 7-day `Cache-Control: public, max-age=604800, stale-while-revalidate=2592000` for `/media/:path*` in `next.config.ts` and descriptive visual `alt` on homepage Journal cards (`HomepageJournalSection.tsx`).
+    2. Added Zero-PII GA4 conversion tracking (`src/lib/analytics.ts`, `src/components/analytics/SiteTelemetry.tsx`, `NEXT_PUBLIC_GA_MEASUREMENT_ID`, ad personalization disabled) + Vercel Web Analytics & Speed Insights (gated to `process.env.VERCEL === "1"`), updated CSP (`next.config.ts`), and updated UU PDP disclosure (`/kebijakan-privasi`, `markdown.ts`).
+    3. Added IndexNow verification (`/indexnow-key.txt`) and Bearer-protected submission endpoint (`POST /api/indexnow`, `src/lib/indexnow.ts`), bypassed in `src/proxy.ts` & `vercel.json`, with `INDEXNOW_KEY` & `INDEXNOW_ADMIN_TOKEN` guarded in `SERVER_ONLY`.
+  - **Next (needs Gaffer's approval):** merge `feat/melindasite-media-cache` into monorepo `main`, open release PR to `gaffercode/Melinda`, clean up worktree, and set `NEXT_PUBLIC_GA_MEASUREMENT_ID` + `INDEXNOW_KEY` + `INDEXNOW_ADMIN_TOKEN` in Vercel Production env.
+- **2026-12-06 (Comprehensive SEO & GEO Audit & Hardening Pass — LIVE via PR #46 `7b26ad69`), merged to monorepo `main` at `423a0cae`.**
   - **What changed** (details in `.agents/DECISIONS.md`):
     1. **Static/ISR Edge Caching & bfcache Unlock**: Removed server-side `await searchParams` from `/`, `/cari-dokter`, `/mcu`, and `/rumah-sakit` (syncing URL filter params client-side via `window.location.search`), converting all 4 core routes from `Cache-Control: private, no-cache, no-store` (`X-Vercel-Cache: MISS`) to static/ISR (`s-maxage=300` / `s-maxage=31536000`). Disabled `X-Powered-By`, upgraded retired redirects to 308 permanent, added root `robots` `max-image-preview: "large"`, and added `noindex, follow` metadata on `not-found.tsx`.
     2. **Entity Disambiguation & Linked YMYL JSON-LD Knowledge Graph**: Added `disambiguatingDescription` on `Hospital` distinguishing RSIA Melinda DHAI Kediri from Melinda Hospital Bandung; dual `identifier` (Kemenkes `3571148` + SATUSEHAT `1000278102`); `areaServed`, `availableService`, and linked `#director` `Person` node (`dr. Ferdi Iskandar, S.H., M.Kn`, `sameAs: ["https://ferdiiskandar.com"]`); cleaned `sameAs`; resolved all `MedicalWebPage` `author`/`reviewedBy` nodes to canonical `@id`s or `Organization` (for team groups); removed duplicate `BreadcrumbList` on `/jurnal-kesehatan/[slug]`; added `AboutPage`, `ContactPage`, and `ItemList` schemas.

@@ -82,7 +82,11 @@ export function HomepageJournalSection({
                     className="group flex h-full flex-col justify-between"
                   >
                     <div>
-                      <BlogBanner image={art.heroImage} loading="lazy" />
+                      <BlogBanner
+                        image={art.heroImage}
+                        alt={`Ilustrasi ${art.category.toLowerCase()} — ${art.seoTitle.split(" | ")[0]}`}
+                        loading="lazy"
+                      />
                       <div className="p-4">
                         <span className="melinda-eyebrow">
                           {art.category}

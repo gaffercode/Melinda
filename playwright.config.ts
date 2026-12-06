@@ -53,6 +53,9 @@ export default defineConfig({
       MELINDAOS_MCP_TOKEN: "",
       GEMINI_API_KEY: "",
       GEMINI_MODEL: "",
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: "",
+      INDEXNOW_KEY: "",
+      INDEXNOW_ADMIN_TOKEN: "",
     },
   },
 });

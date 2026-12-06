@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { prefersMarkdown } from "@/lib/accept-markdown";
+import { isValidIndexNowKey, matchesIndexNowKeyPath } from "@/lib/indexnow";
 
 const BYPASS_PREFIXES = ["/_next", "/api", "/media"];
 const BYPASS_EXACT = new Set([
@@ -25,6 +26,20 @@ function appendVaryAccept(response: NextResponse): NextResponse {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    const indexNowKey = process.env.INDEXNOW_KEY?.trim();
+    if (isValidIndexNowKey(indexNowKey) && matchesIndexNowKeyPath(pathname, indexNowKey)) {
+      return new NextResponse(request.method === "HEAD" ? null : indexNowKey, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+          "X-Robots-Tag": "noindex",
+        },
+      });
+    }
+  }
 
   if (
     BYPASS_EXACT.has(pathname) ||
