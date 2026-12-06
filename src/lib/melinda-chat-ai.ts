@@ -6,6 +6,10 @@ import {
   resolveVerifiedRoute,
   retrieveScopedUnitKnowledge,
 } from "@/lib/melinda-knowledge";
+import {
+  type MelindaOsMcpContext,
+  retrieveMelindaOsMcpContext,
+} from "@/lib/melinda-mcp-client";
 
 export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
@@ -60,6 +64,7 @@ export interface MelindaChatResponse {
   link?: ChatLink;
   emergencyTelHref?: string;
   showWhatsAppCta: boolean;
+  mcpGrounded?: boolean;
 }
 
 export interface ParsedGeminiPayload {
@@ -147,6 +152,10 @@ export async function generateMelindaReply(
     apiKey?: string;
     model?: string;
     createInteraction?: CreateInteractionFn;
+    retrieveMcpContext?: (
+      message: string,
+      recentUserTurns: readonly string[],
+    ) => Promise<MelindaOsMcpContext | null>;
   },
 ): Promise<MelindaChatResponse> {
   const apiKey = (deps?.apiKey ?? process.env.GEMINI_API_KEY ?? "").trim();
@@ -168,7 +177,12 @@ export async function generateMelindaReply(
     .filter((turn) => turn.role === "user")
     .map((turn) => turn.text);
   const scopedContext = retrieveScopedUnitKnowledge(input.message, recentUserTurns);
-  const systemInstruction = buildMelindaSystemInstruction(scopedContext);
+  const mcpLookup = deps?.retrieveMcpContext ?? retrieveMelindaOsMcpContext;
+  const mcpResult = await mcpLookup(input.message, recentUserTurns).catch(() => null);
+  const systemInstruction = buildMelindaSystemInstruction(
+    scopedContext,
+    mcpResult?.contextText ?? "",
+  );
   const steps = buildInteractionSteps(input.history, input.message);
 
   try {
@@ -222,6 +236,7 @@ export async function generateMelindaReply(
       isEmergency: false,
       ...(verifiedLink ? { link: verifiedLink } : {}),
       showWhatsAppCta: needsWaCta,
+      ...(mcpResult && mcpResult.chunkCount > 0 ? { mcpGrounded: true } : {}),
     };
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown error";

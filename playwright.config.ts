@@ -49,6 +49,8 @@ export default defineConfig({
       GOOGLE_PLACES_LOCATION_ID: "",
       GOOGLE_PLACE_ID: "",
       MELINDAOS_NEWS_FEED_URL: "",
+      MELINDAOS_MCP_URL: "",
+      MELINDAOS_MCP_TOKEN: "",
       GEMINI_API_KEY: "",
       GEMINI_MODEL: "",
     },

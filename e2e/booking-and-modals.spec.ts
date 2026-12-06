@@ -65,7 +65,7 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     assertCleanGuards(guards);
   });
 
-  test("Chat Admission modal traps focus, exposes IGD tel link, and restores launcher focus on Escape", async ({
+  test("Chat Admission (bottom-left) and Living 3D Melinda (bottom-right) stay separated, clear the footer, and trap focus cleanly", async ({
     page,
     baseURL,
   }) => {
@@ -76,11 +76,55 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
-    const launcher = page.getByRole("button", { name: "Chat Admission", exact: true });
-    await launcher.click();
+    const viewport = page.viewportSize()!;
+    const careLauncher = page.getByRole("button", { name: "Chat Admission", exact: true });
+    const melindaLauncher = page.locator("[data-melinda-chat-launcher]");
+    await expect(careLauncher).toBeVisible();
+    await expect(melindaLauncher).toBeVisible();
+
+    const careBox = await careLauncher.boundingBox();
+    const melindaBox = await melindaLauncher.boundingBox();
+    expect(careBox).not.toBeNull();
+    expect(melindaBox).not.toBeNull();
+
+    // Dual-corner separation: Chat Admission left, Melinda 3D right, generous middle gap, no overflow
+    expect(careBox!.x + careBox!.width).toBeLessThan(viewport.width / 2);
+    expect(melindaBox!.x).toBeGreaterThan(viewport.width / 2);
+    expect(melindaBox!.x - (careBox!.x + careBox!.width)).toBeGreaterThanOrEqual(60);
+    expect(melindaBox!.x + melindaBox!.width).toBeLessThanOrEqual(viewport.width);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+
+    // Scroll to footer bottom bar and verify legal links & credit text do not overlap floating corners
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(200);
+    const footerOverlap = await page.evaluate(() => {
+      const boxes = (els: Array<Element | null>) =>
+        els.filter((el): el is Element => el !== null).map((el) => el.getBoundingClientRect());
+      const intersects = (a: DOMRect, b: DOMRect) =>
+        a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+      const floaters = boxes([
+        document.querySelector('[data-melinda-chat-launcher]'),
+        Array.from(document.querySelectorAll("button")).find(
+          (b) => b.textContent?.trim() === "Chat Admission",
+        ) ?? null,
+      ]);
+      const footerTargets = boxes([
+        document.querySelector('footer a[href="/kebijakan-privasi"]'),
+        document.querySelector('footer a[href="/faqs"]'),
+        document.querySelector('footer p[lang="en"]'),
+      ]);
+      return floaters.some((f) => footerTargets.some((t) => intersects(f, t)));
+    });
+    expect(footerOverlap).toBe(false);
+
+    await careLauncher.click();
 
     const dialog = page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" });
     await expect(dialog).toBeVisible();
+    await expect(dialog.locator("[data-melinda-chat-launcher]")).toHaveCount(0);
 
     for (let step = 0; step < 6; step += 1) {
       await page.keyboard.press("Tab");
@@ -92,12 +136,12 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(launcher).toBeFocused();
+    await expect(careLauncher).toBeFocused();
 
     assertCleanGuards(guards);
   });
 
-  test("Melinda chat widget enforces consent and phone validation before preparing WhatsApp link", async ({
+  test("Melinda chat widget opens directly from bottom-right 3D launcher, validates consent/phone, and restores focus to launcher", async ({
     page,
     baseURL,
   }) => {
@@ -108,14 +152,21 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
-    // The assistant has no floating launcher: it opens from the Chat Admission dialog.
-    const careButton = page.getByRole("button", { name: "Chat Admission", exact: true });
-    await careButton.click();
-    await page.locator("[data-melinda-chat-launcher]").click();
+    const melindaLauncher = page.locator("[data-melinda-chat-launcher]");
+    await expect(melindaLauncher).toBeVisible();
+    await melindaLauncher.click();
 
     const dialog = page.locator("#melinda-chat");
     await expect(dialog).toBeVisible();
     await expect(page.getByRole("dialog", { name: "Ada yang Bisa Kami Bantu?" })).toBeHidden();
+
+    // Verify bottom-right docking on desktop
+    const viewport = page.viewportSize()!;
+    const dialogBox = await dialog.boundingBox();
+    expect(dialogBox).not.toBeNull();
+    if (viewport.width >= 600) {
+      expect(dialogBox!.x + dialogBox!.width / 2).toBeGreaterThan(viewport.width / 2);
+    }
 
     await dialog.locator("summary", { hasText: "Minta dihubungi" }).click();
 
@@ -149,10 +200,10 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const waHref = await waLink.getAttribute("href");
     expect(waHref).toMatch(/api\.whatsapp\.com/);
 
-    // Closing the assistant returns focus to the only floating button.
+    // Closing the assistant returns focus directly to the bottom-right Melinda 3D launcher.
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(careButton).toBeFocused();
+    await expect(melindaLauncher).toBeFocused();
 
     assertCleanGuards(guards);
   });
@@ -171,8 +222,6 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     const response = await page.goto("/", { waitUntil: "load" });
     expect(response?.status()).toBe(200);
 
-    const careButton = page.getByRole("button", { name: "Chat Admission", exact: true });
-    await careButton.click();
     await page.locator("[data-melinda-chat-launcher]").click();
 
     const dialog = page.locator("#melinda-chat");

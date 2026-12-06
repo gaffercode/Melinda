@@ -12,6 +12,7 @@ import { jakartaDateISO } from "@/lib/jakarta-date";
 import { usePortal } from "./PortalProvider";
 import { PortalDialog } from "./PortalDialog";
 import { MelindaChatWidget } from "./MelindaChatWidget";
+import { MelindaLivingLauncher } from "./MelindaLivingLauncher";
 
 const bookablePackages = MCU_PACKAGES.filter((pkg) => !pkg.isInformational);
 
@@ -43,6 +44,7 @@ export function FloatingAndModals() {
   const [loginSent, setLoginSent] = useState(false);
   const [isMelindaChatOpen, setMelindaChatOpen] = useState(false);
   const careFabRef = useRef<HTMLButtonElement>(null);
+  const melindaLauncherRef = useRef<HTMLButtonElement>(null);
 
   const activeDoctor =
     DOCTORS.find((d) => d.slug === (booking.doctorSlug || selectedDoctorSlug)) ?? DOCTORS[0];
@@ -78,28 +80,35 @@ export function FloatingAndModals() {
 
   return (
     <>
-      {/* "Chat dengan Melinda" assistant: opened from the Chat Admission dialog, no floating launcher */}
+      {/* Independent "Chat dengan Melinda" assistant: docked bottom-right with living 3D launcher */}
       <MelindaChatWidget
         open={isMelindaChatOpen}
         onClose={() => {
           setMelindaChatOpen(false);
-          careFabRef.current?.focus({ preventScroll: true });
+          melindaLauncherRef.current?.focus({ preventScroll: true });
         }}
       />
 
-      {/* The only floating button: WhatsApp Admission is the primary channel */}
-      <div className="fixed right-5 bottom-5 z-40">
+      {/* Bottom-left floating button: WhatsApp Admission & IGD 24 Jam */}
+      <div className="fixed bottom-[max(12px,env(safe-area-inset-bottom))] left-[max(12px,env(safe-area-inset-left))] z-40 sm:bottom-[max(20px,env(safe-area-inset-bottom))] sm:left-[max(20px,env(safe-area-inset-left))]">
         <button
           ref={careFabRef}
           type="button"
           data-early-tap
           onClick={() => setCareModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#067577] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(7,141,143,0.28)] transition hover:bg-[#055f61]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#067577] px-4 py-2.5 text-[13px] font-[520] text-white shadow-[0_6px_20px_rgba(7,141,143,0.28)] transition hover:bg-[#055f61]"
         >
           <span className="h-2 w-2 rounded-full bg-[#4bb43a]" aria-hidden="true" />
           <span>Chat Admission</span>
         </button>
       </div>
+
+      {/* Bottom-right floating widget: Living 3D Melinda AI Concierge */}
+      <MelindaLivingLauncher
+        buttonRef={melindaLauncherRef}
+        isOpen={isMelindaChatOpen}
+        onOpen={() => setMelindaChatOpen(true)}
+      />
 
       {/* MODAL 1: APPOINTMENT / PROGRAM BOOKING */}
       <PortalDialog open={booking.isOpen} titleId="booking-modal-title" onClose={closeBooking} wide>
@@ -491,28 +500,6 @@ export function FloatingAndModals() {
                 </p>
               </div>
               <ArrowRight className="h-4 w-4 text-[var(--text-accent)]" />
-            </button>
-
-            <button
-              type="button"
-              data-melinda-chat-launcher
-              aria-haspopup="dialog"
-              aria-controls="melinda-chat"
-              onClick={() => {
-                setCareModalOpen(false);
-                setMelindaChatOpen(true);
-              }}
-              className="flex w-full items-center justify-between bg-white p-4 text-left transition hover:bg-[#f6fbfb]"
-            >
-              <div>
-                <p className="text-[11px] font-[540] tracking-[0.08em] text-[#067577] uppercase">
-                  Asisten Virtual
-                </p>
-                <p className="mt-0.5 text-[14px] font-[500] text-[#0f172a]">
-                  Chat dengan Melinda
-                </p>
-              </div>
-              <ArrowRight className="h-4 w-4 text-[#067577]" />
             </button>
           </div>
         </div>
