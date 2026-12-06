@@ -416,3 +416,39 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
   - Full E2E 80/80 over two runs (Edge, GPU).
   - The whole suite passes 40/40 under SwiftShader with 4x throttle and no retries.
+
+## 2026-12-05 — Lenis re-reads the position after every same-page hash jump
+- **Context**: Gaffer: "Ya, selidiki". On #41's CI, `stage-and-scroll.spec.ts:82` failed once on desktop and passed on retry. The page landed at 524 px correctly, but the next notch went to 479 px, which is the pre-click position (about 359 px) plus 120. The code has been live since #40.
+- **Root cause (reproduced)**:
+  - When Lenis' own easing completes, `lenis.mjs` calls `reset()` and then `preventNextNativeScrollEvent()`. That flag is cleared only in the next `requestAnimationFrame`.
+  - A hash click in that same frame finds `isScrolling` already false, so `settle()` does nothing. The native jump's single scroll event then arrives in the next frame's scroll steps, before the flag clears, and Lenis drops it.
+  - Lenis keeps the pre-click position, and the next wheel notch eases back from it.
+  - A timing sweep (clicks every 25 ms from 400 to 1800 ms after three notches) hit the window once, at 1250 ms, with exactly CI's numbers (524 → 479).
+  - A deterministic test clicks in the frame where `scrollY` first reaches the 360 px end of the easing. It failed 5/5 before the fix.
+  - The same race hits a `next/link` to the current page, such as the footer's "/tentang-kami#sejarah" while on `/tentang-kami`. Next calls `preventDefault` and the router scrolls later.
+- **Decision (Tier R1)**:
+  - After `settle()`, the capture-phase click handler listens for the next window `scroll` event, which is the jump's own. That covers both cases: a plain `<a href="#…">` jumps at once, while for a `next/link` the router scrolls later. Lenis' own scroll listener was registered earlier, so it runs first and clears its flag. The handler then calls the public `lenis.stop()` and `lenis.start()`, which re-read the position without arming that flag.
+  - It skips the re-read while Lenis is stopped for a modal dialog, or when a wheel scroll has started since (`isScrolling === "smooth"`).
+  - A link to the position the page is already at never scrolls, so the listener disarms after 2 s, and also on teardown. `settle()` stays, so inertia still stops before the jump.
+  - A first version re-read in a `setTimeout(0)` and skipped links whose click was `defaultPrevented`. It fixed the plain link but not the `next/link` (failed 4/4), so it was replaced before merge.
+- **Evidence**:
+  - The deterministic test fails before the fix on both link kinds and passes after.
+  - The sweep pulls back 0 of 57 times after the fix, against 1 of 57 before.
+  - The desktop stage spec passes 32/32 (4 repeats); the homepage cue test is part of it.
+  - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
+  - Full E2E 84/84 over two runs (Edge, GPU).
+  - The whole suite passes 84/84 (two runs) under SwiftShader with 4x throttle and no retries.
+- **Not covered**: Firefox and Safari were not run; the fix relies on the scroll event, not on jump timing. A hash link inside an open dialog (the `isStopped` guard) has no behavioural test. The test assumes three notches end at 360 px; if fewer register, it times out rather than passing.
+
+## 2026-12-06 — Connect Melinda Chat Widget to Gemini 3.5 Flash-Lite + Dynamic SSOT Knowledge Base (Tier R2)
+- **Context**: Gaffer requested connecting the `"Chat dengan Melinda"` widget (`src/components/layout/MelindaChatWidget.tsx`) to a cost-effective, good-quality Gemini model together with RSIA Melinda's knowledge base.
+- **Decisions**:
+  1. **Model & SDK (SAFRS Tier R2)**: Selected **`gemini-3.5-flash-lite`** as the default model (configurable via server-only `GEMINI_MODEL`, whitelisted to `gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-4-hydrogen`; deprecated `gemini-2.5-*`/`2.0-*`/`1.5-*` auto-fall back to `gemini-3.5-flash-lite`). Used official **`@google/genai` (`^3.7.0`)** server-side in `POST /api/melinda-chat` via stateless Interactions API (`store: false`, `thinking_level: "minimal"`, `max_output_tokens: 450`, structured `response_format` JSON schema, `timeout_ms: 12_000`) because compile-time TypeScript checking against `genai.d.ts` and built-in retry/error handling are more reliable than raw `fetch()`. Added `allowBuilds: { protobufjs: false }` to `pnpm-workspace.yaml` so `pnpm install --frozen-lockfile` exits 0 under pnpm 11.
+  2. **Hybrid SSOT Knowledge (`src/lib/melinda-knowledge.ts`)**: Built dynamically from `src/data/*` (hospital profile, 11 confirmed clinicians, 8 COEs, 8 room classes, 12 MCU/service packages, BPJS/159 insurers/AdMedika, FAQs, journal & news summaries) using dynamic `HOSPITAL_INFO` interpolations so `fact-ssot.test.mjs` stays clean. Per Gaffer's sign-off, room/service tariffs stay *"Konfirmasi Tarif via WA Admission"* (no stale September/July 2026 prices or VVIP/Suite records from `melindaos/knowledge`), supplemented by curated plain-language BPJS FKTP referral vs emergency-without-referral pathways and deterministic scoped retrieval from `src/data/unit-guides.ts`. All returned `suggestedPath` links are validated against a strict internal route whitelist (`resolveVerifiedRoute`).
+  3. **Safety, Privacy & Graceful Fallback (`src/lib/melinda-chat-guard.ts`, `src/lib/melinda-chat-ai.ts`)**:
+     - Server-side per-IP sliding-window rate limiter (`15 req / 60s`).
+     - Server-side PII detector blocking NIK, personal phone numbers (excluding official hospital `0354-691016` and `+62 811-3650-101`), personal emails, and medical-record/BPJS card numbers before reaching Gemini.
+     - Maternal & pediatric emergency red-flag detector intercepting acute danger signs immediately with IGD 24 Jam (`0354-691016`) + `tel:+62354691016` + BPJS emergency guidance without waiting for LLM.
+     - Instant local topic fallback (`src/lib/melinda-chat-topics.ts`) whenever `GEMINI_API_KEY` is missing or upstream fails; `GEMINI_API_KEY` and `GEMINI_MODEL` added to `SERVER_ONLY` in `scripts/deploy-dry-run.mjs`.
+  4. **Transparent Privacy Disclosure (`src/app/kebijakan-privasi/page.tsx`, `src/lib/markdown.ts`, `MelindaChatWidget.tsx`)**: Preserved all Zero Server PII clauses for the 3 WhatsApp handoffs and added explicit disclosure that free-text chat questions are processed ephemerally (`store: false`, not stored in site DB).
+- **Live upstream verification**: Verified 5/5 live scenarios against `gemini-3.5-flash-lite` (Interactions API v1, `store: false`, `thinking_level: "minimal"`, 0.74–1.52 s latency): dr. Dibya & dr. Hidayati schedules (`/jadwal-dokter`), SC ERACS 6h/2h fasting from `unit-guides.ts` (`/nest`), VIP Tulip tariff (`Konfirmasi Tarif via WA Admission`, `/rumah-sakit`), 3-turn stateless follow-up (`/dokter/dibya-arfianda`), and non-diagnostic medication/dosage refusal on Hb 9.2 at 30 weeks.

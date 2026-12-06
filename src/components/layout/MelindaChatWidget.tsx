@@ -1,113 +1,61 @@
 "use client";
 
+import Link from "next/link";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
-import { MelindaPortraitMotion } from "./MelindaPortraitMotion";
+import { buildWhatsAppUrl, HOSPITAL_INFO } from "@/data/hospitals";
+import {
+  buildLocalTopicFallback,
+  type ChatLink,
+  TOPICS,
+  type TopicKey,
+} from "@/lib/melinda-chat-topics";
 import styles from "./MelindaChatWidget.module.css";
+import { MelindaPortraitMotion } from "./MelindaPortraitMotion";
 
 const LOGO_MARK_SRC = "/media/brand/logo-melinda-chat.png";
 const PORTRAIT_SRC = "/media/blog/melinda-medical-check-up.webp";
 
-type TopicKey =
-  | "jadwal"
-  | "daftar"
-  | "layanan"
-  | "lokasi"
-  | "bpjs"
-  | "mcu"
-  | "faq"
-  | "igd"
-  | "kontak";
-
-interface TopicReply {
-  answer: string;
-  href: string;
-  label: string;
-}
-
-const TOPICS: Record<TopicKey, TopicReply> = {
-  jadwal: {
-    answer: "Cek jadwal praktik dan profil dokter di halaman Jadwal Dokter.",
-    href: "/jadwal-dokter",
-    label: "Buka Jadwal Dokter",
-  },
-  daftar: {
-    answer: "Anda bisa memulai pendaftaran kunjungan dari halaman Daftar Online.",
-    href: "/daftar-online",
-    label: "Buka Daftar Online",
-  },
-  layanan: {
-    answer: "Informasi layanan pilihan tersedia di halaman Pusat Unggulan RSIA Melinda.",
-    href: "/pusat-unggulan",
-    label: "Lihat Pusat Unggulan",
-  },
-  lokasi: {
-    answer:
-      "Lihat alamat lengkap (Jl. Balowerti II No. 59 Kota Kediri) dan unit layanan di halaman Rumah Sakit Melinda.",
-    href: "/rumah-sakit",
-    label: "Lihat Lokasi Rumah Sakit",
-  },
-  bpjs: {
-    answer: "Informasi administrasi BPJS Kesehatan dan penjaminan tersedia di halaman BPJS Melinda.",
-    href: "/bpjs",
-    label: "Buka Informasi BPJS",
-  },
-  mcu: {
-    answer: "Lihat pilihan paket pemeriksaan di katalog Medical Check-Up & PrimeCare Melinda.",
-    href: "/mcu",
-    label: "Lihat Paket Medical Check-Up",
-  },
-  faq: {
-    answer: "Temukan jawaban untuk pertanyaan yang sering diajukan pengunjung RSIA Melinda.",
-    href: "/faqs",
-    label: "Buka FAQ Melinda",
-  },
-  igd: {
-    answer: `Untuk kondisi gawat darurat, segera hubungi IGD & Ambulance 24 Jam RSIA Melinda di ${HOSPITAL_INFO.admissionPhone}.`,
-    href: "/hubungi-kami",
-    label: "Info IGD 24 Jam & Kontak",
-  },
-  kontak: {
-    answer: "Untuk pertanyaan lainnya, silakan hubungi tim RSIA Melinda melalui halaman kontak resmi.",
-    href: "/hubungi-kami",
-    label: "Hubungi Melinda",
-  },
-};
-
-const PRIMARY_TOPICS: ReadonlyArray<{ key: TopicKey; label: string }> = [
-  { key: "jadwal", label: "Jadwal dokter" },
-  { key: "daftar", label: "Pendaftaran" },
-  { key: "layanan", label: "Layanan" },
-  { key: "kontak", label: "Hubungi Melinda" },
+const PRIMARY_TOPICS: ReadonlyArray<{ key: TopicKey; label: string; href: string }> = [
+  { key: "jadwal", label: "Jadwal dokter", href: "/jadwal-dokter" },
+  { key: "daftar", label: "Pendaftaran", href: "/daftar-online" },
+  { key: "layanan", label: "Layanan", href: "/pusat-unggulan" },
+  { key: "kontak", label: "Hubungi Melinda", href: "/hubungi-kami" },
 ];
 
-const MORE_TOPICS: ReadonlyArray<{ key: TopicKey; label: string }> = [
-  { key: "lokasi", label: "Lokasi RS" },
-  { key: "bpjs", label: "BPJS" },
-  { key: "mcu", label: "Medical check-up" },
-  { key: "faq", label: "FAQ" },
+const MORE_TOPICS: ReadonlyArray<{ key: TopicKey; label: string; href: string }> = [
+  { key: "lokasi", label: "Lokasi RS", href: "/rumah-sakit" },
+  { key: "bpjs", label: "BPJS", href: "/bpjs" },
+  { key: "mcu", label: "Medical check-up", href: "/mcu" },
+  { key: "faq", label: "FAQ", href: "/faqs" },
 ];
 
 interface ChatMessage {
   id: number;
   sender: "user" | "assistant";
   text: string;
-  link?: { href: string; label: string };
+  link?: ChatLink;
+  isEmergency?: boolean;
+  emergencyTelHref?: string;
+  showWhatsAppCta?: boolean;
+  excludeFromHistory?: boolean;
 }
 
-function resolveTopicFromText(question: string): TopicKey {
-  const value = question.toLocaleLowerCase("id");
-  if (/\b(igd|darurat|ambulance|ambulans|emergency)\b/.test(value)) return "igd";
-  if (/\bbpjs\b/.test(value)) return "bpjs";
-  if (/\b(mcu|medical check[ -]?up)\b/.test(value)) return "mcu";
-  if (/\b(lokasi|alamat|rute|parkir|peta)\b/.test(value)) return "lokasi";
-  if (/\b(faq|pertanyaan umum)\b/.test(value)) return "faq";
-  if (/\b(daftar|mendaftar|pendaftaran|registrasi)\b/.test(value)) return "daftar";
-  if (/\b(jadwal|dokter|praktik)\b/.test(value)) return "jadwal";
-  if (/\b(layanan|fasilitas)\b/.test(value)) return "layanan";
-  return "kontak";
+interface ChatApiPayload {
+  answer?: unknown;
+  isEmergency?: unknown;
+  link?: unknown;
+  emergencyTelHref?: unknown;
+  showWhatsAppCta?: unknown;
+  error?: unknown;
+}
+
+function parseValidLink(raw: unknown): ChatLink | undefined {
+  if (!raw || typeof raw !== "object") return undefined;
+  const candidate = raw as { href?: unknown; label?: unknown };
+  if (typeof candidate.href !== "string" || typeof candidate.label !== "string") return undefined;
+  if (!candidate.href.startsWith("/") || candidate.href.startsWith("//")) return undefined;
+  return { href: candidate.href, label: candidate.label };
 }
 
 // Opened from the Chat Admission dialog; the parent owns `open` and returns focus on close.
@@ -116,10 +64,12 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const composeInputRef = useRef<HTMLInputElement>(null);
   const logEndRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const nextIdRef = useRef(1);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
+  const [isSending, setIsSending] = useState(false);
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
   const [phoneError, setPhoneError] = useState("");
@@ -135,15 +85,22 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
       dialog.showModal();
       closeBtnRef.current?.focus();
     } else if (!isOpen && dialog.open) {
+      abortRef.current?.abort();
       dialog.close();
     }
   }, [isOpen]);
 
   useEffect(() => {
-    if (messages.length > 0) {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (messages.length > 0 || isSending) {
       logEndRef.current?.scrollIntoView({ block: "nearest" });
     }
-  }, [messages.length]);
+  }, [messages.length, isSending]);
 
   const handleClose = onClose;
 
@@ -158,13 +115,95 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
     ]);
   };
 
-  const handleComposeSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleComposeSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const question = draft.trim();
-    if (!question) return;
-    pushTopicReply(question, resolveTopicFromText(question));
+    if (!question || isSending) return;
+
+    const historyPayload = messages
+      .filter((msg) => !msg.excludeFromHistory)
+      .slice(-6)
+      .map((msg) => ({ role: msg.sender, text: msg.text }));
+
+    const userId = nextIdRef.current++;
+    setMessages((prev) => [...prev, { id: userId, sender: "user", text: question }]);
     setDraft("");
+    setIsSending(true);
     composeInputRef.current?.focus();
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const response = await fetch("/api/melinda-chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: question, history: historyPayload }),
+        signal: controller.signal,
+      });
+
+      const data = (await response.json().catch(() => null)) as ChatApiPayload | null;
+
+      if (response.status === 429) {
+        const rateMsg =
+          typeof data?.error === "string"
+            ? data.error
+            : "Terlalu banyak pesan dalam waktu singkat. Mohon tunggu sebentar sebelum mencoba lagi.";
+        const botId = nextIdRef.current++;
+        setMessages((prev) => [
+          ...prev,
+          { id: botId, sender: "assistant", text: rateMsg, excludeFromHistory: true },
+        ]);
+        return;
+      }
+
+      if (!response.ok || !data || typeof data.answer !== "string") {
+        throw new Error("Assistant response unavailable");
+      }
+
+      const botId = nextIdRef.current++;
+      const parsedLink = parseValidLink(data.link);
+      const emergencyTelHref =
+        typeof data.emergencyTelHref === "string" && data.emergencyTelHref.startsWith("tel:")
+          ? data.emergencyTelHref
+          : undefined;
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: botId,
+          sender: "assistant",
+          text: data.answer as string,
+          ...(parsedLink ? { link: parsedLink } : {}),
+          isEmergency: Boolean(data.isEmergency),
+          ...(emergencyTelHref ? { emergencyTelHref } : {}),
+          showWhatsAppCta: Boolean(data.showWhatsAppCta),
+        },
+      ]);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return;
+      }
+      const fallback = buildLocalTopicFallback(question);
+      const botId = nextIdRef.current++;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: botId,
+          sender: "assistant",
+          text: fallback.answer,
+          link: fallback.link,
+          showWhatsAppCta: fallback.showWhatsAppCta,
+          excludeFromHistory: true,
+        },
+      ]);
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
+      setIsSending(false);
+    }
   };
 
   const handleFollowupSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -186,9 +225,12 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
       )
     : "";
 
+  const assistantWaHref = buildWhatsAppUrl(
+    "Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan informasi layanan, jadwal dokter, atau tarif rumah sakit.",
+  );
+
   return (
-    <>
-      <dialog
+    <dialog
         ref={dialogRef}
         id="melinda-chat"
         className={styles.panel}
@@ -265,23 +307,52 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
           </section>
 
           <div className={styles.log} role="log" aria-label="Percakapan">
-            {messages.map((msg) => (
-              <p key={msg.id} className={styles.message} data-sender={msg.sender}>
-                {msg.text}
-                {msg.link ? (
-                  <>
-                    <br />
-                    <Link
-                      href={msg.link.href}
-                      className={styles.messageLink}
-                      onClick={handleClose}
-                    >
-                      {msg.link.label}
-                    </Link>
-                  </>
-                ) : null}
+            {messages.map((msg) => {
+              const hasActions = Boolean(msg.emergencyTelHref || msg.link || msg.showWhatsAppCta);
+              return (
+                <div
+                  key={msg.id}
+                  className={styles.message}
+                  data-sender={msg.sender}
+                  data-emergency={msg.isEmergency ? "true" : undefined}
+                >
+                  <p className={styles.messageText}>{msg.text}</p>
+                  {hasActions ? (
+                    <div className={styles.messageActions}>
+                      {msg.emergencyTelHref ? (
+                        <a href={msg.emergencyTelHref} className={styles.emergencyCallLink}>
+                          Telepon IGD {HOSPITAL_INFO.admissionPhone}
+                        </a>
+                      ) : null}
+                      {msg.link ? (
+                        <Link
+                          href={msg.link.href}
+                          className={styles.messageLink}
+                          onClick={handleClose}
+                        >
+                          {msg.link.label}
+                        </Link>
+                      ) : null}
+                      {msg.showWhatsAppCta ? (
+                        <a
+                          href={assistantWaHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.waCtaLink}
+                        >
+                          WhatsApp Admission
+                        </a>
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+            {isSending ? (
+              <p role="status" aria-live="polite" className={styles.typingIndicator}>
+                Melinda sedang menyiapkan jawaban…
               </p>
-            ))}
+            ) : null}
             <div ref={logEndRef} />
           </div>
 
@@ -391,25 +462,30 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
           </section>
         </div>
 
-        <form className={styles.compose} onSubmit={handleComposeSubmit}>
-          <input
-            ref={composeInputRef}
-            type="text"
-            name="message"
-            aria-label="Tulis pesan"
-            placeholder="Tulis pertanyaan…"
-            maxLength={300}
-            autoComplete="off"
-            required
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            className={styles.composeInput}
-          />
-          <button type="submit" className={styles.sendButton}>
-            Kirim
-          </button>
-        </form>
+        <div className={styles.composeFooter}>
+          <p className={styles.composeNotice}>
+            Dibantu AI untuk info layanan RS. Jangan tulis NIK/No. RM; darurat hubungi IGD{" "}
+            {HOSPITAL_INFO.admissionPhone}.
+          </p>
+          <form className={styles.compose} onSubmit={handleComposeSubmit}>
+            <input
+              ref={composeInputRef}
+              type="text"
+              name="message"
+              aria-label="Tulis pesan"
+              placeholder="Tulis pertanyaan…"
+              maxLength={300}
+              autoComplete="off"
+              required
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              className={styles.composeInput}
+            />
+            <button type="submit" disabled={isSending} className={styles.sendButton}>
+              {isSending ? "Mengirim" : "Kirim"}
+            </button>
+          </form>
+        </div>
       </dialog>
-    </>
   );
 }

@@ -107,6 +107,46 @@ test.describe("WebGL stage and smooth scroll", () => {
     assertCleanGuards(guards);
   });
 
+  // A plain <a href="#…"> jumps synchronously; a next/link to the current page calls preventDefault
+  // and the router scrolls later. Both must leave Lenis at the new position.
+  for (const { kind, selector, target } of [
+    { kind: "plain hash link", selector: 'a[href="#sambutan"]', target: "#sambutan" },
+    { kind: "next/link to the current page", selector: 'footer a[href="/tentang-kami#sejarah"]', target: "#sejarah" },
+  ]) {
+    test(`@desktop-only a ${kind} clicked in the frame Lenis' easing ends lands, and the next notch goes on`, async ({
+      page,
+      baseURL,
+    }) => {
+      const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+      await page.goto("/tentang-kami", { waitUntil: "load" });
+      await page.mouse.move(700, 450);
+      for (let i = 0; i < 3; i++) await page.mouse.wheel(0, 120);
+      // Three notches from the top ease to 360 px. Click in the frame that first reaches it: Lenis'
+      // easing completes there and ignores the next native scroll event, the jump's own.
+      await page.evaluate(
+        (linkSelector) =>
+          new Promise<void>((resolve) => {
+            const watch = () => {
+              if (window.scrollY >= 360) {
+                document.querySelector<HTMLAnchorElement>(linkSelector)?.click();
+                resolve();
+              } else requestAnimationFrame(watch);
+            };
+            requestAnimationFrame(watch);
+          }),
+        selector,
+      );
+      await page.waitForTimeout(1500);
+      const top = await page.locator(target).evaluate((node) => node.getBoundingClientRect().top);
+      expect(Math.abs(top)).toBeLessThan(200);
+      const landedAt = await page.evaluate(() => window.scrollY);
+      await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(1000);
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(landedAt);
+      assertCleanGuards(guards);
+    });
+  }
+
   test("@desktop-only keyboard scrolling during wheel inertia wins over Lenis", async ({ page, baseURL }) => {
     const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
     await page.goto("/tentang-kami", { waitUntil: "load" });

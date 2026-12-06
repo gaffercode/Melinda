@@ -460,6 +460,7 @@ export function renderRouteMarkdown(
         "",
         "## Prinsip Pengolahan Data Situs Web",
         `- Tiga alur penerusan dari peramban ke WhatsApp resmi (${HOSPITAL_INFO.whatsappDisplay}) menerapkan Zero Server PII (tidak menyimpan data klinis pada server situs web publik ini): (1) formulir cadangan /rujukan-cepat mewajibkan data minimum/inisial pasien (tanpa nama lengkap, NIK, atau No. Rekam Medis) dan konfirmasi otorisasi perujuk sebelum membuka WhatsApp; (2) fitur 'Minta dihubungi' pada widget Chat dengan Melinda mewajibkan checkbox persetujuan eksplisit; dan (3) formulir pendaftaran poliklinik menyusun pesan secara lokal di peramban menuju WhatsApp Admission.`,
+        `- Khusus pada kotak pertanyaan bebas di widget Chat dengan Melinda, pertanyaan diproses secara sementara (ephemeral, tanpa penyimpanan riwayat percakapan di basis data situs web) melalui layanan pemrosesan bahasa AI untuk membantu informasi layanan rumah sakit; pengunjung diimbau tidak memasukkan NIK, nomor rekam medis, nomor telepon pribadi, atau data klinis pribadi.`,
         "- Kerahasiaan rekam medis pasien dikelola terpisah pada sistem informasi rumah sakit (SIMRS) internal yang dilindungi kontrol akses berwenang.",
         `- Pertanyaan terkait pelindungan data pribadi dapat dikirim ke email resmi ${HOSPITAL_INFO.email} atau alamat ${HOSPITAL_INFO.address}.`,
         "",

@@ -1,8 +1,59 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-04 (Early-tap fix plus its release-gate fix merged into monorepo `main` as `e3b184a5`; release in progress. #40 is live.)
+Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite + SSOT knowledge; merged to monorepo `main` and release PR opened on `gaffercode/Melinda`.)
 
 ## Current state
+- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge), worktree `D:\DEV\Monorepo.worktrees\melindasite-gemini-chat`, branch `feat/melindasite-gemini-chat`, base `5eadf44b`. Tier R2 (`@google/genai@^3.7.0`). Gaffer approved ("Gas semua 1–3").**
+  - **What changed** (details in `.agents/DECISIONS.md`):
+    - Installed server-only `@google/genai` (`^3.7.0`) and added `allowBuilds: { protobufjs: false }` in `pnpm-workspace.yaml` so `pnpm install --frozen-lockfile` passes under pnpm 11 (`pnpm audit --json`: 0 vulnerabilities).
+    - Added `src/lib/melinda-chat-topics.ts`, `src/lib/melinda-knowledge.ts` (dynamic SSOT knowledge pack + scoped `unit-guides.ts` retrieval + strict internal route whitelist), `src/lib/melinda-chat-guard.ts` (PII guard, maternal/pediatric emergency red-flag detector, rate limiter, history sanitizer), `src/lib/melinda-chat-ai.ts` (`gemini-3.5-flash-lite`, stateless `store: false`, `thinking_level: "minimal"`, offline/error fallback), and `POST /api/melinda-chat` (`src/app/api/melinda-chat/route.ts`).
+    - Upgraded `MelindaChatWidget.tsx` & `MelindaChatWidget.module.css` (8 quick topics stay instant `$0`, free-text composer calls `/api/melinda-chat`, typing indicator, emergency `tel:+62354691016` action, WhatsApp Admission CTA, privacy micro-notice, `better-typography` 16px mobile input preserved).
+    - Updated `src/app/kebijakan-privasi/page.tsx`, `src/lib/markdown.ts`, `.env.example`, `scripts/deploy-dry-run.mjs` (`GEMINI_API_KEY`, `GEMINI_MODEL` in `SERVER_ONLY`), `playwright.config.ts`, `e2e/helpers/portal.ts`, `tests/melinda-chat-ai.test.mjs`, and `e2e/booking-and-modals.spec.ts`.
+  - **Verification on `feat/melindasite-gemini-chat`:**
+    - `pnpm install --frozen-lockfile` exit 0; `pnpm audit --json` 0 vulnerabilities.
+    - `pnpm run lint` exit 0 (200 files, 0 errors; 1 pre-existing warning in untouched `tests/early-tap.test.mjs`).
+    - `pnpm run typecheck` exit 0.
+    - `pnpm run test` exit 0 (**165/165** passed).
+    - `pnpm run build` exit 0 (70/70 static/SSG routes + `/api/melinda-chat`).
+    - `pnpm run deploy:dry-run` exit 0 (0 secret leaks in `.next/static/**/*.js`).
+    - `PLAYWRIGHT_CHANNEL=msedge pnpm run test:e2e` exit 0 (**44/44** passed across desktop-chromium + mobile-chromium).
+    - Live upstream smoke verification (5/5 PASS in 0.74–1.52 s against `gemini-3.5-flash-lite`, `store: false`): doctor schedules (`/jadwal-dokter`), SC ERACS 6h/2h fasting (`/nest`), VIP Tulip tariff -> WA Admission (`/rumah-sakit`), 3-turn stateless follow-up (`/dokter/dibya-arfianda`), and Hb 9.2 non-diagnostic refusal (`/jadwal-dokter`).
+- **2026-12-06 (Lenis hash race, Gaffer: "Ya, selidiki", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-resync` (`f745e29e`, `f0d2cfc3`), base `578f4239`. Tier R1. Merged into monorepo `main` as `8708a2c6` (no-ff).**
+  - **Root cause** (details in `.agents/DECISIONS.md`, "Lenis re-reads the position after every same-page hash jump"):
+    - When Lenis' own easing completes, it ignores the next native scroll event.
+    - A same-page hash click in that frame loses the jump: Lenis keeps the old position, and the next notch pulls the page back (524 → 479 px). This was the #41 CI flake.
+    - The same race hits a `next/link` to the current page (footer, mega menu).
+    - The race has been live since #40.
+  - **Fix:** after a same-page hash click, the handler waits for the jump's own scroll event and then re-reads the position with `lenis.stop()` + `lenis.start()`.
+  - **Verification:**
+    - On the branch:
+      - The deterministic completion-frame test fails before the fix on both link kinds.
+      - The timing sweep pulls back 0/57 times, against 1/57 before.
+      - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
+      - Full E2E 84/84 (Edge, GPU), and 84/84 under SwiftShader with 4x throttle and no retries.
+    - On `main` after the merge: lint, typecheck and unit 157/157 exit 0.
+  - **Not covered:** Firefox and Safari were not run. A hash link inside an open dialog has no behavioural test.
+- **2026-12-04 (Release #41, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
+  - **Split:** `split/melindasite-early-tap-v2` `e617dc95`, which extends the #40 split `6521316d`. Its tree equals the capsule at monorepo `c42e3589`.
+  - **Release branch:** `release/melindasite-early-tap-v2-20261204` `9036032`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (194 files), typecheck, test 157/157, build 70/70 and dry-run exit 0. Full E2E 40/40 (Edge). The changed files contain no token patterns.
+  - **Environment note:** the earlier clone (`scratchpad/rel-followups`) lost `next/dist/compiled/server-only/empty.js` at about 20:37, so its build failed with `Can't resolve 'server-only'`. The same tree built cleanly in a fresh clone. Defender logged no detection that day. If this shows up again, look for a temp cleaner.
+  - **PR https://github.com/gaffercode/Melinda/pull/41:** `verify`, `e2e`, Vercel and Devin Review ("No Issues Found") are green. All 10 early-tap test runs passed on Linux CI (7 tests: 6 on desktop, 4 on mobile). The shader test took 44 s of its 180 s budget.
+  - **Merge:** `a659fa3` (14:27:58Z), with the full head SHA in `--match-head-commit`. Vercel Production `success`.
+  - **Live smoke:**
+    - Sitemap: 58/58 URLs return 200.
+    - The keeper script is in the HTML. A Chat Admission tap opens the dialog on desktop and on a phone, with no console errors.
+    - The stage is `ready` at `/` and `/tentang-kami` on both viewports.
+    - Desktop hash link during inertia: 524 px, then 643 px.
+    - Live could not force the pre-React window, because holding the chunks back did not delay React there (likely early hints). That window is covered by the e2e spec on CI.
+  - **Open:**
+    1. **New CI flake, in code that has been live since #40.** `stage-and-scroll.spec.ts:82` (hash link during inertia, then the next notch) failed once on desktop and passed on retry. It landed at 524 px correctly, but the next notch went to 479 px, which is the pre-click position (about 359 px) plus 120. So Lenis sometimes still misses the hash jump on a slow runner. `MotionProvider` was unchanged in #41. It has not reproduced locally in more than 20 runs, including SwiftShader with 4x throttle.
+    2. Settling on a scrollbar press has no behavioural test.
+    3. COE prev/next is ignored during inertia.
+    4. Shaders are not precompiled after a context restore.
+  - **Cleanup (needs Gaffer's approval):**
+    - Monorepo branches: `split/melindasite-followups`, `split/melindasite-followups-v2`, `split/melindasite-early-tap` (stale), `split/melindasite-early-tap-v2`, `fix/melindasite-stage-followups`, `fix/melindasite-hash-settle`, `fix/melindasite-early-tap`, `fix/melindasite-early-tap-clear`, plus the #39 branches below.
+    - GitHub branches: `release/melindasite-followups-20261204` and `release/melindasite-early-tap-v2-20261204`.
+    - Worktree `melindasite-immersive`.
 - **2026-12-04 (Release gate for the early-tap fix, Gaffer: "Ya, rilis", then "Ya, merge & rilis"). Branch `fix/melindasite-early-tap-clear` (`39774ca3`), base `5d14d83a`. Tier R1. Merged into monorepo `main` as `e3b184a5` (no-ff).**
   - **What changed:** the release gate found two minor issues, both now fixed (details in `.agents/DECISIONS.md`, "Release gate for the early-tap fix").
     - A later tap elsewhere now cancels a kept early tap, so a late dialog cannot take focus from what the visitor is doing.
