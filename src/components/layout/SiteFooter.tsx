@@ -1,13 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { MagneticButton, Stepper } from "@/components/easyui";
-import { HOSPITAL_INFO, NICU_BED_COUNT, buildWhatsAppUrl } from "@/data/hospitals";
+import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -30,7 +30,6 @@ const REFERRAL_STEPS = [
 ] as const;
 
 export function SiteFooter() {
-  const [expandedSeo, setExpandedSeo] = useState(false);
   const referralRef = useRef<HTMLElement | null>(null);
 
   useGSAP(
@@ -176,27 +175,6 @@ export function SiteFooter() {
           </div>
         </div>
       </section>
-
-      {/* 2. INSTITUTIONAL SEO PARAGRAPH */}
-      <div className="border-t border-[#eaebed] bg-white">
-        <div className="siloam-container py-6 text-[12.5px] leading-[1.65] text-[var(--text-muted)]">
-          <p>
-            RSIA Melinda DHAI Kediri di bawah PT. Adianda Melinda Putri Iskandar melayani kesehatan ibu dan anak sejak 6 Juni 2001 di Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur. Terakreditasi LARS dan dipimpin oleh dr. Ferdi Iskandar, S.H., M.Kn, kami mendampingi setiap keluarga dengan layanan ramah dan standar keselamatan medis yang jelas.
-          </p>
-          {expandedSeo ? (
-            <p className="mt-3">
-              Didukung {HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur rawat inap (VIP Tulip &amp; Rafflesia, Kelas 1–3 standar KRIS BPJS, {HOSPITAL_INFO.bedSummary.babyBoxes} Box Bayi, dan {NICU_BED_COUNT} Bed NICU), 8 depo farmasi, serta IGD dan Ambulance 24 jam (0354-691016), kami menyediakan layanan kandungan &amp; USG 4D, persalinan normal dan SC ERACS, poli anak &amp; imunisasi IDAI, penyakit dalam, konseling laktasi, tes M-NIPT, menu Dapur Sehat Jawa, foto bayi baru lahir, serta antar obat Hay Melinda.
-            </p>
-          ) : null}
-          <button
-            type="button"
-            onClick={() => setExpandedSeo(!expandedSeo)}
-            className="mt-2 text-[12px] font-[520] text-[#067577] hover:underline"
-          >
-            {expandedSeo ? "Tutup Ringkasan" : "Lihat Lebih Banyak"}
-          </button>
-        </div>
-      </div>
 
       </div>
 

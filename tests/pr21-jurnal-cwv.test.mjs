@@ -20,7 +20,8 @@ test("PR21: 6 /jurnal-kesehatan/[slug] articles are published, GEO-optimized, sc
     const words = article.answerFirstSummary.trim().split(/\s+/).length;
     assert.ok(words >= 35 && words <= 65, `${article.slug}: answerFirstSummary should be 35-65 words, got ${words}`);
     assert.equal(article.answerFirstSummary.includes("\u2014"), false, `${article.slug}: answerFirstSummary must not contain em-dash`);
-    assert.ok(article.reviewedBy?.includes("dr. Ferdi Iskandar"), `${article.slug}: reviewedBy must name dr. Ferdi Iskandar`);
+    assert.equal(article.author, "dr. Ferdi Iskandar, S.H., M.Kn", `${article.slug}: author must be dr. Ferdi Iskandar, S.H., M.Kn`);
+    assert.equal(article.reviewedBy, "dr. Ferdi Iskandar, S.H., M.Kn", `${article.slug}: reviewedBy must be dr. Ferdi Iskandar, S.H., M.Kn`);
     assert.match(article.publishedAtIso ?? "", /^\d{4}-\d{2}-\d{2}$/, `${article.slug}: publishedAtIso must be YYYY-MM-DD`);
     assert.match(article.lastReviewedIso ?? "", /^\d{4}-\d{2}-\d{2}$/, `${article.slug}: lastReviewedIso must be YYYY-MM-DD`);
   }
@@ -31,6 +32,7 @@ test("PR21: 6 /jurnal-kesehatan/[slug] articles are published, GEO-optimized, sc
   assert.ok(pageSrc.includes("article.seoTitle"), "generateMetadata must use concise article.seoTitle");
   assert.ok(pageSrc.includes("article.answerFirstSummary"), "Article page must render answerFirstSummary");
   assert.ok(pageSrc.includes("article.reviewedBy"), "Article page must render medical reviewer stamp");
+  assert.ok(pageSrc.includes("Ditulis dan diverifikasi"), "Article page must state written and verified by dr. Ferdi Iskandar");
   assert.ok(pageSrc.includes("buildMedicalWebPageSchema"), "Article page must emit MedicalWebPage JSON-LD");
   assert.ok(pageSrc.includes("buildBreadcrumbSchema"), "Article page must emit BreadcrumbList JSON-LD");
 
@@ -39,6 +41,10 @@ test("PR21: 6 /jurnal-kesehatan/[slug] articles are published, GEO-optimized, sc
     beritaSrc.includes("Artikel kesehatan menunggu tinjauan medis"),
     false,
     "/berita must not display waiting-for-review notice after publishing",
+  );
+  assert.ok(
+    beritaSrc.includes("Ditulis & diverifikasi oleh"),
+    "/berita journal cards must display written and verified credit",
   );
 
   const sitemapSrc = read("src/app/sitemap.ts");

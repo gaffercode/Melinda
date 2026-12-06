@@ -230,6 +230,18 @@ const SCOPED_GUIDE_RULES: ReadonlyArray<{ key: UnitGuideKey; pattern: RegExp }> 
     key: "lab-radiologi-24jam",
     pattern: /\b(lab|laboratorium|darah\s+lengkap|urine|radiologi|rontgen|x-?ray|babygram|ttgo|ogtt|puasa\s+(?:cek|lab|gula))\b/i,
   },
+  {
+    key: "skrining-m-nipt-hpv",
+    pattern: /\b(m-?nipt|nipt|cfdna|trisomi|hpv\s*dna|kanker\s+serviks|skrining\s+genetik)\b/i,
+  },
+  {
+    key: "melinda-voyage",
+    pattern: /\b(voyage|usg\s+bergerak|csr|outreach|bakti\s+sosial|aki|akb)\b/i,
+  },
+  {
+    key: "pelatihan-usg-dasar",
+    pattern: /\b(pelatihan\s+usg|training\s+usg|kursus\s+usg|dokter\s+umum|bidan|knobologi)\b/i,
+  },
 ];
 
 function formatUnitGuideSnippet(guideKey: UnitGuideKey): string {

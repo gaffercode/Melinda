@@ -358,7 +358,7 @@ export function renderRouteMarkdown(
         "",
         "## Jurnal Kesehatan",
         ...HEALTH_ARTICLES.map(
-          (a) => `- [${a.title}](${base}/jurnal-kesehatan/${a.slug}) (${a.category} · ${a.author}): ${a.excerpt}`,
+          (a) => `- [${a.title}](${base}/jurnal-kesehatan/${a.slug}) (${a.category} · Ditulis & diverifikasi oleh ${a.reviewedBy}): ${a.excerpt}`,
         ),
         "",
       ].join("\n"),
@@ -389,7 +389,7 @@ export function renderRouteMarkdown(
         body: [
           `# ${article.title}`,
           "",
-          `*${article.category} · Oleh ${article.author} · Ditinjau oleh ${article.reviewedBy} · Diperbarui ${article.lastReviewedIso} · ${article.readMinutes} menit baca*`,
+          `*${article.category} · Ditulis dan diverifikasi oleh ${article.reviewedBy} · Diperbarui ${article.lastReviewedIso} · ${article.readMinutes} menit baca*`,
           "",
           "## Ringkasan Singkat",
           "",

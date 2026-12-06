@@ -111,8 +111,13 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               <BlogBanner image={article.heroImage} loading="eager" />
             </div>
             <div className={styles.byline}>
-              <p className="melinda-meta">Oleh {article.author} · {article.readMinutes} menit baca</p>
-              <p className="melinda-meta text-[var(--primary-ink)]">Ditinjau secara medis oleh {article.reviewedBy} · Diperbarui 3 Desember 2026</p>
+              <p className="melinda-meta text-[var(--primary-ink)]">
+                Ditulis dan diverifikasi secara medis oleh{" "}
+                <strong className="font-[560] text-[var(--text-title)]">{article.reviewedBy}</strong>
+              </p>
+              <p className="melinda-meta">
+                {article.readMinutes} menit baca · Diperbarui 6 Desember 2026
+              </p>
             </div>
           </div>
           {toc.length ? (
@@ -158,9 +163,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               ))}
             </div>
             <p className={`${styles.disclaimer} melinda-caption`}>
-              Artikel ini bersifat edukatif. Untuk diagnosis dan perawatan, konsultasikan dengan
-              tenaga kesehatan. Bila ada keluhan darurat, hubungi IGD 24 Jam RSIA Melinda DHAI
-              Kediri di <a href="tel:0354691016">0354-691016</a>.
+              Artikel edukasi kesehatan ini ditulis dan diverifikasi oleh {article.reviewedBy}{" "}
+              (Direktur Utama RSIA Melinda DHAI Kediri). Informasi ini bersifat edukatif dan tidak
+              menggantikan konsultasi, diagnosis, atau perawatan medis langsung. Bila ada keluhan
+              darurat, hubungi IGD 24 Jam RSIA Melinda DHAI Kediri di{" "}
+              <a href="tel:0354691016">0354-691016</a>.
             </p>
           </div>
         </div>

@@ -37,7 +37,7 @@ export function HomepageJournalSection({
             </span>
           </h2>
           <p className="melinda-body mt-2.5">
-            Pilih topik kehamilan, persalinan, kesehatan anak, atau pemeriksaan kesehatan keluarga yang telah melalui tinjauan medis tim dokter RSIA Melinda.
+            Pilih topik kehamilan, persalinan, kesehatan anak, atau pemeriksaan kesehatan keluarga yang ditulis dan diverifikasi oleh dr. Ferdi Iskandar, S.H., M.Kn serta telah melalui tinjauan medis tim dokter RSIA Melinda.
           </p>
           <Link
             href="/berita?rubrik=jurnal#jurnal-kesehatan"
@@ -90,7 +90,9 @@ export function HomepageJournalSection({
                         <h3 className="melinda-h3 mt-1 line-clamp-2 group-hover:text-[#067577]">
                           {art.title}
                         </h3>
-                        <p className="melinda-meta mt-2">Oleh {art.author}</p>
+                        <p className="melinda-meta mt-2">
+                          Ditulis &amp; diverifikasi oleh {art.reviewedBy}
+                        </p>
                       </div>
                     </div>
                     <div className="px-4 pb-4">

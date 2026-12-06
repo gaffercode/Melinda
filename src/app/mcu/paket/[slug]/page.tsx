@@ -43,8 +43,22 @@ export default async function McuDetailPage({
   if (!pkg) notFound();
   const clinicalGuide = getClinicalGuideByMcuSlug(pkg.slug);
 
+  const isProgramOutreach =
+    pkg.slug === "melinda-voyage-outreach" || pkg.slug === "pelatihan-usg-klinis";
+  const showFastingMeta = !pkg.isInformational && !isProgramOutreach;
+  const durationLabel = /^\d/.test(pkg.durationEstimate)
+    ? `Estimasi ${pkg.durationEstimate}`
+    : pkg.durationEstimate;
+  const waButtonLabel = pkg.isInformational
+    ? "Tanya Program via WhatsApp"
+    : pkg.slug === "melinda-voyage-outreach"
+      ? "Ajukan Kunjungan via WhatsApp"
+      : pkg.slug === "pelatihan-usg-klinis"
+        ? "Info Jadwal & Daftar via WhatsApp"
+        : "Tanya Tarif via WhatsApp";
+
   const waUrl = buildWhatsAppUrl(
-    `Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan ${pkg.isInformational ? "informasi program" : "detail dan reservasi layanan"} "${pkg.title}".`,
+    `Halo Admission RSIA Melinda DHAI Kediri, saya ingin menanyakan ${pkg.isInformational || isProgramOutreach ? "informasi program" : "detail dan reservasi layanan"} "${pkg.title}".`,
   );
 
   return (
@@ -87,9 +101,13 @@ export default async function McuDetailPage({
             {!pkg.isInformational ? (
               <>
                 <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
-                <span>Estimasi {pkg.durationEstimate}</span>
-                <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
-                <span>{pkg.fastingRequired ? "Cek ketentuan puasa lab" : "Tidak perlu puasa"}</span>
+                <span>{durationLabel}</span>
+                {showFastingMeta ? (
+                  <>
+                    <span aria-hidden="true" className="text-[#c5dbe0]">·</span>
+                    <span>{pkg.fastingRequired ? "Cek ketentuan puasa lab" : "Tidak perlu puasa"}</span>
+                  </>
+                ) : null}
               </>
             ) : null}
           </div>
@@ -156,7 +174,7 @@ export default async function McuDetailPage({
                 rel="noreferrer noopener"
                 className="inline-flex h-10.5 w-full items-center justify-center gap-2 rounded-lg border border-[#cde2e4] bg-white px-4 text-[12.5px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
               >
-                <span>{pkg.isInformational ? "Tanya Program via WhatsApp" : "Tanya Tarif via WhatsApp"}</span>
+                <span>{waButtonLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" strokeWidth={1.6} />
               </a>
             </div>

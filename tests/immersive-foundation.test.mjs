@@ -139,8 +139,10 @@ test("chapter poses blend linearly, clamp t, and keep a sane field of view", () 
 test("stage windows sit only where the canvas is meant to show, and overlays keep their stacking order", () => {
   const home = read("src/components/home/MelindaHomepageExact.tsx");
   const windows = [...home.matchAll(/id="(\w[\w-]*)"[^>]*?data-stage-window|data-stage-window[^>]*?id="(\w[\w-]*)"/g)];
-  assert.equal((home.match(/data-stage-window/g) ?? []).length, 4, "homepage windows: COE track, darkzone, appointment, accreditation");
+  assert.equal((home.match(/data-stage-window/g) ?? []).length, 3, "homepage windows: darkzone, appointment, accreditation");
   assert.ok(windows.length >= 3);
+  assert.match(home, /id="siloamCoes"[^>]*bg-white/, "01–06 Pusat Unggulan keeps clean white background");
+  assert.match(home, /id="siloamServices"[^>]*bg-white/, "Layanan Medis Terpadu keeps clean white background");
 
   const page = read("src/app/pusat-unggulan/page.tsx");
   assert.match(page, /<div className="bg-white pb-20 sm:pb-24">\s*<PusatUnggulanShowcase/, "the unit grid and its gutters sit on white");

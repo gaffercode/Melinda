@@ -12,7 +12,10 @@ export type UnitGuideKey =
   | "baby-newborn-photography"
   | "dapur-sehat-jawa"
   | "vaksinasi-anak-hamil"
-  | "lab-radiologi-24jam";
+  | "lab-radiologi-24jam"
+  | "skrining-m-nipt-hpv"
+  | "melinda-voyage"
+  | "pelatihan-usg-dasar";
 
 export interface UnitGuidePillar {
   code: string;
@@ -1862,6 +1865,570 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     educationalNotice:
       "Informasi persiapan dan jenis pemeriksaan laboratorium, EKG, dan radiologi pada halaman ini bersifat edukatif. Pembacaan hasil serta penegakan diagnosis tetap menjadi wewenang dokter; untuk keluhan gawat darurat segera hubungi IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
   },
+
+  "skrining-m-nipt-hpv": {
+    key: "skrining-m-nipt-hpv",
+    eyebrow: "Skrining Preventif Presisi Ibu & Perempuan",
+    title: "Penjelasan Lengkap, Guna, dan Misi Tes Skrining M-NIPT & HPV DNA",
+    answerFirstSummary:
+      "Tes M-NIPT di RSIA Melinda DHAI Kediri adalah skrining non-invasif memakai sampel darah vena ibu mulai usia kehamilan 10 minggu untuk menilai risiko kelainan kromosom janin seperti Trisomi 21, 18, dan 13 secara aman. Bersamaan dengan layanan tes HPV DNA molekuler untuk deteksi dini virus penyebab kanker leher rahim, keduanya dirancang untuk pencegahan dan perencanaan perawatan sejak tahap paling awal bersama dokter Sp.OG.",
+    reviewedBy: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin. & dr. Ferdi Iskandar, S.H., M.Kn",
+    lastReviewedIso: "2026-12-06",
+    overviewParagraphs: [
+      "M-NIPT (Melinda Non-Invasive Prenatal Testing) merupakan metode skrining prenatal modern yang menganalisis fragmen kecil DNA plasenta janin bebas sel (cell-free fetal DNA) yang beredar secara alami di aliran darah ibu selama kehamilan. Karena sampel diambil cukup dari darah vena lengan ibu tanpa menyentuh kantung ketuban, pemeriksaan ini tidak menimbulkan risiko keguguran maupun trauma pada janin dan sudah dapat dijalankan sejak usia kehamilan mencapai 10 minggu.",
+      "Guna utama M-NIPT adalah membantu orang tua dan dokter spesialis kandungan menilai tingkat risiko kelainan kromosom tersering pada janin, yakni Trisomi 21 (Sindrom Down), Trisomi 18 (Sindrom Edwards), Trisomi 13 (Sindrom Patau), serta pilihan evaluasi kromosom seks sesuai kebutuhan klinis. Dengan informasi risiko sejak trimester awal, dokter dapat menyusun rencana pemantauan kehamilan, pemeriksaan USG anatomi lebih terarah, serta kesiapan tim perinatologi dan keluarga jauh sebelum hari persalinan tiba.",
+      "Pada sisi kesehatan reproduksi perempuan, RSIA Melinda DHAI Kediri juga menyediakan tes HPV DNA molekuler untuk mendeteksi materi genetik Human Papillomavirus subtipe risiko tinggi, terutama HPV 16, HPV 18, dan subtipe onkogenik lain yang menjadi penyebab utama kanker leher rahim. Berbeda dari pemeriksaan yang menunggu perubahan sel terlihat di mikroskop, tes HPV DNA mampu mengenali keberadaan virus penyebab lebih dini sehingga pencegahan dan evaluasi lanjutan dapat dilakukan sebelum lesi berkembang menjadi kanker invasif.",
+      "Misi RSIA Melinda DHAI Kediri menghadirkan paket skrining M-NIPT dan HPV DNA di Kediri Raya adalah memperluas akses kedokteran preventif berbasis bukti bagi ibu hamil dan perempuan tanpa harus bepergian ke kota besar. Kami ingin setiap keputusan medis keluarga berangkat dari edukasi yang jujur, termasuk menegaskan secara jelas bahwa hasil skrining memerlukan pembacaan langsung oleh dokter Sp.OG dan tidak menggantikan prosedur diagnostik konfirmatif apabila ditemukan risiko tinggi.",
+    ],
+    clinicalPillarsEyebrow: "Tujuan, Manfaat & Alur Klinis",
+    clinicalPillarsTitle: "Empat Pilar Layanan Skrining M-NIPT & HPV DNA",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "M-NIPT · Skrining Kromosom Janin",
+        title: "Aman Bagi Janin, Mulai Usia Kehamilan 10 Minggu",
+        summary:
+          "Pengambilan darah vena ibu diukur setelah dokter memastikan usia kehamilan, jumlah janin, dan detak jantung melalui pemeriksaan USG awal.",
+        points: [
+          "Non-invasif: hanya membutuhkan sampel darah lengan ibu tanpa prosedur tusukan ke rahim.",
+          "Menilai risiko kelainan kromosom utama (Trisomi 21, Trisomi 18, dan Trisomi 13) dengan sensitivitas skrining tinggi.",
+          "Membantu ibu usia kehamilan 35 tahun ke atas, riwayat kelainan kromosom sebelumnya, maupun pasangan yang menginginkan ketenangan informasi sejak trimester pertama.",
+          "Tetap dipadukan dengan USG skrining anatomi terstruktur agar gambaran pertumbuhan organ janin lengkap.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "HPV DNA · Deteksi Dini Serviks",
+        title: "Menemukan Risiko Kanker Leher Rahim Sebelum Bergejala",
+        summary:
+          "Kanker leher rahim berkembang perlahan selama bertahun-tahun tanpa keluhan awal, sehingga deteksi molekuler HPV risiko tinggi menjadi langkah perlindungan paling efektif.",
+        points: [
+          "Mengidentifikasi infeksi persisten virus HPV risiko tinggi (HPV 16, 18, dan tipe risiko tinggi lainnya) secara langsung pada tingkat DNA.",
+          "Mendukung target Rencana Aksi Nasional Eliminasi Kanker Leher Rahim Kemenkes RI dan rekomendasi WHO untuk perempuan usia 30 hingga 69 tahun.",
+          "Pengambilan spesimen usap serviks berlangsung singkat di ruang poli yang menjaga privasi dan kenyamanan pasien.",
+          "Memungkinkan dokter menentukan jarak skrining ulang yang tepat atau evaluasi lanjutan bila ditemukan hasil positif.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Konseling Pra-Tes & Persiapan",
+        title: "Memahami Batas Skrining Sebelum Mengambil Keputusan",
+        summary:
+          "Setiap pasien memperoleh penjelasan transparan mengenai manfaat, keterbatasan, estimasi waktu keluar hasil, serta langkah antisipasi hasil pemeriksaan.",
+        points: [
+          "Dokter menjelaskan perbedaan mendasar antara tes skrining (penilaian risiko) dan tes diagnostik pasti.",
+          "Penyesuaian pilihan panel M-NIPT atau kombinasi HPV DNA dengan Pap smear (co-testing) sesuai usia dan riwayat medis.",
+          "Verifikasi faktor yang memengaruhi akurasi sampel, seperti usia gestasi minimal 10 minggu, kehamilan kembar, atau waktu siklus haid untuk HPV DNA.",
+          "Estimasi biaya dan alur pengiriman laboratorium disampaikan secara terbuka di awal bersama petugas Admission.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Interpretasi & Tindak Lanjut",
+        title: "Pendampingan Medis Utuh Setelah Hasil Keluar",
+        summary:
+          "Hasil laboratorium tidak diserahkan begitu saja sebagai angka mentah, melainkan dibahas bersama dokter spesialis kandungan agar pasien memperoleh langkah klinis yang tenang dan terarah.",
+        points: [
+          "Hasil M-NIPT risiko rendah dilanjutkan dengan jadwal pemeriksaan antenatal rutin dan USG anatomi trimester kedua.",
+          "Hasil M-NIPT risiko tinggi diarahkan pada konseling genetik, evaluasi USG fetomaternal mendalam, serta pembahasan opsi pemeriksaan diagnostik konfirmatif.",
+          "Hasil HPV DNA negatif memberi acuan jadwal skrining berkala bersama dokter, sedangkan hasil positif ditindaklanjuti sesuai protokol klinis tanpa kepanikan.",
+          "Kerahasiaan data genetik dan rekam medis pasien dijaga sesuai UU PDP dan Permenkes Rekam Medis Elektronik.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Perbandingan Skrining Preventif",
+      title: "Ringkasan Perbedaan Tujuan, Waktu & Alur M-NIPT dan HPV DNA",
+      caption:
+        "Mengacu pada pedoman ACOG, WHO Screening Cervical Pre-cancer Lesions, dan Kemenkes RI. Pemilihan pemeriksaan ditetapkan bersama dokter Sp.OG sesuai indikasi masing-masing pasien.",
+      headers: ["Aspek Pemeriksaan", "Tes Skrining M-NIPT", "Tes Skrining HPV DNA"],
+      rows: [
+        [
+          "Sasaran Utama",
+          "Ibu hamil mulai usia kehamilan 10 minggu (tunggal maupun kembar sesuai kriteria klinis).",
+          "Perempuan usia 30 hingga 69 tahun atau wanita yang sudah aktif secara seksual sesuai anjuran dokter.",
+        ],
+        [
+          "Tujuan & Guna",
+          "Menilai risiko kelainan kromosom janin (Trisomi 21, 18, 13) secara dini tanpa tindakan invasif.",
+          "Mendeteksi keberadaan DNA virus HPV risiko tinggi penyebab utama kanker leher rahim sebelum gejala muncul.",
+        ],
+        [
+          "Jenis Sampel",
+          "Sampel darah vena lengan ibu (±10 ml) tanpa perlu puasa sebelumnya.",
+          "Sampel usap cairan/sel permukaan serviks yang diambil singkat oleh dokter di ruang periksa.",
+        ],
+        [
+          "Sifat Hasil",
+          "Skrining penilaian risiko (risiko rendah atau risiko tinggi), bersifat non-diagnostik.",
+          "Deteksi kualitatif/genotyping keberadaan DNA HPV risiko tinggi (positif atau negatif per subtipe).",
+        ],
+        [
+          "Tindak Lanjut Klinis",
+          "Konsultasi hasil bersama Sp.OG; bila risiko tinggi, dibahas evaluasi USG detail dan uji konfirmasi.",
+          "Konsultasi Sp.OG untuk jadwal kontrol berkala (bila negatif) atau pemeriksaan lanjutan serviks (bila positif).",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Sasaran Skrining, Kewaspadaan Gejala & Persiapan Kunjungan",
+    routineEyebrow: "Siapa yang Dianjurkan",
+    routineHeading: "Indikasi & Sasaran Skrining M-NIPT serta HPV DNA",
+    routineIndications: [
+      "Ibu hamil usia kehamilan 10 minggu ke atas yang menginginkan skrining kelainan kromosom janin secara aman dan non-invasif.",
+      "Ibu hamil berusia 35 tahun ke atas, memiliki riwayat kehamilan dengan kelainan kromosom, atau hasil skrining awal yang perlu evaluasi tambahan.",
+      "Perempuan usia 30 tahun ke atas atau yang sudah aktif secara seksual sebagai deteksi dini kanker leher rahim secara berkala.",
+      "Perempuan dengan riwayat hasil Pap smear atau tes IVA meragukan yang memerlukan konfirmasi status infeksi HPV risiko tinggi.",
+    ],
+    urgentEyebrow: "Jangan Menunggu Skrining Rutin",
+    urgentHeading: "Keluhan yang Harus Segera Diperiksakan ke Dokter / IGD",
+    urgentRedFlags: [
+      "Perdarahan jalan lahir saat hamil, nyeri perut hebat, atau keluarnya cairan ketuban sebelum waktunya: segera ke IGD 24 Jam.",
+      "Perdarahan vagina di luar siklus haid, perdarahan setelah berhubungan seksual, atau perdarahan setelah menopause.",
+      "Keputihan berbau menyengat berkepanjangan disertai darah atau nyeri panggul menetap.",
+      "Pada ibu hamil, penurunan gerak janin mendadak, pusing berat, pandangan kabur, atau tekanan darah tinggi: jangan menunda evaluasi medis.",
+    ],
+    preparationEyebrow: "Langkah Persiapan",
+    preparationTitle: "Persiapan Sebelum Menjalani Tes M-NIPT atau HPV DNA",
+    preparationSteps: [
+      "Jadwalkan konsultasi Poli Kandungan melalui WhatsApp Admission (+62 811-3650-101) agar dokter dapat memastikan kelayakan usia kehamilan atau waktu siklus haid.",
+      "Untuk M-NIPT, ibu tidak perlu berpuasa; pastikan cukup makan, minum air putih, dan membawa Buku KIA serta hasil USG terakhir.",
+      "Untuk tes HPV DNA, jadwalkan di luar masa menstruasi dan hindari hubungan seksual, cairan pembersih vagina, atau obat ovula selama 48 jam sebelumnya.",
+      "Catat riwayat kehamilan, riwayat vaksinasi HPV, serta hasil Pap smear sebelumnya untuk memudahkan konseling bersama dokter Sp.OG.",
+    ],
+    faqs: [
+      {
+        id: "nipt-1",
+        category: "Keamanan M-NIPT",
+        question: "Apakah tes M-NIPT aman bagi janin dan apakah ibu harus berpuasa?",
+        answer:
+          "Tes M-NIPT sangat aman bagi janin karena hanya mengambil sampel darah dari pembuluh vena lengan ibu seperti pemeriksaan laboratorium biasa, tanpa menyentuh rahim atau cairan ketuban. Ibu juga tidak perlu berpuasa sebelum pengambilan darah.",
+      },
+      {
+        id: "nipt-2",
+        category: "Skrining vs Diagnosis",
+        question: "Jika hasil M-NIPT menunjukkan risiko tinggi, apakah pasti janin mengalami kelainan kromosom?",
+        answer:
+          "M-NIPT merupakan tes skrining dengan ketepatan tinggi, namun tetap bersifat non-diagnostik. Apabila hasil menunjukkan risiko tinggi, dokter spesialis kandungan akan menjelaskan maknanya secara menyeluruh dan mendiskusikan langkah evaluasi lanjutan serta pemeriksaan diagnostik konfirmatif yang sesuai.",
+      },
+      {
+        id: "nipt-3",
+        category: "Perbedaan Tes Serviks",
+        question: "Apa perbedaan tes HPV DNA dengan Pap smear biasa?",
+        answer:
+          "Pap smear melihat apakah sel permukaan leher rahim sudah mengalami perubahan bentuk abnormal di bawah mikroskop, sedangkan tes HPV DNA langsung mendeteksi keberadaan materi genetik virus HPV risiko tinggi pemicu kanker serviks. Keduanya saling melengkapi dan dokter akan menyarankan pilihan terbaik sesuai usia serta riwayat pasien.",
+      },
+      {
+        id: "nipt-4",
+        category: "Vaksin HPV",
+        question: "Apakah perempuan yang sudah divaksin HPV masih perlu menjalani tes skrining HPV DNA?",
+        answer:
+          "Ya, skrining tetap dianjurkan sesuai jadwal dokter. Vaksin HPV melindungi dari sebagian besar subtipe virus penyebab kanker serviks tersering, namun pemeriksaan skrining berkala memastikan perlindungan kesehatan leher rahim tetap terpantau menyeluruh.",
+      },
+      {
+        id: "nipt-5",
+        category: "Waktu Pemeriksaan",
+        question: "Kapan usia kehamilan paling tepat untuk mulai melakukan M-NIPT?",
+        answer:
+          "M-NIPT dapat mulai dikerjakan sejak usia kehamilan genap 10 minggu berdasarkan hasil konfirmasi USG. Di bawah usia 10 minggu, kadar fragmen DNA janin dalam darah ibu biasanya belum cukup tinggi untuk dianalisis secara akurat.",
+      },
+    ],
+    referencesEyebrow: "Referensi Pedoman Skrining & Onkologi Preventif",
+    references: [
+      {
+        organization: "American College of Obstetricians and Gynecologists (ACOG)",
+        title: "Practice Bulletin No. 226: Screening for Fetal Chromosomal Abnormalities",
+        year: "2020/2024",
+      },
+      {
+        organization: "World Health Organization (WHO)",
+        title: "WHO Guideline for Screening and Treatment of Cervical Pre-cancer Lesions for Cervical Cancer Prevention",
+        year: "2021/2024",
+      },
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Rencana Aksi Nasional (RAN) Eliminasi Kanker Leher Rahim di Indonesia 2023–2030",
+        year: "2023",
+      },
+    ],
+    educationalNotice:
+      "Informasi mengenai skrining M-NIPT dan tes HPV DNA pada halaman ini bersifat edukatif dan non-diagnostik. Pemilihan panel tes, pembacaan hasil, dan rencana tindak lanjut klinis ditetapkan langsung oleh dokter spesialis kandungan; untuk keluhan darurat hubungi IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
+  },
+
+  "melinda-voyage": {
+    key: "melinda-voyage",
+    eyebrow: "Program CSR Kesehatan Ibu & Anak Kediri Raya",
+    title: "Melinda Voyage: Misi CSR Pemeriksaan USG Bergerak untuk Menurunkan AKI & AKB",
+    answerFirstSummary:
+      "Melinda Voyage adalah program Corporate Social Responsibility (CSR) RSIA Melinda DHAI Kediri yang terjun langsung ke masyarakat Kediri Raya membawa pemeriksaan USG kehamilan portabel bersama dokter spesialis kandungan secara gratis bagi peserta mitra. Program ini menjadi wujud nyata pemerataan akses USG bagi ibu hamil yang kesulitan menjangkau layanan rumah sakit guna mendukung deteksi dini risiko tinggi dan percepatan penurunan Angka Kematian Ibu (AKI) serta Angka Kematian Bayi/Anak (AKB).",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn & dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    lastReviewedIso: "2026-12-06",
+    overviewParagraphs: [
+      "Melinda Voyage lahir dari kenyataan di lapangan bahwa masih banyak ibu hamil di wilayah penyangga, pedesaan, dan komunitas padat sekitar Kediri Raya yang kesulitan mengakses pemeriksaan USG kehamilan secara teratur. Kendala jarak menuju rumah sakit rujukan, keterbatasan transportasi, beban biaya, hingga padatnya antrean layanan primer sering membuat seorang ibu melewati trimester demi trimester tanpa pernah mendapatkan evaluasi USG yang memadai.",
+      "Sebagai program Corporate Social Responsibility (CSR) unggulan RSIA Melinda DHAI Kediri, Melinda Voyage mengambil langkah jemput bola dengan terjun langsung ke puskesmas, posyandu, balai desa, dan titik komunitas masyarakat. Tim medis yang dipimpin dokter spesialis kandungan bersama bidan membawa perangkat USG portabel untuk memeriksa kondisi kehamilan ibu secara langsung, gratis bagi peserta yang terdaftar melalui mitra komunitas atau faskes setempat.",
+      "Korelasi program ini terhadap upaya penurunan Angka Kematian Ibu (AKI) dan Angka Kematian Bayi dan Anak (AKB) sangat erat dan langsung menyentuh akar persoalan. Banyak kasus kegawatdaruratan obstetri dan kematian maternal maupun neonatal berawal dari keterlambatan mengenali faktor risiko tinggi, seperti plasenta previa, kelainan letak janin (sungsang atau melintang), kehamilan kembar, pertumbuhan janin terhambat (IUGR), air ketuban terlalu sedikit, serta preeklampsia. Ketika temuan tersebut terdeteksi jauh hari melalui kunjungan USG bergerak di tengah masyarakat, ibu dan keluarga tidak lagi datang dalam keadaan darurat di menit terakhir.",
+      "Misi Melinda Voyage melampaui pemeriksaan sesaat di lokasi kegiatan. Setiap hasil USG dicatat rapi pada Buku KIA, dijelaskan dengan bahasa yang mudah dipahami ibu dan suami, lalu disinergikan bersama bidan desa serta puskesmas setempat. Apabila ditemukan indikasi kehamilan risiko tinggi, tim langsung membantu menyambungkan ibu ke alur rujukan terencana maupun jalur Rujukan Cepat dan IGD 24 Jam RSIA Melinda DHAI Kediri agar keselamatan ibu dan bayi terjaga hingga proses persalinan tuntas.",
+    ],
+    clinicalPillarsEyebrow: "Misi CSR, Guna & Dampak Lapangan",
+    clinicalPillarsTitle: "Empat Pilar Aksi Nyata Melinda Voyage di Masyarakat",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Aksi Nyata CSR Maternal",
+        title: "Menjemput Bola ke Wilayah dengan Akses USG Terbatas",
+        summary:
+          "RSIA Melinda DHAI Kediri menurunkan langsung tim dokter spesialis kandungan, bidan, dan perangkat USG portabel ke lokasi yang dekat dengan tempat tinggal ibu hamil.",
+        points: [
+          "Menghilangkan hambatan jarak tempuh, ongkos transportasi, dan keterbatasan akses fasilitas USG di wilayah pedesaan maupun pinggiran Kediri Raya.",
+          "Memberikan layanan pemeriksaan USG secara gratis bagi ibu hamil peserta kegiatan mitra puskesmas, desa, dan komunitas.",
+          "Menjaga standar privasi, kebersihan probe, dan kenyamanan pemeriksaan lapangan layaknya ruang periksa poliklinik.",
+          "Menjadikan kegiatan sosial rumah sakit terarah pada kebutuhan klinis prioritas kesehatan ibu dan anak.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Korelasi Penurunan AKI & AKB",
+        title: "Deteksi Dini Kehamilan Risiko Tinggi untuk Memutus Three Delays",
+        summary:
+          "Sebagian besar kematian ibu dan bayi dapat dicegah bila tanda bahaya dan penyulit anatomis dikenali lebih awal sebelum proses persalinan dimulai.",
+        points: [
+          "Mendeteksi dini kelainan letak plasenta (seperti plasenta previa) yang berisiko memicu perdarahan hebat saat persalinan.",
+          "Mengenali malpresentasi janin (sungsang atau melintang), kehamilan ganda, serta ketidaksesuaian ukuran janin terhadap usia kehamilan.",
+          "Menilai denyut jantung janin dan kecukupan volume air ketuban untuk mencegah gawat janin yang tidak terdeteksi.",
+          "Memadukan evaluasi USG dengan pemeriksaan tekanan darah guna menangkap risiko hipertensi kehamilan dan preeklampsia lebih awal.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "Edukasi Ibu, Keluarga & Buku KIA",
+        title: "Memberdayakan Ibu Hamil agar Paham Tanda Bahaya",
+        summary:
+          "Pemeriksaan USG lapangan dimanfaatkan sebagai ruang dialog hangat agar ibu hamil, suami, dan keluarga memahami kondisi janin serta rencana persalinan aman.",
+        points: [
+          "Seluruh temuan biometri dasar, taksiran usia kehamilan, dan catatan risiko ditulis jelas pada Buku KIA.",
+          "Edukasi tanda bahaya trimester kedua dan ketiga yang mengharuskan ibu segera mencari pertolongan medis.",
+          "Penyuluhan pemenuhan gizi kehamilan, pencegahan anemia, dan persiapan persalinan di fasilitas kesehatan.",
+          "Mendorong keterlibatan suami dan keluarga dalam menyiapkan dana, transportasi, dan pilihan fasilitas rujukan.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Jembatan Rujukan FKTP",
+        title: "Kolaborasi Erat dengan Bidan Desa, Puskesmas & IGD 24 Jam",
+        summary:
+          "Setiap temuan kehamilan berisiko tinggi langsung diteruskan ke jaringan layanan agar ibu tidak kehilangan arah setelah kegiatan CSR selesai.",
+        points: [
+          "Diskusi kasus bersama bidan koordinator dan dokter puskesmas setempat untuk menyelaraskan rencana pemantauan antenatal.",
+          "Penyusunan rekomendasi rujukan terencana menggunakan penjaminan BPJS Kesehatan (JKN) sesuai ketentuan berjenjang.",
+          "Akses langsung ke sistem Rujukan Cepat 1 halaman RSIA Melinda apabila diperlukan kesiapan Kamar Bersalin, OK ERACS, atau NICU.",
+          "Menjadi sarana alih pengetahuan praktis di lapangan yang melengkapi program Pelatihan USG Dasar bagi tenaga kesehatan mitra.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Ruang Lingkup & Dampak CSR",
+      title: "Peta Peran Melinda Voyage dalam Menunjang Keselamatan Ibu dan Anak",
+      caption:
+        "Selaras dengan pedoman pelayanan antenatal terpadu Kemenkes RI dan kerangka percepatan penurunan AKI serta AKB di tingkat daerah.",
+      headers: ["Fokus Intervensi Lapangan", "Permasalahan yang Dijawab", "Dampak Terhadap Penurunan AKI & AKB"],
+      rows: [
+        [
+          "Pemeriksaan USG Portabel di Komunitas",
+          "Ibu hamil di area jauh dari RS sulit mengakses USG minimal 2 kali sesuai standar ANC Kemenkes.",
+          "Memastikan skrining usia kehamilan, plasenta, dan janin tetap menjangkau lapisan masyarakat yang paling rentan.",
+        ],
+        [
+          "Penapisan Plasenta & Letak Janin",
+          "Plasenta previa dan letak lintang/sungsang baru ketahuan saat ibu sudah mengalami kontraksi persalinan.",
+          "Persalinan risiko tinggi dapat direncanakan di rumah sakit berfasilitas OK dan transfusi sehingga mencegah perdarahan darurat.",
+        ],
+        [
+          "Skrining Preeklampsia & Tekanan Darah",
+          "Hipertensi dalam kehamilan sering tidak bergejala hingga berkembang menjadi kejang eklampsia.",
+          "Ibu berisiko tinggi segera mendapat pemantauan ketat dokter dan rujukan tepat waktu sebelum komplikasi fatal terjadi.",
+        ],
+        [
+          "Pencatatan Terpadu di Buku KIA",
+          "Informasi medis antar faskes kerap terputus saat ibu berpindah dari bidan desa ke rumah sakit.",
+          "Riwayat USG terdokumentasi rapi sehingga tim rujukan dapat bertindak cepat dan akurat saat persalinan tiba.",
+        ],
+        [
+          "Jejaring Rujukan Cepat & BPJS",
+          "Keluarga bingung langkah berikutnya ketika ditemukan kelainan pada hasil pemeriksaan kehamilan.",
+          "Memutus keterlambatan mengambil keputusan dan keterlambatan tiba di fasilitas rujukan (Three Delays).",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Sasaran Kunjungan CSR, Kewaspadaan Darurat & Pengajuan Mitra",
+    routineEyebrow: "Sasaran & Mitra Program",
+    routineHeading: "Siapa yang Dapat Mengajukan Kunjungan Melinda Voyage",
+    routineIndications: [
+      "Puskesmas dan jaringan Pustu di Kota maupun Kabupaten Kediri yang ingin memperluas cakupan USG ibu hamil di wilayah binaannya.",
+      "Bidan desa, bidan koordinator, dan posyandu yang memiliki ibu hamil belum pernah menjalani USG atau memiliki keterbatasan akses transportasi.",
+      "Pemerintah desa, PKK, lembaga sosial, serta komunitas keluarga yang mengadakan bakti sosial kesehatan ibu dan anak.",
+      "Ibu hamil trimester pertama, kedua, maupun ketiga di lokasi mitra kegiatan yang membutuhkan evaluasi perkembangan janin dan edukasi persalinan aman.",
+    ],
+    urgentEyebrow: "Prioritas Keselamatan",
+    urgentHeading: "Tanda Bahaya yang Tidak Boleh Menunggu Jadwal Kunjungan",
+    urgentRedFlags: [
+      "Perdarahan dari jalan lahir pada usia kehamilan berapa pun: segera menuju IGD 24 Jam RSIA Melinda (0354-691016).",
+      "Gerakan janin terasa berkurang drastis atau berhenti pada kehamilan trimester akhir.",
+      "Sakit kepala hebat, pandangan kabur, nyeri ulu hati, bengkak mendadak pada wajah/tangan, atau kejang.",
+      "Air ketuban pecah atau merembes sebelum waktunya, demam tinggi, maupun kontraksi teratur sebelum 37 minggu.",
+    ],
+    preparationEyebrow: "Alur Kemitraan CSR",
+    preparationTitle: "Cara Mengajukan Jadwal Kunjungan Melinda Voyage",
+    preparationSteps: [
+      "Hubungi Humas atau WhatsApp Admission RSIA Melinda DHAI Kediri (+62 811-3650-101) untuk menyampaikan usulan lokasi, estimasi jumlah ibu hamil, dan rencana tanggal kegiatan.",
+      "Koordinasikan ruang pemeriksaan tertutup yang layak, sumber listrik pendukung, dan daftar peserta bersama bidan koordinator atau kader setempat.",
+      "Ingatkan setiap ibu hamil peserta untuk membawa Buku KIA, KTP, kartu JKN/BPJS Kesehatan, serta mengenakan pakaian dua potong agar pemeriksaan nyaman.",
+      "Setelah kegiatan selesai, tim RSIA Melinda menyerahkan rekap temuan risiko tinggi kepada bidan/puskesmas mitra guna pemantauan rujukan lanjutan.",
+    ],
+    faqs: [
+      {
+        id: "voyage-1",
+        category: "Program CSR & Biaya",
+        question: "Apakah pemeriksaan USG melalui Melinda Voyage benar-benar gratis bagi ibu hamil peserta mitra?",
+        answer:
+          "Ya. Melinda Voyage merupakan bagian dari program tanggung jawab sosial (CSR) RSIA Melinda DHAI Kediri sehingga pemeriksaan USG lapangan bagi ibu hamil yang terdaftar melalui kegiatan puskesmas, desa, atau komunitas mitra diberikan secara gratis.",
+      },
+      {
+        id: "voyage-2",
+        category: "Dampak AKI & AKB",
+        question: "Bagaimana pemeriksaan USG bergerak membantu menurunkan Angka Kematian Ibu dan Anak?",
+        answer:
+          "Sebagian besar komplikasi berat persalinan seperti perdarahan akibat plasenta previa, kelainan letak janin, gangguan pertumbuhan janin, atau preeklampsia dapat diantisipasi bila terdeteksi lebih awal. Dengan menghadirkan USG langsung ke masyarakat yang sulit mengakses rumah sakit, kasus risiko tinggi ditemukan lebih cepat dan dapat direncanakan persalinannya di fasilitas yang siap menangani kegawatdaruratan.",
+      },
+      {
+        id: "voyage-3",
+        category: "Pelaksana Medis",
+        question: "Siapa yang melakukan pemeriksaan USG dalam kegiatan Melinda Voyage?",
+        answer:
+          "Pemeriksaan dilaksanakan langsung oleh dokter spesialis obstetri dan ginekologi (Sp.OG) bersama tim bidan RSIA Melinda DHAI Kediri yang berkolaborasi dengan bidan desa serta petugas puskesmas setempat.",
+      },
+      {
+        id: "voyage-4",
+        category: "Tindak Lanjut Risiko Tinggi",
+        question: "Apa yang dilakukan jika hasil USG lapangan menemukan kondisi kehamilan risiko tinggi?",
+        answer:
+          "Dokter langsung menjelaskan kondisi tersebut kepada ibu dan bidan pendamping, mencatat rekomendasi klinis di Buku KIA, serta membantu koordinasi rujukan berjenjang (termasuk melalui jalur BPJS Kesehatan maupun Rujukan Cepat RSIA Melinda) agar ibu mendapatkan penanganan lanjutan secara tepat waktu.",
+      },
+      {
+        id: "voyage-5",
+        category: "Cara Mengundang",
+        question: "Bagaimana cara puskesmas, desa, atau komunitas mengundang tim Melinda Voyage?",
+        answer:
+          "Perwakilan puskesmas, bidan koordinator, perangkat desa, atau pengurus komunitas di wilayah Kediri Raya dapat menghubungi WhatsApp resmi RSIA Melinda (+62 811-3650-101) untuk penyelarasan jadwal kunjungan, kesiapan lokasi, dan pendataan jumlah peserta ibu hamil.",
+      },
+    ],
+    referencesEyebrow: "Referensi Kebijakan Kesehatan Ibu & Anak",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Pedoman Pelayanan Antenatal Terpadu Edisi Ketiga & Kebijakan Pemeriksaan ANC 6 Kali (Termasuk USG oleh Dokter)",
+        year: "2020/2024",
+      },
+      {
+        organization: "World Health Organization (WHO)",
+        title: "WHO Recommendations on Antenatal Care for a Positive Pregnancy Experience (Early Ultrasound Before 24 Weeks)",
+        year: "2016/2024",
+      },
+      {
+        organization: "Perkumpulan Obstetri dan Ginekologi Indonesia (POGI)",
+        title: "Kerangka Deteksi Dini Risiko Tinggi Obstetri dan Percepatan Penurunan Angka Kematian Ibu & Perinatal",
+        year: "2023/2025",
+      },
+    ],
+    educationalNotice:
+      "Informasi mengenai program CSR Melinda Voyage pada halaman ini bersifat edukatif dan informatif untuk kemitraan kesehatan masyarakat. Untuk keluhan gawat darurat kehamilan yang membutuhkan penanganan seketika, segera hubungi IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
+  },
+
+  "pelatihan-usg-dasar": {
+    key: "pelatihan-usg-dasar",
+    eyebrow: "Penguatan Kompetensi Tenaga Kesehatan Primer",
+    title: "Penjelasan Lengkap, Guna, dan Misi Pelatihan USG Dasar bagi Dokter Umum & Bidan",
+    answerFirstSummary:
+      "Pelatihan USG Dasar bagi Dokter Umum dan Bidan di RSIA Melinda DHAI Kediri adalah program penguatan keterampilan ultrasonografi obstetri dasar terbatas dengan porsi 70% praktik langsung terbimbing dokter spesialis kandungan. Program ini mendukung pelaksanaan ANC 6 kali Kemenkes RI, mempercepat penapisan kehamilan risiko tinggi di FKTP, serta memperkuat jejaring rujukan aman demi menurunkan Angka Kematian Ibu dan Bayi.",
+    reviewedBy: "dr. Dibya Arfianda, Sp.OG., M.Ked.Klin. & dr. Ferdi Iskandar, S.H., M.Kn",
+    lastReviewedIso: "2026-12-06",
+    overviewParagraphs: [
+      "Pelayanan antenatal di fasilitas kesehatan tingkat pertama (FKTP) seperti puskesmas, klinik pratama, dan praktik mandiri bidan merupakan pintu masuk utama pendampingan ibu hamil di Indonesia. Kebijakan Kementerian Kesehatan RI tentang pemeriksaan kehamilan minimal enam kali (ANC 6K) menuntut kesiapan tenaga kesehatan primer untuk melaksanakan skrining ultrasonografi obstetri dasar terbatas secara terarah pada trimester pertama dan trimester ketiga.",
+      "Pelatihan USG Dasar RSIA Melinda DHAI Kediri dirancang secara khusus agar dokter umum dan bidan memperoleh pemahaman klinis yang aplikatif sekaligus jam terbang praktik yang memadai. Dengan komposisi 70% praktik hands-on langsung pada simulator dan pasien model di dalam kelas kelompok kecil, peserta dibimbing langsung oleh dokter spesialis obstetri dan ginekologi (Sp.OG) mulai dari pengenalan tombol mesin USG, cara memegang probe yang tepat, hingga menghasilkan bidang potong anatomi standar yang dapat dipercaya.",
+      "Guna utama pelatihan ini adalah meningkatkan ketepatan penapisan awal kehamilan di faskes primer, meliputi konfirmasi kehamilan intrauterin, penentuan usia gestasi yang akurat, verifikasi denyut jantung dan jumlah janin, pengenalan presentasi janin, penilaian awal posisi plasenta, serta estimasi kecukupan air ketuban. Keterampilan tersebut membantu tenaga kesehatan mengenali penyulit lebih dini sehingga tidak terjadi keterlambatan rujukan ketika ibu mendekati waktu persalinan.",
+      "Misi RSIA Melinda DHAI Kediri menyelenggarakan program ini adalah memperkuat ekosistem kesehatan ibu dan anak di Kediri Raya secara menyeluruh dari hulu ke hilir. Rumah sakit rujukan hanya akan bekerja optimal bila garda terdepan di puskesmas dan klinik mitra memiliki kompetensi skrining yang kuat, memahami batas kewenangan USG dasar terbatas, serta terhubung dalam bahasa klinis dan alur rujukan yang selaras bersama tim dokter spesialis RSIA Melinda.",
+    ],
+    clinicalPillarsEyebrow: "Kurikulum, Guna & Misi Pelatihan",
+    clinicalPillarsTitle: "Empat Pilar Pembelajaran Pelatihan USG Dasar RSIA Melinda",
+    clinicalPillars: [
+      {
+        code: "01",
+        phase: "Landasan Kebijakan & Misi",
+        title: "Menjawab Kebutuhan ANC 6 Kali & Percepatan Penurunan AKI-AKB",
+        summary:
+          "Menyelaraskan kapasitas dokter umum dan bidan di FKTP dengan standar skrining maternal nasional agar setiap ibu hamil mendapatkan evaluasi dasar yang tepat waktu.",
+        points: [
+          "Mendukung implementasi skrining USG trimester pertama (K1) dan trimester ketiga (K5) sesuai kebijakan Kemenkes RI.",
+          "Menjembatani kesenjangan keterampilan antara ketersediaan alat USG di faskes primer dan kecakapan operasional di lapangan.",
+          "Memperkuat komunikasi klinis antara FKTP pengirim dan rumah sakit rujukan untuk keselamatan ibu serta bayi baru lahir.",
+          "Menanamkan budaya keselamatan akustik (prinsip ALARA) dan etika komunikasi hasil skrining kepada pasien.",
+        ],
+      },
+      {
+        code: "02",
+        phase: "Teori & Knobologi Terapan",
+        title: "Penguasaan Fisika Dasar, Probe & Optimasi Citra",
+        summary:
+          "Materi teori disusun ringkas dan fokus pada praktik harian agar peserta mampu menghasilkan gambar USG yang tajam dan mudah dibaca pada berbagai kondisi tubuh ibu.",
+        points: [
+          "Prinsip dasar gelombang ultrasonografi, kedalaman fokus (depth), penguatan sinyal (gain), dan pengaturan TGC.",
+          "Orientasi bidang potong sagital, transversal, dan koronal serta teknik manipulasi probe (sliding, tilting, rotating, fanning).",
+          "Pengenalan artefak umum pada citra USG agar tidak keliru menafsirkan bayangan normal sebagai kelainan.",
+          "Standarisasi pencatatan hasil USG dasar pada rekam medis dan Buku KIA.",
+        ],
+      },
+      {
+        code: "03",
+        phase: "70% Praktik Hands-On Terbimbing",
+        title: "Kelas Kelompok Kecil Langsung Bersama Dokter Sp.OG",
+        summary:
+          "Sebagian besar durasi pelatihan dialokasikan untuk praktik langsung agar setiap peserta benar-benar terampil memegang probe dan melakukan pengukuran mandiri.",
+        points: [
+          "Latihan identifikasi kantung gestasi (GS), yolk sac, panjang kepala-bokong (CRL), dan detak jantung janin (DJJ) trimester awal.",
+          "Praktik pengukuran biometri dasar janin (BPD, HC, AC, FL) untuk memperkirakan usia kehamilan dan taksiran berat janin.",
+          "Latihan konfirmasi jumlah janin, presentasi kepala/sungsang/lintang, lokasi plasenta, dan penilaian kantong cairan ketuban (SDP/AFI).",
+          "Umpan balik langsung (real-time coaching) dari dokter Sp.OG terhadap posisi tangan, sudut probe, dan akurasi kaliper pengukuran.",
+        ],
+      },
+      {
+        code: "04",
+        phase: "Batas Kewenangan & Rujukan",
+        title: "Tahu Kapan Memantau di FKTP dan Kapan Wajib Merujuk Sp.OG",
+        summary:
+          "Kompetensi terpenting USG dasar terbatas adalah mengenali tanda kecurigaan klinis tanpa melampaui batas kewenangan diagnostik.",
+        points: [
+          "Pemetaan jelas lingkup USG obstetri dasar terbatas bagi dokter umum dan asistensi/pemahaman skrining bagi bidan sesuai regulasi.",
+          "Daftar temuan merah yang wajib segera dirujuk ke dokter Sp.OG: kecurigaan kehamilan ektopik, perdarahan trimester awal, plasenta menutupi jalan lahir, malpresentasi akhir kehamilan, atau oligohidramnion.",
+          "Pembahasan studi kasus nyata dari praktik harian peserta di puskesmas, klinik, dan praktik mandiri.",
+          "Integrasi peserta ke jejaring koordinasi Rujukan Cepat 1 halaman RSIA Melinda DHAI Kediri.",
+        ],
+      },
+    ],
+    referenceTable: {
+      eyebrow: "Silabus & Target Kompetensi",
+      title: "Modul Inti Pelatihan USG Dasar bagi Dokter Umum & Bidan",
+      caption:
+        "Disusun mengacu pada kerangka pelatihan USG obstetri dasar terbatas Kemenkes RI, POGI, dan panduan pendidikan dasar ISUOG.",
+      headers: ["Modul Pelatihan", "Fokus Materi & Praktik", "Target Keterampilan Peserta"],
+      rows: [
+        [
+          "Modul 1 · Dasar & Knobologi",
+          "Prinsip fisika USG, keamanan akustik ALARA, fungsi tombol utama, dan teknik orientasi probe.",
+          "Mampu mengoperasikan mesin USG secara mandiri dan mengoptimalkan kualitas citra dasar.",
+        ],
+        [
+          "Modul 2 · Trimester Pertama",
+          "Identifikasi kehamilan intrauterin, kantung gestasi, embrio, DJJ, dan pengukuran CRL.",
+          "Mampu mengonfirmasi lokasi kehamilan, jumlah janin, viabilitas awal, dan usia gestasi akurat.",
+        ],
+        [
+          "Modul 3 · Biometri & Presentasi",
+          "Bidang potong standar BPD, HC, AC, FL serta penentuan presentasi kepala, sungsang, atau lintang.",
+          "Mampu melakukan pengukuran biometri dasar dengan penempatan kaliper yang konsisten.",
+        ],
+        [
+          "Modul 4 · Plasenta & Cairan Ketuban",
+          "Identifikasi letak plasenta terhadap ostium uteri dan evaluasi volume cairan ketuban dasar.",
+          "Mampu mendeteksi kecurigaan plasenta letak rendah, oligohidramnion, atau polihidramnion.",
+        ],
+        [
+          "Modul 5 · Batas Wewenang & Rujukan",
+          "Studi kasus tanda bahaya obstetri, pencatatan Buku KIA, dan komunikasi rujukan ke Sp.OG.",
+          "Mampu menyusun rujukan tepat waktu yang informatif ke poliklinik maupun IGD 24 Jam.",
+        ],
+      ],
+    },
+    whenToConsultTitle: "Sasaran Peserta, Indikasi Rujukan Wajib & Alur Pendaftaran",
+    routineEyebrow: "Sasaran & Manfaat Peserta",
+    routineHeading: "Tenaga Kesehatan yang Tepat Mengikuti Pelatihan Ini",
+    routineIndications: [
+      "Dokter umum di puskesmas, klinik pratama, atau rumah sakit daerah yang melaksanakan pemeriksaan ANC dan skrining USG obstetri dasar terbatas.",
+      "Bidan koordinator, bidan puskesmas, dan bidan praktik mandiri yang ingin memperdalam pemahaman pembacaan citra USG dasar, asistensi, dan ketepatan rujukan maternal.",
+      "Fasilitas kesehatan tingkat pertama yang baru menerima atau menyiapkan perangkat USG dan membutuhkan pembekalan operasional terstruktur bagi tim klinisnya.",
+      "Tenaga kesehatan primer di wilayah Kediri Raya yang ingin bergabung dalam jejaring kolaborasi rujukan ibu dan anak bersama RSIA Melinda DHAI Kediri.",
+    ],
+    urgentEyebrow: "Indikasi Rujukan Klinis",
+    urgentHeading: "Temuan USG Lapangan yang Wajib Segera Dirujuk ke Sp.OG / IGD",
+    urgentRedFlags: [
+      "Kecurigaan kehamilan ektopik terganggu (nyeri perut hebat, perdarahan, tidak tampak kantung gestasi intrauterin disertai cairan bebas).",
+      "Plasenta menutupi jalan lahir (plasenta previa) atau kecurigaan solusio plasenta, terutama bila disertai perdarahan.",
+      "Tidak terdengarnya atau melambatnya denyut jantung janin, berkurangnya gerakan janin, maupun kecurigaan gawat janin.",
+      "Kelainan letak janin (melintang/sungsang) menjelang persalinan, kehamilan kembar, cairan ketuban sangat sedikit, atau kecurigaan kelainan struktur janin.",
+    ],
+    preparationEyebrow: "Pendaftaran & Pelaksanaan",
+    preparationTitle: "Alur Mengikuti Pelatihan USG Dasar RSIA Melinda",
+    preparationSteps: [
+      "Hubungi WhatsApp Admission RSIA Melinda DHAI Kediri (+62 811-3650-101) untuk menanyakan jadwal angkatan terdekat, kuota kelas, dan silabus pelatihan.",
+      "Lakukan registrasi peserta perorangan maupun delegasi faskes (puskesmas atau klinik) sebelum kuota kelompok kecil terpenuhi.",
+      "Pelajari bahan pengantar dasar anatomi obstetri dan siapkan contoh kasus lapangan dari faskes masing-masing untuk sesi diskusi bersama narasumber Sp.OG.",
+      "Ikuti seluruh sesi teori, praktik hands-on 70%, serta evaluasi keterampilan untuk mendapatkan umpan balik kompetensi dari tim pembimbing.",
+    ],
+    faqs: [
+      {
+        id: "usg-train-1",
+        category: "Peserta & Prasyarat",
+        question: "Apakah peserta harus sudah pernah mengoperasikan mesin USG sebelumnya?",
+        answer:
+          "Tidak wajib. Pelatihan dimulai dari pengenalan dasar fungsi tombol (knobologi), cara memegang probe, dan orientasi bidang gambar, sehingga sangat cocok bagi dokter umum maupun bidan yang baru memulai maupun yang ingin menyegarkan keterampilan praktik.",
+      },
+      {
+        id: "usg-train-2",
+        category: "Porsi Praktik",
+        question: "Mengapa pelatihan ini menekankan 70% praktik langsung dalam kelompok kecil?",
+        answer:
+          "Keterampilan USG sangat bergantung pada koordinasi tangan dan mata (hand-eye coordination) dalam mencari bidang potong anatomi yang benar. Dengan membatasi jumlah peserta dalam kelas kecil dan menyediakan 70% waktu hands-on bersama dokter Sp.OG, setiap peserta mendapat kesempatan memegang probe dan dikoreksi secara langsung.",
+      },
+      {
+        id: "usg-train-3",
+        category: "Kewenangan Klinis",
+        question: "Bagaimana batasan kewenangan pemeriksaan USG bagi dokter umum dan bidan setelah pelatihan?",
+        answer:
+          "Pelatihan menekankan kepatuhan penuh terhadap regulasi kompetensi nasional. Dokter umum dibekali keterampilan skrining USG obstetri dasar terbatas di FKTP sesuai pedoman Kemenkes RI, sedangkan bidan dibekali pemahaman klinis, asistensi, dan ketajaman mengenali tanda risiko untuk rujukan. Diagnosis kelainan fetomaternal dan tata laksana kehamilan risiko tinggi tetap menjadi kewenangan dokter Sp.OG.",
+      },
+      {
+        id: "usg-train-4",
+        category: "Kolaborasi Instansi",
+        question: "Apakah puskesmas atau klinik dapat mendaftarkan tim secara kolektif?",
+        answer:
+          "Ya. Puskesmas, klinik pratama, organisasi profesi lokal, maupun dinas terkait dapat mengajukan pendaftaran kolektif atau kerja sama kelas khusus melalui WhatsApp Admission RSIA Melinda DHAI Kediri (+62 811-3650-101).",
+      },
+      {
+        id: "usg-train-5",
+        category: "Jejaring Pasca-Pelatihan",
+        question: "Apakah ada pendampingan alur rujukan setelah peserta menyelesaikan pelatihan?",
+        answer:
+          "Ya. Peserta dan faskes asal dapat langsung memanfaatkan jalur koordinasi Rujukan Cepat 1 halaman serta komunikasi siaga IGD 24 Jam RSIA Melinda DHAI Kediri apabila menemukan pasien ibu hamil berisiko tinggi yang memerlukan evaluasi dokter Sp.OG maupun kesiapan Kamar Bersalin dan NICU.",
+      },
+    ],
+    referencesEyebrow: "Referensi Standar Pendidikan & Pelayanan Antenatal",
+    references: [
+      {
+        organization: "Kementerian Kesehatan RI",
+        title: "Pedoman Pelayanan Antenatal Terpadu & Kurikulum Pelatihan Pelayanan ANC dan Penggunaan USG Dasar Obstetri Terbatas bagi Dokter di FKTP",
+        year: "2022/2024",
+      },
+      {
+        organization: "International Society of Ultrasound in Obstetrics and Gynecology (ISUOG)",
+        title: "ISUOG Education Committee Recommendations for Basic Training in Obstetric and Gynecological Ultrasound",
+        year: "2023/2024",
+      },
+      {
+        organization: "Perkumpulan Obstetri dan Ginekologi Indonesia (POGI)",
+        title: "Standar Kompetensi Skrining Obstetri Dasar & Sistem Rujukan Maternal Perinatal Berjenjang",
+        year: "2023/2025",
+      },
+    ],
+    educationalNotice:
+      "Informasi pelatihan USG dasar pada halaman ini bersifat edukatif mengenai program penguatan kapasitas tenaga kesehatan RSIA Melinda DHAI Kediri. Pelaksanaan pemeriksaan klinis di fasilitas kesehatan tetap mengikuti regulasi kewenangan profesi yang berlaku; untuk koordinasi rujukan darurat hubungi IGD 24 Jam RSIA Melinda DHAI Kediri (0354-691016).",
+  },
 };
 
 export function getClinicalGuideByCoeSlug(slug: string): ClinicalUnitGuideData | undefined {
@@ -1897,6 +2464,12 @@ export function getClinicalGuideByMcuSlug(slug: string): ClinicalUnitGuideData |
       return UNIT_CLINICAL_GUIDES["vaksinasi-anak-hamil"];
     case "laboratorium-pk-dan-radiologi-24-jam":
       return UNIT_CLINICAL_GUIDES["lab-radiologi-24jam"];
+    case "skrining-genetik-m-nipt-hpv":
+      return UNIT_CLINICAL_GUIDES["skrining-m-nipt-hpv"];
+    case "melinda-voyage-outreach":
+      return UNIT_CLINICAL_GUIDES["melinda-voyage"];
+    case "pelatihan-usg-klinis":
+      return UNIT_CLINICAL_GUIDES["pelatihan-usg-dasar"];
     default:
       return undefined;
   }
