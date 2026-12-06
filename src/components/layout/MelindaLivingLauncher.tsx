@@ -36,15 +36,13 @@ export function MelindaLivingLauncher({
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Global passive pointer gaze tracking + CSS 3D tilt (Vanilla-Tilt style layered depth)
+  // Global passive pointer gaze tracking + subtle 3D perspective tilt anchored to bottom edge
   useEffect(() => {
     if (!motionEnabled) {
       const stage = stageRef.current;
       if (stage) {
         stage.style.setProperty("--tilt-x", "0deg");
         stage.style.setProperty("--tilt-y", "0deg");
-        stage.style.setProperty("--glare-x", "50%");
-        stage.style.setProperty("--glare-y", "50%");
       }
       setLookTarget({ x: 0, y: 0 });
       return;
@@ -60,11 +58,10 @@ export function MelindaLivingLauncher({
       setLookTarget({ x: lastNx, y: lastNy });
       const stage = stageRef.current;
       if (!stage) return;
-      const tilt = clampTiltDegrees(lastNx, lastNy, isLocalHover ? 9 : 4.2);
-      stage.style.setProperty("--tilt-x", `${tilt.rotateX.toFixed(2)}deg`);
+      // Keep tilt refined & subtle so her lower arms never detach from the bottom viewport edge
+      const tilt = clampTiltDegrees(lastNx, lastNy, isLocalHover ? 5.5 : 2.6);
+      stage.style.setProperty("--tilt-x", `${(tilt.rotateX * 0.45).toFixed(2)}deg`);
       stage.style.setProperty("--tilt-y", `${tilt.rotateY.toFixed(2)}deg`);
-      stage.style.setProperty("--glare-x", `${tilt.glareX.toFixed(1)}%`);
-      stage.style.setProperty("--glare-y", `${tilt.glareY.toFixed(1)}%`);
     };
 
     const scheduleCommit = () => {
@@ -79,11 +76,11 @@ export function MelindaLivingLauncher({
       if (!btn) return;
       const rect = btn.getBoundingClientRect();
       const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.42;
+      const cy = rect.top + rect.height * 0.4;
       const dx = event.clientX - cx;
       const dy = event.clientY - cy;
       const dist = Math.hypot(dx, dy);
-      isLocalHover = dist < 180;
+      isLocalHover = dist < 190;
 
       const radius = Math.max(260, Math.min(window.innerWidth * 0.48, 560));
       lastNx = Math.max(-1, Math.min(1, dx / radius));
@@ -145,22 +142,18 @@ export function MelindaLivingLauncher({
         onBlur={() => setHovered(false)}
         className={styles.launcherButton}
       >
+        <span className={styles.hoverCue} aria-hidden="true">
+          Tanya Melinda
+        </span>
         <span ref={stageRef} className={styles.stage} aria-hidden="true">
-          <span className={styles.figureLayer}>
-            <Melinda3dPortrait
-              active={!isOpen}
-              hovered={hovered}
-              lookTarget={lookTarget}
-              nodSignal={nodSignal}
-              className={styles.portraitCanvas}
-              alt=""
-            />
-          </span>
-          <span className={styles.plaque}>
-            <span className={styles.plaqueSheen} />
-            <span className={styles.accentDiamond} />
-            <span className={styles.labelText}>Tanya Melinda</span>
-          </span>
+          <Melinda3dPortrait
+            active={!isOpen}
+            hovered={hovered}
+            lookTarget={lookTarget}
+            nodSignal={nodSignal}
+            className={styles.portraitCanvas}
+            alt=""
+          />
         </span>
       </button>
     </div>
