@@ -1,9 +1,25 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite + SSOT knowledge; merged to monorepo `main` and release PR opened on `gaffercode/Melinda`.)
+Last updated: 2026-12-06 (Separate Living 3D Melinda bottom-right widget, bottom-left Chat Admission split, and distinct Melinda concierge panel ready on `feat/melindasite-3d-widget`.)
 
 ## Current state
-- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge), worktree `D:\DEV\Monorepo.worktrees\melindasite-gemini-chat`, branch `feat/melindasite-gemini-chat`, base `5eadf44b`. Tier R2 (`@google/genai@^3.7.0`). Gaffer approved ("Gas semua 1–3").**
+- **2026-12-06 (Living 3D Melinda Widget & Dual-Corner Split), worktree `D:\DEV\Monorepo.worktrees\melindasite-3d-widget`, branch `feat/melindasite-3d-widget`, base `1fbd4445`. Tier R1 (zero new dependencies). Gaffer approved Option A & design doc (`Setuju`).**
+  - **What changed** (details in `.agents/DECISIONS.md` and `docs/superpowers/specs/2026-12-06-melinda-3d-widget-design.md`):
+    - Generated pixel-aligned transparent Pixar-3D assets (`public/media/brand/melinda-3d-cutout.webp` 37 KB, `melinda-3d-depth.webp` 2.6 KB, `melinda-3d-blink.webp` 4.7 KB) from untouched `melinda-medical-check-up.webp` (`1672×941`).
+    - Added zero-dependency WebGL1 depth-parallax & living motion engine (`src/lib/melinda-3d-shader.ts`), reusable `<Melinda3dPortrait />` (`src/components/layout/Melinda3dPortrait.tsx`), and pop-out bottom-right `<MelindaLivingLauncher />` (`src/components/layout/MelindaLivingLauncher.tsx`, `.module.css`) with CSS 3D layered tilt/glare, pointer + passive gyro tracking, biological breathing/blinking/nodding, calm `/rujukan-cepat` + reduced-motion fallbacks, and full GPU disposal.
+    - Updated `FloatingAndModals.tsx` (moved `Chat Admission` to bottom-left, removed Melinda row from Admission modal, mounted `<MelindaLivingLauncher />` bottom-right with focus return) and `SiteFooter.tsx` (balanced bottom copyright bar clearance for both corners).
+    - Redesigned `MelindaChatWidget.tsx` & `.module.css` to dock bottom-right with a distinct porcelain-mint editorial concierge shell and shared transparent `<Melinda3dPortrait />` welcome hero; retired `MelindaPortraitMotion.tsx`.
+    - Updated `tests/melinda-chat-widget.test.mjs` (absence guards per `docs/testing.md`), added behavioral unit suite `tests/melinda-3d-shader.test.mjs`, and expanded `e2e/booking-and-modals.spec.ts` + `e2e/early-tap.spec.ts`.
+  - **Verification on `feat/melindasite-3d-widget`:**
+    - `pnpm run lint` exit 0 (204 files, 0 errors; 1 pre-existing warning in untouched `tests/early-tap.test.mjs`).
+    - `pnpm run typecheck` exit 0.
+    - `pnpm run test` exit 0 (**170/170** passed).
+    - `pnpm run build` exit 0 (70/70 routes + `/api/melinda-chat`).
+    - `pnpm run deploy:dry-run` exit 0 (0 secret leaks).
+    - `PLAYWRIGHT_CHANNEL=msedge pnpm run test:e2e` exit 0 (**46/46** passed across desktop & mobile, including `stage-and-scroll.spec.ts` 0 mid-scroll WebGL2 links, dual-corner separation, footer clearance, focus restore, and Melinda early-tap replay).
+    - Visual previews verified at `1440×900` and `390×844` (`renderer: "webgl"`, `112px` mobile gap, `0` horizontal overflow, clean cutout alpha on light & dark teal footer).
+  - **Next (needs Gaffer's approval):** merge `feat/melindasite-3d-widget` to monorepo `main`, subtree split & release PR to `gaffercode/Melinda`, and clean up temporary worktree/branches.
+- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge — LIVE via PR #42 `5764d5aa`), merged to monorepo `main` at `1fbd4445` (including all 7 Devin Review safety/PII/SSOT fixes) and verified live E2E on `https://melinda.co.id` (`dpl_9nSHPCLYMLNEsrn81timatrZY3aV`).**
   - **What changed** (details in `.agents/DECISIONS.md`):
     - Installed server-only `@google/genai` (`^3.7.0`) and added `allowBuilds: { protobufjs: false }` in `pnpm-workspace.yaml` so `pnpm install --frozen-lockfile` passes under pnpm 11 (`pnpm audit --json`: 0 vulnerabilities).
     - Added `src/lib/melinda-chat-topics.ts`, `src/lib/melinda-knowledge.ts` (dynamic SSOT knowledge pack + scoped `unit-guides.ts` retrieval + strict internal route whitelist), `src/lib/melinda-chat-guard.ts` (PII guard, maternal/pediatric emergency red-flag detector, rate limiter, history sanitizer), `src/lib/melinda-chat-ai.ts` (`gemini-3.5-flash-lite`, stateless `store: false`, `thinking_level: "minimal"`, offline/error fallback), and `POST /api/melinda-chat` (`src/app/api/melinda-chat/route.ts`).

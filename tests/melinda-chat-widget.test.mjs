@@ -5,70 +5,58 @@ import test from "node:test";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
-test("Chat dengan Melinda widget is migrated into the capsule, activated globally, and honors reduced-motion + portrait motion contract", () => {
-  const floatingSrc = fs.readFileSync(
-    path.join(ROOT, "src/components/layout/FloatingAndModals.tsx"),
-    "utf8",
-  );
-  const widgetSrc = fs.readFileSync(
-    path.join(ROOT, "src/components/layout/MelindaChatWidget.tsx"),
-    "utf8",
-  );
-  const cssSrc = fs.readFileSync(
-    path.join(ROOT, "src/components/layout/MelindaChatWidget.module.css"),
-    "utf8",
-  );
-  const portraitSrc = fs.readFileSync(
-    path.join(ROOT, "src/components/layout/MelindaPortraitMotion.tsx"),
-    "utf8",
-  );
-  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
-  // Mounted globally via FloatingAndModals and opened from the Chat Admission dialog
-  assert.match(floatingSrc, /<MelindaChatWidget\b/);
-  assert.match(floatingSrc, /data-melinda-chat-launcher\s+aria-haspopup="dialog"/);
+test("Melinda 3D widget obeys Tier R1 dependency, separation, WebGL1-only, and asset invariants", () => {
+  const floatingSrc = read("src/components/layout/FloatingAndModals.tsx");
+  const widgetSrc = read("src/components/layout/MelindaChatWidget.tsx");
+  const launcherSrc = read("src/components/layout/MelindaLivingLauncher.tsx");
+  const portraitSrc = read("src/components/layout/Melinda3dPortrait.tsx");
+  const shaderSrc = read("src/lib/melinda-3d-shader.ts");
+  const pkg = JSON.parse(read("package.json"));
 
-  // Absence guard: Chat Admission is the only floating button; the assistant has no floating launcher
-  assert.doesNotMatch(widgetSrc, /data-melinda-chat-launcher/);
-  assert.doesNotMatch(cssSrc, /\.launcher\b/);
-
-  // Assets exist on disk
-  assert.ok(
-    fs.existsSync(path.join(ROOT, "public/media/brand/logo-melinda-chat.png")),
-    "logo-melinda-chat.png asset must exist",
-  );
-  assert.ok(
-    fs.existsSync(path.join(ROOT, "public/media/blog/melinda-medical-check-up.webp")),
-    "melinda-medical-check-up.webp asset must exist",
-  );
-
-  // Zero Remotion dependency bloat (Tier R1 standalone)
+  // Absence guards: zero extra runtime animation/3D packages (SAFRS Tier R1)
   assert.equal(pkg.dependencies.remotion, undefined);
   assert.equal(pkg.dependencies["@remotion/player"], undefined);
+  assert.equal(pkg.dependencies.zdog, undefined);
+  assert.equal(pkg.dependencies["vanilla-tilt"], undefined);
 
-  // Native <dialog>, launcher semantics, all 8 core navigation topics
-  assert.match(widgetSrc, /<dialog[\s\S]*id="melinda-chat"/);
-  assert.match(widgetSrc, /Chat dengan Melinda/);
-  for (const route of [
-    "/jadwal-dokter",
-    "/daftar-online",
-    "/pusat-unggulan",
-    "/rumah-sakit",
-    "/bpjs",
-    "/mcu",
-    "/faqs",
-    "/hubungi-kami",
+  // Absence guard: Melinda widget must never eagerly import Three.js or link WebGL2 shaders
+  for (const [name, src] of [
+    ["MelindaLivingLauncher.tsx", launcherSrc],
+    ["Melinda3dPortrait.tsx", portraitSrc],
+    ["melinda-3d-shader.ts", shaderSrc],
   ]) {
-    assert.ok(widgetSrc.includes(route), `widget must route to ${route}`);
+    assert.doesNotMatch(src, /from\s+["']three["']/, `${name} must not import three eagerly`);
+    assert.doesNotMatch(src, /getContext\(\s*["']webgl2["']/, `${name} must stay WebGL1-only`);
   }
 
-  // Exact portrait motion parameters & reduced-motion guards
-  assert.match(portraitSrc, /PORTRAIT_WIDTH = 1672/);
-  assert.match(portraitSrc, /PORTRAIT_HEIGHT = 941/);
-  assert.match(portraitSrc, /PORTRAIT_FPS = 30/);
-  assert.match(portraitSrc, /PORTRAIT_DURATION = 141/);
-  assert.match(portraitSrc, /prefers-reduced-motion: reduce/);
-  assert.match(portraitSrc, /data-portrait-frame/);
-  assert.match(portraitSrc, /data-blink/);
-  assert.match(cssSrc, /prefers-reduced-motion: no-preference/);
+  // Absence guard: Chat Admission modal must not contain Melinda launcher row (strict separation)
+  const admissionModalSlice = floatingSrc.slice(floatingSrc.indexOf("care-modal-title"));
+  assert.doesNotMatch(
+    admissionModalSlice,
+    /data-melinda-chat-launcher/,
+    "Chat Admission modal must stay separated from Melinda launcher",
+  );
+
+  // Absence guard: mobile gyroscope stays passive-only without iOS permission popup
+  assert.doesNotMatch(launcherSrc, /requestPermission/);
+
+  // Absence guard: retired 2D opaque portrait motion component is removed
+  assert.equal(
+    fs.existsSync(path.join(ROOT, "src/components/layout/MelindaPortraitMotion.tsx")),
+    false,
+    "Retired MelindaPortraitMotion.tsx must be removed",
+  );
+  assert.doesNotMatch(widgetSrc, /MelindaPortraitMotion/);
+
+  // Asset integrity on disk
+  for (const rel of [
+    "public/media/brand/melinda-3d-cutout.webp",
+    "public/media/brand/melinda-3d-depth.webp",
+    "public/media/brand/melinda-3d-blink.webp",
+    "public/media/blog/melinda-medical-check-up.webp",
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `${rel} asset must exist`);
+  }
 });

@@ -31,6 +31,21 @@ test.describe("Taps before hydration", () => {
     assertCleanGuards(guards);
   });
 
+  test("a tap on the Living 3D Melinda launcher before hydration opens #melinda-chat once React is ready", async ({
+    page,
+    baseURL,
+  }) => {
+    const guards = await attachBrowserGuards(page, { baseURL: requireBaseURL(baseURL) });
+    await delayScripts(page);
+    await page.goto("/tentang-kami", { waitUntil: "domcontentloaded" });
+
+    await page.locator("[data-melinda-chat-launcher]").click();
+    expect(await reactListening(page)).toBe(false);
+
+    await expect(page.locator("#melinda-chat")).toBeVisible({ timeout: 15_000 });
+    assertCleanGuards(guards);
+  });
+
   test("@desktop-only a tap on Daftar Online before hydration opens the registration dialog", async ({
     page,
     baseURL,

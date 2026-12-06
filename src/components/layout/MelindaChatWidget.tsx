@@ -4,6 +4,7 @@ import Link from "next/link";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { buildWhatsAppUrl, HOSPITAL_INFO } from "@/data/hospitals";
+import { MELINDA_3D_ASSETS } from "@/lib/melinda-3d-shader";
 import { buildEmergencyReply, detectEmergencyRedFlag } from "@/lib/melinda-chat-guard";
 import {
   buildLocalTopicFallback,
@@ -11,11 +12,8 @@ import {
   TOPICS,
   type TopicKey,
 } from "@/lib/melinda-chat-topics";
+import { Melinda3dPortrait } from "./Melinda3dPortrait";
 import styles from "./MelindaChatWidget.module.css";
-import { MelindaPortraitMotion } from "./MelindaPortraitMotion";
-
-const LOGO_MARK_SRC = "/media/brand/logo-melinda-chat.png";
-const PORTRAIT_SRC = "/media/blog/melinda-medical-check-up.webp";
 
 const PRIMARY_TOPICS: ReadonlyArray<{ key: TopicKey; label: string; href: string }> = [
   { key: "jadwal", label: "Jadwal dokter", href: "/jadwal-dokter" },
@@ -59,7 +57,7 @@ function parseValidLink(raw: unknown): ChatLink | undefined {
   return { href: candidate.href, label: candidate.label };
 }
 
-// Opened from the Chat Admission dialog; the parent owns `open` and returns focus on close.
+// Opened directly from the bottom-right MelindaLivingLauncher; parent owns `open` & focus return.
 export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -75,6 +73,8 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
   const [consent, setConsent] = useState(false);
   const [phoneError, setPhoneError] = useState("");
   const [followupReadyPhone, setFollowupReadyPhone] = useState<string | null>(null);
+  const [welcomeLook, setWelcomeLook] = useState({ x: 0, y: 0 });
+  const [welcomeHovered, setWelcomeHovered] = useState(false);
 
   const hasMessages = messages.length > 0;
 
@@ -104,6 +104,17 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
   }, [messages.length, isSending]);
 
   const handleClose = onClose;
+
+  const handleWelcomePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const nx = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
+    const ny = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
+    setWelcomeLook({
+      x: Math.max(-1, Math.min(1, nx)),
+      y: Math.max(-1, Math.min(1, ny)),
+    });
+  };
 
   const pushTopicReply = (question: string, topicKey: TopicKey) => {
     const { answer, href, label } = TOPICS[topicKey];
@@ -272,134 +283,159 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
 
   return (
     <dialog
-        ref={dialogRef}
-        id="melinda-chat"
-        className={styles.panel}
-        data-active={hasMessages ? "true" : undefined}
-        aria-labelledby="melinda-chat-title"
-        onClose={handleClose}
-        onCancel={(event) => {
-          event.preventDefault();
+      ref={dialogRef}
+      id="melinda-chat"
+      className={styles.panel}
+      data-active={hasMessages ? "true" : undefined}
+      aria-labelledby="melinda-chat-title"
+      onClose={handleClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        handleClose();
+      }}
+      onMouseDown={(event) => {
+        if (event.target === dialogRef.current) {
           handleClose();
-        }}
-        onMouseDown={(event) => {
-          if (event.target === dialogRef.current) {
-            handleClose();
-          }
-        }}
-      >
-        <header className={styles.header}>
-          <img
-            className={styles.brandMark}
-            src={LOGO_MARK_SRC}
-            width={25}
-            height={24}
-            alt=""
-            decoding="async"
-          />
-          <span className={styles.avatar}>
-            <img src={PORTRAIT_SRC} width={1672} height={941} alt="" decoding="async" />
+        }
+      }}
+    >
+      <header className={styles.header}>
+        <span className={styles.avatarRing}>
+          <span className={styles.avatarCrop}>
+            <img
+              src={MELINDA_3D_ASSETS.cutout}
+              width={MELINDA_3D_ASSETS.width}
+              height={MELINDA_3D_ASSETS.height}
+              alt=""
+              decoding="async"
+            />
           </span>
-          <div>
-            <h2 id="melinda-chat-title" className={styles.title}>
-              Chat dengan Melinda
-            </h2>
-            <p className={styles.subtitle}>Asisten virtual RSIA Melinda</p>
+          <span className={styles.avatarStatus} aria-hidden="true" />
+        </span>
+        <div className={styles.headerCopy}>
+          <h2 id="melinda-chat-title" className={styles.title}>
+            Chat dengan Melinda
+          </h2>
+          <p className={styles.subtitle}>Asisten virtual AI · RSIA Melinda</p>
+        </div>
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className={styles.closeButton}
+          aria-label="Tutup chat"
+          onClick={handleClose}
+        >
+          &times;
+        </button>
+      </header>
+
+      <div className={styles.content}>
+        <section
+          className={styles.welcome}
+          aria-labelledby="melinda-chat-welcome-title"
+          hidden={hasMessages}
+          onPointerMove={handleWelcomePointerMove}
+          onPointerEnter={() => setWelcomeHovered(true)}
+          onPointerLeave={() => {
+            setWelcomeHovered(false);
+            setWelcomeLook({ x: 0, y: 0 });
+          }}
+        >
+          <div className={styles.welcomeCopy}>
+            <span className={styles.welcomeBadge}>Asisten Virtual AI</span>
+            <h3 id="melinda-chat-welcome-title">
+              Halo, saya
+              <br />
+              Melinda.
+            </h3>
+            <p>Siap bantu info jadwal dokter, layanan RS, hingga BPJS.</p>
           </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            className={styles.closeButton}
-            aria-label="Tutup chat"
-            onClick={handleClose}
-          >
-            &times;
-          </button>
-        </header>
-
-        <div className={styles.content}>
-          <section
-            className={styles.welcome}
-            aria-labelledby="melinda-chat-welcome-title"
-            hidden={hasMessages}
-          >
-            <div className={styles.welcomeImage}>
-              <img
-                src={PORTRAIT_SRC}
-                width={1672}
-                height={941}
-                alt="Karakter Melinda"
-                decoding="async"
+          <div className={styles.welcomePortraitWrap}>
+            <div className={styles.welcomeGlow} aria-hidden="true" />
+            {isOpen && !hasMessages ? (
+              <Melinda3dPortrait
+                active={isOpen && !hasMessages}
+                hovered={welcomeHovered}
+                lookTarget={welcomeLook}
+                className={styles.welcomePortrait}
+                alt="Karakter 3D Melinda"
               />
-              <MelindaPortraitMotion
-                src={PORTRAIT_SRC}
-                playing={isOpen && !hasMessages}
-                className={styles.portraitPlayer}
-              />
-            </div>
-            <div className={styles.welcomeCopy}>
-              <h3 id="melinda-chat-welcome-title">
-                Halo, saya
-                <br />
-                Melinda.
-              </h3>
-              <p>Apa yang bisa saya bantu hari ini?</p>
-            </div>
-          </section>
-
-          <div className={styles.log} role="log" aria-label="Percakapan">
-            {messages.map((msg) => {
-              const hasActions = Boolean(msg.emergencyTelHref || msg.link || msg.showWhatsAppCta);
-              return (
-                <div
-                  key={msg.id}
-                  className={styles.message}
-                  data-sender={msg.sender}
-                  data-emergency={msg.isEmergency ? "true" : undefined}
-                >
-                  <p className={styles.messageText}>{msg.text}</p>
-                  {hasActions ? (
-                    <div className={styles.messageActions}>
-                      {msg.emergencyTelHref ? (
-                        <a href={msg.emergencyTelHref} className={styles.emergencyCallLink}>
-                          Telepon IGD {HOSPITAL_INFO.admissionPhone}
-                        </a>
-                      ) : null}
-                      {msg.link ? (
-                        <Link
-                          href={msg.link.href}
-                          className={styles.messageLink}
-                          onClick={handleClose}
-                        >
-                          {msg.link.label}
-                        </Link>
-                      ) : null}
-                      {msg.showWhatsAppCta ? (
-                        <a
-                          href={assistantWaHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.waCtaLink}
-                        >
-                          WhatsApp Admission
-                        </a>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
-            {isSending ? (
-              <p role="status" aria-live="polite" className={styles.typingIndicator}>
-                Melinda sedang menyiapkan jawaban…
-              </p>
             ) : null}
-            <div ref={logEndRef} />
+          </div>
+        </section>
+
+        <div className={styles.log} role="log" aria-label="Percakapan">
+          {messages.map((msg) => {
+            const hasActions = Boolean(msg.emergencyTelHref || msg.link || msg.showWhatsAppCta);
+            return (
+              <div
+                key={msg.id}
+                className={styles.message}
+                data-sender={msg.sender}
+                data-emergency={msg.isEmergency ? "true" : undefined}
+              >
+                <p className={styles.messageText}>{msg.text}</p>
+                {hasActions ? (
+                  <div className={styles.messageActions}>
+                    {msg.emergencyTelHref ? (
+                      <a href={msg.emergencyTelHref} className={styles.emergencyCallLink}>
+                        Telepon IGD {HOSPITAL_INFO.admissionPhone}
+                      </a>
+                    ) : null}
+                    {msg.link ? (
+                      <Link
+                        href={msg.link.href}
+                        className={styles.messageLink}
+                        onClick={handleClose}
+                      >
+                        {msg.link.label}
+                      </Link>
+                    ) : null}
+                    {msg.showWhatsAppCta ? (
+                      <a
+                        href={assistantWaHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.waCtaLink}
+                      >
+                        WhatsApp Admission
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+          {isSending ? (
+            <p role="status" aria-live="polite" className={styles.typingIndicator}>
+              Melinda sedang menyiapkan jawaban…
+            </p>
+          ) : null}
+          <div ref={logEndRef} />
+        </div>
+
+        <section className={styles.topics} aria-label="Pilih topik">
+          <div className={styles.quickGrid}>
+            {PRIMARY_TOPICS.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                data-topic={item.key}
+                className={styles.topicButton}
+                onClick={() => pushTopicReply(item.label, item.key)}
+              >
+                <span>{item.label}</span>
+                <span className={styles.topicArrow} aria-hidden="true">
+                  &rsaquo;
+                </span>
+              </button>
+            ))}
           </div>
 
-          <section className={styles.topics} aria-label="Pilih topik">
+          <details className={styles.moreDetails}>
+            <summary className={styles.moreSummary}>Topik lainnya</summary>
             <div className={styles.quickGrid}>
-              {PRIMARY_TOPICS.map((item) => (
+              {MORE_TOPICS.map((item) => (
                 <button
                   key={item.key}
                   type="button"
@@ -414,119 +450,100 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
                 </button>
               ))}
             </div>
+          </details>
 
-            <details className={styles.moreDetails}>
-              <summary className={styles.moreSummary}>Topik lainnya</summary>
-              <div className={styles.quickGrid}>
-                {MORE_TOPICS.map((item) => (
-                  <button
-                    key={item.key}
-                    type="button"
-                    data-topic={item.key}
-                    className={styles.topicButton}
-                    onClick={() => pushTopicReply(item.label, item.key)}
-                  >
-                    <span>{item.label}</span>
-                    <span className={styles.topicArrow} aria-hidden="true">
-                      &rsaquo;
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </details>
-
-            <details className={styles.followup}>
-              <summary className={styles.followupSummary}>Minta dihubungi</summary>
-              <form className={styles.followupForm} onSubmit={handleFollowupSubmit}>
-                <p className={styles.followupNote}>
-                  Nomor tidak disimpan di server situs; konfirmasi dilanjutkan langsung melalui
-                  WhatsApp resmi Admission RSIA Melinda.
+          <details className={styles.followup}>
+            <summary className={styles.followupSummary}>Minta dihubungi</summary>
+            <form className={styles.followupForm} onSubmit={handleFollowupSubmit}>
+              <p className={styles.followupNote}>
+                Nomor tidak disimpan di server situs; konfirmasi dilanjutkan langsung melalui
+                WhatsApp resmi Admission RSIA Melinda.
+              </p>
+              <label htmlFor="melinda-chat-phone" className={styles.followupLabel}>
+                Nomor HP / WhatsApp
+              </label>
+              <input
+                id="melinda-chat-phone"
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                placeholder="Contoh: 0812 0000 0000"
+                maxLength={24}
+                autoComplete="off"
+                required
+                value={phone}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (phoneError) setPhoneError("");
+                }}
+                className={styles.followupInput}
+              />
+              {phoneError ? (
+                <p role="alert" className={styles.followupNote}>
+                  {phoneError}
                 </p>
-                <label htmlFor="melinda-chat-phone" className={styles.followupLabel}>
-                  Nomor HP / WhatsApp
-                </label>
+              ) : null}
+              <label className={styles.followupConsent}>
                 <input
-                  id="melinda-chat-phone"
-                  name="phone"
-                  type="tel"
-                  inputMode="tel"
-                  placeholder="Contoh: 0812 0000 0000"
-                  maxLength={24}
-                  autoComplete="off"
+                  name="consent"
+                  type="checkbox"
                   required
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    if (phoneError) setPhoneError("");
-                  }}
-                  className={styles.followupInput}
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
                 />
-                {phoneError ? (
-                  <p role="alert" className={styles.followupNote}>
-                    {phoneError}
+                <span>
+                  Saya setuju tim Admission RSIA Melinda menghubungi nomor ini melalui WhatsApp
+                  untuk menindaklanjuti permintaan saya.
+                </span>
+              </label>
+              <button type="submit" className={styles.sendButton}>
+                Siapkan Pesan WhatsApp
+              </button>
+              {followupReadyPhone ? (
+                <>
+                  <p role="status" className={styles.followupStatus}>
+                    Nomor {followupReadyPhone} siap diteruskan ke WhatsApp Admission (tidak disimpan
+                    di server).
                   </p>
-                ) : null}
-                <label className={styles.followupConsent}>
-                  <input
-                    name="consent"
-                    type="checkbox"
-                    required
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
-                  />
-                  <span>
-                    Saya setuju tim Admission RSIA Melinda menghubungi nomor ini melalui WhatsApp
-                    untuk menindaklanjuti permintaan saya.
-                  </span>
-                </label>
-                <button type="submit" className={styles.sendButton}>
-                  Siapkan Pesan WhatsApp
-                </button>
-                {followupReadyPhone ? (
-                  <>
-                    <p role="status" className={styles.followupStatus}>
-                      Nomor {followupReadyPhone} siap diteruskan ke WhatsApp Admission (tidak
-                      disimpan di server).
-                    </p>
-                    <a
-                      href={followupWaHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.followupWaLink}
-                    >
-                      Lanjut ke WhatsApp Admission
-                    </a>
-                  </>
-                ) : null}
-              </form>
-            </details>
-          </section>
-        </div>
+                  <a
+                    href={followupWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.followupWaLink}
+                  >
+                    Lanjut ke WhatsApp Admission
+                  </a>
+                </>
+              ) : null}
+            </form>
+          </details>
+        </section>
+      </div>
 
-        <div className={styles.composeFooter}>
-          <p className={styles.composeNotice}>
-            Dibantu AI untuk info layanan RS. Jangan tulis NIK/No. RM; darurat hubungi IGD{" "}
-            {HOSPITAL_INFO.admissionPhone}.
-          </p>
-          <form className={styles.compose} onSubmit={handleComposeSubmit}>
-            <input
-              ref={composeInputRef}
-              type="text"
-              name="message"
-              aria-label="Tulis pesan"
-              placeholder="Tulis pertanyaan…"
-              maxLength={300}
-              autoComplete="off"
-              required
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              className={styles.composeInput}
-            />
-            <button type="submit" disabled={isSending} className={styles.sendButton}>
-              {isSending ? "Mengirim" : "Kirim"}
-            </button>
-          </form>
-        </div>
-      </dialog>
+      <div className={styles.composeFooter}>
+        <p className={styles.composeNotice}>
+          Dibantu AI untuk info layanan RS. Jangan tulis NIK/No. RM; darurat hubungi IGD{" "}
+          {HOSPITAL_INFO.admissionPhone}.
+        </p>
+        <form className={styles.compose} onSubmit={handleComposeSubmit}>
+          <input
+            ref={composeInputRef}
+            type="text"
+            name="message"
+            aria-label="Tulis pesan"
+            placeholder="Tulis pertanyaan…"
+            maxLength={300}
+            autoComplete="off"
+            required
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            className={styles.composeInput}
+          />
+          <button type="submit" disabled={isSending} className={styles.sendButton}>
+            {isSending ? "Mengirim" : "Kirim"}
+          </button>
+        </form>
+      </div>
+    </dialog>
   );
 }
