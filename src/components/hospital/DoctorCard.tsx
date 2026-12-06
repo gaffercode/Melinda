@@ -113,6 +113,8 @@ export function DoctorCard({
                 <img
                   src={doctor.photo}
                   alt={doctor.name}
+                  width={400}
+                  height={500}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full scale-[1.08] object-cover object-[50%_14%]"
@@ -149,7 +151,7 @@ export function DoctorCard({
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href={`tel:${HOSPITAL_INFO.admissionPhone.replace(/[^0-9+]/g, "")}`}
+              href={HOSPITAL_INFO.admissionTelHref}
               className="text-[13px] font-[520] text-[#c2410c] transition-colors hover:text-[var(--text-accent)]"
             >
               IGD {HOSPITAL_INFO.admissionPhone}

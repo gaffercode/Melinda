@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { ARTICLE_CATEGORIES } from "@/data/articles";
 
 export default async function ArtikelIndexPage({
@@ -9,5 +9,5 @@ export default async function ArtikelIndexPage({
   const { topik } = await searchParams;
   const category = ARTICLE_CATEGORIES.find((item) => item === topik);
   const topic = category ? `&topik=${encodeURIComponent(category)}` : "";
-  redirect(`/berita?rubrik=jurnal${topic}#jurnal-kesehatan`);
+  permanentRedirect(`/berita?rubrik=jurnal${topic}#jurnal-kesehatan`);
 }

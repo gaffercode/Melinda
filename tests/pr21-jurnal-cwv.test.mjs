@@ -34,7 +34,14 @@ test("PR21: 6 /jurnal-kesehatan/[slug] articles are published, GEO-optimized, sc
   assert.ok(pageSrc.includes("article.reviewedBy"), "Article page must render medical reviewer stamp");
   assert.ok(pageSrc.includes("Ditulis dan diverifikasi"), "Article page must state written and verified by dr. Ferdi Iskandar");
   assert.ok(pageSrc.includes("buildMedicalWebPageSchema"), "Article page must emit MedicalWebPage JSON-LD");
-  assert.ok(pageSrc.includes("buildBreadcrumbSchema"), "Article page must emit BreadcrumbList JSON-LD");
+  assert.ok(
+    pageSrc.includes("<EditorialPageHeader") && pageSrc.includes("crumbs={"),
+    "Article page must emit single BreadcrumbList JSON-LD via EditorialPageHeader",
+  );
+  assert.ok(
+    read("src/components/layout/EditorialPageHeader.tsx").includes("buildBreadcrumbSchema"),
+    "EditorialPageHeader must emit BreadcrumbList JSON-LD",
+  );
 
   const beritaSrc = read("src/app/berita/page.tsx");
   assert.equal(

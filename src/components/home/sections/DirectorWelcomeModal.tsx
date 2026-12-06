@@ -43,9 +43,11 @@ export function DirectorWelcomeModal({
             <img
               src={HOSPITAL_INFO.director.signature}
               alt={`Tanda tangan ${HOSPITAL_INFO.director.name}`}
+              width={271}
+              height={150}
               loading="lazy"
               decoding="async"
-              className="mt-1.5 h-10 object-contain opacity-85"
+              className="mt-1.5 h-10 w-auto object-contain opacity-85"
             />
             <p className="mt-1 text-[12.5px] font-[520] text-[#067577]">
               {HOSPITAL_INFO.director.name}

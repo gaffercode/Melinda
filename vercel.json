@@ -1,13 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "git": {
-    "deploymentEnabled": {
-      "codex/melinda-canonical-20261203": false
-    }
-  },
   "headers": [
     {
-      "source": "/((?!_next/|media/|api/|robots\\.txt|sitemap\\.xml|llms\\.txt|favicon\\.ico).*)",
+      "source": "/((?!_next/|media/|api/|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|favicon\\.ico).*)",
       "headers": [
         {
           "key": "Vary",

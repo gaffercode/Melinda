@@ -941,6 +941,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "hay-melinda-antar-obat",
     eyebrow: "Layanan Farmasi Klinik & Pengantaran Obat",
     title: "Standar Keamanan Resep dan Pengantaran Obat Hay Melinda",
+    answerFirstSummary:
+      "Hay Melinda adalah layanan pengantaran obat resep Instalasi Farmasi RSIA Melinda DHAI Kediri langsung ke alamat pasien di Kota dan Kabupaten Kediri. Setiap resep melewati pengkajian administratif, farmasetis, dan klinis oleh apoteker sesuai Permenkes No. 72/2016, dikemas tersegel rapi dengan etiket lengkap serta Pelayanan Informasi Obat (PIO) via WhatsApp resmi.",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn & Tim Farmasi Klinik RSIA Melinda",
+    lastReviewedIso: "2026-12-06",
     overviewParagraphs: [
       "Setelah selesai berkonsultasi di poliklinik, ibu hamil, ibu pascapersalinan, maupun anak yang sedang kurang sehat sering kali membutuhkan waktu istirahat segera tanpa harus menunggu antrean racikan obat di apotek. Melalui Hay Melinda, Instalasi Farmasi RSIA Melinda DHAI Kediri menyiapkan resep dokter dan mengantarkannya langsung ke alamat pasien di area jangkauan Kota serta Kabupaten Kediri.",
       "Seluruh rangkaian pelayanan resep tetap mengikuti Permenkes No. 72 Tahun 2016 tentang Standar Pelayanan Kefarmasian di Rumah Sakit. Sebelum paket disegel, apoteker melakukan pengkajian resep administratif, farmasetis, dan klinis guna memeriksa kesesuaian dosis, aturan pakai, duplikasi terapi, serta potensi interaksi atau alergi obat.",
@@ -1125,6 +1129,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "baby-newborn-photography",
     eyebrow: "Dokumentasi Neonatal Aman di Lingkungan Rumah Sakit",
     title: "Standar Kebersihan, Kenyamanan, dan Keamanan Foto Bayi Baru Lahir",
+    answerFirstSummary:
+      "Layanan Foto Bayi Baru Lahir di RSIA Melinda DHAI Kediri mendokumentasikan bayi usia ideal 5 hingga 14 hari langsung di ruang hangat rumah sakit tanpa perlu membawa bayi keluar menuju studio umum. Seluruh kain bedong dan properti dicuci steril sesuai prinsip PPI, pencahayaan lembut tanpa kilatan tajam, dan sesi mengikuti ritme menyusui bayi.",
+    reviewedBy: "dr. Hidayati Utami Dewi, Sp.A & Tim Perinatologi RSIA Melinda",
+    lastReviewedIso: "2026-12-06",
     overviewParagraphs: [
       "Hari-hari pertama setelah kelahiran berlalu sangat cepat, sementara orang tua baru sering kali masih ragu membawa bayi berusia kurang dari dua minggu keluar rumah menuju studio foto umum. Layanan Foto Bayi Baru Lahir di RSIA Melinda DHAI Kediri dirancang agar keluarga dapat mengabadikan momen tersebut langsung di dalam lingkungan rumah sakit yang terkendali kebersihannya.",
       "Rentang usia 5 hingga 14 hari menjadi waktu paling ideal untuk pemotretan neonatal. Pada fase ini, bayi baru lahir cenderung lebih sering tidur pulas, refleks kejut masih lembut, dan tubuh bayi mudah diposisikan secara alami tanpa merasa terganggu. Sesi bahkan dapat dikoordinasikan saat ibu masih menjalani perawatan pascapersalinan ataupun dijadwalkan kembali bersama kunjungan kontrol bayi pertama.",
@@ -1309,6 +1317,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "dapur-sehat-jawa",
     eyebrow: "Program Gizi Klinik & Kuliner Pemulihan Rawat Inap",
     title: "Dapur Sehat Jawa: Gizi Berbasis Pangan Lokal Sesuai Diet Rumah Sakit",
+    answerFirstSummary:
+      "Dapur Sehat Jawa adalah program gizi rawat inap Instalasi Gizi RSIA Melinda DHAI Kediri yang memadukan cita rasa masakan tradisional Jawa dengan standar PGRS (Permenkes No. 78/2013) dan AKG (Permenkes No. 28/2019). Menu dirancang untuk memenuhi tambahan sekitar 330 kkal dan 20 gram protein ibu menyusui serta menyesuaikan diet klinis pascaoperasi SC ERACS, diabetes gestasional, dan hipertensi.",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn & Tim Instalasi Gizi RSIA Melinda",
+    lastReviewedIso: "2026-12-06",
     overviewParagraphs: [
       "Makanan rumah sakit kerap dianggap hambar sehingga pasien, terutama ibu setelah melahirkan dan anak yang sedang dirawat, kehilangan nafsu makan justru ketika tubuh membutuhkan asupan energi dan protein tinggi untuk pulih. Dapur Sehat Jawa hadir dari Instalasi Gizi RSIA Melinda DHAI Kediri untuk menjembatani cita rasa masakan tradisional Jawa yang akrab di lidah dengan ketepatan diet klinis modern.",
       "Seluruh siklus menu disusun dan diawasi oleh ahli gizi rumah sakit mengacu pada Permenkes No. 78 Tahun 2013 tentang Pedoman Pelayanan Gizi Rumah Sakit (PGRS) serta Angka Kecukupan Gizi (AKG) Permenkes No. 28 Tahun 2019. Bumbu rempah alami Nusantara dimanfaatkan secara cermat untuk menjaga aroma dan kelezatan tanpa mengandalkan garam, gula, lemak jenuh, atau penyedap sintetis berlebih.",
@@ -1492,6 +1504,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "vaksinasi-anak-hamil",
     eyebrow: "Imunisasi Berbasis Jadwal IDAI & Perlindungan Maternal",
     title: "Panduan Lengkap Imunisasi Anak (0 hingga 18 Tahun) dan Vaksin Ibu Hamil",
+    answerFirstSummary:
+      "RSIA Melinda DHAI Kediri menyediakan imunisasi dasar, lanjutan, dan kejar (catch-up) untuk anak usia 0 hingga 18 tahun sesuai Jadwal Imunisasi IDAI bersama dr. Hidayati Utami Dewi, Sp.A, serta vaksinasi Tdap (usia kehamilan 27 hingga 36 minggu) dan Influenza inaktif bagi ibu hamil bersama Sp.OG dengan rantai dingin vaksin terpantau 2 hingga 8 derajat Celsius.",
+    reviewedBy: "dr. Hidayati Utami Dewi, Sp.A & dr. Dibya Arfianda, Sp.OG., M.Ked.Klin.",
+    lastReviewedIso: "2026-12-06",
     overviewParagraphs: [
       "Imunisasi merupakan salah satu investasi kesehatan paling efektif untuk melindungi bayi, anak, dan ibu hamil dari penyakit infeksi berat yang berisiko menimbulkan rawat inap maupun komplikasi jangka panjang. Di RSIA Melinda DHAI Kediri, layanan vaksinasi dilaksanakan langsung oleh dokter spesialis anak (dr. Hidayati Utami Dewi, Sp.A) untuk anak serta dokter spesialis kandungan (Sp.OG) untuk ibu hamil.",
       "Pelayanan imunisasi anak mengacu pada Jadwal Imunisasi Anak usia 0 hingga 18 tahun rekomendasi Ikatan Dokter Anak Indonesia (IDAI), mencakup vaksin dasar sejak lahir (HB0, BCG, Polio, DPT kombinasi, PCV, Rotavirus, dan MR/MMR) hingga vaksin lanjutan dan remaja (Influenza, Varicella, Hepatitis A, Japanese Encephalitis, Tifoid, dan HPV). Bagi anak yang sempat tertinggal jadwal, dokter menyusun rencana imunisasi kejar (catch-up) tanpa perlu mengulang dosis dari awal.",
@@ -1681,6 +1697,10 @@ export const UNIT_CLINICAL_GUIDES: Record<UnitGuideKey, ClinicalUnitGuideData> =
     key: "lab-radiologi-24jam",
     eyebrow: "Penunjang Diagnostik Siaga 24 Jam & Proteksi Radiasi",
     title: "Standar Mutu Laboratorium Patologi Klinik, EKG, dan Radiologi 24 Jam",
+    answerFirstSummary:
+      "Instalasi Laboratorium Patologi Klinik, EKG, dan Radiologi Diagnostik RSIA Melinda DHAI Kediri siaga 24 jam penuh untuk pasien rawat jalan, rawat inap, VK, NICU, dan IGD. Laboratorium mengikuti CPLKB (Permenkes No. 43/2013), sementara radiologi konvensional dan Babygram menerapkan asas proteksi radiasi ALARA sesuai Peraturan BAPETEN No. 4/2020.",
+    reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn & Tim Penunjang Medis RSIA Melinda",
+    lastReviewedIso: "2026-12-06",
     overviewParagraphs: [
       "Keputusan klinis yang cepat dan tepat pada pelayanan ibu hamil, bayi baru lahir, anak, maupun penyakit dalam sangat bergantung pada keandalan pemeriksaan penunjang. Instalasi Laboratorium Patologi Klinik, Rekam Jantung (EKG), dan Radiologi Diagnostik RSIA Melinda DHAI Kediri beroperasi 24 jam penuh untuk melayani pasien rawat jalan, rawat inap, kamar bersalin, NICU, hingga kasus gawat darurat IGD.",
       "Penyelenggaraan laboratorium mengacu pada Permenkes No. 43 Tahun 2013 tentang Cara Penyelenggaraan Laboratorium Klinik yang Baik (CPLKB), mulai dari ketepatan tahap pra-analitik (persiapan puasa, identitas spesimen, penanganan sampel), kalibrasi instrumen, hingga pemantapan mutu internal dan eksternal. Ruang lingkup pemeriksaan mencakup panel hematologi, skrining anemia dan infeksi kehamilan, kimia metabolik, bilirubin neonatus, hingga urinalisis.",
@@ -2443,6 +2463,8 @@ export function getClinicalGuideByCoeSlug(slug: string): ClinicalUnitGuideData |
       return UNIT_CLINICAL_GUIDES["penyakit-dalam"];
     case "laktasi-nutrisi":
       return UNIT_CLINICAL_GUIDES["konseling-laktasi"];
+    case "diagnostik-nipt":
+      return UNIT_CLINICAL_GUIDES["skrining-m-nipt-hpv"];
     default:
       return undefined;
   }
@@ -2450,6 +2472,9 @@ export function getClinicalGuideByCoeSlug(slug: string): ClinicalUnitGuideData |
 
 export function getClinicalGuideByMcuSlug(slug: string): ClinicalUnitGuideData | undefined {
   switch (slug) {
+    case "mcu-primecare-penyakit-dalam":
+    case "mcu-prakonsepsi-komorbid-maternal":
+      return UNIT_CLINICAL_GUIDES["penyakit-dalam"];
     case "usg-4d-dan-fetomaternal":
       return UNIT_CLINICAL_GUIDES["obgyn-usg4d"];
     case "persalinan-nyaman-eracs-dan-normal":

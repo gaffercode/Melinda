@@ -23,6 +23,8 @@ export default function RujukanCepatPage() {
           <img
             src="/media/brand/logo-rujukan-cepat.png"
             alt="Logo Resmi Program Rujukan Cepat RSIA Melinda"
+            width={359}
+            height={226}
             decoding="async"
             className="h-12 w-auto object-contain sm:h-14"
           />

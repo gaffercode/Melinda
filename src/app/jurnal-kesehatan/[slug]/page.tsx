@@ -6,12 +6,24 @@ import { BlogBanner } from "@/components/layout/BlogBanner";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticleBySlug, HEALTH_ARTICLES, type HealthArticle } from "@/data/articles";
-import { buildBreadcrumbSchema, buildMedicalWebPageSchema } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import { HOSPITAL_INFO } from "@/data/hospitals";
+import { buildMedicalWebPageSchema } from "@/lib/schema";
+import { buildAbsoluteUrl, buildPageMetadata } from "@/lib/seo";
 import styles from "../article-editorial.module.css";
 
 const articleIndex = "/berita?rubrik=jurnal#jurnal-kesehatan";
 const readingId = "reading-article";
+
+const ID_MONTHS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+] as const;
+
+function formatIndonesianIsoDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d || m < 1 || m > 12) return iso;
+  return `${d} ${ID_MONTHS[m - 1]} ${y}`;
+}
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
 type ArticleBlock = HealthArticle["blocks"][number];
@@ -30,7 +42,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     description: article.excerpt,
     image: article.heroImage,
     type: "article",
-    authors: [{ name: article.author }],
+    publishedTime: article.publishedAtIso,
+    modifiedTime: article.lastReviewedIso,
+    section: article.category,
+    authors: [{ name: article.author, url: buildAbsoluteUrl("/tentang-kami#sambutan") }],
   });
 }
 
@@ -67,14 +82,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { label: "Beranda", href: "/" },
-          { label: "Jurnal Kesehatan", href: articleIndex },
-          { label: article.category, href: `/berita?rubrik=jurnal&topik=${encodeURIComponent(article.category)}#jurnal-kesehatan` },
-          { label: article.title },
-        ])}
-      />
-      <JsonLd
         data={buildMedicalWebPageSchema({
           path: `/jurnal-kesehatan/${article.slug}`,
           name: article.title,
@@ -108,15 +115,23 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div className={`siloam-container mt-4 ${styles.readingLayout}`}>
           <div className={styles.banner}>
             <div className="overflow-hidden rounded-xl">
-              <BlogBanner image={article.heroImage} loading="eager" />
+              <BlogBanner image={article.heroImage} alt={article.title} loading="eager" />
             </div>
             <div className={styles.byline}>
               <p className="melinda-meta text-[var(--primary-ink)]">
                 Ditulis dan diverifikasi secara medis oleh{" "}
-                <strong className="font-[560] text-[var(--text-title)]">{article.reviewedBy}</strong>
+                <Link
+                  href="/tentang-kami#sambutan"
+                  className="font-[560] text-[var(--text-title)] underline-offset-4 hover:text-[#067577] hover:underline"
+                >
+                  {article.reviewedBy}
+                </Link>
               </p>
               <p className="melinda-meta">
-                {article.readMinutes} menit baca · Diperbarui 6 Desember 2026
+                {article.readMinutes} menit baca · Diperbarui{" "}
+                <time dateTime={article.lastReviewedIso}>
+                  {formatIndonesianIsoDate(article.lastReviewedIso)}
+                </time>
               </p>
             </div>
           </div>
@@ -167,7 +182,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               (Direktur Utama RSIA Melinda DHAI Kediri). Informasi ini bersifat edukatif dan tidak
               menggantikan konsultasi, diagnosis, atau perawatan medis langsung. Bila ada keluhan
               darurat, hubungi IGD 24 Jam RSIA Melinda DHAI Kediri di{" "}
-              <a href="tel:0354691016">0354-691016</a>.
+              <a href={HOSPITAL_INFO.admissionTelHref}>{HOSPITAL_INFO.admissionPhone}</a>.
             </p>
           </div>
         </div>

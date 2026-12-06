@@ -1,11 +1,39 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { registerHooks } from "node:module";
+import { dirname, join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (specifier.startsWith("@/")) {
+      const base = join(ROOT, "src", specifier.slice(2));
+      for (const candidate of [base, `${base}.ts`, `${base}.tsx`, join(base, "index.ts")]) {
+        if (existsSync(candidate)) {
+          return nextResolve(pathToFileURL(candidate).href, context);
+        }
+      }
+    }
+    if (
+      (specifier.startsWith("./") || specifier.startsWith("../")) &&
+      context.parentURL?.startsWith("file:") &&
+      !/\.[a-z0-9]+$/i.test(specifier)
+    ) {
+      const parentDir = dirname(fileURLToPath(context.parentURL));
+      const base = join(parentDir, specifier);
+      for (const candidate of [`${base}.ts`, `${base}.tsx`, join(base, "index.ts")]) {
+        if (existsSync(candidate)) {
+          return nextResolve(pathToFileURL(candidate).href, context);
+        }
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
 
 test("Wave A: src/lib/seo.ts defines WhatsApp-safe JPEG OG image (<300 KB), multi-platform favicons, and complete canonical/OG/Twitter metadata builder", () => {
   const seoSrc = read("src/lib/seo.ts");
@@ -290,4 +318,175 @@ test("Review Fix Pass: strict Schema.org Hospital/Physician validity, non-MD Per
   assert.ok(existsSync(join(ROOT, "vercel.json")), "vercel.json must exist to preserve Vary: Accept on HTML page responses at the CDN edge");
   const vercelJson = JSON.parse(read("vercel.json"));
   assert.ok(Array.isArray(vercelJson.headers) && vercelJson.headers.length >= 1, "vercel.json must configure page Vary: Accept headers");
+});
+
+test("SEO/GEO Audit Pass: entity disambiguation, linked E-E-A-T graph, 13/13 guides, deduplicated llms.txt + llms-full.txt, metadata clamping, static caching, and image dimensions", async () => {
+  const { clampMetaDescription, buildSeoTitle } = await import("../src/lib/seo.ts");
+  const {
+    buildHospitalAndWebsiteGraph,
+    buildMedicalWebPageSchema,
+  } = await import("../src/lib/schema.ts");
+  const {
+    renderLlmsTxt,
+    renderLlmsFullTxt,
+    renderRouteMarkdown,
+  } = await import("../src/lib/markdown.ts");
+  const {
+    UNIT_CLINICAL_GUIDES,
+    getClinicalGuideByCoeSlug,
+    getClinicalGuideByMcuSlug,
+  } = await import("../src/data/unit-guides.ts");
+  const { DOCTORS } = await import("../src/data/doctors.ts");
+  const { MCU_PACKAGES } = await import("../src/data/mcu.ts");
+  const { MELINDA_NEWS } = await import("../src/data/news.ts");
+
+  // 1. Metadata helpers: clean word-boundary clamping & zero brand duplication
+  const clamped = clampMetaDescription(
+    "Dokter spesialis kebidanan dan kandungan serta Ketua Komite Medik RSIA Melinda DHAI Kediri. Fokus praktiknya meliputi kontrol kehamilan, USG, kehamilan berisiko tinggi, dan persalinan.",
+  );
+  assert.ok(clamped.length <= 158, `Clamped description must be <= 158 chars, got ${clamped.length}`);
+  assert.equal(clamped.includes("ber…"), false, "Description must clamp on word boundaries, never mid-word");
+
+  for (const pkg of MCU_PACKAGES) {
+    const t = buildSeoTitle(pkg.title);
+    assert.ok(t.length <= 60, `MCU title "${t}" exceeds 60 chars (${t.length})`);
+    assert.equal((t.match(/RSIA Melinda/gi) ?? []).length <= 1, true, `Brand duplicated in MCU title: ${t}`);
+  }
+  for (const news of MELINDA_NEWS) {
+    const t = buildSeoTitle(news.title);
+    assert.ok(t.length <= 60, `News title "${t}" exceeds 60 chars (${t.length})`);
+    assert.equal((t.match(/RSIA Melinda/gi) ?? []).length <= 1, true, `Brand duplicated in news title: ${t}`);
+  }
+
+  // 2. Hospital + Director Knowledge Graph & Entity Disambiguation
+  const graph = buildHospitalAndWebsiteGraph()["@graph"];
+  assert.ok(Array.isArray(graph), "Global JSON-LD must emit @graph");
+  const hospital = graph.find((n) => Array.isArray(n["@type"]) && n["@type"].includes("Hospital"));
+  const director = graph.find((n) => n["@type"] === "Person" && String(n["@id"]).endsWith("#director"));
+  assert.ok(hospital, "Hospital node must exist in @graph");
+  assert.ok(director, "Director Person node must exist in @graph");
+  assert.ok(
+    typeof hospital.disambiguatingDescription === "string" &&
+      hospital.disambiguatingDescription.includes("Bandung"),
+    "Hospital schema must include disambiguatingDescription distinguishing Kediri from Bandung",
+  );
+  assert.ok(Array.isArray(hospital.identifier) && hospital.identifier.length === 2, "Hospital identifier must include Kemenkes and SATUSEHAT");
+  assert.ok(Array.isArray(hospital.areaServed) && hospital.areaServed.length >= 3, "Hospital must declare areaServed");
+  assert.ok(Array.isArray(hospital.availableService) && hospital.availableService.length >= 5, "Hospital must declare availableService");
+  assert.equal(
+    hospital.sameAs.some((u) => String(u).includes("maps.google.com/?q=")),
+    false,
+    "Hospital sameAs must not include generic Google Maps search query URL",
+  );
+  assert.ok(
+    Array.isArray(director.sameAs) && director.sameAs.includes("https://ferdiiskandar.com"),
+    "Director node must link sameAs to https://ferdiiskandar.com",
+  );
+
+  // 3. MedicalWebPage @id linking & Organization typing for team groups
+  const mwp = buildMedicalWebPageSchema({
+    path: "/mcu/paket/melinda-voyage-outreach",
+    name: "Melinda Voyage",
+    description: "Program CSR USG bergerak",
+    authorName: "dr. Ferdi Iskandar, S.H., M.Kn",
+    reviewedByName: "Andreanti Dewi Anggraeni, S.E., M.M. & Tim Klinis RSIA Melinda",
+  });
+  assert.equal(mwp.author["@id"], "https://melinda.co.id/tentang-kami#director");
+  assert.ok(Array.isArray(mwp.reviewedBy) && mwp.reviewedBy.length === 2);
+  assert.equal(mwp.reviewedBy[0]["@id"], "https://melinda.co.id/dokter/andreanti-laktasi#person");
+  assert.equal(mwp.reviewedBy[1]["@type"], "Organization", "Team group reviewer must be Organization, not Person");
+
+  // 4. All 13 clinical guides carry E-E-A-T metadata + COE/MCU mappings
+  const guides = Object.values(UNIT_CLINICAL_GUIDES);
+  assert.equal(guides.length, 13, "Expected all 13 clinical guides");
+  for (const g of guides) {
+    assert.ok(g.answerFirstSummary && g.answerFirstSummary.length >= 120, `${g.key} missing answerFirstSummary`);
+    assert.ok(g.reviewedBy && g.reviewedBy.length >= 10, `${g.key} missing reviewedBy`);
+    assert.match(g.lastReviewedIso ?? "", /^\d{4}-\d{2}-\d{2}$/, `${g.key} missing ISO lastReviewedIso`);
+  }
+  assert.ok(getClinicalGuideByCoeSlug("diagnostik-nipt"), "diagnostik-nipt COE must map to a clinical guide");
+  assert.ok(getClinicalGuideByMcuSlug("mcu-primecare-penyakit-dalam"), "mcu-primecare-penyakit-dalam must map to a clinical guide");
+  assert.ok(getClinicalGuideByMcuSlug("mcu-prakonsepsi-komorbid-maternal"), "mcu-prakonsepsi-komorbid-maternal must map to a clinical guide");
+
+  // 5. llms.txt zero duplicate URLs, complete coverage, llms-full.txt & enriched Markdown
+  const llms = renderLlmsTxt(DOCTORS, MELINDA_NEWS);
+  const llmsUrls = [...llms.matchAll(/\(https:\/\/melinda\.co\.id[^\s)]+\)/g)].map((m) => m[0]);
+  assert.equal(llmsUrls.length, new Set(llmsUrls).size, "llms.txt must have zero duplicate internal URLs");
+  assert.ok(llms.includes("Entity disambiguation:"), "llms.txt must include entity disambiguation");
+  assert.ok(llms.includes("## Berita Melinda"), "llms.txt must include Berita Melinda links");
+  assert.ok(llms.includes("## Unit & Fasilitas Rumah Sakit"), "llms.txt must include hospital facility links");
+  assert.ok(existsSync(join(ROOT, "src/app/llms-full.txt/route.ts")), "src/app/llms-full.txt/route.ts must exist");
+  const llmsFull = renderLlmsFullTxt(DOCTORS, MELINDA_NEWS);
+  assert.ok(llmsFull.includes("### Jadwal Tim Medis") && llmsFull.includes("### Ringkasan Panduan Klinis Utama"));
+  assert.ok(llmsFull.includes("Private Clinic") && llmsFull.includes("Dengan Perjanjian"), "llms-full.txt must preserve appointment-only clinic status");
+
+  const voyageMd = renderRouteMarkdown("/mcu/paket/melinda-voyage-outreach", { doctors: DOCTORS, news: MELINDA_NEWS });
+  assert.equal(voyageMd.status, 200);
+  assert.ok(voyageMd.body.includes("## Ringkasan Klinis Singkat"), "MCU Markdown must include ClinicalUnitGuide summary");
+  assert.ok(voyageMd.body.includes("World Health Organization"), "MCU Markdown must include clinical references");
+  assert.ok(
+    voyageMd.body.includes(UNIT_CLINICAL_GUIDES["melinda-voyage"].referenceTable.caption),
+    "Clinical guide Markdown must include table interpretation caption",
+  );
+  assert.ok(
+    voyageMd.body.includes(UNIT_CLINICAL_GUIDES["melinda-voyage"].educationalNotice),
+    "Clinical guide Markdown must include non-diagnostic educational notice",
+  );
+
+  const hayMd = renderRouteMarkdown("/mcu/paket/hay-melinda-antar-obat", { doctors: DOCTORS, news: MELINDA_NEWS });
+  assert.ok(hayMd.body.includes(UNIT_CLINICAL_GUIDES["hay-melinda-antar-obat"].educationalNotice));
+  const hayMwp = buildMedicalWebPageSchema({
+    path: "/mcu/paket/hay-melinda-antar-obat",
+    name: "Hay Melinda",
+    description: "Antar obat",
+    reviewedByName: UNIT_CLINICAL_GUIDES["hay-melinda-antar-obat"].reviewedBy,
+  });
+  assert.equal(
+    hayMwp.reviewedBy[0].jobTitle,
+    "Direktur Utama RSIA Melinda DHAI Kediri",
+    "Director jobTitle must stay consistent across #director nodes",
+  );
+
+  // 6. No duplicate BreadcrumbList on /jurnal-kesehatan/[slug] + static rendering on core pages
+  const articlePageSrc = read("src/app/jurnal-kesehatan/[slug]/page.tsx");
+  assert.equal(articlePageSrc.includes("buildBreadcrumbSchema"), false, "Article page must not duplicate EditorialPageHeader BreadcrumbList");
+  assert.ok(articlePageSrc.includes("<time dateTime={article.lastReviewedIso}>"), "Article page must emit semantic <time>");
+  assert.ok(articlePageSrc.includes("alt={article.title}"), "Article hero BlogBanner must carry descriptive alt text");
+
+  for (const staticRoute of [
+    "src/app/page.tsx",
+    "src/app/cari-dokter/page.tsx",
+    "src/app/mcu/page.tsx",
+    "src/app/rumah-sakit/page.tsx",
+  ]) {
+    assert.equal(
+      read(staticRoute).includes("searchParams"),
+      false,
+      `${staticRoute} must not await searchParams server-side (preserves static/ISR caching and bfcache)`,
+    );
+  }
+
+  // 7. Clean technical headers, contact NAP, zero <h4> in header mega menu, and 0 <img> missing width/height
+  assert.ok(read("next.config.ts").includes("poweredByHeader: false"), "next.config.ts must disable X-Powered-By header");
+  assert.ok(read("src/app/hubungi-kami/page.tsx").includes("HOSPITAL_INFO.email"), "/hubungi-kami must display official email");
+  assert.doesNotMatch(read("src/components/layout/header/HeaderMegaMenuPanels.tsx"), /<h4\b/, "HeaderMegaMenuPanels must not skip to <h4>");
+
+  const missingImgDims = [];
+  const walkTsx = (dir) => {
+    for (const entry of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+      const rel = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walkTsx(rel);
+      else if (entry.name.endsWith(".tsx")) {
+        const src = read(rel);
+        for (const m of src.matchAll(/<img\b[^>]*>/g)) {
+          const tag = m[0];
+          if (!(/\bwidth\s*=/.test(tag) && /\bheight\s*=/.test(tag))) {
+            missingImgDims.push(rel);
+          }
+        }
+      }
+    }
+  };
+  walkTsx("src");
+  assert.deepEqual(missingImgDims, [], `Found <img> tags missing width/height in: ${missingImgDims.join(", ")}`);
 });

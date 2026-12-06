@@ -8,7 +8,7 @@ import { getNews, getNewsBySlug } from "@/lib/news";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildNewsArticleSchema } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildSeoTitle } from "@/lib/seo";
 import { MelindaArchitecture } from "./MelindaArchitecture";
 
 export const revalidate = 300;
@@ -24,17 +24,16 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const news = await getNewsBySlug((await params).slug);
   if (!news) return {};
-  const desc =
-    news.excerpt.length > 158
-      ? `${news.excerpt.slice(0, 155).trimEnd()}...`
-      : news.excerpt;
   return buildPageMetadata({
     path: `/berita/${news.slug}`,
-    title: `${news.title} | RSIA Melinda`,
-    description: desc,
+    title: buildSeoTitle(news.title),
+    description: news.excerpt,
     image: news.image,
     imageAlt: news.imageAlt ?? news.title,
     type: "article",
+    publishedTime: news.publishedAtIso,
+    modifiedTime: news.publishedAtIso,
+    section: news.badge,
   });
 }
 
@@ -70,6 +69,8 @@ export default async function BeritaDetailPage({
               <img
                 src={news.image}
                 alt={news.imageAlt ?? news.title}
+                width={1200}
+                height={675}
                 decoding="async"
                 style={{
                   objectFit: news.imageFit ?? "cover",
@@ -129,7 +130,7 @@ export default async function BeritaDetailPage({
 
         <aside className="space-y-8 lg:col-span-4">
           <div className="border-t border-[#ddeceb] pt-5">
-            <p className="melinda-eyebrow">Berita Melinda Lainnya</p>
+            <h2 className="melinda-eyebrow">Berita Melinda Lainnya</h2>
             <div className="mt-4 divide-y divide-[#edf4f5]">
               {otherNews.map((item) => (
                 <Link key={item.slug} href={`/berita/${item.slug}`} className="group block py-4 first:pt-0">
@@ -144,7 +145,7 @@ export default async function BeritaDetailPage({
 
           <div className="border-t border-[#f97316] bg-[#fffaf7] p-6">
             <p className="melinda-eyebrow text-[var(--text-accent)]">Jejaring Bidan &amp; Faskes</p>
-            <h3 className="melinda-h3 mt-1.5">Rujukan Cepat 1 Halaman Tanpa Login</h3>
+            <h2 className="melinda-h3 mt-1.5">Rujukan Cepat 1 Halaman Tanpa Login</h2>
             <p className="melinda-caption mt-2">
               Kirim kabar awal langsung ke tim IGD, Kamar Bersalin, dan NICU 24 jam.
             </p>

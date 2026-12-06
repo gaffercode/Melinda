@@ -87,9 +87,9 @@ export function HeaderMegaMenuPanels({
                   <span className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                     Terakreditasi LARS
                   </span>
-                  <h4 className="melinda-h3 mt-2 text-white">
+                  <p className="melinda-h3 mt-2 text-white">
                     Layanan Ibu, Anak &amp; Keluarga
-                  </h4>
+                  </p>
                   <p className="mt-2 text-[12.5px] font-[390] leading-[1.6] text-white/85">
                     Temukan paket persalinan ERACS, tes M-NIPT, imunisasi anak, hingga antar obat Hay Melinda.
                   </p>
@@ -117,9 +117,9 @@ export function HeaderMegaMenuPanels({
                     <p className="melinda-eyebrow text-[var(--text-accent-on-dark)]">
                       01 — 08 · Pusat Unggulan
                     </p>
-                    <h4 className="melinda-h3 mt-2 text-white">
+                    <p className="melinda-h3 mt-2 text-white">
                       Pusat Layanan Ibu, Anak &amp; Keluarga
-                    </h4>
+                    </p>
                     <p className="mt-2.5 text-[12.5px] font-[380] leading-[1.6] text-white/85">
                       Mulai dari persalinan ERACS, poli kandungan &amp; anak, penyakit dalam, laktasi, hingga anestesi.
                     </p>

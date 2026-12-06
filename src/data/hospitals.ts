@@ -205,7 +205,7 @@ export const HOSPITAL_BRANCHES: readonly HospitalBranch[] = [
     city: "Kota Kediri",
     province: "Jawa Timur",
     region: "Gawat Darurat & NICU",
-    address: "Jl. Balowerti II No. 59, Kota Kediri (Akses IGD & Ambulance 24 Jam)",
+    address: "Jl. Balowerti II No. 59, Kota Kediri, Jawa Timur 64121 (Akses IGD & Ambulance 24 Jam)",
     emergencyPhone: "0354-691016",
     generalPhone: "+62 811-3650-101",
     accreditation: "Buka 24 Jam Setiap Hari",

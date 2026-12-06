@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatedTabs, ExpandableSearch } from "@/components/easyui";
 import { Alert } from "@/components/easeui/Alert";
 import { MCU_CATEGORIES, MCU_PACKAGES } from "@/data/mcu";
@@ -18,6 +18,16 @@ export function McuCatalogClient({
     : MCU_CATEGORIES[0];
   const [category, setCategory] = useState(validCat);
   const [query, setQuery] = useState(initialQuery);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const kat = params.get("kategori");
+    const q = params.get("q");
+    if (kat && MCU_CATEGORIES.includes(kat as (typeof MCU_CATEGORIES)[number])) {
+      setCategory(kat);
+    }
+    if (q) setQuery(q);
+  }, []);
   const hasFilters = category !== MCU_CATEGORIES[0] || Boolean(query.trim());
 
   const filtered = useMemo(() => {
@@ -59,9 +69,12 @@ export function McuCatalogClient({
       </div>
 
       <div className={hasFilters ? "motion-filter-results" : undefined}>
+        <h2 className="sr-only">Daftar Program &amp; Paket Kesehatan</h2>
         {filtered.length ? (
           <div className="mt-7 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {filtered.map((pkg) => <McuPackageCard key={pkg.slug} pkg={pkg} motionOnEntry={hasFilters} />)}
+            {filtered.map((pkg, idx) => (
+              <McuPackageCard key={pkg.slug} pkg={pkg} motionOnEntry={hasFilters} priority={idx === 0} />
+            ))}
           </div>
         ) : (
           <Alert title="Paket tidak ditemukan">

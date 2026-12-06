@@ -147,6 +147,7 @@ export function ClinicalUnitGuide({
       {/* 4. Panduan Kunjungan, Tanda Bahaya & Persiapan */}
       <section aria-label={guide.whenToConsultTitle}>
         <div aria-hidden="true" className="melinda-editorial-rule mb-6" />
+        <h2 className="sr-only">{guide.whenToConsultTitle}</h2>
         <div className="grid grid-cols-1 border-t border-l border-[#e2e8f0] lg:grid-cols-3">
           <div className="border-r border-b border-[#e2e8f0] bg-white p-6 sm:p-7">
             <p className="melinda-eyebrow">{guide.routineEyebrow ?? "Kontrol Terjadwal"}</p>

@@ -10,7 +10,7 @@ import { ClinicalUnitGuide } from "@/components/hospital/ClinicalUnitGuide";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getClinicalGuideByMcuSlug } from "@/data/unit-guides";
 import { buildMedicalWebPageSchema } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildSeoTitle } from "@/lib/seo";
 
 export function generateStaticParams() {
   return MCU_PACKAGES.map((p) => ({ slug: p.slug }));
@@ -26,7 +26,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     path: `/mcu/paket/${pkg.slug}`,
     canonical: `/mcu/paket/${pkg.slug}`,
-    title: `${pkg.title} | RSIA Melinda`,
+    title: buildSeoTitle(pkg.title),
     description: pkg.summary,
     image: pkg.image,
   });
@@ -91,6 +91,8 @@ export default async function McuDetailPage({
             <img
               src={pkg.image}
               alt={pkg.title}
+              width={1200}
+              height={675}
               decoding="async"
               className="aspect-[16/9] w-full object-cover"
             />

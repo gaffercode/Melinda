@@ -4,6 +4,7 @@ import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
+import { getClinicalGuideByCoeSlug, getClinicalGuideByMcuSlug } from "@/data/unit-guides";
 import { getNewsOrLocal } from "@/lib/news";
 import { SITE_LAST_REVIEWED_ISO } from "@/lib/schema";
 
@@ -33,14 +34,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     ...STATIC_PATHS,
     ...DOCTORS.map((item) => `/dokter/${item.slug}`),
-    ...CENTERS_OF_EXCELLENCE.filter((item) => item.slug !== "ibu-dan-anak").map(
-      (item) => `/pusat-unggulan/${item.slug}`,
-    ),
-    ...MCU_PACKAGES.map((item) => `/mcu/paket/${item.slug}`),
     ...HOSPITAL_BRANCHES.map((item) => `/rumah-sakit/${item.slug}`),
   ].map((path) => ({
     url: `${HOSPITAL_INFO.websiteUrl}${path}`,
     lastModified: siteLastMod,
+  }));
+
+  const maxIsoDate = (guideIso?: string) =>
+    new Date(guideIso && guideIso > SITE_LAST_REVIEWED_ISO ? guideIso : SITE_LAST_REVIEWED_ISO);
+
+  const coeEntries: MetadataRoute.Sitemap = CENTERS_OF_EXCELLENCE.filter(
+    (item) => item.slug !== "ibu-dan-anak",
+  ).map((item) => ({
+    url: `${HOSPITAL_INFO.websiteUrl}/pusat-unggulan/${item.slug}`,
+    lastModified: maxIsoDate(getClinicalGuideByCoeSlug(item.slug)?.lastReviewedIso),
+  }));
+
+  const mcuEntries: MetadataRoute.Sitemap = MCU_PACKAGES.map((item) => ({
+    url: `${HOSPITAL_INFO.websiteUrl}/mcu/paket/${item.slug}`,
+    lastModified: maxIsoDate(getClinicalGuideByMcuSlug(item.slug)?.lastReviewedIso),
   }));
 
   const newsEntries: MetadataRoute.Sitemap = news.map((item) => ({
@@ -53,5 +65,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(item.lastReviewedIso),
   }));
 
-  return [...staticEntries, ...newsEntries, ...articleEntries];
+  return [...staticEntries, ...coeEntries, ...mcuEntries, ...newsEntries, ...articleEntries];
 }

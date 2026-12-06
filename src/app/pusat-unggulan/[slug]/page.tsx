@@ -151,6 +151,8 @@ export default async function CoeDetailPage({
               <img
                 src={coe.heroImage}
                 alt={coe.name}
+                width={coe.slug === "diagnostik-nipt" ? 960 : 1200}
+                height={coe.slug === "diagnostik-nipt" ? 1200 : 750}
                 decoding="async"
                 className={
                   coe.slug === "diagnostik-nipt"

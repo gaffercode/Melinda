@@ -4,6 +4,8 @@ import { HOSPITAL_FAQS } from "@/data/articles";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { CopyButton } from "@/components/easeui/CopyButton";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildContactPageSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -26,6 +28,7 @@ export default function HubungiKamiPage() {
 
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd data={buildContactPageSchema()} />
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Hubungi Kami" }]}
         eyebrow="Kontak Resmi & IGD 24 Jam"
@@ -69,25 +72,33 @@ export default function HubungiKamiPage() {
           </SpotlightCard>
 
           <SpotlightCard className="border-r border-b border-[#e2e8f0] bg-white">
-            <a
-              href={HOSPITAL_INFO.mapsQueryUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="group block h-full p-6 transition-colors hover:bg-[#f7fbfb]"
-            >
-              <p className="melinda-eyebrow">Alamat &amp; Rute</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[18px] font-[480] leading-[1.35] text-[#0f172a] transition-colors group-hover:text-[#067577]">
-                <span>Jl. Balowerti II No. 59, Kediri</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.6} />
-              </p>
-              <p className="melinda-caption mt-2">
-                Jawa Timur 64121 · IG {HOSPITAL_INFO.instagramHandle} · TikTok{" "}
-                {HOSPITAL_INFO.tiktokHandle}
-              </p>
-            </a>
-            <div className="px-6 pb-5">
-              <CopyButton value={HOSPITAL_INFO.address} />
-            </div>
+            <address className="not-italic">
+              <a
+                href={HOSPITAL_INFO.mapsQueryUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="group block p-6 pb-4 transition-colors hover:bg-[#f7fbfb]"
+              >
+                <p className="melinda-eyebrow">Alamat &amp; Email Resmi</p>
+                <p className="mt-3 inline-flex items-center gap-1.5 text-[18px] font-[480] leading-[1.35] text-[#0f172a] transition-colors group-hover:text-[#067577]">
+                  <span>Jl. Balowerti II No. 59, Kota Kediri</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.6} />
+                </p>
+                <p className="melinda-caption mt-2">
+                  Jawa Timur 64121 · IG {HOSPITAL_INFO.instagramHandle} · TikTok{" "}
+                  {HOSPITAL_INFO.tiktokHandle}
+                </p>
+              </a>
+              <div className="flex flex-wrap items-center justify-between gap-3 px-6 pb-5">
+                <a
+                  href={`mailto:${HOSPITAL_INFO.email}`}
+                  className="text-[13px] font-[500] text-[#067577] underline-offset-4 hover:underline"
+                >
+                  {HOSPITAL_INFO.email}
+                </a>
+                <CopyButton value={HOSPITAL_INFO.address} />
+              </div>
+            </address>
           </SpotlightCard>
         </section>
 

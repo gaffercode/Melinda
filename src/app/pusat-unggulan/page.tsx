@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { CENTERS_OF_EXCELLENCE } from "@/data/coe";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
 import { PusatUnggulanShowcase } from "@/components/hospital/PusatUnggulanShowcase";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildItemListSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -15,6 +17,16 @@ export const metadata = buildPageMetadata({
 export default function PusatUnggulanPage() {
   return (
     <div className="min-h-screen">
+      <JsonLd
+        data={buildItemListSchema({
+          path: "/pusat-unggulan",
+          name: "Pusat Layanan Unggulan RSIA Melinda DHAI Kediri",
+          items: CENTERS_OF_EXCELLENCE.map((coe) => ({
+            name: coe.name,
+            path: coe.slug === "ibu-dan-anak" ? "/nest" : `/pusat-unggulan/${coe.slug}`,
+          })),
+        })}
+      />
       <EditorialPageHeader
         stageChapter="units"
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Pusat Layanan Unggulan" }]}

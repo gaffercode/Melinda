@@ -69,6 +69,8 @@ function Story({ story, featured = false }: { story: FeedStory; featured?: boole
             <img
               src={story.image}
               alt=""
+              width={1200}
+              height={675}
               loading={featured ? "eager" : "lazy"}
               decoding="async"
               style={{

@@ -1,4 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Halaman Tidak Ditemukan | RSIA Melinda DHAI Kediri",
+  description:
+    "Halaman yang dicari tidak tersedia di situs resmi RSIA Melinda DHAI Kediri. Kembali ke beranda atau lihat jadwal dokter.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

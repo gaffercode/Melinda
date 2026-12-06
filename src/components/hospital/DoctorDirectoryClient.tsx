@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatedTabs, ExpandableSearch } from "@/components/easyui";
 import {
   DOCTORS,
@@ -108,6 +108,18 @@ export function DoctorDirectoryClient({
   const [hospital, setHospital] = useState(initialHospital);
   const [coe, setCoe] = useState(initialCoe);
   const [day, setDay] = useState<PracticeDay | "Semua Hari">("Semua Hari");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const spesialis = params.get("spesialis");
+    const rs = params.get("rs");
+    const coeParam = params.get("coe");
+    if (q) setQuery(q);
+    if (spesialis) setSpecialty(spesialis);
+    if (rs) setHospital(rs);
+    if (coeParam) setCoe(coeParam);
+  }, []);
 
   const queryLower = query.trim().toLowerCase();
 

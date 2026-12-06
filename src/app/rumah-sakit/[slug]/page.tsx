@@ -62,6 +62,8 @@ export default async function HospitalDetailPage({
             <img
               src={hospital.image}
               alt={hospital.name}
+              width={1200}
+              height={825}
               decoding="async"
               className="aspect-[16/11] w-full object-cover"
             />
@@ -121,6 +123,8 @@ export default async function HospitalDetailPage({
                   <img
                     src={room.photo}
                     alt={room.name}
+                    width={1200}
+                    height={750}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[16/10] w-full object-cover"

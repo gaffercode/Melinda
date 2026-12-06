@@ -4,12 +4,28 @@ import type { DoctorRecord } from "@/data/doctors";
 import { HOSPITAL_BRANCHES, HOSPITAL_INFO, INPATIENT_ROOM_CLASSES, NICU_BED_COUNT } from "@/data/hospitals";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { MELINDA_NEWS, type MelindaNewsItem } from "@/data/news";
-import { UNIT_CLINICAL_GUIDES } from "@/data/unit-guides";
+import {
+  type ClinicalUnitGuideData,
+  getClinicalGuideByCoeSlug,
+  getClinicalGuideByMcuSlug,
+  UNIT_CLINICAL_GUIDES,
+} from "@/data/unit-guides";
 export { prefersMarkdown } from "@/lib/accept-markdown";
 
 export type MarkdownDoctorSummary = Pick<
   DoctorRecord,
-  "slug" | "name" | "specialty" | "subSpecialty" | "poli" | "biography" | "clinicalFocus" | "schedules"
+  | "slug"
+  | "name"
+  | "specialty"
+  | "subSpecialty"
+  | "poli"
+  | "biography"
+  | "clinicalFocus"
+  | "education"
+  | "languages"
+  | "consultationFeeDisplay"
+  | "verificationBadge"
+  | "schedules"
 >;
 
 export interface MarkdownRenderResult {
@@ -17,17 +33,92 @@ export interface MarkdownRenderResult {
   body: string;
 }
 
-export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): string {
+function renderClinicalGuideMarkdown(guide: ClinicalUnitGuideData): string[] {
+  const lines: string[] = [];
+
+  if (guide.answerFirstSummary) {
+    lines.push("## Ringkasan Klinis Singkat", "", guide.answerFirstSummary, "");
+  }
+
+  if (guide.reviewedBy) {
+    const dateSuffix = guide.lastReviewedIso ? ` · Diperbarui ${guide.lastReviewedIso}` : "";
+    lines.push(`*Ditinjau klinis oleh ${guide.reviewedBy}${dateSuffix}*`, "");
+  }
+
+  if (guide.clinicalPillars.length > 0) {
+    lines.push(
+      `## ${guide.clinicalPillarsTitle}`,
+      "",
+      ...guide.clinicalPillars.map((p) => `- **${p.code} ${p.title}**: ${p.summary}`),
+      "",
+    );
+  }
+
+  if (guide.referenceTable.rows.length > 0) {
+    lines.push(
+      `## ${guide.referenceTable.title}`,
+      "",
+      ...(guide.referenceTable.caption ? [`*${guide.referenceTable.caption}*`, ""] : []),
+      `| ${guide.referenceTable.headers.join(" | ")} |`,
+      `| ${guide.referenceTable.headers.map(() => "---").join(" | ")} |`,
+      ...guide.referenceTable.rows.map((row) => `| ${row.join(" | ")} |`),
+      "",
+    );
+  }
+
+  if (guide.urgentRedFlags.length > 0) {
+    lines.push(
+      `## ${guide.urgentHeading ?? "Tanda Bahaya (Segera ke IGD 24 Jam)"}`,
+      "",
+      ...guide.urgentRedFlags.map((flag) => `- ${flag}`),
+      "",
+    );
+  }
+
+  if (guide.faqs.length > 0) {
+    lines.push(
+      "## Pertanyaan Umum (FAQ)",
+      "",
+      ...guide.faqs.flatMap((faq) => [`### ${faq.question}`, "", faq.answer, ""]),
+    );
+  }
+
+  if (guide.references.length > 0) {
+    lines.push(
+      `## ${guide.referencesEyebrow ?? "Referensi Pedoman Klinis"}`,
+      "",
+      ...guide.references.map((ref) => `- **${ref.organization}** (${ref.year}): ${ref.title}`),
+      "",
+    );
+  }
+
+  if (guide.educationalNotice) {
+    lines.push(`> ${guide.educationalNotice}`, "");
+  }
+
+  return lines;
+}
+
+export function renderLlmsTxt(
+  doctors: readonly MarkdownDoctorSummary[] = [],
+  news: readonly MelindaNewsItem[] = MELINDA_NEWS,
+): string {
   const base = HOSPITAL_INFO.websiteUrl;
   const doctorLines = doctors.map(
     (d) => `- [${d.name}](${base}/dokter/${d.slug}): ${d.specialty} (${d.subSpecialty})`,
   );
-  const coeLines = CENTERS_OF_EXCELLENCE.map((c) => {
-    const href = c.slug === "ibu-dan-anak" ? `${base}/nest` : `${base}/pusat-unggulan/${c.slug}`;
-    return `- [${c.name}](${href}): ${c.summary}`;
-  });
+  // Exclude ibu-dan-anak here because its canonical URL (/nest) is already listed in When to Use This Site.
+  const coeLines = CENTERS_OF_EXCELLENCE.filter((c) => c.slug !== "ibu-dan-anak").map(
+    (c) => `- [${c.name}](${base}/pusat-unggulan/${c.slug}): ${c.summary}`,
+  );
   const mcuLines = MCU_PACKAGES.map(
     (p) => `- [${p.title}](${base}/mcu/paket/${p.slug}): ${p.summary}`,
+  );
+  const branchLines = HOSPITAL_BRANCHES.map(
+    (b) => `- [${b.name}](${base}/rumah-sakit/${b.slug}): ${b.summary}`,
+  );
+  const newsLines = news.map(
+    (n) => `- [${n.title}](${base}/berita/${n.slug}): (${n.publishedDate}) ${n.excerpt}`,
   );
   const articleLines = HEALTH_ARTICLES.map(
     (a) => `- [${a.title}](${base}/jurnal-kesehatan/${a.slug}): ${a.excerpt}`,
@@ -38,9 +129,11 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
     "",
     `> Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur (berdiri ${HOSPITAL_INFO.foundedDateDisplay}, Kode RS Kemenkes ${HOSPITAL_INFO.kemenkesCode}, ID SATUSEHAT ${HOSPITAL_INFO.satusehatId}). Melayani kehamilan, persalinan normal 24 jam, operasi caesar metode SC ERACS, USG 4D, NICU 24 jam, poli anak, konseling laktasi, penyakit dalam, skrining genetik M-NIPT, BPJS Kesehatan, dan IGD 24 jam.`,
     "",
+    `Entity disambiguation: ${HOSPITAL_INFO.brandName} (${base}) is an independent Mother and Child Hospital in Kota Kediri, East Java, Indonesia operated by ${HOSPITAL_INFO.legalEntity}. It is not affiliated with Melinda Hospital Bandung or any hospital group outside Kediri.`,
+    "",
     `Clinical boundary: All medical guides and journal articles on this domain are educational and non-diagnostic. Patients must confirm schedules and clinical decisions directly with hospital admission (${HOSPITAL_INFO.whatsappDisplay}) or licensed physicians. For obstetric or pediatric emergencies, call IGD 24 Jam at ${HOSPITAL_INFO.admissionPhone} immediately.`,
     "",
-    `Official identity: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}) · Director: ${HOSPITAL_INFO.director.name} · Address: ${HOSPITAL_INFO.address} · Email: ${HOSPITAL_INFO.email}.`,
+    `Official identity: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham}) · Director: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.website}) · Address: ${HOSPITAL_INFO.address} · Email: ${HOSPITAL_INFO.email}.`,
     "",
     "## When to Use This Site",
     "",
@@ -59,20 +152,25 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
     `- [Fasilitas & Kamar Rawat Inap](${base}/rumah-sakit): Kelas VIP, Kelas 1, Kelas 2, Kelas 3 KRIS BPJS, dan NICU.`,
     `- [Medical Check-Up & Program](${base}/mcu): Katalog paket MCU, vaksinasi IDAI, M-NIPT, antar obat Hay Melinda, dan Dapur Sehat Jawa.`,
     `- [Berita & Edukasi](${base}/berita): Kabar resmi rumah sakit dan artikel edukasi kesehatan.`,
-    `- [Hubungi Kami](${base}/hubungi-kami): Alamat, peta lokasi, IGD 24 jam, dan kontak pendaftaran.`,
     `- [FAQ Pasien](${base}/faqs): Pertanyaan umum seputar jadwal, pendaftaran, BPJS, dan layanan.`,
     `- [Kebijakan Privasi](${base}/kebijakan-privasi): Perlindungan data pribadi pasien & pengunjung sesuai UU PDP.`,
+    `- [Indeks Lengkap AI (llms-full.txt)](${base}/llms-full.txt): Ringkasan lengkap profil institusi, jadwal tim medis, dan panduan klinis dalam satu dokumen Markdown.`,
     `- [Peta Situs XML](${base}/sitemap.xml): Indeks URL kanonik resmi situs.`,
     "",
     "## Pusat Layanan Unggulan",
     "",
     ...coeLines,
     "",
+    "## Unit & Fasilitas Rumah Sakit",
+    "",
+    ...branchLines,
+    "",
     ...(doctorLines.length > 0 ? ["## Dokter Spesialis & Tim Medis", "", ...doctorLines, ""] : []),
     "## Program & Paket Kesehatan",
     "",
     ...mcuLines,
     "",
+    ...(newsLines.length > 0 ? ["## Berita Melinda", "", ...newsLines, ""] : []),
     "## Jurnal Kesehatan",
     "",
     ...articleLines,
@@ -80,12 +178,76 @@ export function renderLlmsTxt(doctors: readonly MarkdownDoctorSummary[] = []): s
   ].join("\n");
 }
 
+export function renderLlmsFullTxt(
+  doctors: readonly MarkdownDoctorSummary[] = [],
+  news: readonly MelindaNewsItem[] = MELINDA_NEWS,
+): string {
+  const base = HOSPITAL_INFO.websiteUrl;
+  const sections: string[] = [
+    renderLlmsTxt(doctors, news).trimEnd(),
+    "",
+    "---",
+    "",
+    "## Profil & Kapasitas Lengkap RSIA Melinda DHAI Kediri",
+    "",
+    `- **Nama Resmi**: ${HOSPITAL_INFO.brandName} (${HOSPITAL_INFO.legalEntity}, ${HOSPITAL_INFO.skMenkumham})`,
+    `- **Berdiri**: ${HOSPITAL_INFO.foundedDateDisplay} · **Akreditasi**: ${HOSPITAL_INFO.accreditation}`,
+    `- **Kode RS Kemenkes**: ${HOSPITAL_INFO.kemenkesCode} · **ID SATUSEHAT**: ${HOSPITAL_INFO.satusehatId}`,
+    `- **Direktur Utama**: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.tenure}) — ${HOSPITAL_INFO.director.website}`,
+    `- **Alamat**: ${HOSPITAL_INFO.address} (Koordinat: ${HOSPITAL_INFO.geo.latitude}, ${HOSPITAL_INFO.geo.longitude})`,
+    `- **Wilayah Layanan**: Kota Kediri, Kabupaten Kediri, dan Kediri Raya, Jawa Timur`,
+    `- **IGD & Ambulans 24 Jam**: ${HOSPITAL_INFO.admissionPhone} · **WhatsApp Pendaftaran**: ${HOSPITAL_INFO.whatsappDisplay} · **Email**: ${HOSPITAL_INFO.email}`,
+    `- **Kapasitas**: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur rawat inap, ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi, ${NICU_BED_COUNT} bed NICU 24 jam`,
+    `- **Penjaminan**: BPJS Kesehatan (FKRTL standar KRIS) + ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi + AdMedika`,
+    "",
+    "### Kelas Kamar Rawat Inap",
+    "",
+    ...INPATIENT_ROOM_CLASSES.map(
+      (r) => `- **${r.name}** (${r.classLabel}, ${r.bedsLabel}): ${r.tagline}`,
+    ),
+    "",
+    "### Jadwal Tim Medis",
+    "",
+    ...doctors.map((d) => {
+      const sched =
+        d.schedules.length > 0
+          ? d.schedules.map((s) => `${s.day} ${s.hours} (${s.mode}; ${s.statusLabel})`).join("; ")
+          : `Konfirmasi via WA ${HOSPITAL_INFO.whatsappDisplay}`;
+      return `- **${d.name}** (${d.specialty} — ${base}/dokter/${d.slug}): ${sched}`;
+    }),
+    "",
+    "### Ringkasan Panduan Klinis Utama",
+    "",
+    ...Object.values(UNIT_CLINICAL_GUIDES).flatMap((guide) => [
+      `#### ${guide.title}`,
+      guide.answerFirstSummary ?? guide.overviewParagraphs[0],
+      ...(guide.reviewedBy
+        ? [`*Ditinjau oleh: ${guide.reviewedBy}${guide.lastReviewedIso ? ` (${guide.lastReviewedIso})` : ""}*`]
+        : []),
+      "",
+    ]),
+    "### Ringkasan Artikel Jurnal Kesehatan",
+    "",
+    ...HEALTH_ARTICLES.flatMap((article) => [
+      `#### [${article.title}](${base}/jurnal-kesehatan/${article.slug})`,
+      article.answerFirstSummary,
+      `*Ditulis & diverifikasi oleh ${article.reviewedBy} · Diperbarui ${article.lastReviewedIso}*`,
+      "",
+    ]),
+    "### Pertanyaan Umum (FAQ)",
+    "",
+    ...HOSPITAL_FAQS.flatMap((faq) => [`**${faq.q}**`, faq.a, ""]),
+  ];
+
+  return sections.join("\n");
+}
+
 function renderHomeMarkdown(doctors: readonly MarkdownDoctorSummary[], news: readonly MelindaNewsItem[]): string {
   const base = HOSPITAL_INFO.websiteUrl;
   return [
     `# ${HOSPITAL_INFO.brandName}`,
     "",
-    `${HOSPITAL_INFO.brandName} adalah Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur, yang melayani kesehatan ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay}. Kapasitas ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU 24 jam dan ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi), IGD 24 jam (${HOSPITAL_INFO.admissionPhone}), serta menerima BPJS Kesehatan dan ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi.`,
+    `${HOSPITAL_INFO.brandName} adalah Rumah Sakit Ibu dan Anak (RSIA) Tipe C terakreditasi LARS di Kota Kediri, Jawa Timur, yang melayani kesehatan ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay} di bawah ${HOSPITAL_INFO.legalEntity} (bukan bagian dari jaringan rumah sakit bernama serupa di Bandung atau kota lain). Kapasitas ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU 24 jam dan ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi), IGD 24 jam (${HOSPITAL_INFO.admissionPhone}), serta menerima BPJS Kesehatan dan ${HOSPITAL_INFO.privateInsurerCount} asuransi swasta & korporasi.`,
     "",
     "## Kontak & Lokasi Resmi",
     "",
@@ -114,7 +276,7 @@ function renderHomeMarkdown(doctors: readonly MarkdownDoctorSummary[], news: rea
     "",
     ...news.slice(0, 4).map((n) => `- [${n.title}](${base}/berita/${n.slug}) (${n.publishedDate}): ${n.excerpt}`),
     "",
-    `> Untuk peta dokumen lengkap bagi AI agent, lihat [llms.txt](${base}/llms.txt) dan [sitemap.xml](${base}/sitemap.xml).`,
+    `> Untuk peta dokumen lengkap bagi AI agent, lihat [llms.txt](${base}/llms.txt), [llms-full.txt](${base}/llms-full.txt), dan [sitemap.xml](${base}/sitemap.xml).`,
     "",
   ].join("\n");
 }
@@ -141,13 +303,13 @@ export function renderRouteMarkdown(
       body: [
         `# Tentang ${HOSPITAL_INFO.brandName}`,
         "",
-        `Melayani ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay} di ${HOSPITAL_INFO.city}, ${HOSPITAL_INFO.province}.`,
+        `Melayani ibu, anak, dan keluarga sejak ${HOSPITAL_INFO.foundedDateDisplay} di ${HOSPITAL_INFO.city}, ${HOSPITAL_INFO.province}. RSIA Melinda DHAI Kediri adalah RSIA independen di Kediri, Jawa Timur dan tidak berafiliasi dengan rumah sakit bernama serupa di kota lain.`,
         "",
         "## Identitas Resmi",
         `- **Badan Hukum**: ${HOSPITAL_INFO.legalEntity} (${HOSPITAL_INFO.skMenkumham})`,
-        `- **Direktur Utama**: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.tenure})`,
-        `- **Akreditasi**: ${HOSPITAL_INFO.accreditation} · Kode RS Kemenkes ${HOSPITAL_INFO.kemenkesCode}`,
-        `- **Kapasitas**: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur (termasuk ${NICU_BED_COUNT} bed NICU intensif)`,
+        `- **Direktur Utama**: ${HOSPITAL_INFO.director.name} (${HOSPITAL_INFO.director.tenure}) · ${HOSPITAL_INFO.director.website}`,
+        `- **Akreditasi**: ${HOSPITAL_INFO.accreditation} · Kode RS Kemenkes ${HOSPITAL_INFO.kemenkesCode} · SATUSEHAT ID ${HOSPITAL_INFO.satusehatId}`,
+        `- **Kapasitas**: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur, ${HOSPITAL_INFO.bedSummary.babyBoxes} box bayi, dan ${NICU_BED_COUNT} bed NICU intensif`,
         `- **Alamat**: ${HOSPITAL_INFO.address}`,
         `- **Email**: ${HOSPITAL_INFO.email} · **IGD 24 Jam**: ${HOSPITAL_INFO.admissionPhone}`,
         "",
@@ -170,9 +332,7 @@ export function renderRouteMarkdown(
         "",
         guide.overviewParagraphs[0],
         "",
-        "## Pilar Perawatan",
-        ...guide.clinicalPillars.map((p) => `- **${p.title}**: ${p.summary}`),
-        "",
+        ...renderClinicalGuideMarkdown(guide),
         "## Kamar Rawat Inap",
         ...INPATIENT_ROOM_CLASSES.map((r) => `- **${r.name}** (${r.classLabel}, ${r.bedsLabel}): ${r.tagline}`),
         "",
@@ -231,9 +391,16 @@ export function renderRouteMarkdown(
           "",
           doc.biography,
           "",
+          `- **Status Verifikasi**: ${doc.verificationBadge}`,
+          `- **Bahasa**: ${doc.languages.join(", ")}`,
+          `- **Penjaminan**: ${doc.consultationFeeDisplay}`,
+          "",
           "## Fokus Klinis",
           ...doc.clinicalFocus.map((f) => `- ${f}`),
           "",
+          ...(doc.education.length > 0
+            ? ["## Pendidikan & Peran", ...doc.education.map((edu) => `- ${edu}`), ""]
+            : []),
           "## Jadwal Praktik",
           ...(doc.schedules.length > 0
             ? doc.schedules.map((s) => `- ${s.day}: ${s.hours} (${s.mode})`)
@@ -263,6 +430,7 @@ export function renderRouteMarkdown(
     const slug = clean.slice("/pusat-unggulan/".length);
     const coe = CENTERS_OF_EXCELLENCE.find((c) => c.slug === slug);
     if (coe) {
+      const guide = getClinicalGuideByCoeSlug(coe.slug);
       return {
         status: 200,
         body: [
@@ -273,6 +441,7 @@ export function renderRouteMarkdown(
           "## Layanan Utama",
           ...coe.procedures.map((p) => `- ${p}`),
           "",
+          ...(guide ? renderClinicalGuideMarkdown(guide) : []),
           `Kontak Pendaftaran: ${HOSPITAL_INFO.whatsappDisplay} · IGD 24 Jam: ${HOSPITAL_INFO.admissionPhone}`,
           "",
         ].join("\n"),
@@ -293,9 +462,11 @@ export function renderRouteMarkdown(
   }
 
   if (clean.startsWith("/mcu/paket/")) {
-    const slug = clean.slice("/mcu/paket/".length);
+    const rawSlug = clean.slice("/mcu/paket/".length);
+    const slug = rawSlug === "program-nutrisi-rasayana" ? "dapur-sehat-jawa" : rawSlug;
     const pkg = MCU_PACKAGES.find((p) => p.slug === slug);
     if (pkg) {
+      const guide = getClinicalGuideByMcuSlug(pkg.slug);
       return {
         status: 200,
         body: [
@@ -310,6 +481,7 @@ export function renderRouteMarkdown(
           "## Cakupan Layanan",
           ...pkg.includedItems.map((h) => `- ${h}`),
           "",
+          ...(guide ? renderClinicalGuideMarkdown(guide) : []),
         ].join("\n"),
       };
     }
@@ -341,6 +513,9 @@ export function renderRouteMarkdown(
           `- **Alamat**: ${branch.address}`,
           `- **Jam Operasional**: ${branch.operatingHours}`,
           `- **IGD**: ${branch.emergencyPhone} · **Pendaftaran**: ${branch.generalPhone}`,
+          "",
+          "## Fasilitas Unit",
+          ...branch.facilities.map((f) => `- ${f}`),
           "",
         ].join("\n"),
       };
@@ -427,7 +602,13 @@ export function renderRouteMarkdown(
           "",
           item.excerpt,
           "",
+          ...(item.highlights.length > 0
+            ? ["## Sorotan Utama", ...item.highlights.map((h) => `- ${h}`), ""]
+            : []),
           ...item.paragraphs,
+          ...(item.sections?.length
+            ? item.sections.flatMap((sec) => ["", `## ${sec.heading}`, ...sec.paragraphs])
+            : []),
           "",
         ].join("\n\n"),
       };

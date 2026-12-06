@@ -110,6 +110,8 @@ export default function BpjsAndInsurancePage() {
             <img
               src={PRIMARY_BPJS_PARTNER.src}
               alt={PRIMARY_BPJS_PARTNER.name}
+              width={200}
+              height={54}
               loading="eager"
               decoding="async"
               className="h-[44px] w-auto shrink-0 object-contain sm:h-[54px]"
@@ -126,6 +128,8 @@ export default function BpjsAndInsurancePage() {
                 <img
                   src={src}
                   alt={name}
+                  width={140}
+                  height={40}
                   loading="lazy"
                   decoding="async"
                   className={`${bpjsClass} h-auto w-auto object-contain`}
