@@ -52,6 +52,7 @@ Last updated: 2026-12-06 (Separate Living 3D Melinda bottom-right widget, bottom
       - Full E2E 84/84 (Edge, GPU), and 84/84 under SwiftShader with 4x throttle and no retries.
     - On `main` after the merge: lint, typecheck and unit 157/157 exit 0.
   - **Not covered:** Firefox and Safari were not run. A hash link inside an open dialog has no behavioural test.
+  - **LIVE through #42, not through its own PR.** The Gemini chat branch started from `5eadf44b`, so its split carried this fix (`1cbf7ad`, `260deaf`), and https://github.com/gaffercode/Melinda/pull/42 shipped it: merged as `5764d5a` (03:47:54Z), with `verify`, `e2e` and Vercel Production `success`. The live chunk on `https://melinda.co.id` contains the resync code (scroll listener, 2 s expiry, `stop()` + `start()`). The dedicated release branch `release/melindasite-hash-resync-20261206` (`a45c304`) was never pushed and is superseded. Its passing gates were on the pre-#42 base.
 - **2026-12-04 (Release #41, Gaffer: "Ya, merge & rilis", then "Ya, merge"). Tier R1. LIVE.**
   - **Split:** `split/melindasite-early-tap-v2` `e617dc95`, which extends the #40 split `6521316d`. Its tree equals the capsule at monorepo `c42e3589`.
   - **Release branch:** `release/melindasite-early-tap-v2-20261204` `9036032`, made in a fresh clone. It differs from the split only in `README.md` and `vercel.json`. With `CI=1`: frozen install, lint (194 files), typecheck, test 157/157, build 70/70 and dry-run exit 0. Full E2E 40/40 (Edge). The changed files contain no token patterns.
