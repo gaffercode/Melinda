@@ -1,9 +1,9 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite + SSOT knowledge on branch `feat/melindasite-gemini-chat`, awaiting Gaffer review/approval; not merged or pushed.)
+Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite + SSOT knowledge; merged to monorepo `main` and release PR opened on `gaffercode/Melinda`.)
 
 ## Current state
-- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge), worktree `D:\DEV\Monorepo.worktrees\melindasite-gemini-chat`, branch `feat/melindasite-gemini-chat`, base `5eadf44b`. Tier R2 (`@google/genai@^3.7.0`). Ready for Gaffer review (not pushed/merged).**
+- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge), worktree `D:\DEV\Monorepo.worktrees\melindasite-gemini-chat`, branch `feat/melindasite-gemini-chat`, base `5eadf44b`. Tier R2 (`@google/genai@^3.7.0`). Gaffer approved ("Gas semua 1–3").**
   - **What changed** (details in `.agents/DECISIONS.md`):
     - Installed server-only `@google/genai` (`^3.7.0`) and added `allowBuilds: { protobufjs: false }` in `pnpm-workspace.yaml` so `pnpm install --frozen-lockfile` passes under pnpm 11 (`pnpm audit --json`: 0 vulnerabilities).
     - Added `src/lib/melinda-chat-topics.ts`, `src/lib/melinda-knowledge.ts` (dynamic SSOT knowledge pack + scoped `unit-guides.ts` retrieval + strict internal route whitelist), `src/lib/melinda-chat-guard.ts` (PII guard, maternal/pediatric emergency red-flag detector, rate limiter, history sanitizer), `src/lib/melinda-chat-ai.ts` (`gemini-3.5-flash-lite`, stateless `store: false`, `thinking_level: "minimal"`, offline/error fallback), and `POST /api/melinda-chat` (`src/app/api/melinda-chat/route.ts`).
@@ -17,7 +17,7 @@ Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite
     - `pnpm run build` exit 0 (70/70 static/SSG routes + `/api/melinda-chat`).
     - `pnpm run deploy:dry-run` exit 0 (0 secret leaks in `.next/static/**/*.js`).
     - `PLAYWRIGHT_CHANNEL=msedge pnpm run test:e2e` exit 0 (**44/44** passed across desktop-chromium + mobile-chromium).
-    - Read-only in-memory live Gemini check with keys in `D:\DEV\monorepo\.env` returned HTTP `401` from upstream and fell back cleanly in 41–214 ms; live Gemini inference requires a valid `GEMINI_API_KEY` in Vercel Production / Preview env vars.
+    - Live upstream smoke verification (5/5 PASS in 0.74–1.52 s against `gemini-3.5-flash-lite`, `store: false`): doctor schedules (`/jadwal-dokter`), SC ERACS 6h/2h fasting (`/nest`), VIP Tulip tariff -> WA Admission (`/rumah-sakit`), 3-turn stateless follow-up (`/dokter/dibya-arfianda`), and Hb 9.2 non-diagnostic refusal (`/jadwal-dokter`).
 - **2026-12-06 (Lenis hash race, Gaffer: "Ya, selidiki", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-resync` (`f745e29e`, `f0d2cfc3`), base `578f4239`. Tier R1. Merged into monorepo `main` as `8708a2c6` (no-ff).**
   - **Root cause** (details in `.agents/DECISIONS.md`, "Lenis re-reads the position after every same-page hash jump"):
     - When Lenis' own easing completes, it ignores the next native scroll event.
