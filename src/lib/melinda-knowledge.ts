@@ -151,7 +151,7 @@ export function buildCoreHospitalKnowledge(): string {
     `- WhatsApp Pendaftaran / Admission: ${HOSPITAL_INFO.whatsappDisplay}`,
     `- Email Resmi: ${HOSPITAL_INFO.email} · Instagram: ${HOSPITAL_INFO.instagramHandle}`,
     `- Visi: ${HOSPITAL_INFO.vision}`,
-    `- Total Kapasitas: ${HOSPITAL_INFO.bedSummary.totalBeds} unit rawat inap, ${HOSPITAL_INFO.bedSummary.babyBoxes} unit box neonatus, dan ${NICU_BED_COUNT} unit NICU intensif.`,
+    `- Total Kapasitas: ${HOSPITAL_INFO.bedSummary.totalBeds} tempat tidur rawat inap (termasuk ${NICU_BED_COUNT} tempat tidur NICU intensif), serta ${HOSPITAL_INFO.bedSummary.babyBoxes} box neonatus.`,
     bedBreakdownLines,
     "",
     "### Unit & Jam Operasional",
@@ -261,14 +261,25 @@ function formatUnitGuideSnippet(guideKey: UnitGuideKey): string {
   return lines.join("\n");
 }
 
-export function retrieveScopedUnitKnowledge(query: string): string {
+export function retrieveScopedUnitKnowledge(
+  query: string,
+  recentUserTurns: readonly string[] = [],
+): string {
   const matchedKeys: UnitGuideKey[] = [];
-  for (const rule of SCOPED_GUIDE_RULES) {
-    if (rule.pattern.test(query)) {
-      matchedKeys.push(rule.key);
+  const addMatches = (text: string) => {
+    for (const rule of SCOPED_GUIDE_RULES) {
       if (matchedKeys.length >= 2) break;
+      if (!matchedKeys.includes(rule.key) && rule.pattern.test(text)) {
+        matchedKeys.push(rule.key);
+      }
     }
+  };
+
+  addMatches(query);
+  for (let i = recentUserTurns.length - 1; i >= 0 && matchedKeys.length < 2; i -= 1) {
+    addMatches(recentUserTurns[i]);
   }
+
   if (matchedKeys.length === 0) return "";
   return matchedKeys.map(formatUnitGuideSnippet).join("\n\n");
 }

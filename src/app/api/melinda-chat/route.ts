@@ -57,6 +57,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // Emergency triage must stay available regardless of IP rate limits or accidental PII,
+  // because the canned IGD reply never forwards visitor text to upstream AI models.
+  if (detectEmergencyRedFlag(message).isEmergency) {
+    return NextResponse.json(buildEmergencyReply(), {
+      status: 200,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
   const rate = checkRateLimit(extractClientKey(request));
   if (!rate.allowed) {
     return NextResponse.json(
@@ -76,13 +85,6 @@ export async function POST(request: NextRequest) {
 
   if (detectSensitivePii(message).hasPii) {
     return NextResponse.json(buildPiiGuardReply(), {
-      status: 200,
-      headers: { "Cache-Control": "no-store" },
-    });
-  }
-
-  if (detectEmergencyRedFlag(message).isEmergency) {
-    return NextResponse.json(buildEmergencyReply(), {
       status: 200,
       headers: { "Cache-Control": "no-store" },
     });

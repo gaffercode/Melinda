@@ -4,6 +4,7 @@ import Link from "next/link";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { buildWhatsAppUrl, HOSPITAL_INFO } from "@/data/hospitals";
+import { buildEmergencyReply, detectEmergencyRedFlag } from "@/lib/melinda-chat-guard";
 import {
   buildLocalTopicFallback,
   type ChatLink,
@@ -120,6 +121,29 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
     const question = draft.trim();
     if (!question || isSending) return;
 
+    if (detectEmergencyRedFlag(question).isEmergency) {
+      const emergency = buildEmergencyReply();
+      const userId = nextIdRef.current++;
+      const botId = nextIdRef.current++;
+      setMessages((prev) => [
+        ...prev,
+        { id: userId, sender: "user", text: question, excludeFromHistory: true },
+        {
+          id: botId,
+          sender: "assistant",
+          text: emergency.answer,
+          link: emergency.link,
+          isEmergency: true,
+          emergencyTelHref: emergency.emergencyTelHref,
+          showWhatsAppCta: false,
+          excludeFromHistory: true,
+        },
+      ]);
+      setDraft("");
+      composeInputRef.current?.focus();
+      return;
+    }
+
     const historyPayload = messages
       .filter((msg) => !msg.excludeFromHistory)
       .slice(-6)
@@ -185,8 +209,25 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
       if (error instanceof DOMException && error.name === "AbortError") {
         return;
       }
-      const fallback = buildLocalTopicFallback(question);
       const botId = nextIdRef.current++;
+      if (detectEmergencyRedFlag(question).isEmergency) {
+        const emergency = buildEmergencyReply();
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: botId,
+            sender: "assistant",
+            text: emergency.answer,
+            link: emergency.link,
+            isEmergency: true,
+            emergencyTelHref: emergency.emergencyTelHref,
+            showWhatsAppCta: false,
+            excludeFromHistory: true,
+          },
+        ]);
+        return;
+      }
+      const fallback = buildLocalTopicFallback(question);
       setMessages((prev) => [
         ...prev,
         {

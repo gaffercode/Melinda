@@ -208,18 +208,42 @@ test.describe("Booking flows, dialogs, and Melinda chat widget", () => {
     );
     await expect(dialog.getByRole("link", { name: "WhatsApp Admission" })).toBeVisible();
 
-    // (b) Real server emergency red-flag intercept without calling Gemini
+    // (b) Emergency red-flag intercept without calling Gemini (client & server)
     await page.unroute("**/api/melinda-chat", mockHandler);
 
     await messageInput.fill("Ibu hamil ketuban pecah warna hijau dan kontraksi");
     await sendButton.click();
 
-    const emergencyBubble = dialog.locator('[data-emergency="true"]');
-    await expect(emergencyBubble).toBeVisible();
-    await expect(dialog.getByRole("link", { name: /Telepon IGD 0354-691016/ })).toHaveAttribute(
-      "href",
-      "tel:+62354691016",
-    );
+    const emergencyBubbles = dialog.locator('[data-emergency="true"]');
+    await expect(emergencyBubbles).toHaveCount(1);
+    await expect(
+      emergencyBubbles.last().getByRole("link", { name: /Telepon IGD 0354-691016/ }),
+    ).toHaveAttribute("href", "tel:+62354691016");
+
+    // Offline emergency handling still renders IGD tel CTA when /api/melinda-chat is unreachable
+    const offlineHandler = async (route: Route) => {
+      await route.abort("failed");
+    };
+    await page.route("**/api/melinda-chat", offlineHandler);
+
+    await messageInput.fill("Anak saya kejang");
+    await sendButton.click();
+
+    await expect(emergencyBubbles).toHaveCount(2);
+    await expect(
+      emergencyBubbles.last().getByRole("link", { name: /Telepon IGD 0354-691016/ }),
+    ).toHaveAttribute("href", "tel:+62354691016");
+    await page.unroute("**/api/melinda-chat", offlineHandler);
+
+    // Server-side API still returns emergency over PII/rate-limit
+    const emergencyApiResponse = await page.request.post(`${resolvedBaseURL}/api/melinda-chat`, {
+      data: { message: "Anak saya kejang, hubungi saya di (+62) 812-3456-7890" },
+    });
+    expect(emergencyApiResponse.status()).toBe(200);
+    const emergencyApiBody = await emergencyApiResponse.json();
+    expect(emergencyApiBody.mode).toBe("emergency");
+    expect(emergencyApiBody.isEmergency).toBe(true);
+    expect(emergencyApiBody.emergencyTelHref).toBe("tel:+62354691016");
 
     // (c) Real server offline fallback when GEMINI_API_KEY is empty
     await messageInput.fill("Apa layanan medical check-up?");
