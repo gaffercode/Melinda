@@ -14,7 +14,7 @@ import { DoctorCard } from "@/components/hospital/DoctorCard";
 import { PoliSilhouette, getPoliMeta } from "@/components/hospital/PoliSilhouette";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema, buildPhysicianSchema } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, buildSeoTitle } from "@/lib/seo";
 
 export function generateStaticParams() {
   return DOCTORS.map((doc) => ({ slug: doc.slug }));
@@ -25,14 +25,10 @@ export async function generateMetadata({ params }: {
 }): Promise<Metadata> {
   const doctor = getDoctorBySlug((await params).slug);
   if (!doctor) return {};
-  const desc =
-    doctor.biography.length > 158
-      ? `${doctor.biography.slice(0, 155).trimEnd()}...`
-      : doctor.biography;
   return buildPageMetadata({
     path: `/dokter/${doctor.slug}`,
-    title: `${doctor.name} | RSIA Melinda`,
-    description: desc,
+    title: buildSeoTitle(doctor.name),
+    description: doctor.biography,
     image: doctor.photo,
     imageAlt: `${doctor.name} - ${doctor.specialty} RSIA Melinda DHAI Kediri`,
   });
@@ -95,6 +91,8 @@ export default async function DoctorDetailPage({
                 <img
                   src={doctor.photo}
                   alt={doctor.name}
+                  width={800}
+                  height={1000}
                   decoding="async"
                   className="h-full w-full object-cover object-top"
                 />

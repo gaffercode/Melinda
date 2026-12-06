@@ -245,7 +245,7 @@ export function MelindaHomepageExact({
                   <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
                     11
                   </p>
-                  <p className="melinda-caption mt-0.5">Dokter Spesialis Aktif</p>
+                  <p className="melinda-caption mt-0.5">Dokter &amp; Tenaga Medis Aktif</p>
                 </div>
                 <div>
                   <p className="text-[22px] font-[420] tabular-nums tracking-tight text-[#067577]">
@@ -301,6 +301,8 @@ export function MelindaHomepageExact({
               <img
                 src={PRIMARY_BPJS_PARTNER.src}
                 alt={PRIMARY_BPJS_PARTNER.name}
+                width={200}
+                height={44}
                 loading="lazy"
                 decoding="async"
                 className="h-[34px] w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-[44px]"
@@ -321,6 +323,8 @@ export function MelindaHomepageExact({
                   <img
                     src={src}
                     alt={name}
+                    width={140}
+                    height={36}
                     loading="lazy"
                     decoding="async"
                     className={`${homeClass} h-auto w-auto object-contain transition-transform duration-200 group-hover:scale-[1.04]`}
@@ -465,6 +469,8 @@ export function MelindaHomepageExact({
                       data-coe-img
                       src={card.image}
                       alt={card.title}
+                      width={1200}
+                      height={750}
                       loading="lazy"
                       decoding="async"
                       style={{ objectPosition: card.objectPosition }}
@@ -581,6 +587,8 @@ export function MelindaHomepageExact({
           data-director-photo
           src={HOSPITAL_INFO.director.deskPhoto}
           alt={`Aktivitas Pelayanan ${HOSPITAL_INFO.director.name} di RSIA Melinda DHAI Kediri`}
+          width={1254}
+          height={1254}
           loading="lazy"
           decoding="async"
           style={{ objectPosition: "50% 30%" }}
@@ -716,6 +724,8 @@ export function MelindaHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/resepsionis.webp"
                 alt="Konfirmasi WhatsApp Admission RSIA Melinda DHAI"
+                width={1000}
+                height={750}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
@@ -756,6 +766,8 @@ export function MelindaHomepageExact({
                 data-appointment-photo
                 src="/media/facilities/hospital-galeri-2.webp"
                 alt=""
+                width={1000}
+                height={750}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-x-0 -top-[12%] h-[112%] w-full object-cover will-change-transform"
@@ -823,6 +835,8 @@ export function MelindaHomepageExact({
                       <img
                         src={news.image}
                         alt={news.title}
+                        width={1200}
+                        height={675}
                         loading="lazy"
                         decoding="async"
                         style={{

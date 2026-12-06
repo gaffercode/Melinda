@@ -28,6 +28,17 @@ export const metadata: Metadata = {
   title: "RSIA Melinda DHAI Kediri | Rumah Sakit Ibu dan Anak",
   description:
     "RSIA Melinda DHAI Kediri melayani kehamilan, persalinan, dan kesehatan anak. Cek jadwal dokter, daftar kunjungan, atau hubungi IGD 24 jam.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

@@ -1,15 +1,17 @@
 export function BlogBanner({
   image,
+  alt = "",
   loading = "lazy",
 }: {
   image: string;
+  alt?: string;
   loading?: "eager" | "lazy";
 }) {
   return (
     <div className="relative aspect-video w-full self-center overflow-hidden bg-[var(--page-background-1)]">
       <img
         src={image}
-        alt=""
+        alt={alt}
         width={1672}
         height={941}
         loading={loading}

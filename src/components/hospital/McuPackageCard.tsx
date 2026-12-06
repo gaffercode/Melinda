@@ -6,7 +6,15 @@ import { SpotlightCard } from "@/components/easyui";
 import type { McuPackage } from "@/data/mcu";
 import { usePortal } from "@/components/layout/PortalProvider";
 
-export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage; motionOnEntry?: boolean }) {
+export function McuPackageCard({
+  pkg,
+  motionOnEntry = false,
+  priority = false,
+}: {
+  pkg: McuPackage;
+  motionOnEntry?: boolean;
+  priority?: boolean;
+}) {
   const { openMcuBooking } = usePortal();
 
   return (
@@ -25,7 +33,10 @@ export function McuPackageCard({ pkg, motionOnEntry = false }: { pkg: McuPackage
             <img
               src={pkg.image}
               alt={pkg.title}
-              loading="lazy"
+              width={1200}
+              height={750}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
               decoding="async"
               className="aspect-[16/10] w-full object-cover"
             />

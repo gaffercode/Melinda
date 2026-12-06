@@ -20,6 +20,15 @@ export function HeroSearchCard({ initialTab = "all" }: { initialTab?: HeroTab })
   const [smartDropdownOpen, setSmartDropdownOpen] = useState(false);
 
   useEffect(() => {
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (tab === "doctor") {
+      setSelectedTab("doctor");
+    } else if (tab === "service" || tab === "location") {
+      setSelectedTab("service");
+    }
+  }, []);
+
+  useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer = 0;
     const sync = () => {

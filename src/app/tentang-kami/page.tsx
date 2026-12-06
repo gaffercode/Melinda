@@ -15,7 +15,7 @@ import {
 } from "@/data/hospitals";
 import { getMelindaNewsBySlug } from "@/data/news";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildBreadcrumbSchema } from "@/lib/schema";
+import { buildAboutPageSchema, buildBreadcrumbSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -119,6 +119,7 @@ export default function TentangKamiPage() {
           { label: "Tentang Kami" },
         ])}
       />
+      <JsonLd data={buildAboutPageSchema()} />
       <section data-stage-chapter="about" data-stage-window className={styles.hero} aria-labelledby="tentang-judul">
         <div className={`siloam-container ${styles.heroInner}`}>
           <Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Tentang Kami" }]} />
@@ -462,7 +463,7 @@ export default function TentangKamiPage() {
             Untuk konfirmasi, hubungi pendaftaran di {HOSPITAL_INFO.admissionPhone}.
           </p>
           <div className={`mt-6 ${styles.actions}`}>
-            <Link href="/jadwal-dokter" className={`text-[13px] font-medium ${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>
+            <Link href="/cari-dokter" className={`text-[13px] font-medium ${styles.action} ${styles.actionPrimary}`}>Lihat jadwal dokter</Link>
             <Link href="/hubungi-kami" className={`text-[13px] font-medium ${styles.action}`}>Hubungi kami</Link>
             <a href={buildWhatsAppUrl()} target="_blank" rel="noreferrer" className={`text-[13px] font-medium ${styles.action}`}>
               WhatsApp {HOSPITAL_INFO.whatsappDisplay}

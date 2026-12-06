@@ -1,8 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { SPECIALTY_FILTERS } from "@/data/doctors";
+import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_INFO, buildWhatsAppUrl } from "@/data/hospitals";
 import { DoctorDirectoryClient } from "@/components/hospital/DoctorDirectoryClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildItemListSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -13,18 +15,20 @@ export const metadata = buildPageMetadata({
   canonical: "/cari-dokter",
 });
 
-export default async function CariDokterPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string; spesialis?: string; rs?: string; coe?: string }>;
-}) {
-  const params = await searchParams;
+export default function CariDokterPage() {
   const waAdmissionUrl = buildWhatsAppUrl(
     "Halo Admission RSIA Melinda DHAI Kediri, saya ingin konfirmasi jadwal praktik dokter dan pendaftaran poliklinik.",
   );
 
   return (
     <div className="min-h-screen bg-white pb-16 sm:pb-24">
+      <JsonLd
+        data={buildItemListSchema({
+          path: "/cari-dokter",
+          name: "Tim Dokter Spesialis & Dokter Umum RSIA Melinda DHAI Kediri",
+          items: DOCTORS.map((doc) => ({ name: doc.name, path: `/dokter/${doc.slug}` })),
+        })}
+      />
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Jadwal Dokter" }]}
         eyebrow="Tim Medis RSIA Melinda DHAI Kediri"
@@ -49,12 +53,7 @@ export default async function CariDokterPage({
       />
 
       <div className="siloam-container mt-4">
-        <DoctorDirectoryClient
-          initialQuery={params.q ?? ""}
-          initialSpecialty={params.spesialis ?? SPECIALTY_FILTERS[0]}
-          initialHospital={params.rs ?? "all"}
-          initialCoe={params.coe ?? "all"}
-        />
+        <DoctorDirectoryClient />
       </div>
     </div>
   );

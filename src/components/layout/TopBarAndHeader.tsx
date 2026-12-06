@@ -39,6 +39,8 @@ export function MelindaWordmark() {
       <img
         src="/media/brand/logo-melinda.webp"
         alt="Logo RSIA Melinda DHAI"
+        width={512}
+        height={522}
         decoding="async"
         className="h-8 w-8 shrink-0 object-contain"
       />

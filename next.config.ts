@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
     unoptimized: true,
   },
@@ -91,7 +92,7 @@ const nextConfig: NextConfig = {
       ].map((slug) => ({
         source: `/jurnal-kesehatan/${slug}`,
         destination: "/berita?rubrik=jurnal#jurnal-kesehatan",
-        permanent: false,
+        permanent: true,
       })),
     ];
   },

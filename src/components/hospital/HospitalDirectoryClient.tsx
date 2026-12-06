@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AnimatedTabs, ExpandableSearch, SpotlightCard } from "@/components/easyui";
@@ -35,6 +35,16 @@ export function HospitalDirectoryClient({
 }) {
   const [region, setRegion] = useState<RegionFilter>(initialRegion);
   const [query, setQuery] = useState(initialQuery);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wilayah = params.get("wilayah");
+    const q = params.get("q");
+    if (wilayah && REGIONS.includes(wilayah as RegionFilter)) {
+      setRegion(wilayah as RegionFilter);
+    }
+    if (q) setQuery(q);
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -75,7 +85,7 @@ export function HospitalDirectoryClient({
 
       {/* Facility Units */}
       <div className="mt-8 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
-        {filtered.map((hosp) => (
+        {filtered.map((hosp, idx) => (
           <SpotlightCard key={hosp.slug} className="border-t border-[#ddeceb] pt-5">
             <article className="group relative flex h-full flex-col justify-between">
               <div>
@@ -86,7 +96,10 @@ export function HospitalDirectoryClient({
                   <img
                     src={hosp.image}
                     alt={hosp.name}
-                    loading="lazy"
+                    width={1200}
+                    height={750}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : undefined}
                     decoding="async"
                     className="aspect-[16/10] w-full object-cover"
                   />
@@ -161,6 +174,8 @@ export function HospitalDirectoryClient({
                   <img
                     src={room.photo}
                     alt={room.name}
+                    width={1200}
+                    height={750}
                     loading="lazy"
                     decoding="async"
                     className="aspect-[16/10] w-full object-cover"
@@ -203,6 +218,8 @@ export function HospitalDirectoryClient({
                 <img
                   src={img.src}
                   alt={img.alt}
+                  width={1200}
+                  height={750}
                   loading="lazy"
                   decoding="async"
                   style={img.objectPosition ? { objectPosition: img.objectPosition } : undefined}

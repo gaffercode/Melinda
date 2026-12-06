@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { DOCTORS } from "@/data/doctors";
 import { renderLlmsTxt } from "@/lib/markdown";
+import { getNewsOrLocal } from "@/lib/news";
 
 export const revalidate = 3600;
 
-export function GET() {
-  const body = renderLlmsTxt(DOCTORS);
+export async function GET() {
+  const news = await getNewsOrLocal();
+  const body = renderLlmsTxt(DOCTORS, news);
   return new NextResponse(body, {
     status: 200,
     headers: {

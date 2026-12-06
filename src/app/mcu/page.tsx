@@ -1,6 +1,8 @@
-import { MCU_CATEGORIES } from "@/data/mcu";
+import { MCU_PACKAGES } from "@/data/mcu";
 import { McuCatalogClient } from "@/components/hospital/McuCatalogClient";
 import { EditorialPageHeader } from "@/components/layout/EditorialPageHeader";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildItemListSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -10,15 +12,16 @@ export const metadata = buildPageMetadata({
     "Bandingkan paket medical check-up RSIA Melinda Kediri. Lihat isi paket, persiapan pemeriksaan, serta program persalinan, USG, dan imunisasi.",
 });
 
-export default async function McuPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ kategori?: string; q?: string }>;
-}) {
-  const params = await searchParams;
-
+export default function McuPage() {
   return (
     <div className="min-h-screen bg-white pb-20 sm:pb-24">
+      <JsonLd
+        data={buildItemListSchema({
+          path: "/mcu",
+          name: "Medical Check-Up & Program Kesehatan RSIA Melinda DHAI Kediri",
+          items: MCU_PACKAGES.map((pkg) => ({ name: pkg.title, path: `/mcu/paket/${pkg.slug}` })),
+        })}
+      />
       <EditorialPageHeader
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Program & Layanan Kesehatan" }]}
         eyebrow="Melinda PrimeCare MCU & Program Pilihan"
@@ -27,10 +30,7 @@ export default async function McuPage({
       />
 
       <div className="siloam-container mt-4">
-        <McuCatalogClient
-          initialCategory={params.kategori ?? MCU_CATEGORIES[0]}
-          initialQuery={params.q ?? ""}
-        />
+        <McuCatalogClient />
       </div>
     </div>
   );
