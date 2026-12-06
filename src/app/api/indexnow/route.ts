@@ -63,7 +63,6 @@ export async function POST(request: NextRequest) {
         ok,
         upstreamStatus: upstream.status,
         submittedCount: payload.urlList.length,
-        keyLocation: payload.keyLocation,
       },
       { status: ok ? 200 : 502 },
     );

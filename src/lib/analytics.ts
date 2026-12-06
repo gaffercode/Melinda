@@ -24,6 +24,17 @@ export function sanitizeAnalyticsPath(rawPath: string): string {
   return clean.startsWith("/") ? clean : `/${clean}`;
 }
 
+export function sanitizeAnalyticsUrl(rawUrl: string): string {
+  const trimmed = (rawUrl || "").trim();
+  if (!trimmed) return "/";
+  try {
+    const parsed = new URL(trimmed);
+    return `${parsed.origin}${sanitizeAnalyticsPath(parsed.pathname)}`;
+  } catch {
+    return sanitizeAnalyticsPath(trimmed);
+  }
+}
+
 export function classifyConversionClick(input: {
   href?: string | null;
   hasMelindaLauncher?: boolean;
@@ -78,13 +89,37 @@ declare global {
   }
 }
 
+export function trackPageView(rawPath: string): void {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+    return;
+  }
+  const cleanPath = sanitizeAnalyticsPath(rawPath);
+  window.gtag("event", "page_view", {
+    page_path: cleanPath,
+    page_location: `${window.location.origin}${cleanPath}`,
+  });
+}
+
 export function trackConversionEvent(eventName: ConversionEventName, rawPath: string): void {
   if (typeof window === "undefined" || typeof window.gtag !== "function") {
     return;
   }
+  const cleanPath = sanitizeAnalyticsPath(rawPath);
   // Zero-PII payload: send only event name, static category, and sanitized pathname without query strings.
   window.gtag("event", eventName, {
     event_category: "patient_conversion",
-    page_path: sanitizeAnalyticsPath(rawPath),
+    page_path: cleanPath,
+    page_location: `${window.location.origin}${cleanPath}`,
   });
+}
+
+export function handlePiiSafeWhatsAppClick(event: {
+  nativeEvent: { stopImmediatePropagation(): void };
+}): void {
+  // Prevent third-party document/window listeners (such as GA4 Enhanced Measurement)
+  // from reading patient names or phone numbers embedded in WhatsApp ?text= URLs.
+  event.nativeEvent.stopImmediatePropagation();
+  if (typeof window !== "undefined") {
+    trackConversionEvent("click_whatsapp_admission", window.location.pathname);
+  }
 }

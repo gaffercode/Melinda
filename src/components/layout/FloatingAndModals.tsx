@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MorphingIcon } from "@/components/easyui";
 import { DOCTORS } from "@/data/doctors";
 import { buildWhatsAppUrl, HOSPITAL_BRANCHES, HOSPITAL_INFO } from "@/data/hospitals";
+import { handlePiiSafeWhatsAppClick } from "@/lib/analytics";
 import { MCU_PACKAGES } from "@/data/mcu";
 import { jakartaDateISO } from "@/lib/jakarta-date";
 import { usePortal } from "./PortalProvider";
@@ -175,6 +176,7 @@ export function FloatingAndModals() {
                   href={waReceiptUrl}
                   target="_blank"
                   rel="noreferrer noopener"
+                  onClick={handlePiiSafeWhatsAppClick}
                   className="siloam-btn-gold inline-flex h-11 w-full items-center justify-center px-3 text-[12.5px]"
                 >
                   Kirim ke WA Admission
@@ -374,7 +376,10 @@ export function FloatingAndModals() {
                 )}
                 target="_blank"
                 rel="noreferrer noopener"
-                onClick={closeLogin}
+                onClick={(event) => {
+                  handlePiiSafeWhatsAppClick(event);
+                  closeLogin();
+                }}
                 className="siloam-btn-gold mt-5 flex h-10 w-full items-center justify-center text-[13px]"
               >
                 Hubungkan ke WhatsApp Admission

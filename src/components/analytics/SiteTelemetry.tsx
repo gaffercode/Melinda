@@ -2,9 +2,15 @@
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect } from "react";
-import { classifyConversionClick, trackConversionEvent } from "@/lib/analytics";
+import {
+  classifyConversionClick,
+  sanitizeAnalyticsUrl,
+  trackConversionEvent,
+  trackPageView,
+} from "@/lib/analytics";
 
 interface SiteTelemetryProps {
   gaMeasurementId: string | null;
@@ -12,6 +18,13 @@ interface SiteTelemetryProps {
 }
 
 export function SiteTelemetry({ gaMeasurementId, enableVercelTelemetry }: SiteTelemetryProps) {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!gaMeasurementId) return;
+    trackPageView(pathname);
+  }, [gaMeasurementId, pathname]);
+
   useEffect(() => {
     if (!gaMeasurementId) return;
 
@@ -35,19 +48,24 @@ export function SiteTelemetry({ gaMeasurementId, enableVercelTelemetry }: SiteTe
         hasBookingTrigger,
       });
 
+      if (eventName === "click_whatsapp_admission") {
+        // Defense-in-depth: prevent GA4 Enhanced Measurement from capturing WhatsApp ?text= query strings.
+        event.stopImmediatePropagation();
+      }
+
       if (eventName) {
         trackConversionEvent(eventName, window.location.pathname);
       }
     };
 
-    document.addEventListener("click", handleClick, { passive: true });
+    document.addEventListener("click", handleClick);
     return () => {
       document.removeEventListener("click", handleClick);
     };
   }, [gaMeasurementId]);
 
   const gaInitScript = gaMeasurementId
-    ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`
+    ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config',${JSON.stringify(gaMeasurementId)},{send_page_view:false,page_location:window.location.origin+window.location.pathname,anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});`
     : null;
 
   return (
@@ -66,8 +84,18 @@ export function SiteTelemetry({ gaMeasurementId, enableVercelTelemetry }: SiteTe
       ) : null}
       {enableVercelTelemetry ? (
         <>
-          <Analytics />
-          <SpeedInsights />
+          <Analytics
+            beforeSend={(event) => ({
+              ...event,
+              url: sanitizeAnalyticsUrl(event.url),
+            })}
+          />
+          <SpeedInsights
+            beforeSend={(event) => ({
+              ...event,
+              url: sanitizeAnalyticsUrl(event.url),
+            })}
+          />
         </>
       ) : null}
     </>

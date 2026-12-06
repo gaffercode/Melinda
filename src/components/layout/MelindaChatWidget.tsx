@@ -4,6 +4,7 @@ import Link from "next/link";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { buildWhatsAppUrl, HOSPITAL_INFO } from "@/data/hospitals";
+import { handlePiiSafeWhatsAppClick } from "@/lib/analytics";
 import { MELINDA_3D_ASSETS } from "@/lib/melinda-3d-shader";
 import { buildEmergencyReply, detectEmergencyRedFlag } from "@/lib/melinda-chat-guard";
 import {
@@ -633,6 +634,7 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
                         href={followupWaHref}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={handlePiiSafeWhatsAppClick}
                         className={styles.followupWaLink}
                       >
                         Lanjut ke WhatsApp Admission

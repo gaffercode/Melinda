@@ -2,7 +2,6 @@ import { timingSafeEqual } from "node:crypto";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
-export const INDEXNOW_KEY_PATH = "/indexnow-key.txt";
 export const INDEXNOW_MAX_URLS = 10_000;
 
 const INDEXNOW_KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
@@ -10,6 +9,22 @@ const INDEXNOW_KEY_PATTERN = /^[A-Za-z0-9-]{8,128}$/;
 export function isValidIndexNowKey(raw: string | undefined | null): raw is string {
   const trimmed = raw?.trim() ?? "";
   return INDEXNOW_KEY_PATTERN.test(trimmed);
+}
+
+export function getIndexNowKeyPath(key: string): string {
+  return `/${key.trim()}.txt`;
+}
+
+export function matchesIndexNowKeyPath(
+  pathname: string,
+  configuredKey: string | undefined | null,
+): boolean {
+  if (!isValidIndexNowKey(configuredKey)) return false;
+  const expectedPath = getIndexNowKeyPath(configuredKey);
+  const a = Buffer.from(pathname, "utf8");
+  const b = Buffer.from(expectedPath, "utf8");
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
 }
 
 export function verifyBearerToken(
@@ -84,7 +99,7 @@ export function buildIndexNowPayload(
   return {
     host: parsedOrigin.host,
     key: key.trim(),
-    keyLocation: `${parsedOrigin.origin}${INDEXNOW_KEY_PATH}`,
+    keyLocation: `${parsedOrigin.origin}${getIndexNowKeyPath(key)}`,
     urlList: sanitizeIndexNowUrls(urls, siteOrigin),
   };
 }

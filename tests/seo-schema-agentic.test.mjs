@@ -504,10 +504,13 @@ test("Analytics, Vercel Telemetry & IndexNow: Zero-PII GA4 conversion classifier
   const {
     parseGaMeasurementId,
     sanitizeAnalyticsPath,
+    sanitizeAnalyticsUrl,
     classifyConversionClick,
   } = await import("../src/lib/analytics.ts");
   const {
     isValidIndexNowKey,
+    getIndexNowKeyPath,
+    matchesIndexNowKeyPath,
     verifyBearerToken,
     sanitizeIndexNowUrls,
     buildIndexNowPayload,
@@ -520,6 +523,10 @@ test("Analytics, Vercel Telemetry & IndexNow: Zero-PII GA4 conversion classifier
   assert.equal(parseGaMeasurementId("G-123';alert(1)//"), null);
   assert.equal(parseGaMeasurementId(""), null);
   assert.equal(sanitizeAnalyticsPath("/cari-dokter?q=NamaPasien&nik=123#top"), "/cari-dokter");
+  assert.equal(
+    sanitizeAnalyticsUrl("https://melinda.co.id/cari-dokter?q=dr+dibya&phone=08123#hasil"),
+    "https://melinda.co.id/cari-dokter",
+  );
 
   // 2. Conversion click classification (Zero PII, hospital endpoints only)
   assert.equal(classifyConversionClick({ href: "tel:+62354691016" }), "click_igd_24jam");
@@ -558,15 +565,31 @@ test("Analytics, Vercel Telemetry & IndexNow: Zero-PII GA4 conversion classifier
     "https://melinda.co.id/cari-dokter",
   ]);
 
-  const payload = buildIndexNowPayload("a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6", ["/nest"]);
+  const testKey = "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6";
+  assert.equal(getIndexNowKeyPath(testKey), `/${testKey}.txt`);
+  assert.equal(matchesIndexNowKeyPath(`/${testKey}.txt`, testKey), true);
+  assert.equal(matchesIndexNowKeyPath("/indexnow-key.txt", testKey), false);
+  assert.equal(matchesIndexNowKeyPath(`/${testKey}.txt`, undefined), false);
+
+  const payload = buildIndexNowPayload(testKey, ["/nest"]);
   assert.equal(payload.host, "melinda.co.id");
-  assert.equal(payload.keyLocation, "https://melinda.co.id/indexnow-key.txt");
+  assert.equal(payload.keyLocation, `https://melinda.co.id/${testKey}.txt`);
   assert.deepEqual(payload.urlList, ["https://melinda.co.id/nest"]);
 
   // 4. Wiring, CSP, Privacy UU PDP disclosure, and server-only secret guards
   assert.ok(SERVER_ONLY.includes("INDEXNOW_KEY") && SERVER_ONLY.includes("INDEXNOW_ADMIN_TOKEN"));
-  assert.ok(existsSync(join(ROOT, "src/app/indexnow-key.txt/route.ts")));
+  assert.equal(
+    existsSync(join(ROOT, "src/app/indexnow-key.txt/route.ts")),
+    false,
+    "Must not expose IndexNow key at a predictable fixed path",
+  );
   assert.ok(existsSync(join(ROOT, "src/app/api/indexnow/route.ts")));
+  assert.equal(
+    read("src/app/api/indexnow/route.ts").includes("keyLocation: payload.keyLocation"),
+    false,
+    "POST /api/indexnow must not echo secret keyLocation in JSON response",
+  );
+  assert.ok(read("src/proxy.ts").includes("matchesIndexNowKeyPath"), "proxy.ts must verify unguessable /<key>.txt path");
   assert.ok(read("src/app/layout.tsx").includes("<SiteTelemetry"));
   assert.ok(read("src/app/layout.tsx").includes('process.env.VERCEL === "1"'));
 
@@ -578,6 +601,12 @@ test("Analytics, Vercel Telemetry & IndexNow: Zero-PII GA4 conversion classifier
   const privacySrc = read("src/app/kebijakan-privasi/page.tsx");
   assert.ok(privacySrc.includes("Google Analytics 4") && privacySrc.includes("Vercel Web Analytics"));
   const telemetrySrc = read("src/components/analytics/SiteTelemetry.tsx");
+  assert.ok(telemetrySrc.includes("send_page_view:false"), "GA4 must disable auto page_view to prevent query string PII capture");
+  assert.ok(telemetrySrc.includes("trackPageView(pathname)"), "GA4 must emit sanitized pathname-only page views");
+  assert.ok(telemetrySrc.includes("sanitizeAnalyticsUrl(event.url)"), "Vercel telemetry must strip query strings via beforeSend");
+  assert.ok(telemetrySrc.includes("stopImmediatePropagation"), "SiteTelemetry must block GA4 outbound capture of WhatsApp ?text= links");
   assert.ok(telemetrySrc.includes("allow_ad_personalization_signals:false"), "GA4 must disable ad personalization");
   assert.ok(telemetrySrc.includes("allow_google_signals:false"), "GA4 must disable Google Signals");
+  assert.ok(read("src/components/layout/FloatingAndModals.tsx").includes("handlePiiSafeWhatsAppClick"));
+  assert.ok(read("src/components/layout/MelindaChatWidget.tsx").includes("handlePiiSafeWhatsAppClick"));
 });
