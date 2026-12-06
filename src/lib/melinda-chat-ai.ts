@@ -164,7 +164,10 @@ export async function generateMelindaReply(
   }
 
   const model = resolveGeminiModel(deps?.model ?? process.env.GEMINI_MODEL);
-  const scopedContext = retrieveScopedUnitKnowledge(input.message);
+  const recentUserTurns = input.history
+    .filter((turn) => turn.role === "user")
+    .map((turn) => turn.text);
+  const scopedContext = retrieveScopedUnitKnowledge(input.message, recentUserTurns);
   const systemInstruction = buildMelindaSystemInstruction(scopedContext);
   const steps = buildInteractionSteps(input.history, input.message);
 

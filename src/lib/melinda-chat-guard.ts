@@ -26,11 +26,32 @@ export interface GuardReplyPayload {
 }
 
 const OFFICIAL_CONTACTS_TO_STRIP: readonly RegExp[] = [
-  /0354[\s-]?691016/gi,
-  /(?:\+?62|0)[\s-]?811[\s-]?3650[\s-]?101/gi,
+  /(?:\(?\+?62\)?[\s.-]*(?:\(0\))?[\s.-]*\(?(?:0?354)\)?|\(?0354\)?)[\s.-]*691[\s.-]*016/gi,
+  /(?:\(?\+?62\)?[\s.-]*(?:\(0\))?[\s.-]*|\(?0)\(?811\)?[\s.-]*3650[\s.-]*101/gi,
   /hai@melinda\.co\.id/gi,
   /drferdiiskandar@melinda\.co\.id/gi,
 ];
+
+const PHONE_CANDIDATE_PATTERN =
+  /(?<!\d)(?:\(?\+?62\)?(?:[\s.-]*\(0\))?[\s.-]*\(?8|\(?0[\s.-]*8)[\d\s().-]{6,18}\d(?!\d)/g;
+
+function hasPersonalIndonesianPhone(scrubbed: string): boolean {
+  for (const match of scrubbed.matchAll(PHONE_CANDIDATE_PATTERN)) {
+    const digits = match[0].replace(/\D/g, "");
+    let normalized = "";
+    if (digits.startsWith("6208")) {
+      normalized = `0${digits.slice(3)}`;
+    } else if (digits.startsWith("628")) {
+      normalized = `0${digits.slice(2)}`;
+    } else if (digits.startsWith("08")) {
+      normalized = digits;
+    }
+    if (normalized.length >= 9 && normalized.length <= 14) {
+      return true;
+    }
+  }
+  return false;
+}
 
 function stripOfficialHospitalContacts(text: string): string {
   let cleaned = text;
@@ -47,7 +68,7 @@ export function detectSensitivePii(text: string): PiiDetectionResult {
   if (/\b\d{16}\b/.test(scrubbed)) {
     kinds.push("nik");
   }
-  if (/(?<!\d)(?:\+?62|0)8[\d\s-]{6,13}\d(?!\d)/.test(scrubbed)) {
+  if (hasPersonalIndonesianPhone(scrubbed)) {
     kinds.push("phone");
   }
   if (/\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/i.test(scrubbed)) {
@@ -68,10 +89,10 @@ export function detectSensitivePii(text: string): PiiDetectionResult {
 }
 
 const PURE_INFO_QUERY_PATTERN =
-  /^\s*(?:apa\s+saja|jelaskan|info|informasi|artikel|daftar|sebutkan|apa\s+itu|kapan\s+harus\s+ke\s+igd|tanda\s+bahaya\s+kehamilan)\b/i;
+  /^\s*(?:apa\s+saja|jelaskan|artikel|daftar|sebutkan|apa\s+itu|pengertian|kapan\s+harus\s+ke\s+igd|tanda\s+bahaya\s+kehamilan|(?:info|informasi)\s+(?:tentang|mengenai|seputar|umum|artikel|edukasi))\b/i;
 
 const ACUTE_CONTEXT_PATTERN =
-  /\b(?:saya|aku|istri|anak|bayi|janin|ibu\s+hamil|sejak|barusan|tadi|sekarang|mendadak|tolong|saat\s+ini|warna\s+hijau|merembes|berkurang|berhenti|hebat|banyak|terus)\b/i;
+  /\b(?:saya|aku|suami|istri|anak|bayi|janin|ibu|ayah|bapak|orang\s+tua|adik|kakak|nenek|kakek|keluarga|pasien|korban|sejak|barusan|baru\s+saja|tadi|sekarang|saat\s+ini|mendadak|tiba-tiba|tolong|darurat|lagi|sedang|kambuh|warna\s+hijau|merembes|berkurang|berhenti|hebat|banyak|terus)\b/i;
 
 const MATERNAL_RED_FLAGS: readonly RegExp[] = [
   /\b(pendarahan|perdarahan|keluar\s+darah|darah\s+segar|darah\s+banyak|bercak\s+darah)\b/i,
@@ -82,15 +103,33 @@ const MATERNAL_RED_FLAGS: readonly RegExp[] = [
   /\bnyeri\s+(?:perut|ulu\s+hati)\s+(?:hebat|tajam|berat)\b/i,
 ];
 
+const SEIZURE_RED_FLAG = /\b(?:kejang(?:\s+demam)?|step)\b/i;
+
+const HISTORICAL_SEIZURE_CONTEXT_PATTERN =
+  /\b(?:riwayat\s+(?:kejang(?:\s+demam)?|step)|(?:dulu|sebelumnya|pernah)\s+(?:mengalami\s+)?(?:kejang(?:\s+demam)?|step)|(?:kejang(?:\s+demam)?|step)\s+(?:dulu|sebelumnya|bulan\s+lalu|tahun\s+lalu|minggu\s+lalu))\b/i;
+
+const SEIZURE_SERVICE_INQUIRY_PATTERN =
+  /\b(?:apakah|bisa|melayani|menangani|kontrol|konsultasi|jadwal|dokter|poli|sp\.?a|pediatri|pencegahan|edukasi)\b/i;
+
+const ACUTE_SEIZURE_RECURRENCE_PATTERN =
+  /\b(?:sekarang|saat\s+ini|barusan|baru\s+saja|tadi|sedang|lagi\s+(?:kejang|step)|(?:kejang|step)\s+lagi|kambuh|kumat|berulang\s+(?:hari\s+ini|sekarang|barusan|tadi)|mendadak|tiba-tiba|tolong|darurat|igd|hari\s+ini)\b/i;
+
+function isHistoricalOnlySeizureInquiry(text: string): boolean {
+  return (
+    HISTORICAL_SEIZURE_CONTEXT_PATTERN.test(text) &&
+    SEIZURE_SERVICE_INQUIRY_PATTERN.test(text) &&
+    !ACUTE_SEIZURE_RECURRENCE_PATTERN.test(text)
+  );
+}
+
 const PEDIATRIC_RED_FLAGS: readonly RegExp[] = [
-  /\b(?:kejang(?:\s+demam)?|step)\b/i,
   /\b(?:dehidrasi\s+berat|tidak\s+mau\s+(?:minum|menyusu)|muntah\s+terus(?:-menerus)?)\b/i,
   /\b(?:bayi(?:\s+baru\s+lahir)?|neonatus|anak)\b[\w\s]{0,24}\b(?:demam\s+tinggi|suhu\s*(?:39|40)|kuning\s+(?:sampai\s+telapak|berat)|lemas\s+sekali)\b/i,
 ];
 
 const GENERAL_RED_FLAGS: readonly RegExp[] = [
-  /\b(?:pingsan|tidak\s+sadar(?:kan\s+diri)?|tak\s+sadar|sulit\s+dibangunkan)\b/i,
-  /\b(?:sesak\s+napas|sulit\s+bernapas|napas\s+(?:cepat|sesak|tersengal|megap)|bibir\s+(?:biru|membiru)|kulit\s+(?:biru|membiru)|membiru)\b/i,
+  /\b(?:pingsan|tidak\s+sadar(?:kan\s+diri)?|tak\s+sadar|hilang\s+kesadaran|sulit\s+dibangunkan)\b/i,
+  /\b(?:(?:tidak|tak|berhenti|henti)\s+(?:ada\s+)?(?:ber)?na[pf]as|apnea|sesak\s+na[pf]as|sulit\s+berna[pf]as|na[pf]as\s+(?:cepat|sesak|tersengal|megap(?:-megap)?)|megap(?:-megap)?|bibir\s+(?:biru|membiru)|kulit\s+(?:biru|membiru)|membiru)\b/i,
   /\bnyeri\s+dada(?:\s+(?:hebat|berat|tembus))?\b/i,
 ];
 
@@ -104,6 +143,9 @@ export function detectEmergencyRedFlag(text: string): EmergencyDetectionResult {
     if (pattern.test(text)) {
       return { isEmergency: true, category: "maternal" };
     }
+  }
+  if (SEIZURE_RED_FLAG.test(text) && !isHistoricalOnlySeizureInquiry(text)) {
+    return { isEmergency: true, category: "pediatric" };
   }
   for (const pattern of PEDIATRIC_RED_FLAGS) {
     if (pattern.test(text)) {
