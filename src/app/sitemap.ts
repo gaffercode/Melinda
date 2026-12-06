@@ -40,20 +40,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: siteLastMod,
   }));
 
+  const maxIsoDate = (guideIso?: string) =>
+    new Date(guideIso && guideIso > SITE_LAST_REVIEWED_ISO ? guideIso : SITE_LAST_REVIEWED_ISO);
+
   const coeEntries: MetadataRoute.Sitemap = CENTERS_OF_EXCELLENCE.filter(
     (item) => item.slug !== "ibu-dan-anak",
   ).map((item) => ({
     url: `${HOSPITAL_INFO.websiteUrl}/pusat-unggulan/${item.slug}`,
-    lastModified: new Date(
-      getClinicalGuideByCoeSlug(item.slug)?.lastReviewedIso ?? SITE_LAST_REVIEWED_ISO,
-    ),
+    lastModified: maxIsoDate(getClinicalGuideByCoeSlug(item.slug)?.lastReviewedIso),
   }));
 
   const mcuEntries: MetadataRoute.Sitemap = MCU_PACKAGES.map((item) => ({
     url: `${HOSPITAL_INFO.websiteUrl}/mcu/paket/${item.slug}`,
-    lastModified: new Date(
-      getClinicalGuideByMcuSlug(item.slug)?.lastReviewedIso ?? SITE_LAST_REVIEWED_ISO,
-    ),
+    lastModified: maxIsoDate(getClinicalGuideByMcuSlug(item.slug)?.lastReviewedIso),
   }));
 
   const newsEntries: MetadataRoute.Sitemap = news.map((item) => ({

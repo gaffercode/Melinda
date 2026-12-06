@@ -418,11 +418,34 @@ test("SEO/GEO Audit Pass: entity disambiguation, linked E-E-A-T graph, 13/13 gui
   assert.ok(existsSync(join(ROOT, "src/app/llms-full.txt/route.ts")), "src/app/llms-full.txt/route.ts must exist");
   const llmsFull = renderLlmsFullTxt(DOCTORS, MELINDA_NEWS);
   assert.ok(llmsFull.includes("### Jadwal Tim Medis") && llmsFull.includes("### Ringkasan Panduan Klinis Utama"));
+  assert.ok(llmsFull.includes("Private Clinic") && llmsFull.includes("Dengan Perjanjian"), "llms-full.txt must preserve appointment-only clinic status");
 
   const voyageMd = renderRouteMarkdown("/mcu/paket/melinda-voyage-outreach", { doctors: DOCTORS, news: MELINDA_NEWS });
   assert.equal(voyageMd.status, 200);
   assert.ok(voyageMd.body.includes("## Ringkasan Klinis Singkat"), "MCU Markdown must include ClinicalUnitGuide summary");
   assert.ok(voyageMd.body.includes("World Health Organization"), "MCU Markdown must include clinical references");
+  assert.ok(
+    voyageMd.body.includes(UNIT_CLINICAL_GUIDES["melinda-voyage"].referenceTable.caption),
+    "Clinical guide Markdown must include table interpretation caption",
+  );
+  assert.ok(
+    voyageMd.body.includes(UNIT_CLINICAL_GUIDES["melinda-voyage"].educationalNotice),
+    "Clinical guide Markdown must include non-diagnostic educational notice",
+  );
+
+  const hayMd = renderRouteMarkdown("/mcu/paket/hay-melinda-antar-obat", { doctors: DOCTORS, news: MELINDA_NEWS });
+  assert.ok(hayMd.body.includes(UNIT_CLINICAL_GUIDES["hay-melinda-antar-obat"].educationalNotice));
+  const hayMwp = buildMedicalWebPageSchema({
+    path: "/mcu/paket/hay-melinda-antar-obat",
+    name: "Hay Melinda",
+    description: "Antar obat",
+    reviewedByName: UNIT_CLINICAL_GUIDES["hay-melinda-antar-obat"].reviewedBy,
+  });
+  assert.equal(
+    hayMwp.reviewedBy[0].jobTitle,
+    "Direktur Utama RSIA Melinda DHAI Kediri",
+    "Director jobTitle must stay consistent across #director nodes",
+  );
 
   // 6. No duplicate BreadcrumbList on /jurnal-kesehatan/[slug] + static rendering on core pages
   const articlePageSrc = read("src/app/jurnal-kesehatan/[slug]/page.tsx");

@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getArticleBySlug, HEALTH_ARTICLES, type HealthArticle } from "@/data/articles";
 import { HOSPITAL_INFO } from "@/data/hospitals";
 import { buildMedicalWebPageSchema } from "@/lib/schema";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildAbsoluteUrl, buildPageMetadata } from "@/lib/seo";
 import styles from "../article-editorial.module.css";
 
 const articleIndex = "/berita?rubrik=jurnal#jurnal-kesehatan";
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     publishedTime: article.publishedAtIso,
     modifiedTime: article.lastReviewedIso,
     section: article.category,
-    authors: [{ name: article.author }],
+    authors: [{ name: article.author, url: buildAbsoluteUrl("/tentang-kami#sambutan") }],
   });
 }
 

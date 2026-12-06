@@ -58,6 +58,7 @@ function renderClinicalGuideMarkdown(guide: ClinicalUnitGuideData): string[] {
     lines.push(
       `## ${guide.referenceTable.title}`,
       "",
+      ...(guide.referenceTable.caption ? [`*${guide.referenceTable.caption}*`, ""] : []),
       `| ${guide.referenceTable.headers.join(" | ")} |`,
       `| ${guide.referenceTable.headers.map(() => "---").join(" | ")} |`,
       ...guide.referenceTable.rows.map((row) => `| ${row.join(" | ")} |`),
@@ -89,6 +90,10 @@ function renderClinicalGuideMarkdown(guide: ClinicalUnitGuideData): string[] {
       ...guide.references.map((ref) => `- **${ref.organization}** (${ref.year}): ${ref.title}`),
       "",
     );
+  }
+
+  if (guide.educationalNotice) {
+    lines.push(`> ${guide.educationalNotice}`, "");
   }
 
   return lines;
@@ -206,7 +211,7 @@ export function renderLlmsFullTxt(
     ...doctors.map((d) => {
       const sched =
         d.schedules.length > 0
-          ? d.schedules.map((s) => `${s.day} ${s.hours}`).join("; ")
+          ? d.schedules.map((s) => `${s.day} ${s.hours} (${s.mode}; ${s.statusLabel})`).join("; ")
           : `Konfirmasi via WA ${HOSPITAL_INFO.whatsappDisplay}`;
       return `- **${d.name}** (${d.specialty} — ${base}/dokter/${d.slug}): ${sched}`;
     }),

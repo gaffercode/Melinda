@@ -57,7 +57,7 @@ function resolveEditorialEntity(
       "@type": "Person",
       "@id": DIRECTOR_ID,
       name: HOSPITAL_INFO.director.name,
-      jobTitle: defaultRole ?? HOSPITAL_INFO.director.role,
+      jobTitle: HOSPITAL_INFO.director.role,
       url: DIRECTOR_PROFILE_URL,
       sameAs: [HOSPITAL_INFO.director.website],
       worksFor: { "@id": ORG_ID },

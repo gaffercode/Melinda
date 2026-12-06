@@ -68,11 +68,9 @@ export function buildPageMetadata(opts: PageSeoOptions): Metadata {
   const imageUrl = imagePath.startsWith("http") ? imagePath : buildAbsoluteUrl(imagePath);
   const imageAlt = opts.imageAlt ?? opts.title;
   const ogType = opts.type ?? "website";
-  const authorNames = Array.isArray(opts.authors)
-    ? opts.authors.map((a) => a.name).filter((name): name is string => Boolean(name))
-    : opts.authors?.name
-      ? [opts.authors.name]
-      : undefined;
+  const authorUrls = (Array.isArray(opts.authors) ? opts.authors : opts.authors ? [opts.authors] : [])
+    .map((a) => (typeof a.url === "string" ? a.url : a.url?.toString()))
+    .filter((u): u is string => Boolean(u && /^https?:\/\//i.test(u)));
 
   return {
     title: opts.title,
@@ -94,7 +92,7 @@ export function buildPageMetadata(opts: PageSeoOptions): Metadata {
             publishedTime: opts.publishedTime,
             modifiedTime: opts.modifiedTime,
             section: opts.section,
-            authors: authorNames,
+            ...(authorUrls.length > 0 ? { authors: authorUrls } : {}),
           }
         : {}),
       images: [
