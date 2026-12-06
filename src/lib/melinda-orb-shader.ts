@@ -1,5 +1,6 @@
 /**
- * Zero-dependency WebGL1 shader for the luminous obsidian-glass Melinda AI orb.
+ * Zero-dependency WebGL1 shader for the luminous RSIA Melinda crystal-glass orb
+ * tuned for the light website theme (Deep Teal #078d8f/#055f61 + Neon Orange #f97316).
  * Strictly WebGL1 (never WebGL2, never imports Three.js) so the site's main
  * Three.js WebGL2 stage and shader compilation telemetry stay completely isolated.
  */
@@ -21,102 +22,101 @@ uniform float uTime;
 uniform vec2 uPointer;
 
 void main() {
-  // Sphere fills 84% of the square canvas so outer atmospheric bloom never clips.
-  vec2 p = vUv / 0.84;
+  // Sphere fills 82% of the square canvas so soft ambient teal/orange aura never clips.
+  vec2 p = vUv / 0.82;
   float r2 = dot(p, p);
   float r = sqrt(r2);
 
-  // Subtle ambient outer glow hugging the sphere edge (stronger top-cyan & flanks).
+  // Delicate ambient aura hugging the crystal sphere over white/porcelain surfaces.
   float outerDist = max(0.0, r - 1.0);
-  float outerGlow = exp(-outerDist * 13.0) * smoothstep(1.19, 0.99, r);
-  float outerLeftWarm = smoothstep(-0.1, -0.95, p.x) * exp(-abs(p.y + 0.04) * 5.2);
-  float outerRightWarm = smoothstep(0.15, 0.95, p.x) * exp(-abs(p.y + 0.08) * 5.5);
-  float outerTopCool = smoothstep(0.1, 0.95, p.y);
-  vec3 outerCol =
-    vec3(0.24, 0.52, 0.92) * outerGlow * (0.16 + 0.24 * outerTopCool) +
-    vec3(1.0, 0.46, 0.12) * outerGlow * (0.48 * outerLeftWarm + 0.34 * outerRightWarm);
+  float outerGlow = exp(-outerDist * 11.5) * smoothstep(1.22, 0.99, r);
+  float outerLeftWarm = smoothstep(-0.08, -0.95, p.x) * exp(-abs(p.y + 0.04) * 4.8);
+  float outerRightWarm = smoothstep(0.14, 0.95, p.x) * exp(-abs(p.y + 0.07) * 5.0);
+  float outerTeal = 0.55 + 0.45 * smoothstep(-0.2, 0.9, p.y);
+  vec3 auraCol =
+    vec3(0.03, 0.55, 0.56) * outerGlow * 0.34 * outerTeal +
+    vec3(0.98, 0.45, 0.09) * outerGlow * (0.42 * outerLeftWarm + 0.30 * outerRightWarm);
 
   if (r >= 1.0) {
-    float alphaOut = clamp(max(outerCol.r, max(outerCol.g, outerCol.b)) * 1.45, 0.0, 0.82);
-    gl_FragColor = vec4(outerCol, alphaOut);
+    float auraAlpha = clamp(outerGlow * (0.28 + 0.32 * max(outerLeftWarm, outerRightWarm)), 0.0, 0.52);
+    // Premultiplied alpha output for crisp, halo-free compositing on light #ffffff backgrounds.
+    gl_FragColor = vec4(auraCol * auraAlpha, auraAlpha);
     return;
   }
 
   float z = sqrt(max(0.0, 1.0 - r2));
   vec3 N = normalize(vec3(p, z));
 
-  // Gentle organic cursor parallax on light reflections & plasma horizon.
   vec2 ptr = clamp(uPointer, vec2(-1.0), vec2(1.0));
   float t = uTime;
 
-  // Deep obsidian glass body with faint midnight depth.
-  vec3 col = vec3(0.008, 0.011, 0.018);
+  // Deep RSIA Melinda jewel-teal crystal body (rich #032d30 -> #055f61 depth, zero harsh black).
+  float depthShade = smoothstep(0.0, 1.0, z);
+  vec3 deepTealCore = mix(vec3(0.024, 0.34, 0.36), vec3(0.012, 0.14, 0.16), depthShade);
+  vec3 col = deepTealCore;
 
-  // Sweeping equatorial plasma wave (dips slightly in center, lifts on left/right flanks).
+  // Sweeping equatorial energy wave (dips softly in center, lifts on left/right flanks).
   float sway = sin(p.x * 2.15 + t * 0.78) * 0.032 + sin(p.x * 3.7 - t * 1.12) * 0.014;
-  float baseCurve = -0.17 + 0.21 * pow(abs(p.x + 0.04), 1.85) - 0.03 * p.x;
+  float baseCurve = -0.15 + 0.21 * pow(abs(p.x + 0.04), 1.85) - 0.03 * p.x;
   float waveY = baseCurve + sway + ptr.y * 0.045 - ptr.x * p.x * 0.025;
   float dy = p.y - waveY;
 
-  // Crisp luminous wave filament + asymmetric volumetric bloom (brighter upward on flanks).
-  float coreLine = exp(-pow(dy / 0.042, 2.0));
-  float softRibbon = exp(-pow((dy - 0.025) / 0.145, 2.0));
-  float upwardPlume = smoothstep(-0.08, 0.18, dy) * exp(-pow((dy - 0.09) / 0.21, 2.0));
-  float lowerScatter = smoothstep(0.08, -0.26, dy) * exp(-pow((dy + 0.14) / 0.25, 2.0));
+  float coreLine = exp(-pow(dy / 0.044, 2.0));
+  float softRibbon = exp(-pow((dy - 0.022) / 0.155, 2.0));
+  float upwardPlume = smoothstep(-0.08, 0.20, dy) * exp(-pow((dy - 0.09) / 0.22, 2.0));
+  float lowerScatter = smoothstep(0.08, -0.28, dy) * exp(-pow((dy + 0.14) / 0.26, 2.0));
 
-  // Color choreography matching reference & RSIA Melinda palette:
-  // Fiery warm sunset orange on left & right horizon flanks -> electric azure/teal sweep across center.
-  float leftHeat = smoothstep(-0.22, -0.84, p.x - ptr.x * 0.06);
-  float rightHeat = smoothstep(0.38, 0.90, p.x - ptr.x * 0.06);
-  float heatMask = clamp(leftHeat * 1.05 + rightHeat * 0.92, 0.0, 1.0);
+  // RSIA Melinda signature palette: Neon Orange (#f97316) flanks -> luminous Deep Teal/Aqua (#078d8f/#5eead4) sweep.
+  float leftHeat = smoothstep(-0.20, -0.84, p.x - ptr.x * 0.06);
+  float rightHeat = smoothstep(0.36, 0.90, p.x - ptr.x * 0.06);
+  float heatMask = clamp(leftHeat * 1.08 + rightHeat * 0.94, 0.0, 1.0);
 
-  vec3 electricCyan = vec3(0.18, 0.62, 1.0);
-  vec3 melindaTeal = vec3(0.06, 0.72, 0.74);
-  vec3 centerHue = mix(electricCyan, melindaTeal, 0.26 + 0.14 * sin(t * 0.55 + p.x));
-  vec3 warmOrange = vec3(1.0, 0.45, 0.10);
-  vec3 warmGold = vec3(1.0, 0.78, 0.34);
+  vec3 melindaTeal = vec3(0.03, 0.56, 0.57);
+  vec3 melindaAqua = vec3(0.24, 0.86, 0.82);
+  vec3 centerHue = mix(melindaTeal, melindaAqua, 0.48 + 0.14 * sin(t * 0.55 + p.x));
+  vec3 neonOrange = vec3(0.98, 0.45, 0.09);
+  vec3 warmAmber = vec3(1.0, 0.76, 0.36);
 
-  vec3 ribbonTint = mix(centerHue, warmOrange, heatMask);
-  vec3 hotCore = mix(vec3(0.84, 0.95, 1.0), vec3(1.0, 0.95, 0.80), heatMask * 0.85);
+  vec3 ribbonTint = mix(centerHue, neonOrange, heatMask);
+  vec3 hotCore = mix(vec3(0.86, 0.99, 0.98), vec3(1.0, 0.95, 0.82), heatMask * 0.85);
 
-  // Build fiery volumetric flare especially on left/right edges where light hits the glass wall.
-  float edgeBoost = 1.0 + 0.55 * pow(1.0 - z, 1.5);
-  col += ribbonTint * softRibbon * 0.88 * edgeBoost;
-  col += mix(centerHue * 0.45, warmGold, heatMask) * upwardPlume * (0.28 + 0.78 * heatMask);
-  col += centerHue * lowerScatter * 0.42 * (1.0 - heatMask * 0.55);
-  col += hotCore * coreLine * (1.02 + 0.22 * edgeBoost);
+  float edgeBoost = 1.0 + 0.52 * pow(1.0 - z, 1.45);
+  col += ribbonTint * softRibbon * 0.94 * edgeBoost;
+  col += mix(melindaAqua * 0.45, warmAmber, heatMask) * upwardPlume * (0.28 + 0.80 * heatMask);
+  col += melindaAqua * lowerScatter * 0.46 * (1.0 - heatMask * 0.45);
+  col += hotCore * coreLine * (1.06 + 0.20 * edgeBoost);
 
-  // Subtle dark eclipse pocket in upper center so the sphere keeps crisp glossy depth.
-  float darkCore = exp(-dot(p - vec2(0.0, 0.16), p - vec2(0.0, 0.16)) * 3.8);
-  col *= (1.0 - 0.52 * darkCore);
+  // Deepen upper-middle crystal cavity slightly so the glass dome specular reads razor-sharp.
+  float darkCore = exp(-dot(p - vec2(0.0, 0.18), p - vec2(0.0, 0.18)) * 3.6);
+  col *= (1.0 - 0.42 * darkCore);
 
-  // Glossy glass sphere top dome highlight (sky-blue to icy white crescent).
-  float fresnel = pow(1.0 - z, 2.55);
+  // Glossy icy-mint glass top dome reflection.
+  float fresnel = pow(1.0 - z, 2.35);
   vec3 topLightDir = normalize(vec3(0.08 + ptr.x * 0.18, 0.88 - ptr.y * 0.12, 0.46));
-  float specTop = pow(max(0.0, dot(N, topLightDir)), 10.0);
-  float topArc = smoothstep(0.10, 0.92, p.y) * smoothstep(0.32, 0.98, r);
+  float specTop = pow(max(0.0, dot(N, topLightDir)), 9.0);
+  float topArc = smoothstep(0.08, 0.92, p.y) * smoothstep(0.30, 0.98, r);
   float topCrescent = smoothstep(0.42, 0.96, p.y) * exp(-pow((r - 0.90) / 0.16, 2.0));
-  col += vec3(0.62, 0.78, 0.98) * topArc * fresnel * 0.78;
-  col += vec3(0.88, 0.95, 1.0) * (topCrescent * 0.58 + specTop * 0.22);
+  col += vec3(0.70, 0.96, 0.95) * topArc * fresnel * 0.88;
+  col += vec3(0.95, 1.0, 1.0) * (topCrescent * 0.68 + specTop * 0.28);
 
-  // Lower internal blue-silver glass refraction crescent.
-  float bottomArc = smoothstep(-0.18, -0.94, p.y) * smoothstep(0.36, 0.98, r);
-  float bottomPool = smoothstep(-0.22, -0.82, p.y) * exp(-pow((p.x) / 0.62, 2.0)) * (1.0 - smoothstep(0.75, 1.0, r));
-  col += vec3(0.42, 0.62, 0.88) * bottomArc * fresnel * 0.62;
-  col += vec3(0.32, 0.48, 0.72) * bottomPool * 0.24;
+  // Lower internal aqua-pearl glass refraction crescent.
+  float bottomArc = smoothstep(-0.16, -0.94, p.y) * smoothstep(0.34, 0.98, r);
+  float bottomPool = smoothstep(-0.22, -0.82, p.y) * exp(-pow(p.x / 0.62, 2.0)) * (1.0 - smoothstep(0.75, 1.0, r));
+  col += vec3(0.55, 0.90, 0.89) * bottomArc * fresnel * 0.72;
+  col += vec3(0.28, 0.72, 0.73) * bottomPool * 0.30;
 
-  // Razor-thin specular rim around the glass edge.
-  float rimLine = smoothstep(0.93, 0.995, r) * (0.28 + 0.55 * abs(p.y));
-  col += vec3(0.72, 0.84, 0.98) * rimLine * 0.55;
+  // Delicate pearl-teal glass rim.
+  float rimLine = smoothstep(0.92, 0.995, r) * (0.32 + 0.56 * abs(p.y));
+  col += vec3(0.84, 0.97, 0.97) * rimLine * 0.62;
 
-  // Soft tone-mapping curve to keep highlights luminous without harsh clipping.
-  col = col / (vec3(1.0) + col * 0.28);
+  // Soft tone mapping to keep highlights luminous and silky.
+  col = col / (vec3(1.0) + col * 0.26);
 
-  // Anti-aliased sphere mask blended cleanly with subtle outer halo.
-  float sphereMask = 1.0 - smoothstep(0.975, 1.0, r);
-  vec3 finalCol = mix(outerCol, col, sphereMask);
-  float finalAlpha = clamp(max(sphereMask, max(outerCol.r, max(outerCol.g, outerCol.b)) * 1.45), 0.0, 1.0);
-  gl_FragColor = vec4(finalCol, finalAlpha);
+  float sphereMask = 1.0 - smoothstep(0.972, 1.0, r);
+  float auraAlpha = clamp(outerGlow * (0.28 + 0.32 * max(outerLeftWarm, outerRightWarm)), 0.0, 0.52);
+  float finalAlpha = mix(auraAlpha, 1.0, sphereMask);
+  vec3 finalPremul = mix(auraCol * auraAlpha, col, sphereMask);
+  gl_FragColor = vec4(clamp(finalPremul, 0.0, 1.0), clamp(finalAlpha, 0.0, 1.0));
 }
 `;
 
@@ -148,6 +148,7 @@ export function mountMelindaOrbWebGL(
 ): MelindaOrbController | null {
   const gl = canvas.getContext("webgl", {
     alpha: true,
+    premultipliedAlpha: true,
     antialias: true,
     depth: false,
     stencil: false,

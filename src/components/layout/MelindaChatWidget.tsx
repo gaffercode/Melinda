@@ -410,13 +410,13 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
           ) : (
             <span className={styles.brandGlyph} aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="9.5" fill="currentColor" fillOpacity="0.96" />
+                <circle cx="12" cy="12" r="9.5" fill="currentColor" />
                 <path
                   d="M12 2.5V21.5M2.5 12H21.5M5.3 5.3L18.7 18.7M18.7 5.3L5.3 18.7"
-                  stroke="#050608"
+                  stroke="#ffffff"
                   strokeWidth="1.5"
                 />
-                <circle cx="12" cy="12" r="2.2" fill="#050608" />
+                <circle cx="12" cy="12" r="2.2" fill="#ffffff" />
               </svg>
             </span>
           )}

@@ -1,15 +1,16 @@
 .panel {
-  --obsidian: #040507;
-  --surface-elevated: rgba(255, 255, 255, 0.05);
-  --surface-pill: rgba(255, 255, 255, 0.065);
-  --stroke: rgba(255, 255, 255, 0.11);
-  --stroke-strong: rgba(255, 255, 255, 0.22);
-  --ink: #f8fafc;
-  --muted: #a1a8b8;
-  --quiet: #94a3b8;
-  --teal: #067577;
-  --teal-dark: #055f61;
-  --teal-glow: #5eead4;
+  --surface: #ffffff;
+  --surface-soft: var(--page-background-1, #f7fafb);
+  --surface-teal: var(--light-blue-1, #eef7f7);
+  --stroke: var(--card-line, #e2e8f0);
+  --stroke-strong: #c8dce0;
+  --ink: var(--text-title, #0f172a);
+  --body: var(--text-body, #525c73);
+  --quiet: var(--text-label, #64748b);
+  --teal: var(--primary-ink, #067577);
+  --teal-fill: var(--primary, #078d8f);
+  --teal-dark: var(--primary-dark, #055f61);
+  --orange: var(--secondary, #f97316);
   box-sizing: border-box;
   position: fixed;
   inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
@@ -20,22 +21,22 @@
   max-height: none;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #d6e4e7;
   border-radius: 22px;
   color: var(--ink);
   background:
     radial-gradient(
-      260px 170px at 12% 0%,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.05) 42%,
+      270px 180px at 12% 0%,
+      rgba(7, 141, 143, 0.13) 0%,
+      rgba(238, 247, 247, 0.56) 44%,
       transparent 78%
     ),
-    radial-gradient(210px 150px at 90% 4%, rgba(56, 189, 248, 0.08) 0%, transparent 72%),
-    linear-gradient(180deg, #0b0d12 0%, #050608 26%, #030406 100%);
+    radial-gradient(220px 150px at 90% 4%, rgba(249, 115, 22, 0.085) 0%, transparent 72%),
+    linear-gradient(180deg, #f7fafb 0%, #ffffff 30%, #ffffff 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 34px 86px -18px rgba(0, 0, 0, 0.62),
-    0 10px 28px -8px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 32px 80px -18px rgba(15, 23, 42, 0.2),
+    0 10px 26px -8px rgba(5, 95, 97, 0.1);
   font-family: var(--font-sans);
   font-size: 14px;
   line-height: 1.56;
@@ -48,7 +49,7 @@
 }
 
 .panel::backdrop {
-  background: rgba(8, 12, 20, 0.36);
+  background: rgba(15, 23, 42, 0.22);
   backdrop-filter: blur(4px);
 }
 
@@ -83,7 +84,7 @@
   }
 }
 
-/* Minimal translucent top header matching reference composition */
+/* Minimal translucent top header in RSIA Melinda website palette */
 .header {
   display: flex;
   align-items: center;
@@ -96,8 +97,8 @@
 
 .panel[data-active="true"] .header {
   padding-block: 14px 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(6, 8, 11, 0.65);
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(12px);
 }
 
@@ -114,12 +115,12 @@
   flex: 0 0 22px;
   width: 22px;
   height: 22px;
-  color: #ffffff;
+  color: var(--teal);
 }
 
 .brandGlyph svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
 }
 
 .avatarRing {
@@ -128,9 +129,9 @@
   flex: 0 0 32px;
   width: 32px;
   height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #cce3e5;
   border-radius: 50%;
-  background: #10161d;
+  background: var(--surface-teal);
 }
 
 .avatarCrop {
@@ -157,9 +158,9 @@
   inset-block-end: -1px;
   width: 8px;
   height: 8px;
-  border: 1.5px solid #050608;
+  border: 1.5px solid #ffffff;
   border-radius: 50%;
-  background: #2dd4bf;
+  background: var(--teal-fill);
 }
 
 .headerCopy {
@@ -168,18 +169,18 @@
 
 .title {
   margin: 0;
-  color: #f8fafc;
+  color: var(--ink);
   font-size: 15px;
-  font-weight: 520;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
 }
 
 .subtitle {
   margin: 2px 0 0;
   color: var(--quiet);
   font-size: 11px;
-  font-weight: 450;
+  font-weight: 480;
   line-height: 1.25;
 }
 
@@ -194,11 +195,11 @@
   padding: 0 11px;
   border: 1px solid var(--stroke);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #e2e8f0;
+  background: var(--surface-soft);
+  color: var(--ink);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 540;
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -207,9 +208,9 @@
 }
 
 .resetButton:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--stroke-strong);
-  color: #ffffff;
+  background: var(--surface-teal);
+  border-color: var(--teal-fill);
+  color: var(--teal);
 }
 
 .closeButton {
@@ -219,25 +220,24 @@
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid #d6e4e7;
   border-radius: 50%;
-  color: #f1f5f9;
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 68%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 8px -2px rgba(15, 23, 42, 0.08);
   cursor: pointer;
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
-    transform 150ms ease;
+    color 150ms ease;
 }
 
 .closeButton:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--teal-fill);
+  background: var(--surface-teal);
+  color: var(--teal);
 }
 
 .closeIcon {
@@ -245,7 +245,7 @@
   height: 14px;
 }
 
-/* Main obsidian stage */
+/* Main luminous porcelain stage */
 .content {
   display: flex;
   flex-direction: column;
@@ -261,7 +261,7 @@
   padding-top: 14px;
 }
 
-/* Opening hero: centered luminous 3D glass orb + crisp greeting */
+/* Opening hero: centered luminous Melinda teal x orange glass orb + crisp greeting */
 .welcome {
   flex: 1 0 auto;
   display: flex;
@@ -279,36 +279,36 @@
 .orbFrame {
   display: grid;
   place-items: center;
-  width: 176px;
-  height: 176px;
+  width: 178px;
+  height: 178px;
   margin-bottom: 18px;
 }
 
 .orbStage {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 178px;
+  height: 178px;
   display: grid;
   place-items: center;
 }
 
-/* Static CSS luminous glass orb fallback when WebGL is unavailable or initializing */
+/* Static CSS luminous Melinda Teal x Orange crystal orb fallback */
 .orbFallback {
   position: absolute;
-  inset: 14px;
+  inset: 16px;
   border-radius: 50%;
   background:
-    radial-gradient(62% 28% at 50% 10%, rgba(219, 234, 254, 0.65) 0%, rgba(147, 197, 253, 0.14) 48%, transparent 78%),
-    radial-gradient(48% 36% at 14% 58%, rgba(255, 134, 43, 0.92) 0%, rgba(249, 115, 22, 0.35) 52%, transparent 82%),
-    radial-gradient(40% 30% at 88% 60%, rgba(255, 146, 56, 0.78) 0%, rgba(249, 115, 22, 0.28) 54%, transparent 82%),
-    radial-gradient(76% 24% at 50% 66%, rgba(186, 230, 253, 0.92) 0%, rgba(56, 189, 248, 0.45) 45%, transparent 76%),
-    radial-gradient(74% 34% at 50% 92%, rgba(147, 197, 253, 0.36) 0%, transparent 72%),
-    radial-gradient(circle at 50% 42%, #030508 42%, #0a101b 100%);
+    radial-gradient(62% 28% at 50% 10%, rgba(240, 253, 250, 0.82) 0%, rgba(153, 246, 228, 0.18) 48%, transparent 78%),
+    radial-gradient(48% 36% at 14% 58%, rgba(249, 115, 22, 0.94) 0%, rgba(249, 115, 22, 0.36) 52%, transparent 82%),
+    radial-gradient(40% 30% at 88% 60%, rgba(251, 146, 60, 0.82) 0%, rgba(249, 115, 22, 0.28) 54%, transparent 82%),
+    radial-gradient(76% 24% at 50% 66%, rgba(204, 251, 241, 0.94) 0%, rgba(7, 141, 143, 0.56) 45%, transparent 76%),
+    radial-gradient(74% 34% at 50% 92%, rgba(94, 234, 212, 0.42) 0%, transparent 72%),
+    radial-gradient(circle at 50% 42%, #032b2d 40%, #065f61 100%);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.45),
-    inset 0 -8px 18px rgba(56, 189, 248, 0.2),
-    0 0 34px rgba(56, 189, 248, 0.18),
-    -12px 6px 26px rgba(249, 115, 22, 0.18);
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 18px rgba(45, 212, 191, 0.26),
+    0 18px 34px -10px rgba(5, 95, 97, 0.3),
+    -10px 6px 22px -6px rgba(249, 115, 22, 0.2);
   transition: opacity 220ms ease;
 }
 
@@ -323,13 +323,14 @@
   height: 100%;
   display: block;
   pointer-events: none;
+  filter: drop-shadow(0 16px 26px rgba(5, 95, 97, 0.18));
 }
 
 .welcomeTitle {
   margin: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: clamp(23px, 6vw, 27px);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.16;
   letter-spacing: -0.028em;
   text-wrap: balance;
@@ -337,9 +338,9 @@
 
 .welcomeSubtitle {
   margin: 8px 0 0;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--body);
   font-size: 14.5px;
-  font-weight: 420;
+  font-weight: 440;
   line-height: 1.45;
   letter-spacing: -0.008em;
   text-wrap: pretty;
@@ -363,10 +364,10 @@
   width: fit-content;
   margin: 0;
   padding: 10px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--stroke);
   border-radius: 14px 14px 14px 4px;
-  background: rgba(255, 255, 255, 0.065);
-  color: #f1f5f9;
+  background: var(--surface-soft);
+  color: var(--ink);
   overflow-wrap: anywhere;
   font-size: 14px;
   line-height: 1.56;
@@ -380,17 +381,17 @@
 
 .message[data-sender="user"] {
   justify-self: end;
-  border-color: rgba(45, 212, 191, 0.35);
+  border-color: var(--teal);
   border-radius: 14px 14px 4px 14px;
   color: #ffffff;
   background: var(--teal);
 }
 
 .message[data-emergency="true"] {
-  background: rgba(200, 30, 58, 0.18);
-  border-color: rgba(248, 113, 113, 0.45);
-  border-inline-start: 3px solid #ef4444;
-  color: #fef2f2;
+  background: #fff5f4;
+  border-color: #f0c2ba;
+  border-inline-start: 3px solid #c81e3a;
+  color: var(--ink);
 }
 
 .messageActions {
@@ -403,8 +404,8 @@
 
 .messageLink {
   display: inline-block;
-  color: var(--teal-glow);
-  font-weight: 560;
+  color: var(--teal);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-position: from-font;
   text-decoration-thickness: from-font;
@@ -413,7 +414,7 @@
 }
 
 .messageLink:hover {
-  color: #99f6e4;
+  color: var(--teal-dark);
 }
 
 .emergencyCallLink,
@@ -431,11 +432,11 @@
 }
 
 .emergencyCallLink {
-  background: #dc2626;
+  background: #c81e3a;
 }
 
 .emergencyCallLink:hover {
-  background: #b91c1c;
+  background: #a5162f;
 }
 
 .waCtaLink {
@@ -449,7 +450,7 @@
 .typingIndicator {
   margin: 0;
   padding: 2px 4px;
-  color: var(--muted);
+  color: var(--quiet);
   font-size: 12.5px;
   line-height: 1.4;
 }
@@ -470,12 +471,12 @@
   }
 }
 
-/* Bottom dock: horizontal quick-action pills + elevated dark glass composer */
+/* Bottom dock: horizontal quick-action pills + elevated porcelain composer */
 .bottomDock {
   min-width: 0;
   max-width: 100%;
   padding: 4px 0 12px;
-  background: linear-gradient(180deg, rgba(4, 5, 7, 0) 0%, #040507 26%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 28%);
 }
 
 .topicStripSection {
@@ -510,13 +511,13 @@
   flex: 0 0 auto;
   min-height: 34px;
   padding: 6px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--stroke);
   border-radius: 999px;
-  background: var(--surface-pill);
-  color: rgba(248, 250, 252, 0.9);
+  background: var(--surface-soft);
+  color: var(--ink);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 460;
+  font-weight: 500;
   letter-spacing: -0.006em;
   white-space: nowrap;
   cursor: pointer;
@@ -527,34 +528,36 @@
 }
 
 .topicPill:hover {
-  background: rgba(255, 255, 255, 0.13);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  background: var(--surface-teal);
+  border-color: var(--teal-fill);
+  color: var(--teal-dark);
 }
 
 .pillIcon {
   width: 13.5px;
   height: 13.5px;
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--teal);
 }
 
 .composerShell {
   position: relative;
   margin: 0 14px;
   padding: 12px 12px 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid #d5e2e6;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.045);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: var(--surface-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition:
     border-color 160ms ease,
-    background-color 160ms ease;
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .composerShell:focus-within {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.065);
+  border-color: var(--teal-fill);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(7, 141, 143, 0.11);
 }
 
 .composeForm {
@@ -568,11 +571,11 @@
   padding: 0 0 12px;
   border: 0;
   background: transparent;
-  color: #f8fafc;
+  color: var(--ink);
   font-family: inherit;
   font-size: 16px;
   line-height: 1.42;
-  caret-color: #5eead4;
+  caret-color: var(--teal);
 }
 
 @media (min-width: 600px) {
@@ -582,7 +585,7 @@
 }
 
 .composeInput::placeholder {
-  color: #8b94a5;
+  color: var(--quiet);
 }
 
 .composeInput:focus {
@@ -607,9 +610,9 @@
   min-height: 36px;
   padding: 0 10px 0 4px;
   border-radius: 999px;
-  color: var(--muted);
+  color: var(--body);
   font-size: 12px;
-  font-weight: 460;
+  font-weight: 500;
   list-style: none;
   cursor: pointer;
   transition:
@@ -623,8 +626,8 @@
 
 .followupSummary:hover,
 .followup[open] .followupSummary {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--teal);
+  background: var(--surface-teal);
 }
 
 .followupPlus {
@@ -633,8 +636,9 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
+  color: var(--teal);
   font-size: 17px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -646,11 +650,13 @@
   max-height: min(360px, calc(100dvh - 210px));
   overflow-y: auto;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid #d5e2e6;
   border-radius: 16px;
-  background: rgba(11, 14, 20, 0.97);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(18px);
-  box-shadow: 0 22px 48px -10px rgba(0, 0, 0, 0.72);
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.18),
+    0 4px 12px -4px rgba(5, 95, 97, 0.08);
 }
 
 .followupForm {
@@ -660,22 +666,22 @@
 
 .followupNote {
   margin: 0;
-  color: var(--muted);
+  color: var(--body);
   font-size: 12px;
   line-height: 1.46;
 }
 
 .followupAlert {
   margin: 0;
-  color: #fca5a5;
+  color: #c81e3a;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 560;
 }
 
 .followupLabel {
-  color: #f1f5f9;
+  color: var(--ink);
   font-size: 12.5px;
-  font-weight: 540;
+  font-weight: 600;
 }
 
 .followupInput {
@@ -683,30 +689,30 @@
   width: 100%;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--stroke);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
+  background: var(--surface-soft);
+  color: var(--ink);
   font-family: inherit;
   font-size: 16px;
 }
 
 .followupInput::placeholder {
-  color: #8b94a5;
+  color: var(--quiet);
 }
 
 .followupConsent {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  color: #cbd5e1;
+  color: var(--body);
   font-size: 12px;
   line-height: 1.44;
 }
 
 .followupConsent input {
   margin: 3px 0 0;
-  accent-color: #14b8a6;
+  accent-color: var(--teal);
 }
 
 .followupSubmit {
@@ -730,8 +736,9 @@
 
 .followupStatus {
   margin: 0;
-  color: var(--teal-glow);
+  color: var(--teal-dark);
   font-size: 12px;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -761,15 +768,11 @@
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid #cfe0e3;
   border-radius: 50%;
-  color: #ffffff;
-  background: radial-gradient(
-    circle at 50% 0%,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.04) 70%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: var(--teal);
+  background: #ffffff;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.1);
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -779,13 +782,16 @@
 }
 
 .sendButton[data-ready="true"]:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.9);
-  background: #ffffff;
-  color: #050608;
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #ffffff;
+  box-shadow: 0 6px 14px -4px rgba(6, 117, 119, 0.42);
 }
 
 .sendButton:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.48);
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 
@@ -802,7 +808,7 @@
 .composeNotice {
   margin: 8px 14px 0;
   color: var(--quiet);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.35;
   text-align: center;
 }
@@ -810,8 +816,8 @@
 @media (max-height: 540px) {
   .orbFrame,
   .orbStage {
-    width: 132px;
-    height: 132px;
+    width: 134px;
+    height: 134px;
     margin-bottom: 12px;
   }
 
