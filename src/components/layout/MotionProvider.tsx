@@ -95,23 +95,33 @@ function startLenis(): () => void {
   };
   // Same-page hash links jump natively (anchors: false). Settle first, in the capture phase before
   // any page handler, or the wheel inertia still running pulls the page back from the target.
-  // Then re-read the position once the browser has jumped (the jump is the click's default action,
-  // after every listener). A click in the frame where Lenis' own easing completes lands while Lenis
-  // ignores the next native scroll event, the jump's, so it would ease the next notch back.
-  let resyncTimer = 0;
+  // Then re-read the position on the jump's own scroll event: at once for a plain <a href="#…">,
+  // later for a next/link that the router scrolls. A click in the frame where Lenis' own easing
+  // completes lands while Lenis ignores the next native scroll event, the jump's, so it would keep
+  // the old position and ease the next notch back from it. Lenis' scroll listener runs first.
+  let disarmResync = () => {};
   const onClickCapture = (event: MouseEvent) => {
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href*='#']") : null;
     if (!link) return;
     const url = new URL(link.href);
     if (!url.hash || url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
     settle();
-    window.clearTimeout(resyncTimer);
-    resyncTimer = window.setTimeout(() => {
-      // A page handler that took the link over scrolls itself; a modal dialog keeps Lenis stopped.
-      if (event.defaultPrevented || lenis.isStopped) return;
+    disarmResync();
+    const resync = () => {
+      disarmResync();
+      // A wheel scroll started since is Lenis' own; a modal dialog keeps Lenis stopped.
+      if (lenis.isStopped || lenis.isScrolling === "smooth") return;
       lenis.stop();
       lenis.start();
-    }, 0);
+    };
+    // A link to where the page already is never scrolls: stop waiting after a while.
+    const expiry = window.setTimeout(() => disarmResync(), 2000);
+    window.addEventListener("scroll", resync, { passive: true });
+    disarmResync = () => {
+      window.clearTimeout(expiry);
+      window.removeEventListener("scroll", resync);
+      disarmResync = () => {};
+    };
   };
   window.addEventListener("keydown", onKeyDown);
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
@@ -139,7 +149,7 @@ function startLenis(): () => void {
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("pointerdown", onPointerDown);
     window.removeEventListener("click", onClickCapture, { capture: true });
-    window.clearTimeout(resyncTimer);
+    disarmResync();
     gsap.ticker.remove(raf);
     lenis.destroy();
     scrollTelemetry.lenisActive = false;

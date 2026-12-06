@@ -425,14 +425,17 @@ Use `MelindaHomepageExact.tsx` for the homepage component and `melinda-portal.te
   - Lenis keeps the pre-click position, and the next wheel notch eases back from it.
   - A timing sweep (clicks every 25 ms from 400 to 1800 ms after three notches) hit the window once, at 1250 ms, with exactly CI's numbers (524 → 479).
   - A deterministic test clicks in the frame where `scrollY` first reaches the 360 px end of the easing. It failed 5/5 before the fix.
+  - The same race hits a `next/link` to the current page, such as the footer's "/tentang-kami#sejarah" while on `/tentang-kami`. Next calls `preventDefault` and the router scrolls later.
 - **Decision (Tier R1)**:
-  - After `settle()`, the capture-phase click handler schedules `setTimeout(0)`. That runs after the click's default action, the jump. It then calls the public `lenis.stop()` and `lenis.start()`, which re-read the position without arming that flag.
-  - It skips the re-read when a page handler called `preventDefault` (the homepage scroll cue tweens on its own) or when Lenis is stopped for a modal dialog.
-  - The timer is cleared on teardown. `settle()` stays, so inertia still stops before the jump.
+  - After `settle()`, the capture-phase click handler listens for the next window `scroll` event, which is the jump's own. That covers both cases: a plain `<a href="#…">` jumps at once, while for a `next/link` the router scrolls later. Lenis' own scroll listener was registered earlier, so it runs first and clears its flag. The handler then calls the public `lenis.stop()` and `lenis.start()`, which re-read the position without arming that flag.
+  - It skips the re-read while Lenis is stopped for a modal dialog, or when a wheel scroll has started since (`isScrolling === "smooth"`).
+  - A link to the position the page is already at never scrolls, so the listener disarms after 2 s, and also on teardown. `settle()` stays, so inertia still stops before the jump.
+  - A first version re-read in a `setTimeout(0)` and skipped links whose click was `defaultPrevented`. It fixed the plain link but not the `next/link` (failed 4/4), so it was replaced before merge.
 - **Evidence**:
-  - The deterministic test fails 5/5 before the fix and passes after.
+  - The deterministic test fails before the fix on both link kinds and passes after.
   - The sweep pulls back 0 of 57 times after the fix, against 1 of 57 before.
-  - The desktop stage spec passes 35/35 (5 repeats).
+  - The desktop stage spec passes 32/32 (4 repeats); the homepage cue test is part of it.
   - `check` exit 0 (unit 157/157, build 70/70), `deploy:dry-run` exit 0.
-  - Full E2E 82/82 over two runs (Edge, GPU).
-  - The whole suite passes 82/82 (two runs) under SwiftShader with 4x throttle and no retries.
+  - Full E2E 84/84 over two runs (Edge, GPU).
+  - The whole suite passes 84/84 (two runs) under SwiftShader with 4x throttle and no retries.
+- **Not covered**: Firefox and Safari were not run; the fix relies on the scroll event, not on jump timing. A hash link inside an open dialog (the `isStopped` guard) has no behavioural test. The test assumes three notches end at 360 px; if fewer register, it times out rather than passing.
