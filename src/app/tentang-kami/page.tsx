@@ -171,10 +171,10 @@ export default function TentangKamiPage() {
                   <img
                     src={HOSPITAL_INFO.director.photo}
                     alt={HOSPITAL_INFO.director.name}
-                    width={640}
-                    height={480}
+                    width={720}
+                    height={900}
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover object-top"
+                    className="aspect-[4/5] w-full object-contain object-bottom"
                   />
                 </div>
                 <div>
