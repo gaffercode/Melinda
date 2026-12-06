@@ -113,6 +113,23 @@ test("retrieveScopedUnitKnowledge selects relevant unit guides deterministically
     "Jadwal imunisasi anak IDAI dan vaksin Tdap ibu hamil?",
     ["Apakah RSIA Melinda melayani SC ERACS?"],
   );
+  assert.ok(twoCurrentGuides.includes("IDAI"));
+
+  // Explicit flagship program queries must win over broader obstetric/pediatric/lab rules.
+  const voyageQuery = retrieveScopedUnitKnowledge(
+    "Apa manfaat USG kehamilan Melinda Voyage bagi ibu dan anak?",
+  );
+  assert.match(voyageQuery, /Melinda Voyage/);
+
+  const hpvLabQuery = retrieveScopedUnitKnowledge(
+    "Bagaimana prosedur tes HPV DNA di laboratorium dan poli kandungan?",
+  );
+  assert.match(hpvLabQuery, /M-NIPT & HPV DNA/);
+
+  const trainingQuery = retrieveScopedUnitKnowledge(
+    "Bagaimana pelatihan USG dasar untuk bidan di puskesmas menangani rujukan persalinan?",
+  );
+  assert.match(trainingQuery, /Pelatihan USG Dasar/);
   assert.equal(twoCurrentGuides.includes("SC ERACS"), false);
 });
 

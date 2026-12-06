@@ -80,5 +80,6 @@ test("All 13 clinical & hospital service guides have comprehensive Indonesian co
   // Verify pages render ClinicalUnitGuide
   assert.match(read("src/app/nest/page.tsx"), /<ClinicalUnitGuide\s+guide=\{UNIT_CLINICAL_GUIDES\["persalinan-eracs"\]\}/);
   assert.match(read("src/app/pusat-unggulan/[slug]/page.tsx"), /<ClinicalUnitGuide\s+guide=\{clinicalGuide\}/);
-  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /<ClinicalUnitGuide\s+guide=\{clinicalGuide\}/);
+  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /<ClinicalUnitGuide[\s\S]*guide=\{clinicalGuide\}/);
+  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /hideOutpatientRegistration=\{isProgramOutreach\}/);
 });

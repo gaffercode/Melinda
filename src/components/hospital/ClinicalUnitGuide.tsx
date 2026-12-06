@@ -7,9 +7,13 @@ import type { ClinicalUnitGuideData } from "@/data/unit-guides";
 export function ClinicalUnitGuide({
   guide,
   compact = false,
+  hideOutpatientRegistration = false,
+  waLabel = "Tanya WA Admission",
 }: {
   guide: ClinicalUnitGuideData;
   compact?: boolean;
+  hideOutpatientRegistration?: boolean;
+  waLabel?: string;
 }) {
   const waHref = buildWhatsAppUrl(
     `Halo Admission RSIA Melinda DHAI Kediri, saya ingin berkonsultasi mengenai layanan ${guide.title}.`,
@@ -212,15 +216,17 @@ export function ClinicalUnitGuide({
                 rel="noreferrer noopener"
                 className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#067577] px-4 text-[13px] font-[500] text-white transition-colors hover:bg-[#055f61]"
               >
-                <span>Tanya WA Admission</span>
+                <span>{waLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />
               </a>
-              <Link
-                href="/daftar-online"
-                className="inline-flex h-10 items-center rounded-lg border border-[#cde2e4] bg-white px-4 text-[13px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
-              >
-                Daftar Online
-              </Link>
+              {!hideOutpatientRegistration ? (
+                <Link
+                  href="/daftar-online"
+                  className="inline-flex h-10 items-center rounded-lg border border-[#cde2e4] bg-white px-4 text-[13px] font-[500] text-[#067577] transition-colors hover:border-[#078d8f]"
+                >
+                  Daftar Online
+                </Link>
+              ) : null}
             </div>
           </div>
 

@@ -191,7 +191,12 @@ export default async function McuDetailPage({
 
       {clinicalGuide ? (
         <div className="siloam-container mt-14">
-          <ClinicalUnitGuide guide={clinicalGuide} compact />
+          <ClinicalUnitGuide
+            guide={clinicalGuide}
+            compact
+            hideOutpatientRegistration={isProgramOutreach}
+            waLabel={isProgramOutreach ? waButtonLabel : undefined}
+          />
         </div>
       ) : null}
     </div>

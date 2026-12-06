@@ -191,12 +191,24 @@ export function buildCoreHospitalKnowledge(): string {
 
 const SCOPED_GUIDE_RULES: ReadonlyArray<{ key: UnitGuideKey; pattern: RegExp }> = [
   {
+    key: "skrining-m-nipt-hpv",
+    pattern: /\b(m-?nipt|nipt|cfdna|trisomi|hpv\s*dna|kanker\s+serviks|skrining\s+genetik)\b/i,
+  },
+  {
+    key: "melinda-voyage",
+    pattern: /\b(voyage|usg\s+bergerak|csr|outreach|bakti\s+sosial|aki|akb)\b/i,
+  },
+  {
+    key: "pelatihan-usg-dasar",
+    pattern: /\b(pelatihan\s+usg|training\s+usg|kursus\s+usg|usg\s+dasar|knobologi)\b/i,
+  },
+  {
     key: "persalinan-eracs",
     pattern: /\b(eracs|sesar|caesar|sc|persalinan|melahirkan|puasa\s+operasi|imd|bersalin|vk)\b/i,
   },
   {
     key: "obgyn-usg4d",
-    pattern: /\b(usg|4d|3d|fetomaternal|anc|kehamilan|trimester|kandungan|obgyn|m-?nipt|nipt|hpv|pap\s*smear|kb)\b/i,
+    pattern: /\b(usg|4d|3d|fetomaternal|anc|kehamilan|trimester|kandungan|obgyn|pap\s*smear|kb)\b/i,
   },
   {
     key: "nicu-anak",
@@ -229,18 +241,6 @@ const SCOPED_GUIDE_RULES: ReadonlyArray<{ key: UnitGuideKey; pattern: RegExp }> 
   {
     key: "lab-radiologi-24jam",
     pattern: /\b(lab|laboratorium|darah\s+lengkap|urine|radiologi|rontgen|x-?ray|babygram|ttgo|ogtt|puasa\s+(?:cek|lab|gula))\b/i,
-  },
-  {
-    key: "skrining-m-nipt-hpv",
-    pattern: /\b(m-?nipt|nipt|cfdna|trisomi|hpv\s*dna|kanker\s+serviks|skrining\s+genetik)\b/i,
-  },
-  {
-    key: "melinda-voyage",
-    pattern: /\b(voyage|usg\s+bergerak|csr|outreach|bakti\s+sosial|aki|akb)\b/i,
-  },
-  {
-    key: "pelatihan-usg-dasar",
-    pattern: /\b(pelatihan\s+usg|training\s+usg|kursus\s+usg|dokter\s+umum|bidan|knobologi)\b/i,
   },
 ];
 
