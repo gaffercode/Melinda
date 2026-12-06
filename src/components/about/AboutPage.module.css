@@ -178,11 +178,11 @@
   }
 }
 
-/* Gaffer, 2026-12-01: rounded corners on the portrait. */
+/* Gaffer, 2026-12-06: transparent studio cutout anchored cleanly on the white editorial surface. */
 .portraitFrame {
   overflow: hidden;
-  border-radius: 0.75rem;
-  background-color: var(--light-blue-1);
+  border-bottom: 1px solid var(--swiss-line);
+  background-color: transparent;
 }
 
 /* ---------- History timeline ---------- */
