@@ -5,7 +5,13 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const BUILD = join(ROOT, ".next");
-export const SERVER_ONLY = ["GOOGLE_PLACES_API_KEY", "GOOGLE_PLACE_ID", "MELINDAOS_NEWS_FEED_URL"];
+export const SERVER_ONLY = [
+  "GOOGLE_PLACES_API_KEY",
+  "GOOGLE_PLACE_ID",
+  "MELINDAOS_NEWS_FEED_URL",
+  "GEMINI_API_KEY",
+  "GEMINI_MODEL",
+];
 
 export function findLeaks(text, file) {
   return SERVER_ONLY.filter((name) => text.includes(name)).map((name) => `${name} in ${file}`);

@@ -14,6 +14,7 @@ export const DEFAULT_PII_TOKENS: readonly string[] = [
 export interface BrowserGuardOptions {
   baseURL: string;
   allowedExternalHosts?: readonly string[];
+  allowedSameOriginPostPaths?: readonly string[];
   piiTokens?: readonly string[];
 }
 
@@ -140,6 +141,7 @@ export async function attachBrowserGuards(
   const allowedHosts = new Set(
     (options.allowedExternalHosts ?? []).map((host) => host.toLowerCase()),
   );
+  const allowedPostPaths = new Set(options.allowedSameOriginPostPaths ?? []);
   const piiTokens = (options.piiTokens ?? DEFAULT_PII_TOKENS)
     .map((token) => token.trim())
     .filter((token) => token.length > 0);
@@ -174,11 +176,16 @@ export async function attachBrowserGuards(
     const isSameOrigin = optionsArg.parsed.origin === baseOrigin;
     const isAllowedExternal =
       !isSameOrigin && allowedHosts.has(optionsArg.parsed.hostname.toLowerCase());
+    const isAllowedPost =
+      optionsArg.method === "POST" &&
+      isSameOrigin &&
+      allowedPostPaths.has(optionsArg.parsed.pathname);
 
     if (
       optionsArg.method !== "GET" &&
       optionsArg.method !== "HEAD" &&
-      optionsArg.method !== "OPTIONS"
+      optionsArg.method !== "OPTIONS" &&
+      !isAllowedPost
     ) {
       pushUnique(
         unexpectedMutations,

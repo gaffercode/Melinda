@@ -1,8 +1,23 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-06 (Lenis hash-jump fix merged into monorepo `main` as `8708a2c6`; release in progress. #41 is live.)
+Last updated: 2026-12-06 (Melinda chat widget connected to Gemini 3.5 Flash-Lite + SSOT knowledge on branch `feat/melindasite-gemini-chat`, awaiting Gaffer review/approval; not merged or pushed.)
 
 ## Current state
+- **2026-12-06 (Melinda Chat Widget × Gemini 3.5 Flash-Lite + SSOT Knowledge), worktree `D:\DEV\Monorepo.worktrees\melindasite-gemini-chat`, branch `feat/melindasite-gemini-chat`, base `5eadf44b`. Tier R2 (`@google/genai@^3.7.0`). Ready for Gaffer review (not pushed/merged).**
+  - **What changed** (details in `.agents/DECISIONS.md`):
+    - Installed server-only `@google/genai` (`^3.7.0`) and added `allowBuilds: { protobufjs: false }` in `pnpm-workspace.yaml` so `pnpm install --frozen-lockfile` passes under pnpm 11 (`pnpm audit --json`: 0 vulnerabilities).
+    - Added `src/lib/melinda-chat-topics.ts`, `src/lib/melinda-knowledge.ts` (dynamic SSOT knowledge pack + scoped `unit-guides.ts` retrieval + strict internal route whitelist), `src/lib/melinda-chat-guard.ts` (PII guard, maternal/pediatric emergency red-flag detector, rate limiter, history sanitizer), `src/lib/melinda-chat-ai.ts` (`gemini-3.5-flash-lite`, stateless `store: false`, `thinking_level: "minimal"`, offline/error fallback), and `POST /api/melinda-chat` (`src/app/api/melinda-chat/route.ts`).
+    - Upgraded `MelindaChatWidget.tsx` & `MelindaChatWidget.module.css` (8 quick topics stay instant `$0`, free-text composer calls `/api/melinda-chat`, typing indicator, emergency `tel:+62354691016` action, WhatsApp Admission CTA, privacy micro-notice, `better-typography` 16px mobile input preserved).
+    - Updated `src/app/kebijakan-privasi/page.tsx`, `src/lib/markdown.ts`, `.env.example`, `scripts/deploy-dry-run.mjs` (`GEMINI_API_KEY`, `GEMINI_MODEL` in `SERVER_ONLY`), `playwright.config.ts`, `e2e/helpers/portal.ts`, `tests/melinda-chat-ai.test.mjs`, and `e2e/booking-and-modals.spec.ts`.
+  - **Verification on `feat/melindasite-gemini-chat`:**
+    - `pnpm install --frozen-lockfile` exit 0; `pnpm audit --json` 0 vulnerabilities.
+    - `pnpm run lint` exit 0 (200 files, 0 errors; 1 pre-existing warning in untouched `tests/early-tap.test.mjs`).
+    - `pnpm run typecheck` exit 0.
+    - `pnpm run test` exit 0 (**165/165** passed).
+    - `pnpm run build` exit 0 (70/70 static/SSG routes + `/api/melinda-chat`).
+    - `pnpm run deploy:dry-run` exit 0 (0 secret leaks in `.next/static/**/*.js`).
+    - `PLAYWRIGHT_CHANNEL=msedge pnpm run test:e2e` exit 0 (**44/44** passed across desktop-chromium + mobile-chromium).
+    - Read-only in-memory live Gemini check with keys in `D:\DEV\monorepo\.env` returned HTTP `401` from upstream and fell back cleanly in 41–214 ms; live Gemini inference requires a valid `GEMINI_API_KEY` in Vercel Production / Preview env vars.
 - **2026-12-06 (Lenis hash race, Gaffer: "Ya, selidiki", then "Ya, merge & rilis"). Branch `fix/melindasite-hash-resync` (`f745e29e`, `f0d2cfc3`), base `578f4239`. Tier R1. Merged into monorepo `main` as `8708a2c6` (no-ff).**
   - **Root cause** (details in `.agents/DECISIONS.md`, "Lenis re-reads the position after every same-page hash jump"):
     - When Lenis' own easing completes, it ignores the next native scroll event.
