@@ -11,7 +11,7 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
-test("All 10 clinical & hospital service guides have comprehensive Indonesian content, citations, educational disclaimers, and clean prose", () => {
+test("All 13 clinical & hospital service guides have comprehensive Indonesian content, citations, educational disclaimers, and clean prose", () => {
   const keys = [
     "persalinan-eracs",
     "obgyn-usg4d",
@@ -23,6 +23,9 @@ test("All 10 clinical & hospital service guides have comprehensive Indonesian co
     "dapur-sehat-jawa",
     "vaksinasi-anak-hamil",
     "lab-radiologi-24jam",
+    "skrining-m-nipt-hpv",
+    "melinda-voyage",
+    "pelatihan-usg-dasar",
   ];
 
   for (const key of keys) {
@@ -48,7 +51,16 @@ test("All 10 clinical & hospital service guides have comprehensive Indonesian co
     assert.equal(/bukan berarti/i.test(prose), false, `${key} prose must avoid anticipatory denial cliche`);
   }
 
-  // Verify slug wiring for all 5 COE mega-menu routes and all 7 enriched MCU/program routes
+  // Verify Melinda Voyage explicitly articulates CSR mission & AKI/AKB correlation
+  const voyageText = [
+    UNIT_CLINICAL_GUIDES["melinda-voyage"].answerFirstSummary ?? "",
+    ...UNIT_CLINICAL_GUIDES["melinda-voyage"].overviewParagraphs,
+  ].join(" ");
+  assert.match(voyageText, /\bCSR\b/, "melinda-voyage must articulate CSR positioning");
+  assert.match(voyageText, /Angka Kematian Ibu/i, "melinda-voyage must explain AKI correlation");
+  assert.match(voyageText, /Angka Kematian Bayi/i, "melinda-voyage must explain AKB correlation");
+
+  // Verify slug wiring for all 5 COE mega-menu routes and all 10 enriched MCU/program routes
   assert.equal(getClinicalGuideByCoeSlug("ibu-dan-anak")?.key, "persalinan-eracs");
   assert.equal(getClinicalGuideByCoeSlug("obgyn-fetomaternal")?.key, "obgyn-usg4d");
   assert.equal(getClinicalGuideByCoeSlug("anak-perinatologi")?.key, "nicu-anak");
@@ -61,9 +73,13 @@ test("All 10 clinical & hospital service guides have comprehensive Indonesian co
   assert.equal(getClinicalGuideByMcuSlug("dapur-sehat-jawa")?.key, "dapur-sehat-jawa");
   assert.equal(getClinicalGuideByMcuSlug("vaksinasi-anak-idai-dan-ibu-hamil")?.key, "vaksinasi-anak-hamil");
   assert.equal(getClinicalGuideByMcuSlug("laboratorium-pk-dan-radiologi-24-jam")?.key, "lab-radiologi-24jam");
+  assert.equal(getClinicalGuideByMcuSlug("skrining-genetik-m-nipt-hpv")?.key, "skrining-m-nipt-hpv");
+  assert.equal(getClinicalGuideByMcuSlug("melinda-voyage-outreach")?.key, "melinda-voyage");
+  assert.equal(getClinicalGuideByMcuSlug("pelatihan-usg-klinis")?.key, "pelatihan-usg-dasar");
 
   // Verify pages render ClinicalUnitGuide
   assert.match(read("src/app/nest/page.tsx"), /<ClinicalUnitGuide\s+guide=\{UNIT_CLINICAL_GUIDES\["persalinan-eracs"\]\}/);
   assert.match(read("src/app/pusat-unggulan/[slug]/page.tsx"), /<ClinicalUnitGuide\s+guide=\{clinicalGuide\}/);
-  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /<ClinicalUnitGuide\s+guide=\{clinicalGuide\}/);
+  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /<ClinicalUnitGuide[\s\S]*guide=\{clinicalGuide\}/);
+  assert.match(read("src/app/mcu/paket/[slug]/page.tsx"), /hideOutpatientRegistration=\{isProgramOutreach\}/);
 });

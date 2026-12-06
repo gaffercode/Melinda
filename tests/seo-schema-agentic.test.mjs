@@ -202,6 +202,12 @@ test("Wave D: Mobile CWV Three.js desktop-only guard, eager first doctor image, 
   assert.doesNotMatch(footerSrc, /<h4\b/, "SiteFooter must not skip heading levels to <h4>");
   assert.ok(footerSrc.includes("/kebijakan-privasi"), "SiteFooter must link to /kebijakan-privasi");
   assert.ok(footerSrc.includes("HOSPITAL_INFO.email"), "SiteFooter must show official institutional email");
+  assert.equal(footerSrc.includes("Lihat Lebih Banyak"), false, "Pre-footer institutional summary must not repeat in SiteFooter");
+  assert.equal(footerSrc.includes("PT. Adianda Melinda Putri Iskandar"), false, "Pre-footer institutional summary belongs on homepage only");
+
+  const profileSrc = read("src/components/home/sections/HomepageProfileSection.tsx");
+  assert.ok(profileSrc.includes("Profil Singkat RSIA Melinda DHAI Kediri"), "Homepage profile section must carry a clear institutional title");
+  assert.ok(profileSrc.includes("HOSPITAL_INFO.bedSummary.totalBeds"), "Homepage profile section must interpolate SSOT bed count");
 
   const headerSrc = read("src/components/layout/TopBarAndHeader.tsx");
   assert.ok(!headerSrc.includes("setLocale"), "TopBarAndHeader must not wire a language toggle (site is Indonesian-only)");

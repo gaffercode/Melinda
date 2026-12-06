@@ -24,6 +24,7 @@ import {
 import { HeroSearchCard } from "@/components/home/sections/HeroSearchCard";
 import { MaternalCalculatorSection } from "@/components/home/sections/MaternalCalculatorSection";
 import { HomepageJournalSection } from "@/components/home/sections/HomepageJournalSection";
+import { HomepageProfileSection } from "@/components/home/sections/HomepageProfileSection";
 import { DirectorWelcomeModal } from "@/components/home/sections/DirectorWelcomeModal";
 
 const HERO_SHORTCUT_TILES = [
@@ -336,7 +337,8 @@ export function MelindaHomepageExact({
           Belooussoff #collection pattern: all 6 plates mounted in one GPU track,
           scrubbed with focal grow + internal image counter-parallax (0 React re-renders).
          ===================================================================== */}
-      <section id="siloamCoes" data-stage-chapter="track" data-stage-window className="overflow-hidden border-b border-[#e2e8f0] bg-transparent py-10 lg:py-9">
+      <div className="bg-white">
+      <section id="siloamCoes" data-stage-chapter="track" className="overflow-hidden border-b border-[#e2e8f0] bg-white py-10 lg:py-9">
         <div className="siloam-container">
           <div
             data-coe-rule
@@ -490,6 +492,7 @@ export function MelindaHomepageExact({
           </div>
         </div>
       </section>
+      </div>
 
       {/* =====================================================================
           SHARED #melindaDarkzone — Zero-Paint GPU Alpha Veil Morph (#f7fafb -> #0f172a)
@@ -504,7 +507,7 @@ export function MelindaHomepageExact({
       {/* =====================================================================
           SECTION 4: EDITORIAL 4 STATEMENTS (#siloamServices)
          ===================================================================== */}
-      <section id="siloamServices" className="relative z-10 bg-transparent py-16 sm:py-20">
+      <section id="siloamServices" className="relative z-10 border-b border-[#e2e8f0] bg-white py-16 sm:py-20">
         <div className="siloam-container grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:sticky lg:top-[calc(var(--site-header-height,104px)+28px)] lg:col-span-4 lg:pr-4">
             <p className="melinda-eyebrow text-[var(--text-accent)]">Layanan Medis Terpadu</p>
@@ -1060,6 +1063,11 @@ export function MelindaHomepageExact({
           SECTION 8: BLOG EDUKASI (#articleHomepage + EasyUI AnimatedTabs & SpotlightCard)
          ===================================================================== */}
       <HomepageJournalSection animateArticleCards={animateArticleCards} />
+
+      {/* =====================================================================
+          SECTION 9: PROFIL SINGKAT INSTITUSI (Homepage-only closing summary)
+         ===================================================================== */}
+      <HomepageProfileSection />
 
       {/* MODAL: DIRECTOR MESSAGE (VERBATIM) */}
       <DirectorWelcomeModal open={storyModalOpen} onClose={() => setStoryModalOpen(false)} />

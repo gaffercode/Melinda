@@ -46,7 +46,7 @@ const journal = HEALTH_ARTICLES.map((item) => ({
   title: item.title,
   excerpt: item.excerpt,
   image: item.heroImage,
-  byline: `Oleh ${item.author} · ${item.readMinutes} menit baca`,
+  byline: `Ditulis & diverifikasi oleh ${item.reviewedBy} · ${item.readMinutes} menit baca`,
 }));
 
 type NewsStory = ReturnType<typeof toNewsStory>;

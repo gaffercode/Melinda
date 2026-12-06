@@ -253,12 +253,20 @@ export function buildMedicalWebPageSchema(opts: MedicalWebPageSchemaOptions): Re
   }
 
   if (opts.reviewedByName) {
-    node.reviewedBy = {
+    const reviewerNames = opts.reviewedByName
+      .split(/\s*&\s*/)
+      .map((name) => name.trim())
+      .filter(Boolean);
+    const toReviewerNode = (name: string) => ({
       "@type": "Person",
-      name: opts.reviewedByName,
+      name,
       jobTitle: opts.reviewedByRole ?? "Tim Medis RSIA Melinda DHAI Kediri",
       worksFor: { "@id": ORG_ID },
-    };
+    });
+    node.reviewedBy =
+      reviewerNames.length > 1
+        ? reviewerNames.map(toReviewerNode)
+        : toReviewerNode(reviewerNames[0] ?? opts.reviewedByName);
   }
 
   if (opts.citations && opts.citations.length > 0) {

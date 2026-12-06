@@ -1,9 +1,25 @@
 # HANDOFF — `healthcare/melindasite`
 
-Last updated: 2026-12-06 (Separate Living 3D Melinda bottom-right widget, bottom-left Chat Admission split, and distinct Melinda concierge panel ready on `feat/melindasite-3d-widget`.)
+Last updated: 2026-12-06 (6-point audit & editorial/UI revisions completed on `feat/melindasite-audit-revisions`; prior Living 3D Melinda + MelindaOS MCP release LIVE via PR #43 `6d89f6e`.)
 
 ## Current state
-- **2026-12-06 (Living 3D Melinda Pure Character Widget & Dual-Corner Split), worktree `D:\DEV\Monorepo.worktrees\melindasite-3d-widget`, branch `feat/melindasite-3d-widget`, base `1fbd4445`. Tier R1 (zero new dependencies). Gaffer approved Option A & refined to pure half-body character emerging flush from `bottom: 0` + Swiss editorial white panel.**
+- **2026-12-06 (6-Point Audit & Content/UI Revisions), worktree `D:\DEV\Monorepo.worktrees\melindasite-audit-revisions`, branch `feat/melindasite-audit-revisions`, base `fc4d35b4`. Tier R1 (zero new dependencies).**
+  - **What changed** (details in `.agents/DECISIONS.md`):
+    1. Switched `01 — 06 · Pusat Unggulan` (`#siloamCoes`) and `Layanan Medis Terpadu` (`#siloamServices`) in `src/components/home/MelindaHomepageExact.tsx` to clean solid `bg-white` (3 remaining stage windows on `/`).
+    2. Updated all 6 health education articles (`src/data/articles.ts`) to `author: "dr. Ferdi Iskandar, S.H., M.Kn"` & `reviewedBy: "dr. Ferdi Iskandar, S.H., M.Kn"` (`2026-12-06`), displaying explicit written-and-verified credits across `/jurnal-kesehatan/[slug]`, `/berita`, `HomepageJournalSection.tsx`, JSON-LD, and `/api/markdown`.
+    3. Removed the repeated collapsible pre-footer institutional summary from `src/components/layout/SiteFooter.tsx` and moved both paragraphs unified into a single Homepage-only section (`src/components/home/sections/HomepageProfileSection.tsx`, titled **"Profil Singkat RSIA Melinda DHAI Kediri"**) using SSOT `HOSPITAL_INFO` counts.
+    4. Expanded `Pelatihan USG Dasar bagi Dokter Umum & Bidan` (`pelatihan-usg-klinis`), `Tes Skrining M-NIPT & HPV DNA` (`skrining-genetik-m-nipt-hpv`), and `Melinda Voyage — Pemeriksaan USG Bergerak Kediri Raya` (`melinda-voyage-outreach`, explicitly articulating CSR real-world action for underserved USG access and AKI/AKB reduction) across `src/data/mcu.ts`, `src/data/unit-guides.ts` (now 13 comprehensive guides / 10 MCU mappings), `src/lib/melinda-knowledge.ts`, and `src/app/mcu/paket/[slug]/page.tsx`.
+    5. Updated regression tests (`tests/immersive-foundation.test.mjs`, `tests/pr21-jurnal-cwv.test.mjs`, `tests/seo-schema-agentic.test.mjs`, `tests/unit-guides.test.mjs`).
+  - **Verification on `feat/melindasite-audit-revisions`:**
+    - `pnpm run lint` exit 0 (209 files, 0 errors; 1 pre-existing warning in untouched `tests/early-tap.test.mjs`).
+    - `pnpm run typecheck` exit 0.
+    - `pnpm run test` exit 0 (**176/176** passed).
+    - `pnpm run build` exit 0 (70/70 routes + `/api/melinda-chat`).
+    - `pnpm run deploy:dry-run` exit 0 (0 secret leaks).
+    - `PLAYWRIGHT_CHANNEL=msedge pnpm run test:e2e` exit 0 (**46/46** passed across desktop + mobile).
+    - Live visual & DOM verification across all 6 points passed with 0 console errors and 0 horizontal overflow (`rgb(255, 255, 255)` verified on `#siloamCoes` & `#siloamServices`).
+  - **Next (needs Gaffer's approval):** merge `feat/melindasite-audit-revisions` into monorepo `main`, subtree split & open release PR to `gaffercode/Melinda`, and clean up temporary worktree/branches.
+- **2026-12-06 (Living 3D Melinda Pure Character Widget & MelindaOS MCP — LIVE via PR #43 `6d89f6e`), merged to monorepo `main` at `255ff7c4` + Devin Review fix `fc4d35b4`, verified live on `https://melinda.co.id`, and worktree/temp branches cleaned up.**
   - **What changed** (details in `.agents/DECISIONS.md` and `docs/superpowers/specs/2026-12-06-melinda-3d-widget-design.md`):
     - Generated pixel-aligned transparent Pixar-3D assets with solid bottom waist crop (`public/media/brand/melinda-3d-cutout.webp` 36.3 KB, `melinda-3d-depth.webp` 2.5 KB, `melinda-3d-blink.webp` 4.8 KB, total 43.6 KB) from untouched `melinda-medical-check-up.webp` (`1672×941`).
     - Added zero-dependency WebGL1 depth-parallax & living motion engine (`src/lib/melinda-3d-shader.ts`), reusable `<Melinda3dPortrait />` (`src/components/layout/Melinda3dPortrait.tsx`), and pure character-shaped bottom-right `<MelindaLivingLauncher />` (`src/components/layout/MelindaLivingLauncher.tsx`, `.module.css`) emerging flush from `bottom: 0` (zero pedestal/circle/plaque at rest, subtle grounded 3D tilt, hover-only minimal white `TANYA MELINDA` tooltip, pointer + passive gyro tracking, biological breathing/blinking/nodding, calm `/rujukan-cepat` + reduced-motion fallbacks, and full GPU disposal).
