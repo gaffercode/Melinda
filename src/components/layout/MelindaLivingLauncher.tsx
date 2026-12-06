@@ -44,7 +44,7 @@ export function MelindaLivingLauncher({
         stage.style.setProperty("--tilt-x", "0deg");
         stage.style.setProperty("--tilt-y", "0deg");
         stage.style.setProperty("--glare-x", "50%");
-        stage.style.setProperty("--glare-y", "38%");
+        stage.style.setProperty("--glare-y", "50%");
       }
       setLookTarget({ x: 0, y: 0 });
       return;
@@ -83,9 +83,8 @@ export function MelindaLivingLauncher({
       const dx = event.clientX - cx;
       const dy = event.clientY - cy;
       const dist = Math.hypot(dx, dy);
-      isLocalHover = dist < 170;
+      isLocalHover = dist < 180;
 
-      // Smooth gaze attenuation across the viewport so Melinda naturally tracks nearby activity
       const radius = Math.max(260, Math.min(window.innerWidth * 0.48, 560));
       lastNx = Math.max(-1, Math.min(1, dx / radius));
       lastNy = Math.max(-1, Math.min(1, dy / radius));
@@ -147,10 +146,6 @@ export function MelindaLivingLauncher({
         className={styles.launcherButton}
       >
         <span ref={stageRef} className={styles.stage} aria-hidden="true">
-          <span className={styles.ambientHalo} />
-          <span className={styles.pedestal}>
-            <span className={styles.pedestalGlare} />
-          </span>
           <span className={styles.figureLayer}>
             <Melinda3dPortrait
               active={!isOpen}
@@ -161,8 +156,9 @@ export function MelindaLivingLauncher({
               alt=""
             />
           </span>
-          <span className={styles.labelPill}>
-            <span className={styles.liveDot} />
+          <span className={styles.plaque}>
+            <span className={styles.plaqueSheen} />
+            <span className={styles.accentDiamond} />
             <span className={styles.labelText}>Tanya Melinda</span>
           </span>
         </span>

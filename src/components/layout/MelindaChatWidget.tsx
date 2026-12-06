@@ -351,7 +351,6 @@ export function MelindaChatWidget({ open: isOpen, onClose }: { open: boolean; on
             <p>Siap bantu info jadwal dokter, layanan RS, hingga BPJS.</p>
           </div>
           <div className={styles.welcomePortraitWrap}>
-            <div className={styles.welcomeGlow} aria-hidden="true" />
             {isOpen && !hasMessages ? (
               <Melinda3dPortrait
                 active={isOpen && !hasMessages}
